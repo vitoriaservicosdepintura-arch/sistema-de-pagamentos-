@@ -902,7 +902,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v41</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v42</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2153,6 +2153,8 @@ function som(nome,tema){
   }catch(e){}
 }
 document.addEventListener('pointerdown',()=>ac(),{once:true});
+function somBotoes(){ const a=document.getElementById('som-topo'), b=document.getElementById('som-btn'); if(a){ a.textContent=SOM.on?'🔊':'🔇'; a.title=SOM.on?'Desligar som':'Ligar som'; } if(b) b.textContent=SOM.on?'🔊 Sons ligados':'🔇 Sons desligados'; }
+somBotoes();
 
 /* ---------- intro animada de cada tema (5 segundos, história motivacional) ---------- */
 const HISTORIAS={
@@ -2506,10 +2508,10 @@ document.addEventListener('click',e=>{
     case 'rt-todas': RT.cats=RT_CATS.map(c=>c[0]); rtGuardar(); renderRelTotal(); break;
     case 'rt-nenhuma': RT.cats=[]; rtGuardar(); renderRelTotal(); break;
     case 'sair': sair(); break;
-    case 'tema-abrir': document.getElementById('som-btn').textContent=SOM.on?'🔊 Sons ligados':'🔇 Sons desligados'; document.getElementById('tema-menu').hidden=false; aplicarTema(document.body.dataset.tema); break;
+    case 'tema-abrir': somBotoes(); document.getElementById('tema-menu').hidden=false; aplicarTema(document.body.dataset.tema); break;
     case 'tema-fechar': document.getElementById('tema-menu').hidden=true; break;
     case 'tema': aplicarTema(b.dataset.tema); document.getElementById('tema-menu').hidden=true; mostrarIntro(b.dataset.tema); break;
-    case 'som-toggle': SOM.on=!SOM.on; try{ localStorage.setItem('pagamentos_som',SOM.on?'1':'0'); }catch(e){} b.textContent=SOM.on?'🔊 Sons ligados':'🔇 Sons desligados'; if(SOM.on) som('toque'); break;
+    case 'som-toggle': SOM.on=!SOM.on; try{ localStorage.setItem('pagamentos_som',SOM.on?'1':'0'); }catch(e){} somBotoes(); if(SOM.on) som('toque'); break;
     case 'svf-abrir': svForm={wid:b.dataset.wid,tipo:b.dataset.tipo}; salvoAberto[b.dataset.wid]=true; renderSalvos(); break;
     case 'svf-fechar': svForm=null; renderSalvos(); break;
     case 'svf-horas': {

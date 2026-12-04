@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#fff3c4">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Pagamentos</title>
+<title>MkonPay</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -779,7 +779,7 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
   <div class="lg-moedas" aria-hidden="true"><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span></div>
   <form id="form-login" class="lg-card" novalidate>
     <div class="lg-logo"><div class="lg-coin">€</div></div>
-    <h1>Pagamentos</h1>
+    <h1>MkonPay</h1>
     <p class="lg-sub">Horas, extras e pagamentos da equipa</p>
     <label>Email<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
     <label>Senha
@@ -791,7 +791,7 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v32</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v33</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1248,7 +1248,7 @@ function relatorioSalvos(){
   const r=salvosHTML(), dmy=iso=>iso.split('-').reverse().join('/');
   const periodo=r.primeiro?`${dmy(r.primeiro)} a ${dmy(r.ultimo)}`:'sem registos';
   return `<div class="rep rep-salvos">
-    <h1>Pagamentos — ${periodo}</h1>
+    <h1>MkonPay — Pagamentos — ${periodo}</h1>
     <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
     ${r.html}
     <div class="geral">Total geral: ${eur(r.geral)}${r.geralRec?`<br><small>Total lançado no financeiro: ${eur(r.geralRec)}</small>`:''}</div>
@@ -1508,7 +1508,7 @@ async function baixarPNG(btn){
 async function partilharPNG(silencioso){
   if(!pngFile) return;
   try{
-    if(navigator.canShare&&navigator.canShare({files:[pngFile]})){ await navigator.share({files:[pngFile],title:'Pagamentos'}); return; }
+    if(navigator.canShare&&navigator.canShare({files:[pngFile]})){ await navigator.share({files:[pngFile],title:'MkonPay'}); return; }
     const url=URL.createObjectURL(pngFile);
     const a=document.createElement('a'); a.href=url; a.download=pngFile.name;
     document.body.appendChild(a); a.click(); a.remove();

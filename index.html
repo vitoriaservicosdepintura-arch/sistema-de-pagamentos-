@@ -211,6 +211,13 @@ body:not(.logado) #tabbar{display:none}
 .g3d .seg.c-laranja{--a:#ffd36b;--b:#f08a00;--s:#a85d00}
 .g3d .seg.c-roxo{--a:#c49bff;--b:#7a3fe0;--s:#52249e}
 .g3d .seg+.seg{border-bottom:1px solid rgba(255,255,255,.5)}
+.trab-res{border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:16px;background:#fffefa;animation:abre .4s ease both}
+.trab-nome{margin:0 0 10px;font-size:18px;color:var(--ink)}
+.kpi-total{border-radius:14px;padding:12px 14px;margin-bottom:10px;color:#fff;background:linear-gradient(135deg,#3ccf7e,#128a4b);box-shadow:0 5px 0 #0d6e3c,0 10px 18px rgba(0,0,0,.18)}
+.kpi-total small{display:block;font-size:12px;opacity:.9}
+.kpi-total b{font-size:26px}
+.kpi-total.geral{background:linear-gradient(135deg,#d9a520,#9a6a00);box-shadow:0 5px 0 #6e4b00,0 10px 18px rgba(0,0,0,.18)}
+.kpi b+small{margin-top:1px}
 @keyframes cresce{0%{transform:scaleY(0) rotateX(25deg);opacity:0}60%{opacity:1}100%{transform:scaleY(1) rotateX(0)}}
 @media (prefers-reduced-motion:reduce){.g3d .pilar{animation:none}}
 </style>
@@ -611,34 +618,47 @@ function barras3D(itens,opts){
       <div class="rot">${it.rotulo}</div></div>`;
   }).join('')}</div>`;
 }
+function dadosAnoW(ano,w){
+  // por mês, só deste trabalhador
+  const meses=[];
+  for(let m=0;m<12;m++){
+    noMes(ano+'-'+pad(m+1),()=>{ const c=calcWorker(w);
+      meses.push({m,vN:c.vN,vE:c.vE,adic:c.vO,dias:c.dias,horas:c.horas,extras:c.extras,total:c.total}); });
+  }
+  return meses;
+}
 function renderResumo(){
   const el=document.getElementById('resumo');
   if(!S.workers.length){ el.innerHTML='<p class="muted">Sem trabalhadores.</p>'; return; }
-  const ano=ui.ano, d=dadosAno(ano), soma=k=>d.meses.reduce((s,x)=>s+x[k],0);
+  const ano=ui.ano;
   const curto=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   const k0=v=>v>=1000?(v/1000).toLocaleString('pt-PT',{maximumFractionDigits:1})+'k':Math.round(v)+'';
-  const kpi=(cor,sym,rot,val)=>`<div class="kpi"><span class="ic3d ${cor}"><svg><use href="#${sym}"/></svg></span><div><small>${rot}</small><b>${val}</b></div></div>`;
-  const ativos=d.meses.filter(x=>x.total||x.dias).length;
-  el.innerHTML=`
-    <div class="kpis">
-      ${kpi('c-verde','i-moedas','Total ganho '+ano,eur(soma('total')))}
-      ${kpi('c-azul','i-registo','Horas e extras',eur(soma('trab')))}
-      ${kpi('c-laranja','i-moedas','Adicionais',eur(soma('adic')))}
-      ${kpi('c-roxo','i-grafico','Dias trabalhados',soma('dias')+' dias')}
-    </div>
-    <p class="muted" style="margin:6px 0 0">${ativos} ${ativos===1?'mês':'meses'} com registos em ${ano} · ${hh(soma('extra'))} h extra</p>
-    <div class="painel">
-      <h3>Ganhos por mês <span class="leg"><i class="c-azul"></i>Horas <i class="c-laranja"></i>Adicionais</span></h3>
-      ${barras3D(d.meses.map(x=>({rotulo:curto[x.m],partes:[{v:x.trab,cor:'c-azul'},{v:x.adic,cor:'c-laranja'}],dica:eur(x.total)})),{fmt:k0})}
-    </div>
-    <div class="painel">
-      <h3>Dias trabalhados por mês</h3>
-      ${barras3D(d.meses.map(x=>({rotulo:curto[x.m],partes:[{v:x.dias,cor:'c-roxo'}]})),{})}
-    </div>
-    <div class="painel">
-      <h3>Por trabalhador em ${ano}</h3>
-      ${barras3D(d.porW.map(w=>({rotulo:esc(w.nome.split(' ')[0]),partes:[{v:w.total,cor:'c-verde'}],dica:w.dias+' dias'})),{fmt:v=>eur(v)})}
-    </div>
+  const kpi=(cor,sym,rot,val,extra='')=>`<div class="kpi"><span class="ic3d ${cor}"><svg><use href="#${sym}"/></svg></span><div><small>${rot}</small><b>${val}</b>${extra?`<small>${extra}</small>`:''}</div></div>`;
+  let geral=0;
+  const blocos=S.workers.map(w=>{
+    const d=dadosAnoW(ano,w), soma=k=>d.reduce((s,x)=>s+x[k],0);
+    geral+=soma('total');
+    return `<div class="trab-res">
+      <h3 class="trab-nome">${esc(w.nome)}</h3>
+      <div class="kpi-total"><small>Total ganho em ${ano}</small><b>${eur(soma('total'))}</b></div>
+      <div class="kpis">
+        ${kpi('c-azul','i-registo','Horas normais',eur(soma('vN')),hh(soma('horas'))+' h')}
+        ${kpi('c-roxo','i-grafico','Horas extra',eur(soma('vE')),hh(soma('extras'))+' h')}
+        ${kpi('c-laranja','i-moedas','Adicionais',eur(soma('adic')))}
+        ${kpi('c-verde','i-equipa','Dias trabalhados',soma('dias')+' dias')}
+      </div>
+      <div class="painel">
+        <h3>Ganhos por mês <span class="leg"><i class="c-azul"></i>Horas <i class="c-roxo"></i>Extra <i class="c-laranja"></i>Adicionais</span></h3>
+        ${barras3D(d.map(x=>({rotulo:curto[x.m],partes:[{v:x.vN,cor:'c-azul'},{v:x.vE,cor:'c-roxo'},{v:x.adic,cor:'c-laranja'}],dica:eur(x.total)})),{fmt:k0})}
+      </div>
+      <div class="painel">
+        <h3>Dias trabalhados por mês</h3>
+        ${barras3D(d.map(x=>({rotulo:curto[x.m],partes:[{v:x.dias,cor:'c-verde'}]})),{})}
+      </div>
+    </div>`;
+  }).join('');
+  el.innerHTML=blocos+`
+    <div class="kpi-total geral"><small>Total dos ${S.workers.length} trabalhadores em ${ano}</small><b>${eur(geral)}</b></div>
     <div class="row" style="margin-top:12px">
       <button type="button" data-act="pdf" style="flex:1">Relatório (PDF / imagem)</button>
     </div>`;

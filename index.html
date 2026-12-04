@@ -369,7 +369,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v21</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v22</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1208,9 +1208,10 @@ function renderFin(){
 
     <button type="button" class="fx-btn" data-act="fin-novo">${finForm?'✕ Fechar':'＋ Lançar valor recebido'}</button>
     ${finForm?`<div class="fx-form">
-      <label>Trabalhador<select id="ff-w">${opcW}</select></label>
+      <label style="flex:1 1 100%">Trabalhador<select id="ff-w">${opcW}</select></label>
+      <label style="flex:1 1 100%">Semana registada<select id="ff-sem"></select></label>
       <label>Data<input type="date" id="ff-data" value="${isoDe(new Date())}"></label>
-      <label>Valor recebido (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="ff-valor"></label>
+      <label>Valor a lançar (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="ff-valor"></label>
       <label>Forma<select id="ff-forma"><option>MBWAY</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></label>
       <label style="flex:1 1 100%">Nota (opcional)<input id="ff-nota" placeholder="ex: semana 30/11"></label>
       <button type="button" class="fx-btn" data-act="fin-lancar">Lançar</button>
@@ -1221,6 +1222,7 @@ function renderFin(){
     </div>
   </div>`;
   contar(el);
+  if(finForm) preencherSemanas();
 }
 function contar(raiz){
   // números a subir de 0 até ao valor
@@ -1230,6 +1232,42 @@ function contar(raiz){
     if(k<1) requestAnimationFrame(passo); };
   requestAnimationFrame(passo);
 }
+
+
+/* semanas registadas de um trabalhador (segunda a domingo), com o valor de cada uma */
+function semanasDe(w){
+  const mapa={};
+  Object.keys(S.regs).forEach(m=>Object.entries((S.regs[m]||{})[w.id]||{}).forEach(([iso,r])=>{
+    if(!(r.h>0||r.e>0)) return;
+    const seg=segundaDe(iso), v=valoresDia(w,iso);
+    const x=mapa[seg]=mapa[seg]||{seg,h:0,e:0,v:0};
+    x.h+=r.h||0; x.e+=r.e||0; x.v+=v.normal+v.extra;
+  }));
+  // pagamentos adicionais e horas descontadas dentro da semana
+  S.outros.filter(o=>o.wid===w.id).forEach(o=>{ const x=mapa[segundaDe(o.data)]; if(x) x.v+=(o.tipo==='desconto'?-1:1)*(Number(o.valor)||0); });
+  return Object.values(mapa).sort((a,b)=>b.seg.localeCompare(a.seg));
+}
+function preencherSemanas(){
+  const selW=document.getElementById('ff-w'), selS=document.getElementById('ff-sem'); if(!selW||!selS) return;
+  const w=S.workers.find(x=>x.id===selW.value); if(!w) return;
+  const dm=iso=>iso.slice(8)+'/'+iso.slice(5,7);
+  const lancadas=new Set((S.fin||[]).filter(f=>f.wid===w.id&&f.semana).map(f=>f.semana));
+  const sem=semanasDe(w);
+  selS.innerHTML='<option value="">— Valor manual —</option>'+sem.map(x=>`<option value="${x.seg}" data-v="${Math.round(x.v*100)/100}">${lancadas.has(x.seg)?'✔ ':''}${dm(x.seg)} a ${dm(somaDias(x.seg,6))} · ${hh(x.h)} h${x.e?` + ${hh(x.e)} h extra`:''} · ${eur(x.v)}${lancadas.has(x.seg)?' (já lançada)':''}</option>`).join('');
+  const primeira=[...sem].reverse().find(x=>!lancadas.has(x.seg));   // a semana mais antiga ainda por lançar
+  if(primeira){ selS.value=primeira.seg; aplicarSemana(); }
+  else { selS.value=''; document.getElementById('ff-valor').value=''; }
+}
+function aplicarSemana(){
+  const selS=document.getElementById('ff-sem'), o=selS.selectedOptions[0];
+  const dm=iso=>iso.slice(8)+'/'+iso.slice(5,7);
+  if(selS.value){ document.getElementById('ff-valor').value=o.dataset.v; document.getElementById('ff-nota').value=`Semana ${dm(selS.value)} a ${dm(somaDias(selS.value,6))}`; }
+  else { document.getElementById('ff-valor').value=''; document.getElementById('ff-nota').value=''; }
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='ff-w') preencherSemanas();
+  if(e.target.id==='ff-sem') aplicarSemana();
+});
 
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){
@@ -1478,7 +1516,7 @@ document.addEventListener('click',e=>{
     case 'fin-lancar': {
       const v=Number(document.getElementById('ff-valor').value), data=document.getElementById('ff-data').value;
       if(!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
-      S.fin=S.fin||[]; S.fin.push({id:uid(),wid:document.getElementById('ff-w').value,data,valor:v,forma:document.getElementById('ff-forma').value,nota:document.getElementById('ff-nota').value.trim()});
+      S.fin=S.fin||[]; S.fin.push({id:uid(),wid:document.getElementById('ff-w').value,data,valor:v,forma:document.getElementById('ff-forma').value,nota:document.getElementById('ff-nota').value.trim(),semana:document.getElementById('ff-sem').value||undefined});
       save(); finForm=false; renderFin(); renderSalvos(); break; }
     case 'fin-excluir':
       if(!confirm('Excluir este valor recebido?')) break;

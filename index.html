@@ -357,6 +357,84 @@ section[data-tab=fin] h2{color:#7ff6ff}
 .fx-vazio{color:#8fb0d9;margin:6px 0}
 @media (prefers-reduced-motion:reduce){.fx *,.fx-hero,.fx-cols{animation:none !important}}
 
+
+/* ==== temas ==== */
+#fundo-tema{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+body[data-tema]:not([data-tema=classico]) #fundo-tema{display:block}
+body[data-tema]:not([data-tema=classico]) header,body[data-tema]:not([data-tema=classico]) main{position:relative;z-index:1}
+body[data-tema]:not([data-tema=classico]) main>section:not([data-tab=fin]){background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body[data-tema] header{background:var(--topo);border-color:var(--line)}
+body[data-tema] th{background:var(--th)}
+body[data-tema] .card,body[data-tema] .pa-item,body[data-tema] .kpi,body[data-tema] .trab-res{background:var(--card2)}
+body[data-tema] .muted,body[data-tema] label{color:var(--suave)}
+body[data-tema] h2,body[data-tema] h3{color:var(--acc)}
+body[data-tema] input,body[data-tema] select{border-color:var(--line);background:var(--campo)}
+body[data-tema] button.sec{color:var(--acc);border-color:var(--acc);background:var(--campo)}
+#tabbar{z-index:20}
+.tema-lista{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tema-lista button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;min-height:0;border-radius:14px;background:#fff;color:#333;border:2px solid #eee;text-align:left}
+.tema-lista button.on{border-color:#18a35a;box-shadow:0 0 0 3px rgba(24,163,90,.18)}
+.tema-lista small{font-size:11px;color:#888}
+.tema-amostra{width:100%;height:56px;border-radius:10px;display:block}
+.t-classico{background:linear-gradient(135deg,#fff3c4,#f4d27a 60%,#b07a00)}
+.t-dinheiro{background:radial-gradient(circle at 25% 35%,#ffe48a 0 9px,transparent 10px),radial-gradient(circle at 70% 60%,#ffe48a 0 7px,transparent 8px),linear-gradient(135deg,#e6f6ec,#bfe7cf 55%,#2f9e63)}
+.t-pintura{background:radial-gradient(circle at 25% 40%,#ffcdb5 0 18px,transparent 19px),radial-gradient(circle at 65% 55%,#c9e1ff 0 20px,transparent 21px),radial-gradient(circle at 85% 25%,#e3d6ff 0 12px,transparent 13px),#fbf6f1}
+.t-prosperidade{background:radial-gradient(circle at 70% 30%,#fff2c8 0 16px,transparent 30px),linear-gradient(135deg,#f3ecff,#ffe9d6 60%,#c9a24a)}
+
+/* Dinheiro: verde suave e dourado, moedas e notas a flutuar */
+body[data-tema=dinheiro]{--bg:#eef8f1;--ink:#1d4d33;--acc:#1f8a4c;--line:#cfe8d8;--topo:rgba(230,246,236,.92);--th:#e3f4e9;--card:rgba(255,255,255,.74);--card2:rgba(247,252,248,.95);--suave:#4f7d62;--campo:#fbfefc;
+  background:linear-gradient(160deg,#eef8f1,#f6fbf0 50%,#e9f5ee)}
+body[data-tema=dinheiro] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#2fb36a,#1f8a4c);color:#fff}
+body[data-tema=dinheiro] #fundo-tema i{position:absolute;bottom:-70px;width:38px;height:38px;border-radius:50%;opacity:.28;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 70%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);animation:dSobe linear infinite}
+body[data-tema=dinheiro] #fundo-tema i:nth-child(3n){width:58px;height:30px;border-radius:5px;background:linear-gradient(135deg,#bfe9c9,#6cc48d);opacity:.22}
+body[data-tema=dinheiro] #fundo-tema i::after{content:"€";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 18px system-ui;color:rgba(120,80,0,.55)}
+@keyframes dSobe{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(260deg)}}
+
+/* Pintura de casas: pastel, manchas de tinta que respiram e pingos */
+body[data-tema=pintura]{--bg:#fbf6f1;--ink:#4a3a33;--acc:#d4694a;--line:#f0dccf;--topo:rgba(255,246,240,.92);--th:#fdebe2;--card:rgba(255,255,255,.72);--card2:rgba(255,251,248,.95);--suave:#8a6d61;--campo:#fffdfb;
+  background:#fbf6f1}
+body[data-tema=pintura] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#ee9478,#d4694a);color:#fff}
+body[data-tema=pintura] #fundo-tema i{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;opacity:.45;filter:blur(2px);animation:pMancha ease-in-out infinite alternate}
+body[data-tema=pintura] #fundo-tema i:nth-child(1){left:-8%;top:4%;width:46vw;height:46vw;background:#ffd8c4;animation-duration:14s}
+body[data-tema=pintura] #fundo-tema i:nth-child(2){right:-10%;top:28%;width:50vw;height:50vw;background:#d3e7ff;animation-duration:17s}
+body[data-tema=pintura] #fundo-tema i:nth-child(3){left:10%;bottom:-12%;width:44vw;height:44vw;background:#e6dcff;animation-duration:19s}
+body[data-tema=pintura] #fundo-tema i:nth-child(4){right:18%;bottom:6%;width:26vw;height:26vw;background:#d6f2e2;animation-duration:12s}
+body[data-tema=pintura] #fundo-tema i:nth-child(n+5){top:-10px;width:10px;height:70px;border-radius:0 0 8px 8px;filter:none;opacity:.5;animation:pPingo ease-in infinite}
+body[data-tema=pintura] #fundo-tema i:nth-child(5){left:12%;background:#f2a98f;animation-duration:7s}
+body[data-tema=pintura] #fundo-tema i:nth-child(6){left:34%;background:#9fc6f2;animation-duration:9s;animation-delay:2s}
+body[data-tema=pintura] #fundo-tema i:nth-child(7){left:58%;background:#c7b4f2;animation-duration:8s;animation-delay:4s}
+body[data-tema=pintura] #fundo-tema i:nth-child(8){left:80%;background:#9fdcb8;animation-duration:10s;animation-delay:1s}
+body[data-tema=pintura] #fundo-tema i:nth-child(n+9){display:none}
+@keyframes pMancha{0%{transform:scale(1) rotate(0)}100%{transform:scale(1.12) rotate(25deg);border-radius:58% 42% 37% 63%/55% 60% 40% 45%}}
+@keyframes pPingo{0%{transform:translateY(-80px) scaleY(.4)}70%{opacity:.5}100%{transform:translateY(110vh) scaleY(1.2);opacity:0}}
+
+/* Prosperidade: lilás e dourado, brilho do sol e estrelas a subir */
+body[data-tema=prosperidade]{--bg:#f7f1ff;--ink:#3f2b63;--acc:#7a4fc4;--line:#e5d9f6;--topo:rgba(248,242,255,.92);--th:#f1e8ff;--card:rgba(255,255,255,.72);--card2:rgba(252,249,255,.95);--suave:#7b6a99;--campo:#fffdff;
+  background:linear-gradient(170deg,#f6efff,#fff6ea 60%,#fdf1dc)}
+body[data-tema=prosperidade] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#a07de0,#7a4fc4 60%,#c9a24a);color:#fff}
+body[data-tema=prosperidade] #fundo-tema::before{content:"";position:absolute;right:-30vw;top:-30vw;width:90vw;height:90vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,150,.55),rgba(255,226,150,0) 60%),repeating-conic-gradient(rgba(255,215,120,.12) 0 8deg,transparent 8deg 20deg);animation:sRaios 60s linear infinite}
+body[data-tema=prosperidade] #fundo-tema i{position:absolute;bottom:-30px;width:14px;height:14px;opacity:0;animation:sBrilho linear infinite;
+  background:radial-gradient(circle,#fff 0 18%,#ffd76a 40%,transparent 70%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes sRaios{to{transform:rotate(360deg)}}
+@keyframes sBrilho{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+
+/* posições e velocidades das partículas (comum) */
+#fundo-tema i:nth-child(1){left:4%;animation-duration:16s}
+#fundo-tema i:nth-child(2){left:14%;animation-duration:22s;animation-delay:3s}
+#fundo-tema i:nth-child(3){left:24%;animation-duration:19s;animation-delay:7s}
+#fundo-tema i:nth-child(4){left:33%;animation-duration:25s;animation-delay:1s}
+#fundo-tema i:nth-child(5){left:42%;animation-duration:18s;animation-delay:9s}
+#fundo-tema i:nth-child(6){left:51%;animation-duration:23s;animation-delay:5s}
+#fundo-tema i:nth-child(7){left:60%;animation-duration:17s;animation-delay:11s}
+#fundo-tema i:nth-child(8){left:69%;animation-duration:21s;animation-delay:2s}
+#fundo-tema i:nth-child(9){left:77%;animation-duration:26s;animation-delay:8s}
+#fundo-tema i:nth-child(10){left:85%;animation-duration:20s;animation-delay:4s}
+#fundo-tema i:nth-child(11){left:92%;animation-duration:24s;animation-delay:12s}
+#fundo-tema i:nth-child(12){left:47%;animation-duration:28s;animation-delay:14s}
+@media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
+
 /* ==== versão para computador (ecrãs largos) ==== */
 @media (min-width:900px){
   body{font-size:15px}
@@ -412,6 +490,19 @@ section[data-tab=fin] h2{color:#7ff6ff}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
+<div id="fundo-tema" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="tema-menu" class="modal" hidden>
+  <div class="modal-card tema-card">
+    <b style="font-size:18px">🎨 Escolher tema</b>
+    <div class="tema-lista">
+      <button type="button" data-act="tema" data-tema="classico"><span class="tema-amostra t-classico"></span><b>Clássico</b><small>Dourado original</small></button>
+      <button type="button" data-act="tema" data-tema="dinheiro"><span class="tema-amostra t-dinheiro"></span><b>Dinheiro</b><small>Verde e dourado, moedas a flutuar</small></button>
+      <button type="button" data-act="tema" data-tema="pintura"><span class="tema-amostra t-pintura"></span><b>Pintura de casas</b><small>Tons pastel, manchas de tinta</small></button>
+      <button type="button" data-act="tema" data-tema="prosperidade"><span class="tema-amostra t-prosperidade"></span><b>Prosperidade</b><small>Lilás e dourado, brilhos a subir</small></button>
+    </div>
+    <button type="button" class="sec" data-act="tema-fechar">Fechar</button>
+  </div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-equipa" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.8" opacity=".85"/><path d="M15.6 13.7c3.2-.4 6 1.6 6 5.8h-4.4c0-2.3-.6-4.3-1.6-5.8z" opacity=".85"/></symbol>
   <symbol id="i-registo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><rect x="6.5" y="2.5" width="2.4" height="4.5" rx="1.2"/><rect x="15.1" y="2.5" width="2.4" height="4.5" rx="1.2"/><path fill="#000" opacity=".22" d="M3 9h18v1.6H3z"/><circle cx="16.5" cy="15.5" r="4.2" fill="#000" opacity=".18"/><path fill="#000" opacity=".35" d="M16 13h1v2.6l1.8 1.1-.5.8-2.3-1.4z"/></symbol>
@@ -435,7 +526,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v27</small> <small id="nuvem" class="nuvem"></small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v28</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1435,6 +1526,19 @@ document.addEventListener('change',e=>{
   if(e.target.id==='ff-sem') aplicarSemana();
 });
 
+
+/* ---------- temas ---------- */
+function aplicarTema(t){
+  t=t||'classico';
+  document.body.dataset.tema=t;
+  const cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#fff6f0',prosperidade:'#f8f2ff'}[t]||'#fff3c4';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',cor);
+  document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===t));
+  try{ localStorage.setItem('pagamentos_tema',t); }catch(e){}
+}
+document.body.appendChild(document.getElementById('tema-menu'));
+(()=>{ let t='classico'; try{ t=localStorage.getItem('pagamentos_tema')||t; }catch(e){} aplicarTema(t); })();
+
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){
   document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('ativa',s.dataset.tab===t));
@@ -1674,6 +1778,9 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
+    case 'tema-abrir': document.getElementById('tema-menu').hidden=false; aplicarTema(document.body.dataset.tema); break;
+    case 'tema-fechar': document.getElementById('tema-menu').hidden=true; break;
+    case 'tema': aplicarTema(b.dataset.tema); break;
     case 'svf-abrir': svForm={wid:b.dataset.wid,tipo:b.dataset.tipo}; salvoAberto[b.dataset.wid]=true; renderSalvos(); break;
     case 'svf-fechar': svForm=null; renderSalvos(); break;
     case 'svf-horas': {

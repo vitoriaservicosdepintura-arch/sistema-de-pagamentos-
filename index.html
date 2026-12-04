@@ -220,6 +220,31 @@ body:not(.logado) #tabbar{display:none}
 .kpi b+small{margin-top:1px}
 @keyframes cresce{0%{transform:scaleY(0) rotateX(25deg);opacity:0}60%{opacity:1}100%{transform:scaleY(1) rotateX(0)}}
 @media (prefers-reduced-motion:reduce){.g3d .pilar{animation:none}}
+
+/* ---- anexos ---- */
+.anexo-box{flex:1 1 100%;border:1px dashed #d9c27a;border-radius:14px;padding:10px;background:#fffdf5}
+.anexo-tit{font-size:12px;color:#7a5c00}
+.anexo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn-anexo{flex-direction:column !important;align-items:center;justify-content:center;gap:8px !important;text-align:center;font-size:13px !important;color:var(--ink) !important;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;cursor:pointer;box-shadow:0 3px 0 #ecdca8}
+.btn-anexo:active{transform:translateY(2px);box-shadow:none}
+.btn-anexo .ic3d svg{width:60%;height:60%}
+.anexos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mini{width:64px;height:64px;min-height:0;padding:0;border-radius:10px;border:1px solid var(--line);background:#f4efe0 center/cover no-repeat;color:#c62828;font-weight:800;font-size:13px}
+.mini-wrap{position:relative}
+.mini-x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:#c62828;font-size:15px;line-height:1}
+.pa-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fffdf5}
+.pa-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pa-top small{display:block;color:#9c8340;font-size:12px;margin-top:2px}
+.pa-acoes{display:flex;justify-content:flex-end;margin-top:6px}
+.pa-acoes button{min-height:0;padding:6px 12px;font-size:13px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:12px}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:16px;padding:12px;width:100%;max-width:560px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#scan-canvas,#ver-conteudo img{width:100%;height:auto;border-radius:8px;background:#eee}
+#ver-conteudo iframe{width:100%;height:70vh;border:0}
+.scan-ops{display:flex;gap:8px}.scan-ops>*{flex:1}
+.btn-link{display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;min-height:46px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -306,9 +331,39 @@ body:not(.logado) #tabbar{display:none}
       <label>Tipo
         <select name="tipo"><option value="acrescimo">Acréscimo (+)</option><option value="desconto">Desconto (−)</option></select>
       </label>
+      <div class="anexo-box">
+        <span class="anexo-tit">Comprovativo (recibo, talão, documento)</span>
+        <div class="anexo-btns">
+          <label class="btn-anexo"><span class="ic3d c-azul"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="12.5" r="3.6" fill="#000" opacity=".25"/></svg></span>Digitalizar com a câmara
+            <input type="file" id="in-camara" accept="image/*" capture="environment" hidden></label>
+          <label class="btn-anexo"><span class="ic3d c-verde"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Ficheiro do telemóvel
+            <input type="file" id="in-ficheiro" accept="image/*,application/pdf" multiple hidden></label>
+        </div>
+        <div id="anexos-novos" class="anexos"></div>
+      </div>
       <button type="submit">Adicionar</button>
     </form>
     <div id="lista-o" style="margin-top:12px"></div>
+<div id="scan-box" class="modal" hidden>
+  <div class="modal-card">
+    <b>Digitalização</b>
+    <canvas id="scan-canvas"></canvas>
+    <div class="scan-ops">
+      <button type="button" class="sec" data-act="scan-modo" id="scan-modo">Ver original</button>
+      <button type="button" class="sec" data-act="scan-rodar">↻ Rodar</button>
+    </div>
+    <div class="scan-ops">
+      <button type="button" class="sec" data-act="scan-cancelar">Cancelar</button>
+      <button type="button" data-act="scan-usar">Usar</button>
+    </div>
+  </div>
+</div>
+<div id="ver-anexo" class="modal" hidden>
+  <div class="modal-card">
+    <div id="ver-conteudo"></div>
+    <div class="scan-ops"><button type="button" class="sec" data-act="ver-fechar">Fechar</button><a id="ver-baixar" class="btn-link" download>Transferir</a></div>
+  </div>
+</div>
   </section>
 
   <section data-tab="resumo">
@@ -541,17 +596,17 @@ function relatorioSalvos(){
 }
 function renderOutros(){
   const lst=outrosMes().sort((a,b)=>a.data.localeCompare(b.data));
-  document.getElementById('lista-o').innerHTML=lst.length?`
-    <table><thead><tr><th>Data</th><th>Trabalhador</th><th>Descrição</th><th>Tipo</th><th class="r">Valor</th><th></th></tr></thead><tbody>
-    ${lst.map(o=>{
-      const w=S.workers.find(x=>x.id===o.wid);
-      const desc=o.tipo==='desconto';
-      return `<tr><td>${o.data.split('-').reverse().join('/')}</td><td>${esc(w?w.nome:'(removido)')}</td><td>${esc(o.desc)||'—'}</td>
-        <td>${desc?'Desconto':'Acréscimo'}</td>
-        <td class="r ${desc?'neg':'pos'}">${desc?'−':'+'}${eur(o.valor)}</td>
-        <td><button type="button" class="del" data-act="del-o" data-id="${o.id}">×</button></td></tr>`;
-    }).join('')}
-    </tbody></table>`:'<p class="muted">Sem pagamentos adicionais neste mês.</p>';
+  const el=document.getElementById('lista-o');
+  el.innerHTML=lst.length?lst.map(o=>{
+    const w=S.workers.find(x=>x.id===o.wid), desc=o.tipo==='desconto';
+    return `<div class="pa-item">
+      <div class="pa-top"><div><b>${esc(o.desc)||'—'}</b><small>${o.data.split('-').reverse().join('/')} · ${esc(w?w.nome:'(removido)')} · ${desc?'Desconto':'Acréscimo'}</small></div>
+        <span class="${desc?'neg':'pos'}" style="font-weight:700;white-space:nowrap">${desc?'−':'+'}${eur(o.valor)}</span></div>
+      <div class="anexos" data-anexos="${o.id}">${(o.anexos||[]).map(a=>`<button type="button" class="mini" data-act="ver-anexo" data-id="${a.id}" data-tipo="${esc(a.tipo)}">${a.tipo==='application/pdf'?'PDF':''}</button>`).join('')}</div>
+      <div class="pa-acoes"><button type="button" class="del" data-act="del-o" data-id="${o.id}">Excluir</button></div>
+    </div>`;
+  }).join(''):'<p class="muted">Sem pagamentos adicionais neste mês.</p>';
+  carregarMiniaturas(el);
 }
 function resumoCategorias(){
   // categorias do mês para cada trabalhador
@@ -717,7 +772,9 @@ fo.addEventListener('submit',e=>{
   const valor=Number(f.valor.value);
   if(!f.wid.value||!f.data.value||!(valor>0)) return;
   const data=f.data.value;
-  S.outros.push({id:uid(),wid:f.wid.value,data,desc:f.desc.value.trim(),valor,tipo:f.tipo.value});
+  const anexos=novosAnexos.map(a=>({id:a.id,tipo:a.tipo,nome:a.nome}));
+  S.outros.push({id:uid(),wid:f.wid.value,data,desc:f.desc.value.trim(),valor,tipo:f.tipo.value,anexos});
+  novosAnexos=[]; mostrarNovos();
   save();
   ui={ano:+data.slice(0,4),mes:+data.slice(5,7)-1};   // mostra o mês do pagamento
   fo.reset(); f.data.value=data;
@@ -727,6 +784,7 @@ fo.addEventListener('submit',e=>{
 });
 function delOutro(id){
   if(!confirm('Excluir este pagamento?')) return;
+  const o=S.outros.find(x=>x.id===id); (o&&o.anexos||[]).forEach(a=>anexoApagar(a.id));
   S.outros=S.outros.filter(o=>o.id!==id);
   save(); renderOutros(); renderResumo(); renderSalvos();
 }
@@ -906,6 +964,85 @@ document.getElementById('tabbar').addEventListener('click',e=>{
 });
 (()=>{ let t='registo'; try{ t=localStorage.getItem('pagamentos_tab')||t; }catch(e){} mostrarTab(t); })();
 
+/* ---------- anexos (recibos, talões, documentos) ----------
+   As imagens ficam na base de dados do telemóvel (IndexedDB), não no localStorage, para caberem muitas. */
+let dbP=null;
+function db(){ return dbP||(dbP=new Promise((ok,ko)=>{ const r=indexedDB.open('pagamentos_anexos',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); })); }
+async function anexoGuardar(id,blob){ const d=await db(); return new Promise((ok,ko)=>{ const t=d.transaction('f','readwrite'); t.objectStore('f').put(blob,id); t.oncomplete=ok; t.onerror=()=>ko(t.error); }); }
+async function anexoLer(id){ const d=await db(); return new Promise(ok=>{ const q=d.transaction('f').objectStore('f').get(id); q.onsuccess=()=>ok(q.result); q.onerror=()=>ok(null); }); }
+async function anexoApagar(id){ try{ const d=await db(); d.transaction('f','readwrite').objectStore('f').delete(id); }catch(e){} }
+// as janelas ficam fora das secções para aparecerem por cima de tudo (incluindo o menu)
+['scan-box','ver-anexo'].forEach(id=>document.body.appendChild(document.getElementById(id)));
+let novosAnexos=[];
+const urls=new Map();
+async function urlDe(id){ if(urls.has(id)) return urls.get(id); const b=await anexoLer(id); if(!b) return null; const u=URL.createObjectURL(b); urls.set(id,u); return u; }
+async function carregarMiniaturas(raiz){
+  for(const m of raiz.querySelectorAll('.mini')){
+    if(m.dataset.tipo==='application/pdf') continue;
+    const u=await urlDe(m.dataset.id); if(u) m.style.backgroundImage=`url("${u}")`;
+  }
+}
+function mostrarNovos(){
+  const el=document.getElementById('anexos-novos');
+  el.innerHTML=novosAnexos.map(a=>`<span class="mini-wrap"><button type="button" class="mini" data-act="ver-anexo" data-id="${a.id}" data-tipo="${esc(a.tipo)}">${a.tipo==='application/pdf'?'PDF':''}</button><button type="button" class="mini-x" data-act="tirar-anexo" data-id="${a.id}">×</button></span>`).join('');
+  carregarMiniaturas(el);
+}
+// reduz a imagem (máx. 1600 px) para poupar espaço
+function carregarImagem(file){ return new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=URL.createObjectURL(file); }); }
+function desenhar(img,rot,maxL=1600){
+  const k=Math.min(1,maxL/Math.max(img.naturalWidth,img.naturalHeight));
+  const w=Math.round(img.naturalWidth*k), h=Math.round(img.naturalHeight*k), c=document.createElement('canvas');
+  const v=rot%180!==0; c.width=v?h:w; c.height=v?w:h;
+  const g=c.getContext('2d'); g.translate(c.width/2,c.height/2); g.rotate(rot*Math.PI/180); g.drawImage(img,-w/2,-h/2,w,h);
+  return c;
+}
+// efeito "documento digitalizado": cinzento, fundo branco, texto escuro e nítido
+function digitalizar(c){
+  const g=c.getContext('2d'), im=g.getImageData(0,0,c.width,c.height), d=im.data, hist=new Uint32Array(256), n=d.length/4;
+  for(let i=0;i<d.length;i+=4){ const y=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0; d[i]=y; hist[y]++; }
+  let acc=0,lo=0,hi=255; for(let v=0;v<256;v++){ acc+=hist[v]; if(acc<n*.02) lo=v; if(acc<n*.90) hi=v; }
+  if(hi<=lo+10) hi=lo+10;
+  for(let i=0;i<d.length;i+=4){ let y=(d[i]-lo)/(hi-lo); y=Math.min(1,Math.max(0,y)); y=y<.55?Math.pow(y/.55,1.6)*.55:1-Math.pow((1-y)/.45,2.2)*.45; const v=Math.round(y*255); d[i]=d[i+1]=d[i+2]=v; }
+  g.putImageData(im,0,0); return c;
+}
+let scan=null;
+async function abrirScan(file){
+  scan={img:await carregarImagem(file),rot:0,modo:'scan',nome:file.name||'digitalizacao.jpg'};
+  document.getElementById('scan-box').hidden=false; pintarScan();
+}
+function pintarScan(){
+  const c=desenhar(scan.img,scan.rot); if(scan.modo==='scan') digitalizar(c);
+  const v=document.getElementById('scan-canvas'); v.width=c.width; v.height=c.height; v.getContext('2d').drawImage(c,0,0);
+  document.getElementById('scan-modo').textContent=scan.modo==='scan'?'Ver original':'Ver digitalizado';
+}
+async function usarScan(){
+  const v=document.getElementById('scan-canvas');
+  const blob=await new Promise(r=>v.toBlob(r,'image/jpeg',.82));
+  await juntarAnexo(blob,'image/jpeg',scan.nome);
+  fecharScan();
+}
+function fecharScan(){ document.getElementById('scan-box').hidden=true; document.getElementById('in-camara').value=''; scan=null; }
+async function juntarAnexo(blob,tipo,nome){
+  const id='ax_'+uid()+Date.now().toString(36);
+  try{ await anexoGuardar(id,blob); }catch(e){ alert('Não foi possível guardar o anexo: '+e.message); return; }
+  novosAnexos.push({id,tipo,nome}); mostrarNovos();
+}
+document.getElementById('in-camara').addEventListener('change',e=>{ const f=e.target.files[0]; if(f) abrirScan(f); });
+document.getElementById('in-ficheiro').addEventListener('change',async e=>{
+  for(const f of e.target.files){
+    if(f.type==='application/pdf'){ if(f.size>8e6){ alert('PDF demasiado grande (máx. 8 MB).'); continue; } await juntarAnexo(f,f.type,f.name); }
+    else if(f.type.startsWith('image/')){ const c=desenhar(await carregarImagem(f),0); const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82)); await juntarAnexo(b,'image/jpeg',f.name); }
+  }
+  e.target.value='';
+});
+async function verAnexo(id,tipo){
+  const u=await urlDe(id); if(!u){ alert('Anexo não encontrado neste telemóvel.'); return; }
+  document.getElementById('ver-conteudo').innerHTML=tipo==='application/pdf'?`<iframe src="${u}" title="PDF"></iframe>`:`<img src="${u}" alt="Comprovativo">`;
+  const a=document.getElementById('ver-baixar'); a.href=u; a.download=tipo==='application/pdf'?'comprovativo.pdf':'comprovativo.jpg';
+  document.getElementById('ver-anexo').hidden=false;
+}
+
 /* ---------- eventos ---------- */
 document.getElementById('mes').addEventListener('change',e=>{ ui.mes=+e.target.value; renderAll(); });
 document.getElementById('ano').addEventListener('change',e=>{ ui.ano=+e.target.value; renderAll(); });
@@ -927,6 +1064,13 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
+    case 'scan-modo': scan.modo=scan.modo==='scan'?'orig':'scan'; pintarScan(); break;
+    case 'scan-rodar': scan.rot=(scan.rot+90)%360; pintarScan(); break;
+    case 'scan-cancelar': fecharScan(); break;
+    case 'scan-usar': usarScan(); break;
+    case 'ver-anexo': verAnexo(id,b.dataset.tipo); break;
+    case 'ver-fechar': document.getElementById('ver-anexo').hidden=true; break;
+    case 'tirar-anexo': anexoApagar(id); novosAnexos=novosAnexos.filter(a=>a.id!==id); mostrarNovos(); break;
     case 'toggle-o': {
       const abrir=fo.style.display==='none';
       fo.style.display=abrir?'':'none';

@@ -785,16 +785,13 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
     <label>Senha
       <span class="lg-pass"><input type="password" name="senha" autocomplete="current-password" required><button type="button" id="ver-senha" aria-label="Mostrar senha">👁</button></span>
     </label>
-    <label id="lg-antiga" hidden>Senha antiga (só desta vez, para atualizar a nuvem)
-      <span class="lg-pass"><input type="password" name="senha_ant" autocomplete="off"></span>
-    </label>
     <label class="lg-check"><input type="checkbox" name="manter" checked> Manter sessão iniciada</label>
     <button type="submit" id="btn-entrar">Entrar</button>
     <p id="lg-erro" role="alert"></p>
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v35</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v36</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -982,17 +979,9 @@ try{ if(window.supabase) sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{pe
 function estadoNuvem(txt,cls){ const el=document.getElementById('nuvem'); if(el){ el.textContent=txt; el.className='nuvem '+(cls||''); } }
 const temDados=x=>Object.values(x.regs||{}).some(m=>Object.values(m).some(d=>Object.values(d).some(r=>r.h>0||r.e>0)))||(x.outros||[]).length>0||(x.fin||[]).length>0;
 const marcaLocal=()=>S.atualizado||(temDados(S)?1:0);
-async function entrarNuvem(email,senha,antiga){
+async function entrarNuvem(email,senha){
   if(!sb) return 'A ligação à nuvem não carregou (sem internet?).';
   let r=await sb.auth.signInWithPassword({email,password:senha});
-  if(r.error&&/invalid/i.test(r.error.message)&&antiga){
-    // a nuvem ainda tem a senha antiga: entra com ela e muda para a nova
-    const a=await sb.auth.signInWithPassword({email,password:antiga});
-    if(a.error) return /invalid/i.test(a.error.message)?'A senha antiga não está certa.':a.error.message;
-    const u=await sb.auth.updateUser({password:senha});
-    if(u.error) return u.error.message;
-    nuvemUid=a.data.user.id; return null;
-  }
   if(r.error&&/invalid/i.test(r.error.message)){
     // primeira vez: cria a conta com o mesmo email e senha da app
     const c=await sb.auth.signUp({email,password:senha});
@@ -1662,18 +1651,18 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
     return;
   }
   const btn=document.getElementById('btn-entrar'); btn.disabled=true; btn.textContent='A entrar…';
-  const falha=await entrarNuvem(f.email.value.trim(),f.senha.value,f.senha_ant.value);
+  const falha=await entrarNuvem(f.email.value.trim(),f.senha.value);
   btn.disabled=false; btn.textContent='Entrar';
-  if(falha==='PEDE_ANTIGA'){ document.getElementById('lg-antiga').hidden=false; f.senha_ant.focus(); erro.textContent='A nuvem ainda tem a senha antiga. Escreva-a uma vez em baixo e toque em Entrar.'; return; }
+  if(falha==='PEDE_ANTIGA'){ erro.textContent='Email ou senha incorretos.'; return; }
   if(falha&&navigator.onLine){ erro.textContent='Não foi possível ligar à nuvem: '+falha; return; }
   try{ (f.manter.checked?localStorage:sessionStorage).setItem(SESS,ACESSO); }catch(x){}
-  f.senha.value=''; f.senha_ant.value=''; document.getElementById('lg-antiga').hidden=true;
+  f.senha.value='';
   sincronizar();
   const L=document.getElementById('login'); L.classList.add('sai');
   setTimeout(()=>{ document.body.classList.add('logado'); L.classList.remove('sai'); },480);
 });
 function sair(){
-  try{ document.getElementById('lg-antiga').hidden=true; document.getElementById('lg-erro').textContent=''; }catch(e){}
+  try{ document.getElementById('lg-erro').textContent=''; }catch(e){}
   try{ localStorage.removeItem(SESS); sessionStorage.removeItem(SESS); }catch(e){}
   if(sb) sb.auth.signOut().catch(()=>{}); nuvemUid=null;
   document.body.classList.remove('logado');

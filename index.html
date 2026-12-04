@@ -247,7 +247,8 @@ body:not(.logado) #tabbar{display:none}
 #scan-canvas{display:block}
 #scan-canvas,#ver-conteudo img{width:100%;height:auto;border-radius:8px;background:#eee}
 #ver-conteudo iframe{width:100%;height:70vh;border:0}
-.scan-ops{display:flex;gap:8px}.scan-ops>*{flex:1}
+.scan-ops{display:flex;gap:8px;flex-wrap:wrap}.scan-ops>*{flex:1}
+.scan-ops button.on{background:var(--acc);color:#fff}
 .btn-link{display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;min-height:46px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -354,8 +355,9 @@ body:not(.logado) #tabbar{display:none}
     <div id="scan-area"><canvas id="scan-canvas"></canvas>
       <span class="canto" data-i="0"></span><span class="canto" data-i="1"></span><span class="canto" data-i="2"></span><span class="canto" data-i="3"></span></div>
     <div class="scan-ops">
-      <button type="button" class="sec" data-act="scan-ajustar" id="scan-ajustar">✂ Ajustar corte</button>
-      <button type="button" class="sec" data-act="scan-modo" id="scan-modo">Cores</button>
+      <button type="button" class="sec" data-act="scan-cortar" id="scan-cortar">✂ Cortar</button>
+      <button type="button" class="sec" data-act="scan-ajustar" id="scan-ajustar">Ajustar cantos</button>
+      <button type="button" class="sec" data-act="scan-modo" id="scan-modo">P/B</button>
       <button type="button" class="sec" data-act="scan-rodar">↻</button>
     </div>
     <div class="scan-ops">
@@ -1077,32 +1079,39 @@ function homografia(src,dst){
 function endireitar(c,q){
   const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   let W=Math.max(d(q[0],q[1]),d(q[3],q[2])), H=Math.max(d(q[0],q[3]),d(q[1],q[2]));
-  const k=Math.min(1,1600/Math.max(W,H)); W=Math.max(10,Math.round(W*k)); H=Math.max(10,Math.round(H*k));
+  const k=Math.min(1,2400/Math.max(W,H)); W=Math.max(10,Math.round(W*k)); H=Math.max(10,Math.round(H*k));
   const Hm=homografia(q,[[0,0],[W,0],[W,H],[0,H]]);
   const sd=c.getContext('2d').getImageData(0,0,c.width,c.height).data, sw=c.width, sh=c.height;
   const o=document.createElement('canvas'); o.width=W; o.height=H; const og=o.getContext('2d'), od=og.createImageData(W,H);
   for(let y=0;y<H;y++) for(let x=0;x<W;x++){
     const z=Hm[6]*x+Hm[7]*y+1, u=(Hm[0]*x+Hm[1]*y+Hm[2])/z, v=(Hm[3]*x+Hm[4]*y+Hm[5])/z;
-    const xi=Math.min(sw-1,Math.max(0,u|0)), yi=Math.min(sh-1,Math.max(0,v|0)), si=(yi*sw+xi)*4, di=(y*W+x)*4;
-    od.data[di]=sd[si]; od.data[di+1]=sd[si+1]; od.data[di+2]=sd[si+2]; od.data[di+3]=255;
+    const uu=Math.min(sw-1.001,Math.max(0,u)), vv=Math.min(sh-1.001,Math.max(0,v)), x0=uu|0, y0=vv|0, fx=uu-x0, fy=vv-y0, di=(y*W+x)*4;
+    const a=(y0*sw+x0)*4, b=a+4, c2=a+sw*4, d2=c2+4;
+    for(let ch=0;ch<3;ch++) od.data[di+ch]=(sd[a+ch]*(1-fx)+sd[b+ch]*fx)*(1-fy)+(sd[c2+ch]*(1-fx)+sd[d2+ch]*fx)*fy;
+    od.data[di+3]=255;
   }
   og.putImageData(od,0,0); return o;
 }
 async function abrirScan(file){
   const img=await carregarImagem(file);
-  scan={img,rot:0,modo:'scan',ajustar:false,nome:file.name||'digitalizacao.jpg'};
+  // por defeito fica exatamente como foi enviada; cortar e P/B são opcionais
+  scan={file,img,rot:0,modo:'orig',cortar:false,ajustar:false,nome:file.name||'comprovativo.jpg'};
   prepararScan();
   document.getElementById('scan-box').hidden=false; pintarScan();
 }
 function prepararScan(){
-  scan.base=desenhar(scan.img,scan.rot);
+  scan.base=desenhar(scan.img,scan.rot,2400);
   const r=detetarFolha(scan.base); scan.cantos=r.cantos; scan.auto=r.auto;
+}
+const semAlteracoes=()=>!scan.cortar&&scan.modo==='orig'&&scan.rot===0;
+function resultadoScan(){
+  let c=scan.cortar?endireitar(scan.base,scan.cantos):(()=>{ const t=document.createElement('canvas'); t.width=scan.base.width; t.height=scan.base.height; t.getContext('2d').drawImage(scan.base,0,0); return t; })();
+  if(scan.modo==='scan') digitalizar(c);
+  return c;
 }
 function pintarScan(){
   const v=document.getElementById('scan-canvas'), area=document.getElementById('scan-area');
-  let c;
-  if(scan.ajustar){ c=scan.base; }
-  else { c=endireitar(scan.base,scan.cantos); if(scan.modo==='scan') digitalizar(c); }
+  const c=scan.ajustar?scan.base:resultadoScan();
   v.width=c.width; v.height=c.height; const g=v.getContext('2d'); g.drawImage(c,0,0);
   area.classList.toggle('ajustar',scan.ajustar);
   if(scan.ajustar){
@@ -1110,9 +1119,12 @@ function pintarScan(){
     g.beginPath(); scan.cantos.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); g.closePath(); g.fill(); g.stroke();
     area.querySelectorAll('.canto').forEach(h=>{ const [x,y]=scan.cantos[h.dataset.i]; h.style.left=(x/c.width*100)+'%'; h.style.top=(y/c.height*100)+'%'; });
   }
-  document.getElementById('scan-modo').textContent=scan.modo==='scan'?'Cores':'P/B';
-  document.getElementById('scan-ajustar').textContent=scan.ajustar?'✔ Aplicar corte':'✂ Ajustar corte';
-  document.getElementById('scan-info').textContent=scan.ajustar?'· arraste os cantos verdes':(scan.auto?'· folha detetada e cortada':'· folha não detetada, ajuste o corte');
+  const on=(id,ativo)=>document.getElementById(id).classList.toggle('on',ativo);
+  on('scan-cortar',scan.cortar); on('scan-modo',scan.modo==='scan'); on('scan-ajustar',scan.ajustar);
+  document.getElementById('scan-ajustar').style.display=scan.cortar?'':'none';
+  document.getElementById('scan-ajustar').textContent=scan.ajustar?'✔ Aplicar':'Ajustar cantos';
+  document.getElementById('scan-info').textContent=scan.ajustar?'· arraste os cantos verdes':
+    semAlteracoes()?'· original, sem alterações':scan.cortar&&!scan.auto?'· folha não detetada, ajuste os cantos':'· editada';
 }
 // arrastar os cantos
 (()=>{
@@ -1125,10 +1137,11 @@ function pintarScan(){
   const fim=()=>{ ativo=null; }; area.addEventListener('pointerup',fim); area.addEventListener('pointercancel',fim);
 })();
 async function usarScan(){
-  if(scan.ajustar){ scan.ajustar=false; pintarScan(); }
-  const v=document.getElementById('scan-canvas');
-  const blob=await new Promise(r=>v.toBlob(r,'image/jpeg',.85));
-  await juntarAnexo(blob,'image/jpeg',scan.nome);
+  if(scan.ajustar){ scan.ajustar=false; }
+  let blob;
+  if(semAlteracoes()) blob=scan.file;
+  else { const c=resultadoScan(); blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)); }
+  await juntarAnexo(blob,blob.type||'image/jpeg',scan.nome);
   fecharScan();
 }
 function fecharScan(){
@@ -1144,7 +1157,7 @@ document.getElementById('in-camara').addEventListener('change',e=>{ const f=e.ta
 document.getElementById('in-ficheiro').addEventListener('change',async e=>{
   for(const f of e.target.files){
     if(f.type==='application/pdf'){ if(f.size>8e6){ alert('PDF demasiado grande (máx. 8 MB).'); continue; } await juntarAnexo(f,f.type,f.name); }
-    else if(f.type.startsWith('image/')) filaScan.push(f);
+    else if(f.type.startsWith('image/')) await juntarAnexo(f,f.type,f.name);   // da galeria: guardada tal como está
   }
   e.target.value='';
   if(!scan&&filaScan.length) abrirScan(filaScan.shift());
@@ -1178,6 +1191,7 @@ document.addEventListener('click',e=>{
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
     case 'scan-modo': scan.modo=scan.modo==='scan'?'orig':'scan'; pintarScan(); break;
+    case 'scan-cortar': scan.cortar=!scan.cortar; if(!scan.cortar) scan.ajustar=false; else if(!scan.auto) scan.ajustar=true; pintarScan(); break;
     case 'scan-rodar': scan.rot=(scan.rot+90)%360; prepararScan(); pintarScan(); break;
     case 'scan-ajustar': scan.ajustar=!scan.ajustar; pintarScan(); break;
     case 'scan-cancelar': fecharScan(); break;

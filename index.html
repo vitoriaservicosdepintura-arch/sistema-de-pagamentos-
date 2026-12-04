@@ -236,6 +236,16 @@ body:not(.logado) #tabbar{display:none}
 .sv-tab td.acoes button{min-height:0;width:34px;height:34px;padding:0;margin-left:4px;font-size:15px;border-radius:9px}
 .sv-tab input.ed{width:62px;padding:6px;font-size:15px}
 .sv-tab tr.edit-row td{background:#fff3c4}
+/* ---- descontar horas e financeiro nos cartões ---- */
+.sv-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sv-acoes button{font-size:14px;padding:10px 8px}
+.sv-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px;border-radius:12px;background:#fff8dc;border:1px solid var(--line)}
+.sv-form label{flex:1 1 calc(50% - 8px)}
+.sv-form button{flex:1}
+.fin-box{margin-top:12px;padding:10px;border-radius:12px;background:#f2fbf5;border:1px solid #bfe8cf}
+.fin-tit{font-weight:700;color:#0d6e3c;margin-bottom:4px}
+.fin-box .tot-box tr.final td{background:#d9f5e3}
+.fin-box td.acoes button{min-height:0;width:32px;height:32px;padding:0;border-radius:8px}
 /* ---- anexos ---- */
 .anexo-box{flex:1 1 100%;border:1px dashed #d9c27a;border-radius:14px;padding:10px;background:#fffdf5}
 .anexo-tit{font-size:12px;color:#7a5c00}
@@ -291,7 +301,7 @@ body:not(.logado) #tabbar{display:none}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v18</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v19</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -433,6 +443,7 @@ const eur=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'E
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
+const isoDe=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hh=v=>(Math.round((Number(v)||0)*100)/100).toLocaleString('pt-PT');
 function diaSemana(iso){ return new Date(iso+'T12:00:00').getDay(); }
 
@@ -446,13 +457,14 @@ function seed(){
        mbway:'',banco:'',iban:'',notas:''}
     ],
     regs:{},
-    outros:[]
+    outros:[],
+    fin:[]
   };
 }
 function load(){
   try{
     const d=JSON.parse(localStorage.getItem(KEY));
-    if(d&&Array.isArray(d.workers)){ d.regs=d.regs||{}; d.outros=d.outros||[]; return d; }
+    if(d&&Array.isArray(d.workers)){ d.regs=d.regs||{}; d.outros=d.outros||[]; d.fin=d.fin||[]; return d; }
   }catch(e){}
   return seed();
 }
@@ -577,10 +589,10 @@ function noMes(m,fn){
   const old=ui; ui={ano:+m.slice(0,4),mes:+m.slice(5,7)-1};
   try{ return fn(); } finally{ ui=old; }
 }
-let salvoAberto={}, salvoEdit=null;   // cartões abertos e linha em edição
+let salvoAberto={}, salvoEdit=null, svForm=null;   // svForm: formulário aberto no cartão {wid,tipo}   // cartões abertos e linha em edição
 function salvosHTML(app){
   // todos os dias de todos os meses numa só lista, com uma soma total única por trabalhador
-  let geral=0, primeiro=null, ultimo=null;
+  let geral=0, geralRec=0, primeiro=null, ultimo=null;
   const html=S.workers.map(w=>{
     const linhas=[]; const t={horas:0,extras:0,vN:0,vE:0,vO:0,total:0};
     mesesComDados(w).forEach(m=>noMes(m,()=>{
@@ -602,6 +614,17 @@ function salvosHTML(app){
       });
     }));
     geral+=t.total;
+    const dh=S.outros.filter(o=>o.wid===w.id&&o.horas), descH={h:dh.reduce((s,o)=>s+o.horas,0),v:dh.reduce((s,o)=>s+(Number(o.valor)||0),0)};
+    const fins=(S.fin||[]).filter(f=>f.wid===w.id).sort((a,b)=>a.data.localeCompare(b.data));
+    const recebido=fins.reduce((s,f)=>s+(Number(f.valor)||0),0), saldo=t.total-recebido;
+    geralRec+=recebido;
+    const finHTML=`<div class="fin-box"><div class="fin-tit">💶 Financeiro</div>
+      ${fins.length?`<table style="font-size:13px"><tbody>${fins.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.forma||'')}${f.nota?` · ${esc(f.nota)}`:''}</td><td class="r">${eur(f.valor)}</td>${app?`<td class="acoes"><button type="button" class="del" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="muted" style="margin:4px 0">Nenhum valor lançado.</p>'}
+      <table class="tot-box" style="font-size:13px"><tbody>
+        <tr><td>Valor total ganho</td><td class="r">${eur(t.total)}</td></tr>
+        <tr><td>Já recebido</td><td class="r pos">${eur(recebido)}</td></tr>
+        <tr class="final"><td><b>${saldo>=0?'Falta receber':'Recebido a mais'}</b></td><td class="r big">${eur(Math.abs(saldo))}</td></tr>
+      </tbody></table></div>`;
     const aberto=!app||salvoAberto[w.id];
     const cab=app?`<button type="button" class="sv-cab" data-act="sv-abrir" data-wid="${w.id}"><b>${esc(w.nome)}</b><span>${eur(t.total)} <i>${aberto?'▴':'▾'}</i></span></button>`:`<b>${esc(w.nome)}</b>`;
     if(!aberto) return `<div class="card sv-card fechado" style="margin-bottom:12px">${cab}</div>`;
@@ -610,12 +633,39 @@ function salvosHTML(app){
       <table class="tot-box" style="font-size:13px"><tbody>
         <tr><td>Horas normais (${hh(t.horas)} h)</td><td class="r">${eur(t.vN)}</td></tr>
         <tr><td>Horas extra (${hh(t.extras)} h × ${eur(taxas(w).extra)})</td><td class="r">${eur(t.vE)}</td></tr>
-        <tr><td>Pagamentos adicionais</td><td class="r ${t.vO<0?'neg':''}">${eur(t.vO)}</td></tr>
+        ${descH.v?`<tr><td>Horas descontadas (${hh(descH.h)} h)</td><td class="r neg">−${eur(descH.v)}</td></tr>`:''}
+        <tr><td>Pagamentos adicionais</td><td class="r ${t.vO+descH.v<0?'neg':''}">${eur(t.vO+descH.v)}</td></tr>
         <tr class="final"><td><b>Valor total</b></td><td class="r big">${eur(t.total)}</td></tr>
-      </tbody></table></div>`;
+      </tbody></table>
+      ${finHTML}
+      ${app?acoesCartao(w):''}
+    </div>`;
   }).join('') || '<p class="muted">Sem trabalhadores.</p>';
-  return {html,geral,primeiro,ultimo};
+  return {html,geral,geralRec,primeiro,ultimo};
 }
+function acoesCartao(w){
+  const hoje=isoDe(new Date()), f=svForm&&svForm.wid===w.id?svForm.tipo:null;
+  const taxa=taxas(w).hr;
+  return `<div class="sv-acoes">
+    <button type="button" class="sec" data-act="svf-abrir" data-wid="${w.id}" data-tipo="horas">⏱ Descontar horas</button>
+    <button type="button" data-act="svf-abrir" data-wid="${w.id}" data-tipo="fin">💶 Lançar valor recebido</button>
+  </div>
+  ${f==='horas'?`<div class="sv-form" data-wid="${w.id}">
+    <label>Data<input type="date" id="svf-data" value="${hoje}"></label>
+    <label>Horas a descontar<input type="number" inputmode="decimal" step="any" min="0" id="svf-horas"></label>
+    <label style="flex:1 1 100%">Motivo (opcional)<input id="svf-nota" placeholder="ex: saiu mais cedo"></label>
+    <p class="muted" style="flex:1 1 100%;margin:0">Cada hora desconta ${eur(taxa)}.</p>
+    <button type="button" class="sec" data-act="svf-fechar">Cancelar</button><button type="button" data-act="svf-horas" data-wid="${w.id}">Descontar</button>
+  </div>`:''}
+  ${f==='fin'?`<div class="sv-form" data-wid="${w.id}">
+    <label>Data<input type="date" id="svf-data" value="${hoje}"></label>
+    <label>Valor recebido (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="svf-valor"></label>
+    <label>Forma<select id="svf-forma"><option>MBWAY</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></label>
+    <label>Nota (opcional)<input id="svf-nota" placeholder="ex: semana 30/11"></label>
+    <button type="button" class="sec" data-act="svf-fechar">Cancelar</button><button type="button" data-act="svf-fin" data-wid="${w.id}">Lançar</button>
+  </div>`:''}`;
+}
+
 function renderSalvos(){
   document.getElementById('salvos').innerHTML=salvosHTML(true).html;
 }
@@ -626,7 +676,7 @@ function relatorioSalvos(){
     <h1>Pagamentos — ${periodo}</h1>
     <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
     ${r.html}
-    <div class="geral">Total geral: ${eur(r.geral)}</div>
+    <div class="geral">Total geral: ${eur(r.geral)}<br><small>Já recebido: ${eur(r.geralRec)} · Falta receber: ${eur(r.geral-r.geralRec)}</small></div>
     ${comprovativosHTML()}
   </div>`;
 }
@@ -965,7 +1015,6 @@ function closePreview(){
 
 
 /* ---------- repetir semana ---------- */
-const isoDe=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const somaDias=(iso,n)=>{ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()+n); return isoDe(d); };
 const segundaDe=iso=>somaDias(iso,-((diaSemana(iso)+6)%7));
 function repetirSemana(){
@@ -1257,6 +1306,21 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
+    case 'svf-abrir': svForm={wid:b.dataset.wid,tipo:b.dataset.tipo}; salvoAberto[b.dataset.wid]=true; renderSalvos(); break;
+    case 'svf-fechar': svForm=null; renderSalvos(); break;
+    case 'svf-horas': {
+      const w=S.workers.find(x=>x.id===b.dataset.wid), h=Number(document.getElementById('svf-horas').value), data=document.getElementById('svf-data').value, nota=document.getElementById('svf-nota').value.trim();
+      if(!(h>0)||!data){ alert('Escreva as horas e a data.'); break; }
+      S.outros.push({id:uid(),wid:w.id,data,horas:h,valor:Math.round(h*taxas(w).hr*100)/100,tipo:'desconto',desc:nota||`Desconto de ${hh(h)} h`,anexos:[]});
+      save(); svForm=null; renderAll(); break; }
+    case 'svf-fin': {
+      const v=Number(document.getElementById('svf-valor').value), data=document.getElementById('svf-data').value;
+      if(!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
+      S.fin=S.fin||[]; S.fin.push({id:uid(),wid:b.dataset.wid,data,valor:v,forma:document.getElementById('svf-forma').value,nota:document.getElementById('svf-nota').value.trim()});
+      save(); svForm=null; renderSalvos(); break; }
+    case 'fin-excluir':
+      if(!confirm('Excluir este valor recebido?')) break;
+      S.fin=S.fin.filter(f=>f.id!==id); save(); renderSalvos(); break;
     case 'sv-abrir': salvoAberto[b.dataset.wid]=!salvoAberto[b.dataset.wid]; salvoEdit=null; renderSalvos(); break;
     case 'sv-editar': salvoEdit={wid:b.dataset.wid,iso:b.dataset.iso}; renderSalvos(); document.getElementById('ed-h')?.focus(); break;
     case 'sv-cancelar': salvoEdit=null; renderSalvos(); break;

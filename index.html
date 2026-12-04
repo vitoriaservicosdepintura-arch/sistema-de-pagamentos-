@@ -227,6 +227,15 @@ body:not(.logado) #tabbar{display:none}
 @keyframes cresce{0%{transform:scaleY(0) rotateX(25deg);opacity:0}60%{opacity:1}100%{transform:scaleY(1) rotateX(0)}}
 @media (prefers-reduced-motion:reduce){.g3d .pilar{animation:none}}
 
+/* ---- registos salvos: abrir, editar, excluir ---- */
+.sv-cab{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;color:var(--ink);padding:2px 0;min-height:40px;font-size:15px;text-align:left}
+.sv-cab span{font-weight:700;white-space:nowrap}
+.sv-cab i{font-style:normal;color:var(--acc);margin-left:6px}
+.sv-card.fechado{padding-top:6px;padding-bottom:6px}
+.sv-tab td.acoes{white-space:nowrap;text-align:right;padding-right:0}
+.sv-tab td.acoes button{min-height:0;width:34px;height:34px;padding:0;margin-left:4px;font-size:15px;border-radius:9px}
+.sv-tab input.ed{width:62px;padding:6px;font-size:15px}
+.sv-tab tr.edit-row td{background:#fff3c4}
 /* ---- anexos ---- */
 .anexo-box{flex:1 1 100%;border:1px dashed #d9c27a;border-radius:14px;padding:10px;background:#fffdf5}
 .anexo-tit{font-size:12px;color:#7a5c00}
@@ -566,7 +575,8 @@ function noMes(m,fn){
   const old=ui; ui={ano:+m.slice(0,4),mes:+m.slice(5,7)-1};
   try{ return fn(); } finally{ ui=old; }
 }
-function salvosHTML(){
+let salvoAberto={}, salvoEdit=null;   // cartões abertos e linha em edição
+function salvosHTML(app){
   // todos os dias de todos os meses numa só lista, com uma soma total única por trabalhador
   let geral=0, primeiro=null, ultimo=null;
   const html=S.workers.map(w=>{
@@ -579,13 +589,22 @@ function salvosHTML(){
         if(r.h>0||r.e>0){
           if(!primeiro||iso<primeiro) primeiro=iso;
           if(!ultimo||iso>ultimo) ultimo=iso;
-          linhas.push(`<tr><td>${iso.slice(8)}/${iso.slice(5,7)}/${iso.slice(0,4)}</td><td>${DIAS_C[diaSemana(iso)]}</td><td class="r">${hh(r.h)}</td><td class="r">${hh(r.e)}</td></tr>`);
+          const data=`${iso.slice(8)}/${iso.slice(5,7)}/${iso.slice(0,4)}`, dia=DIAS_C[diaSemana(iso)];
+          if(app&&salvoEdit&&salvoEdit.wid===w.id&&salvoEdit.iso===iso)
+            linhas.push(`<tr class="edit-row"><td>${data}</td><td>${dia}</td>
+              <td class="r"><input class="num ed" type="number" inputmode="decimal" min="0" step="any" value="${r.h||''}" id="ed-h"></td>
+              <td class="r"><input class="num ed" type="number" inputmode="decimal" min="0" step="any" value="${r.e||''}" id="ed-e"></td>
+              <td class="acoes"><button type="button" data-act="sv-guardar" title="Guardar">✔</button><button type="button" class="sec" data-act="sv-cancelar" title="Cancelar">✕</button></td></tr>`);
+          else linhas.push(`<tr><td>${data}</td><td>${dia}</td><td class="r">${hh(r.h)}</td><td class="r">${hh(r.e)}</td>${app?`<td class="acoes"><button type="button" class="sec" data-act="sv-editar" data-wid="${w.id}" data-iso="${iso}" title="Editar">✏️</button><button type="button" class="del" data-act="sv-excluir" data-wid="${w.id}" data-iso="${iso}" title="Excluir">🗑</button></td>`:''}</tr>`);
         }
       });
     }));
     geral+=t.total;
-    return `<div class="card" style="margin-bottom:12px"><b>${esc(w.nome)}</b>
-      ${linhas.length?`<table style="font-size:13px"><thead><tr><th>Dia</th><th></th><th class="r">Horas</th><th class="r">Extra</th></tr></thead><tbody>${linhas.join('')}</tbody></table>`:'<p class="muted">Sem horas salvas.</p>'}
+    const aberto=!app||salvoAberto[w.id];
+    const cab=app?`<button type="button" class="sv-cab" data-act="sv-abrir" data-wid="${w.id}"><b>${esc(w.nome)}</b><span>${eur(t.total)} <i>${aberto?'▴':'▾'}</i></span></button>`:`<b>${esc(w.nome)}</b>`;
+    if(!aberto) return `<div class="card sv-card fechado" style="margin-bottom:12px">${cab}</div>`;
+    return `<div class="card sv-card" style="margin-bottom:12px">${cab}
+      ${linhas.length?`<table style="font-size:13px" class="sv-tab"><thead><tr><th>Dia</th><th></th><th class="r">Horas</th><th class="r">Extra</th>${app?'<th></th>':''}</tr></thead><tbody>${linhas.join('')}</tbody></table>`:'<p class="muted">Sem horas salvas.</p>'}
       <table class="tot-box" style="font-size:13px"><tbody>
         <tr><td>Horas normais (${hh(t.horas)} h)</td><td class="r">${eur(t.vN)}</td></tr>
         <tr><td>Horas extra (${hh(t.extras)} h × ${eur(taxas(w).extra)})</td><td class="r">${eur(t.vE)}</td></tr>
@@ -596,7 +615,7 @@ function salvosHTML(){
   return {html,geral,primeiro,ultimo};
 }
 function renderSalvos(){
-  document.getElementById('salvos').innerHTML=salvosHTML().html;
+  document.getElementById('salvos').innerHTML=salvosHTML(true).html;
 }
 function relatorioSalvos(){
   const r=salvosHTML(), dmy=iso=>iso.split('-').reverse().join('/');
@@ -1214,6 +1233,18 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
+    case 'sv-abrir': salvoAberto[b.dataset.wid]=!salvoAberto[b.dataset.wid]; salvoEdit=null; renderSalvos(); break;
+    case 'sv-editar': salvoEdit={wid:b.dataset.wid,iso:b.dataset.iso}; renderSalvos(); document.getElementById('ed-h')?.focus(); break;
+    case 'sv-cancelar': salvoEdit=null; renderSalvos(); break;
+    case 'sv-guardar': {
+      const h=Math.max(0,Number(document.getElementById('ed-h').value)||0), ex=Math.max(0,Number(document.getElementById('ed-e').value)||0);
+      setReg(salvoEdit.wid,salvoEdit.iso,'h',h); setReg(salvoEdit.wid,salvoEdit.iso,'e',ex);
+      salvoEdit=null; renderRegistro(); renderSalvos(); renderResumo(); break; }
+    case 'sv-excluir': {
+      const w=S.workers.find(x=>x.id===b.dataset.wid), iso=b.dataset.iso;
+      if(!confirm(`Excluir o dia ${iso.split('-').reverse().join('/')} de ${w?w.nome:''}?`)) break;
+      const m=iso.slice(0,7); if(S.regs[m]&&S.regs[m][b.dataset.wid]) delete S.regs[m][b.dataset.wid][iso];
+      save(); salvoEdit=null; renderRegistro(); renderSalvos(); renderResumo(); break; }
     case 'scan-modo': scan.modo=scan.modo==='scan'?'orig':'scan'; pintarScan(); break;
     case 'scan-cortar': scan.cortar=!scan.cortar; if(!scan.cortar) scan.ajustar=false; else if(!scan.auto) scan.ajustar=true; pintarScan(); break;
     case 'scan-rodar': scan.rot=(scan.rot+90)%360; prepararScan(); pintarScan(); break;

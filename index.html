@@ -385,7 +385,7 @@ body[data-tema] button.sec{color:var(--acc);border-color:var(--acc);background:v
 /* Dinheiro: verde suave e dourado, moedas e notas a flutuar */
 body[data-tema=dinheiro]{--bg:#eef8f1;--ink:#1d4d33;--acc:#1f8a4c;--line:#cfe8d8;--topo:rgba(230,246,236,.92);--th:#e3f4e9;--card:rgba(255,255,255,.74);--card2:rgba(247,252,248,.95);--suave:#4f7d62;--campo:#fbfefc;
   background:linear-gradient(160deg,#eef8f1,#f6fbf0 50%,#e9f5ee)}
-body[data-tema=dinheiro] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#2fb36a,#1f8a4c);color:#fff}
+body[data-tema=dinheiro] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]):not([data-act=fin-modo]){background:linear-gradient(135deg,#2fb36a,#1f8a4c);color:#fff}
 body[data-tema=dinheiro] #fundo-tema i{position:absolute;bottom:-70px;width:38px;height:38px;border-radius:50%;opacity:.28;
   background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 70%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);animation:dSobe linear infinite}
 body[data-tema=dinheiro] #fundo-tema i:nth-child(3n){width:58px;height:30px;border-radius:5px;background:linear-gradient(135deg,#bfe9c9,#6cc48d);opacity:.22}
@@ -395,7 +395,7 @@ body[data-tema=dinheiro] #fundo-tema i::after{content:"€";position:absolute;in
 /* Pintura de casas: pastel, manchas de tinta que respiram e pingos */
 body[data-tema=pintura]{--bg:#fbf6f1;--ink:#4a3a33;--acc:#d4694a;--line:#f0dccf;--topo:rgba(255,246,240,.92);--th:#fdebe2;--card:rgba(255,255,255,.72);--card2:rgba(255,251,248,.95);--suave:#8a6d61;--campo:#fffdfb;
   background:#fbf6f1}
-body[data-tema=pintura] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#ee9478,#d4694a);color:#fff}
+body[data-tema=pintura] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]):not([data-act=fin-modo]){background:linear-gradient(135deg,#ee9478,#d4694a);color:#fff}
 body[data-tema=pintura] #fundo-tema i{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;opacity:.45;filter:blur(2px);animation:pMancha ease-in-out infinite alternate}
 body[data-tema=pintura] #fundo-tema i:nth-child(1){left:-8%;top:4%;width:46vw;height:46vw;background:#ffd8c4;animation-duration:14s}
 body[data-tema=pintura] #fundo-tema i:nth-child(2){right:-10%;top:28%;width:50vw;height:50vw;background:#d3e7ff;animation-duration:17s}
@@ -413,7 +413,7 @@ body[data-tema=pintura] #fundo-tema i:nth-child(n+9){display:none}
 /* Prosperidade: lilás e dourado, brilho do sol e estrelas a subir */
 body[data-tema=prosperidade]{--bg:#f7f1ff;--ink:#3f2b63;--acc:#7a4fc4;--line:#e5d9f6;--topo:rgba(248,242,255,.92);--th:#f1e8ff;--card:rgba(255,255,255,.72);--card2:rgba(252,249,255,.95);--suave:#7b6a99;--campo:#fffdff;
   background:linear-gradient(170deg,#f6efff,#fff6ea 60%,#fdf1dc)}
-body[data-tema=prosperidade] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#a07de0,#7a4fc4 60%,#c9a24a);color:#fff}
+body[data-tema=prosperidade] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]):not([data-act=fin-modo]){background:linear-gradient(135deg,#a07de0,#7a4fc4 60%,#c9a24a);color:#fff}
 body[data-tema=prosperidade] #fundo-tema::before{content:"";position:absolute;right:-30vw;top:-30vw;width:90vw;height:90vw;border-radius:50%;
   background:radial-gradient(circle,rgba(255,226,150,.55),rgba(255,226,150,0) 60%),repeating-conic-gradient(rgba(255,215,120,.12) 0 8deg,transparent 8deg 20deg);animation:sRaios 60s linear infinite}
 body[data-tema=prosperidade] #fundo-tema i{position:absolute;bottom:-30px;width:14px;height:14px;opacity:0;animation:sBrilho linear infinite;
@@ -659,7 +659,7 @@ body[data-tema=pintura]{--img-casa:url('data:image/svg+xml;utf8,<svg xmlns=%27ht
 body[data-tema=pintura]{--bg:#eef5fc;--ink:#24405e;--acc:#3d7fc1;--line:#cfe0f2;--topo:rgba(234,243,252,.96);--th:#e3eefa;--card2:rgba(248,251,255,.96);--suave:#5b7896;--campo:#fbfdff;
   --i1a:#cfe6ff;--i1b:#4a8fd4;--i1s:#2f6aa6;--i2a:#d7ecff;--i2b:#5b9bd5;--i2s:#3d73a6;--i3a:#c9efe6;--i3b:#3fae98;--i3s:#2a7a6a;--i4a:#ffe6a8;--i4b:#e0a530;--i4s:#a8761a;--i5a:#ddd8ff;--i5b:#7b6fd4;--i5s:#564aa6;
   background:linear-gradient(170deg,#eaf3fc,#f5f9ff 50%,#e6f0fb) !important}
-body[data-tema=pintura] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#7fb6ea,#3d7fc1) !important;color:#fff}
+body[data-tema=pintura] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]):not([data-act=fin-modo]){background:linear-gradient(135deg,#7fb6ea,#3d7fc1) !important;color:#fff}
 body[data-tema=pintura] #fundo-tema i:nth-child(1){background:#cfe3fa !important}
 body[data-tema=pintura] #fundo-tema i:nth-child(2){background:#dbe9fb !important}
 body[data-tema=pintura] #fundo-tema::before{background:linear-gradient(90deg,#bcd8f6,#dbe9fb) !important}
@@ -726,6 +726,42 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
 .fx-modo button{min-height:0 !important;padding:5px 12px !important;font-size:12px !important;border:0 !important;border-radius:0 !important;background:transparent !important;color:var(--fxsub,#9c8340) !important;box-shadow:none !important}
 .fx-modo button.on{background:var(--fx1,#c98a10) !important;color:#fff !important}
 .fx-sub-mes{margin:2px 0 4px;font-size:12px;color:var(--fxsub,#9c8340)}
+
+/* ---- gráfico do financeiro: barras separadas por trabalhador ---- */
+.gx-leg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.gx-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--cor) 35%,#fff);font-size:12px;color:var(--fxtx,#5b4300);box-shadow:0 4px 12px color-mix(in srgb,var(--cor) 22%,transparent);animation:gxChip .5s cubic-bezier(.3,1.5,.5,1) both}
+.gx-chip i{width:10px;height:10px;border-radius:50%;background:var(--cor);box-shadow:0 0 0 3px color-mix(in srgb,var(--cor) 25%,transparent);animation:gxPulso 1.8s ease-in-out infinite}
+.gx-chip b{font-weight:700;color:var(--cor)}
+@keyframes gxChip{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes gxPulso{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--cor) 0%,transparent)}}
+.gx-area{position:relative;height:220px;margin:6px 0 4px;padding-left:38px;overflow-x:auto;overflow-y:visible}
+.gx-grade{position:absolute;left:0;right:0;top:22px;bottom:26px;pointer-events:none}
+.gx-linha{position:absolute;left:38px;right:0;border-top:1px dashed var(--fxb,#ecdca8)}
+.gx-linha span{position:absolute;left:-38px;top:-7px;width:34px;text-align:right;font-size:9px;color:var(--fxsub,#9c8340)}
+.gx-grupos{position:relative;display:flex;align-items:stretch;gap:14px;height:100%;min-width:100%;justify-content:space-around;padding:22px 4px 0}
+.gx-g{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;min-width:calc(var(--nw) * 26px)}
+.gx-barras{flex:1;display:flex;align-items:flex-end;gap:5px;border-bottom:2px solid var(--fxb,#ecdca8);padding:0 3px}
+.gx-b{position:relative;width:clamp(18px,7vw,34px);height:var(--h);border-radius:9px 9px 3px 3px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cor) 45%,#fff),var(--cor) 55%,color-mix(in srgb,var(--cor) 80%,#000));
+  box-shadow:0 8px 18px color-mix(in srgb,var(--cor) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.6);
+  transform-origin:bottom;animation:gxSobe .9s cubic-bezier(.25,1.4,.45,1) var(--d) both;overflow:visible}
+.gx-b::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);background-size:100% 260%;animation:gxBrilho 2.6s ease-in-out calc(var(--d) + .9s) infinite;opacity:.8}
+.gx-b::after{content:"";position:absolute;left:-2px;right:-2px;top:-3px;height:7px;border-radius:6px;background:color-mix(in srgb,var(--cor) 30%,#fff);box-shadow:0 0 10px color-mix(in srgb,var(--cor) 70%,transparent);animation:gxTopo 1.6s ease-in-out calc(var(--d) + .9s) infinite}
+.gx-bolhas{position:absolute;inset:6px 3px 0;border-radius:inherit;overflow:hidden;
+  background-image:radial-gradient(circle,rgba(255,255,255,.65) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(255,255,255,.45) 0 1.1px,transparent 1.7px);
+  background-size:12px 22px,9px 15px;background-position:0 0,5px 7px;animation:gxBolhas 3.2s linear infinite}
+.gx-b.zero{height:3px;animation:none;box-shadow:none;opacity:.45}
+.gx-b.zero::before,.gx-b.zero::after,.gx-b.zero .gx-bolhas{display:none}
+.gx-b em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:700;white-space:nowrap;color:var(--cor);
+  background:#fff;padding:2px 6px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.12);animation:gxValor .5s ease calc(var(--d) + .7s) both;z-index:2}
+.gx-b:hover,.gx-b:active{filter:brightness(1.08);transform:translateY(-3px)}
+.gx-rot{margin-top:6px;font-size:11px;font-weight:600;color:var(--fxsub,#9c8340)}
+@keyframes gxSobe{0%{transform:scaleY(0);opacity:.3}65%{transform:scaleY(1.07);opacity:1}82%{transform:scaleY(.97)}100%{transform:scaleY(1)}}
+@keyframes gxBrilho{0%{background-position:0 160%}60%,100%{background-position:0 -60%}}
+@keyframes gxTopo{50%{transform:translateY(-2px);box-shadow:0 0 16px color-mix(in srgb,var(--cor) 90%,transparent)}}
+@keyframes gxBolhas{to{background-position:0 -88px,5px -53px}}
+@keyframes gxValor{from{opacity:0;transform:translate(-50%,6px) scale(.7)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.gx-b,.gx-b::before,.gx-b::after,.gx-bolhas,.gx-chip,.gx-chip i,.gx-b em{animation:none !important}}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -820,7 +856,7 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v39</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v40</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1863,6 +1899,20 @@ function finDados(){
   const tot=k=>porW.reduce((s,x)=>s+x[k],0);
   return {ano,porW,ganho:tot('ganho'),rec:tot('rec'),falta:tot('falta')};
 }
+
+function graficoGrupos(grupos,sub,cores){
+  const ws=S.workers, mx=Math.max(1,...grupos.flatMap(g=>g.vals));
+  const tot=ws.map((w,i)=>grupos.reduce((s,g)=>s+(g.vals[i]||0),0));
+  const curtoV=v=>v>=1000?(v/1000).toLocaleString('pt-PT',{maximumFractionDigits:1})+'k €':Math.round(v)+' €';
+  const linhas=[1,.75,.5,.25].map(f=>`<div class="gx-linha" style="bottom:${f*100}%"><span>${curtoV(mx*f)}</span></div>`).join('');
+  let k=0;
+  return `<p class="fx-sub-mes">${sub}</p>
+  <div class="gx-leg">${ws.map((w,i)=>`<span class="gx-chip" style="--cor:${cores[i%4]};animation-delay:${i*.12}s"><i></i>${esc(w.nome.split(' ')[0])}<b data-count="${tot[i]}">0,00 €</b></span>`).join('')}</div>
+  <div class="gx-area"><div class="gx-grade">${linhas}</div>
+    <div class="gx-grupos" style="--nw:${ws.length}">${grupos.map(g=>`<div class="gx-g">
+      <div class="gx-barras">${g.vals.map((v,i)=>{ const dl=(.15+(k++)*.09).toFixed(2); return `<div class="gx-b ${v?'':'zero'}" style="--cor:${cores[i%4]};--h:${v?Math.max(4,v/mx*100):0}%;--d:${dl}s" title="${esc(ws[i]?ws[i].nome:'')}: ${eur(v)}">${v?`<em>${curtoV(v)}</em>`:''}<i class="gx-bolhas"></i></div>`; }).join('')}</div>
+      <span class="gx-rot">${g.rot}</span></div>`).join('')}</div></div>`;
+}
 let finModo='dia';
 function renderFin(){
   const el=document.getElementById('fin'); if(!el) return;
@@ -1900,21 +1950,23 @@ function renderFin(){
 
     <div class="fx-graf">
       <div class="fx-graf-tit"><b>${finModo==='dia'?'Lançado por dia':'Lançado por mês'}</b><span class="fx-modo"><button type="button" class="${finModo==='dia'?'on':''}" data-act="fin-modo" data-m="dia">Dia</button><button type="button" class="${finModo==='mes'?'on':''}" data-act="fin-modo" data-m="mes">Mês</button></span></div>
-      ${finModo==='dia'?(()=>{
-        // dias do mês escolhido em cima; se não houver lançamentos, o último mês com lançamentos
+      ${(()=>{
+        // um grupo por dia (ou por mês) com uma barra separada para cada trabalhador
         const doAno=(S.fin||[]).filter(f=>f.data.startsWith(d.ano));
-        let mm=d.ano+'-'+pad(ui.mes+1);
-        if(!doAno.some(f=>f.data.startsWith(mm))&&doAno.length) mm=doAno.map(f=>f.data.slice(0,7)).sort().pop();
-        const porDia={}; doAno.filter(f=>f.data.startsWith(mm)).forEach(f=>{ porDia[f.data]=(porDia[f.data]||0)+(Number(f.valor)||0); });
-        const dias=Object.keys(porDia).sort(), mx=Math.max(1,...Object.values(porDia));
-        return dias.length?`<p class="fx-sub-mes">${MESES[+mm.slice(5,7)-1]} ${mm.slice(0,4)}</p><div class="fx-palco"><div class="fx-chao"></div><div class="fx-cols" style="--n:${dias.length}">${dias.map((dd,i)=>`<div class="fx-col"><div class="fx-par">
-          <div class="fx-b c solo" style="--h:${porDia[dd]/mx*100}%;animation-delay:${.2+i*.1}s"><em>${eur(porDia[dd])}</em></div>
-        </div><span>${dd.slice(8)}/${dd.slice(5,7)}</span></div>`).join('')}</div></div>`:'<p class="fx-vazio">Ainda não há valores lançados em '+d.ano+'.</p>';
-      })():(meses.length?`<div class="fx-palco"><div class="fx-chao"></div><div class="fx-cols" style="--n:${meses.length}">${meses.map((m,i)=>{
-        const r=d.porW.reduce((s,x)=>s+x.mesR[m],0);
-        return `<div class="fx-col"><div class="fx-par">
-          <div class="fx-b c solo" style="--h:${r/maxV*100}%;animation-delay:${.2+i*.12}s"><em>${eur(r)}</em></div>
-        </div><span>${curto[m]}</span></div>`;}).join('')}</div></div>`:'<p class="fx-vazio">Ainda não há valores lançados em '+d.ano+'.</p>')}
+        if(!doAno.length) return '<p class="fx-vazio">Ainda não há valores lançados em '+d.ano+'.</p>';
+        let grupos, sub='';
+        if(finModo==='dia'){
+          let mm=d.ano+'-'+pad(ui.mes+1);
+          if(!doAno.some(f=>f.data.startsWith(mm))) mm=doAno.map(f=>f.data.slice(0,7)).sort().pop();
+          const dias=[...new Set(doAno.filter(f=>f.data.startsWith(mm)).map(f=>f.data))].sort();
+          grupos=dias.map(dd=>({rot:dd.slice(8)+'/'+dd.slice(5,7),vals:S.workers.map(w=>doAno.filter(f=>f.data===dd&&f.wid===w.id).reduce((s,f)=>s+(Number(f.valor)||0),0))}));
+          sub=MESES[+mm.slice(5,7)-1]+' '+mm.slice(0,4);
+        } else {
+          grupos=meses.map(m=>({rot:curto[m],vals:d.porW.map(x=>x.mesR[m])}));
+          sub='Ano '+d.ano;
+        }
+        return graficoGrupos(grupos,sub,cores);
+      })()}
     </div>
 
     <button type="button" class="fx-btn" data-act="fin-novo">${finForm?'✕ Fechar':'＋ Lançar valor recebido'}</button>

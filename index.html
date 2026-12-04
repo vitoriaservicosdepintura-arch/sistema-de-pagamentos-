@@ -807,6 +807,31 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
 main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 @keyframes secEntra{from{opacity:0;transform:perspective(800px) rotateX(8deg) translateY(18px)}to{opacity:1;transform:none}}
 .som-btn{margin-top:4px}
+
+/* ---- bonecos 3D ---- */
+.av{display:inline-flex;width:var(--s);height:calc(var(--s) * 1.12);vertical-align:middle;flex:none;margin-right:8px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
+.av svg{width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:avFlut 3.4s ease-in-out var(--ad,0s) infinite}
+.av .av-cabeca{transform-box:view-box;transform-origin:50px 78px;animation:avCab 4.4s ease-in-out var(--ad,0s) infinite}
+.av .av-olhos{transform-box:fill-box;transform-origin:center;animation:avPisca 4.8s ease-in-out var(--ad,0s) infinite}
+.av .av-acess{transform-box:fill-box;transform-origin:center;animation:avAcess 2.6s ease-in-out infinite}
+.av .av-moeda{animation:avMoeda 2.2s ease-in-out infinite}
+.av .av-brilha{transform-box:fill-box;transform-origin:center;animation:avBrilha 1.8s ease-in-out infinite}
+@keyframes avFlut{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4%) scale(1.02)}}
+@keyframes avCab{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes avPisca{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes avAcess{50%{transform:translateY(-4px) rotate(-10deg)}}
+@keyframes avMoeda{0%,100%{transform:scaleX(1) translateY(0)}50%{transform:scaleX(.15) translateY(-4px)}}
+@keyframes avBrilha{50%{opacity:.15;transform:scale(.5)}}
+@media print{.av svg,.av *{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.av svg,.av *{animation:none !important}}
+.w-cab{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.w-cab b{font-size:16px}
+.trab-nome{display:flex;align-items:center}
+.sv-cab b{display:inline-flex;align-items:center}
+.fx-card-top b{display:inline-flex;align-items:center}
+.rt-chk label span{display:inline-flex;align-items:center}
+.trab-tit b{display:inline-flex;align-items:center}
+.gx-chip .av{margin-right:0}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -902,7 +927,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v42</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v43</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -933,6 +958,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
         <label>Banco<input name="banco"></label>
         <label>IBAN<input name="iban" style="width:250px"></label>
         <label>Notas<input name="notas" style="width:250px"></label>
+        <label>Boneco 3D<select name="sexo"><option value="auto">Automático (pelo nome)</option><option value="m">Boneco</option><option value="f">Bonequinha</option></select></label>
       </div>
       <div class="row" style="margin-top:10px">
         <button type="submit">Salvar</button>
@@ -1236,7 +1262,7 @@ function trabSel(){
 function renderWorkers(){
   document.getElementById('lista-trab').innerHTML=S.workers.length?S.workers.map(w=>`
     <div class="card">
-      <b>${esc(w.nome)}</b> <span class="muted">${w.tipo==='hora'?'por hora':'por dia'}</span><br>
+      <div class="w-cab">${avatar(w,74)}<div><b>${esc(w.nome)}</b><br><span class="muted">${w.tipo==='hora'?'por hora':'por dia'} · ${feminino(w)?'bonequinha':'boneco'}</span></div></div>
       ${eur(w.valor)} ${w.tipo==='hora'?'/ hora':'/ dia'} · ${w.horasDia} h por dia · extra ×${w.mult}<br>
       <span class="muted">MBWAY ${esc(w.mbway)||'—'} · ${esc(w.banco)||'—'}<br>IBAN ${esc(w.iban)||'—'}</span>
       <div style="margin-top:8px;display:flex;gap:6px">
@@ -1307,7 +1333,7 @@ function salvosHTML(app){
         <tr class="final"><td><b>Total lançado</b></td><td class="r big">${eur(recebido)}</td></tr>
       </tbody></table>`:''}</div>`;
     const aberto=!app||salvoAberto[w.id];
-    const cab=app?`<button type="button" class="sv-cab" data-act="sv-abrir" data-wid="${w.id}"><b>${esc(w.nome)}</b><span>${eur(t.total)} <i>${aberto?'▴':'▾'}</i></span></button>`:`<b>${esc(w.nome)}</b>`;
+    const cab=app?`<button type="button" class="sv-cab" data-act="sv-abrir" data-wid="${w.id}"><b>${avatar(w,36)}${esc(w.nome)}</b><span>${eur(t.total)} <i>${aberto?'▴':'▾'}</i></span></button>`:`<b style="display:inline-flex;align-items:center">${avatar(w,34)}${esc(w.nome)}</b>`;
     if(!aberto) return `<div class="card sv-card fechado" style="margin-bottom:12px">${cab}</div>`;
     return `<div class="card sv-card" style="margin-bottom:12px">${cab}
       ${linhas.length?`<table style="font-size:13px" class="sv-tab"><thead><tr><th>Dia</th><th></th><th class="r">Horas</th><th class="r">Extra</th>${app?'<th></th>':''}</tr></thead><tbody>${linhas.join('')}</tbody></table>`:'<p class="muted">Sem horas salvas.</p>'}
@@ -1487,7 +1513,7 @@ function renderResumo(){
     const d=dadosAnoW(ano,w), soma=k=>d.reduce((s,x)=>s+x[k],0);
     geral+=soma('total');
     return `<div class="trab-res">
-      <h3 class="trab-nome">${esc(w.nome)}</h3>
+      <h3 class="trab-nome">${avatar(w,48)}${esc(w.nome)}</h3>
       <div class="kpi-total"><small>Total ganho em ${ano}</small><b>${eur(soma('total'))}</b></div>
       <div class="kpis">
         ${kpi('c-azul','i-registo','Horas normais',eur(soma('vN')),hh(soma('horas'))+' h')}
@@ -1523,7 +1549,7 @@ fw.addEventListener('submit',e=>{
   const dados={
     nome:f.nome.value.trim(), tipo:f.tipo.value,
     valor:Number(f.valor.value)||0, horasDia:Number(f.horasDia.value)||8, mult:Number(f.mult.value)||1,
-    mbway:f.mbway.value.trim(), banco:f.banco.value.trim(), iban:f.iban.value.trim(), notas:f.notas.value.trim()
+    mbway:f.mbway.value.trim(), banco:f.banco.value.trim(), iban:f.iban.value.trim(), notas:f.notas.value.trim(), sexo:f.sexo.value
   };
   if(!dados.nome) return;
   const existente=S.workers.find(w=>w.id===f.wid.value);
@@ -1545,7 +1571,7 @@ function editWorker(id){
   const f=fw.elements;
   f.wid.value=w.id; f.nome.value=w.nome; f.tipo.value=w.tipo; f.valor.value=w.valor;
   f.horasDia.value=w.horasDia; f.mult.value=w.mult; f.mbway.value=w.mbway||'';
-  f.banco.value=w.banco||''; f.iban.value=w.iban||''; f.notas.value=w.notas||'';
+  f.banco.value=w.banco||''; f.iban.value=w.iban||''; f.notas.value=w.notas||''; f.sexo.value=w.sexo||'auto';
   abrirFormW();
   fw.querySelector('[type=submit]').textContent='Salvar alterações';
   fw.scrollIntoView({behavior:'smooth'});
@@ -1747,7 +1773,7 @@ function renderRelTotal(){
         ${ms.slice().reverse().map(m=>`<option value="${m}" ${RT.periodo===m?'selected':''}>${nomeMes(m)}</option>`).join('')}
       </select></div>
     <div class="rt-bloco"><b>Trabalhadores</b>
-      <div class="rt-chk">${S.workers.map(w=>`<label><input type="checkbox" data-rt-w="${w.id}" ${wids.includes(w.id)?'checked':''}><span>${esc(w.nome)}</span></label>`).join('')||'<p class="muted">Sem trabalhadores.</p>'}</div></div>
+      <div class="rt-chk">${S.workers.map(w=>`<label><input type="checkbox" data-rt-w="${w.id}" ${wids.includes(w.id)?'checked':''}><span>${avatar(w,30)}${esc(w.nome)}</span></label>`).join('')||'<p class="muted">Sem trabalhadores.</p>'}</div></div>
     <div class="rt-bloco"><b>Categorias a imprimir</b>
       <div class="rt-mini"><button type="button" class="sec" data-act="rt-todas">Marcar todas</button><button type="button" class="sec" data-act="rt-nenhuma">Limpar</button></div>
       <div class="rt-chk">${RT_CATS.map(([k,t,d])=>`<label><input type="checkbox" data-rt-c="${k}" ${RT.cats.includes(k)?'checked':''}><span>${t}<small>${d}</small></span></label>`).join('')}</div></div>
@@ -1791,18 +1817,18 @@ function relatorioTotal(){
       ${linhaR('Valor horas normais',fe('vN'))}${linhaR('Valor horas extra',fe('vE'))}${linhaR('Pagamentos adicionais',fe('vO'))}
       <tr class="final"><td>Total</td>${dados.map(d=>`<td class="r">${eur(d.t.total)}</td>`).join('')}${dados.length>1?`<td class="r">${eur(T.total)}</td>`:''}</tr></tbody></table></div>`);
   }
-  if(cats.has('meses')) blocos.push(`<div class="bloco"><h2>Resumo por mês</h2>${dados.map(({w,pm,t})=>`<div class="trab-tit"><b>${esc(w.nome)}</b></div>
+  if(cats.has('meses')) blocos.push(`<div class="bloco"><h2>Resumo por mês</h2>${dados.map(({w,pm,t})=>`<div class="trab-tit"><b>${avatar(w,28)}${esc(w.nome)}</b></div>
     <table><thead><tr><th>Mês</th><th class="r">Dias</th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Adicionais</th><th class="r">Total</th></tr></thead><tbody>
     ${pm.filter(x=>x.c.total||x.c.dias||x.c.extras).map(({m,c})=>`<tr><td>${nomeMes(m)}</td><td class="r">${c.dias}</td><td class="r">${hh(c.horas)}</td><td class="r">${hh(c.extras)}</td><td class="r ${c.vO<0?'neg':''}">${eur(c.vO)}</td><td class="r">${eur(c.total)}</td></tr>`).join('')||'<tr><td colspan="6">Sem registos</td></tr>'}
     <tr class="final"><td>Total</td><td class="r">${t.dias}</td><td class="r">${hh(t.horas)}</td><td class="r">${hh(t.extras)}</td><td class="r">${eur(t.vO)}</td><td class="r">${eur(t.total)}</td></tr></tbody></table>`).join('')}</div>`);
   if(cats.has('dias')) blocos.push(`<div class="bloco"><h2>Dias trabalhados</h2>${dados.map(({w,pm,t})=>{
     const linhas=pm.filter(x=>x.dias.length).map(({m,dias})=>`<tr class="mes"><td colspan="6">${nomeMes(m)}</td></tr>`+dias.map(x=>`<tr><td>${dmy(x.iso)}</td><td>${DIAS_C[diaSemana(x.iso)]}</td><td class="r">${hh(x.r.h)}</td><td class="r">${hh(x.r.e)}</td><td class="r">${eur(x.v.normal)}</td><td class="r">${eur(x.v.normal+x.v.extra)}</td></tr>`).join('')).join('');
-    return `<div class="trab-tit"><b>${esc(w.nome)}</b> · ${eur(taxas(w).hr)}/h · extra ${eur(taxas(w).extra)}/h</div>
+    return `<div class="trab-tit"><b>${avatar(w,28)}${esc(w.nome)}</b> · ${eur(taxas(w).hr)}/h · extra ${eur(taxas(w).extra)}/h</div>
     <table><thead><tr><th>Data</th><th>Dia</th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Normal</th><th class="r">Valor do dia</th></tr></thead><tbody>${linhas||'<tr><td colspan="6">Sem registos</td></tr>'}
     <tr class="final"><td colspan="2">${t.dias} dias</td><td class="r">${hh(t.horas)}</td><td class="r">${hh(t.extras)}</td><td class="r">${eur(t.vN)}</td><td class="r">${eur(t.vN+t.vE)}</td></tr></tbody></table>`;}).join('')}</div>`);
   if(cats.has('extras')) blocos.push(`<div class="bloco"><h2>Horas extra</h2>${dados.map(({w,pm,t})=>{
     const l=pm.flatMap(x=>x.dias).filter(x=>x.r.e>0);
-    return `<div class="trab-tit"><b>${esc(w.nome)}</b></div><table><thead><tr><th>Data</th><th>Dia</th><th class="r">Horas extra</th><th class="r">Valor</th></tr></thead><tbody>
+    return `<div class="trab-tit"><b>${avatar(w,28)}${esc(w.nome)}</b></div><table><thead><tr><th>Data</th><th>Dia</th><th class="r">Horas extra</th><th class="r">Valor</th></tr></thead><tbody>
     ${l.map(x=>`<tr><td>${dmy(x.iso)}</td><td>${DIAS_C[diaSemana(x.iso)]}</td><td class="r">${hh(x.r.e)}</td><td class="r">${eur(x.v.extra)}</td></tr>`).join('')||'<tr><td colspan="4">Sem horas extra</td></tr>'}
     ${l.length?`<tr class="final"><td colspan="2">Total</td><td class="r">${hh(t.extras)}</td><td class="r">${eur(t.vE)}</td></tr>`:''}</tbody></table>`;}).join('')}</div>`);
   if(cats.has('adicionais')){
@@ -1954,7 +1980,7 @@ function graficoGrupos(grupos,sub,cores){
   const linhas=[1,.75,.5,.25].map(f=>`<div class="gx-linha" style="bottom:${f*100}%"><span>${curtoV(mx*f)}</span></div>`).join('');
   let k=0;
   return `<p class="fx-sub-mes">${sub}</p>
-  <div class="gx-leg">${ws.map((w,i)=>`<span class="gx-chip" style="--cor:${cores[i%4]};animation-delay:${i*.12}s"><i></i>${esc(w.nome.split(' ')[0])}<b data-count="${tot[i]}">0,00 €</b></span>`).join('')}</div>
+  <div class="gx-leg">${ws.map((w,i)=>`<span class="gx-chip" style="--cor:${cores[i%4]};animation-delay:${i*.12}s">${avatar(w,24)}${esc(w.nome.split(' ')[0])}<b data-count="${tot[i]}">0,00 €</b></span>`).join('')}</div>
   <div class="gx-area"><div class="gx-grade">${linhas}</div>
     <div class="gx-grupos" style="--nw:${ws.length}">${grupos.map(g=>`<div class="gx-g">
       <div class="gx-barras">${g.vals.map((v,i)=>{ const dl=(.15+(k++)*.09).toFixed(2); return `<div class="gx-b ${v?'':'zero'}" style="--cor:${cores[i%4]};--h:${v?Math.max(4,v/mx*100):0}%;--d:${dl}s" title="${esc(ws[i]?ws[i].nome:'')}: ${eur(v)}">${v?`<em>${curtoV(v)}</em>`:''}<i class="gx-bolhas"></i></div>`; }).join('')}</div>
@@ -1990,7 +2016,7 @@ function renderFin(){
 
     <div class="fx-trab">${d.porW.map((x,i)=>{ const p=d.rec>0?x.rec/d.rec*100:0, n=(S.fin||[]).filter(f=>f.wid===x.w.id&&f.data.startsWith(d.ano)).length; return `
       <div class="fx-card" style="animation-delay:${.15+i*.1}s">
-        <div class="fx-card-top"><b>${esc(x.w.nome)}</b><span>${eur(x.rec)}</span></div>
+        <div class="fx-card-top"><b>${avatar(x.w,38)}${esc(x.w.nome)}</b><span>${eur(x.rec)}</span></div>
         <div class="fx-barra"><div style="--p:${p}%"></div></div>
         <div class="fx-card-val"><span>Lançamentos<b>${n}</b></span><span>Parte do total<b class="c">${Math.round(p)}%</b></span><span></span></div>
       </div>`;}).join('')}</div>
@@ -2122,6 +2148,74 @@ function iconesTema(t){
 }
 
 
+
+/* ---------- bonecos 3D dos trabalhadores (mudam com o tema; bonequinha para nomes femininos) ---------- */
+const FEM_SIM=['raquel','isabel','ines','inês','beatriz','carmen','ruth','rute','miriam','lurdes','mercedes','ester','esther','alice','denise','irene','simone','yasmin','jasmine','leonor','aline','caroline','nicole','michelle','michele','danielle','isabelle','camille','yvonne','joyce','ingrid','karen','kelly','sharon','lilian','vivian','evelyn','carol','abigail','noemi','graça','luz','mel','ivone','rosimeire','gisele','giselle','suelen','raissa','kris','glória','ana','sol','dulce','rachel','sophie','juliet','madalen','marlene','solange','jaqueline','jacqueline','cristiane','eliane','elaine','luciane','viviane','tatiane','rosane','josiane','adriane','daiane','geane','jane','joane','lorraine','charlene','arlete','bernadete','odete','claudete','ivete','elisabete','lisete','marisete','nathalie','natali','beth','liz','ingrid','raquele','iris','íris'];
+const MASC_A=['luca','joshua','nikita','mustafa','ilya','sasha','jona','jonata','garcia','batista','baptista','costa','lucca','andrea'];
+function feminino(w){
+  if(w.sexo==='f') return true; if(w.sexo==='m') return false;
+  const n=(w.nome||'').trim().split(/\s+/)[0].toLowerCase();
+  if(FEM_SIM.includes(n)) return true;
+  if(MASC_A.includes(n)) return false;
+  return /a$/.test(n);
+}
+const hashN=t=>[...String(t||'')].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const AV_TEMA={
+  classico:{r1:'#f2c24f',r2:'#a86f00',h1:'#ffe27a',h2:'#d99a00'},
+  dinheiro:{r1:'#3fc47a',r2:'#15683b',h1:'#2fae63',h2:'#146b3a'},
+  pintura:{r1:'#6aa8e0',r2:'#2c629c',h1:'#ffffff',h2:'#d6e4f3'},
+  prosperidade:{r1:'#a77ce8',r2:'#5a33a6',h1:'#ffe27a',h2:'#d4a017'}
+};
+const CABELOS=[['#5a3d2b','#2e1d13'],['#3a2e29','#141010'],['#8a5a32','#4e2f17'],['#b07a3e','#6b4521']];
+let avN=0;
+function avatar(w,tam){
+  const t=AV_TEMA[document.body.dataset.tema]?document.body.dataset.tema:'classico', c=AV_TEMA[t], f=feminino(w);
+  const h=hashN(w.nome), cab=CABELOS[h%CABELOS.length], P='av'+(++avN), atraso=((h%17)/10).toFixed(1);
+  const cabeloAtras=f?`<path d="M21 52C18 27 33 17 50 17s32 10 29 35l2 32c-8 5-17 3-19-3H38c-2 6-11 8-19 3z" fill="url(#${P}c)"/>`:'';
+  const franja=f?`<path d="M25 46C24 27 37 19 50 19c14 0 26 8 25 27-8-4-16-11-22-17-6 8-16 14-28 17z" fill="url(#${P}c)"/>`
+               :`<path d="M25 45C24 27 36 19 50 19s26 8 25 26c-5-8-14-13-25-13s-20 5-25 13z" fill="url(#${P}c)"/>`;
+  const cilios=f?`<path d="M37 47l-3-2M37.5 48.5l-3.5-.5M63 47l3-2M62.5 48.5l3.5-.5" stroke="#2b1d16" stroke-width="1.2" stroke-linecap="round"/>`:'';
+  const chapeu={
+    classico:`<path d="M22 42C22 22 36 13 50 13s28 9 28 29z" fill="url(#${P}h)"/><rect x="46.5" y="13.5" width="7" height="28" rx="3.5" fill="#fff" opacity=".35"/><rect x="16" y="39" width="68" height="7" rx="3.5" fill="url(#${P}h)"/><rect x="16" y="39" width="68" height="2.5" rx="1.2" fill="#fff" opacity=".4"/>`,
+    dinheiro:`<path d="M24 37C24 21 36 15 50 15s26 6 26 22z" fill="url(#${P}h)"/><path d="M26 35q24 6 48 0l2 4q-26 7-52 0z" fill="#0f5530"/><circle cx="50" cy="26" r="6" fill="#f4c542" stroke="#b8860b"/><text x="50" y="29" font-size="8" font-weight="700" text-anchor="middle" fill="#7a5200">€</text>`,
+    pintura:`<path d="M24 37C24 22 36 16 50 16s26 6 26 21z" fill="url(#${P}h)"/><path d="M26 35q24 6 48 0l2 4q-26 7-52 0z" fill="#3d7fc1"/><circle cx="38" cy="27" r="2.2" fill="#5b9bd5"/><circle cx="60" cy="24" r="1.8" fill="#f2b134"/><circle cx="55" cy="33" r="1.4" fill="#4fb3a0"/>`,
+    prosperidade:`<path d="M33 25l4-15 7 9 6-12 6 12 7-9 4 15z" fill="url(#${P}h)" stroke="#b8860b" stroke-width=".8"/><circle cx="50" cy="19" r="2.4" fill="#e0679a"/><circle cx="40" cy="21" r="1.6" fill="#4fb3d9"/><circle cx="60" cy="21" r="1.6" fill="#3fae6a"/>`
+  }[t];
+  const roupa={
+    classico:`<path d="M30 92h40M28 100h44" stroke="#fff6c9" stroke-width="3.2" opacity=".8"/>`,
+    dinheiro:`<path d="M42 81l8 10 8-10" fill="#fff" opacity=".9"/><circle cx="64" cy="96" r="4" fill="#f4c542" stroke="#b8860b" stroke-width=".8"/>`,
+    pintura:`<path d="M41 81l9 8 9-8z" fill="#fff"/><rect x="34" y="83" width="5" height="27" rx="2" fill="#1f4f86"/><rect x="61" y="83" width="5" height="27" rx="2" fill="#1f4f86"/><circle cx="44" cy="100" r="2" fill="#f2b134"/><circle cx="57" cy="96" r="1.6" fill="#fff"/><circle cx="52" cy="104" r="1.3" fill="#e0679a"/>`,
+    prosperidade:`<path d="M36 83q14 12 28 0" fill="none" stroke="#ffd75e" stroke-width="2"/><path d="M50 92l1.8 3.6 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" fill="#ffd75e"/>`
+  }[t];
+  const acess={
+    classico:'',
+    dinheiro:`<g class="av-acess av-moeda"><circle cx="86" cy="78" r="8" fill="#f4c542" stroke="#b8860b" stroke-width="1.2"/><text x="86" y="81.5" font-size="9" font-weight="700" text-anchor="middle" fill="#7a5200">€</text></g>`,
+    pintura:`<g class="av-acess"><rect x="84" y="70" width="3" height="26" rx="1.5" fill="#8a6a4a"/><rect x="76" y="62" width="19" height="9" rx="4" fill="#5b9bd5" stroke="#2c629c"/><rect x="77" y="63" width="17" height="2.5" rx="1.2" fill="#fff" opacity=".5"/></g>`,
+    prosperidade:`<path class="av-brilha" d="M86 26l1.6 4.4 4.4 1.6-4.4 1.6L86 38l-1.6-4.4L80 32l4.4-1.6z" fill="#ffd75e"/><path class="av-brilha" style="animation-delay:.7s" d="M13 40l1.2 3.3 3.3 1.2-3.3 1.2L13 49l-1.2-3.3L8.5 44.5l3.3-1.2z" fill="#fff"/>`
+  }[t];
+  return `<span class="av" style="--s:${tam||40}px;--ad:-${atraso}s" title="${esc(w.nome)}"><svg viewBox="0 0 100 112" aria-hidden="true">
+  <defs><radialGradient id="${P}p" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffe3cc"/><stop offset=".55" stop-color="#f0bf98"/><stop offset="1" stop-color="#c98b62"/></radialGradient>
+    <linearGradient id="${P}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.r1}"/><stop offset="1" stop-color="${c.r2}"/></linearGradient>
+    <linearGradient id="${P}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.h1}"/><stop offset="1" stop-color="${c.h2}"/></linearGradient>
+    <radialGradient id="${P}c" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${cab[0]}"/><stop offset="1" stop-color="${cab[1]}"/></radialGradient>
+    <radialGradient id="${P}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="50" cy="109" rx="27" ry="3.5" fill="#000" opacity=".16"/>
+  <g class="av-corpo"><path d="M17 112c0-21 13-31 33-31s33 10 33 31z" fill="url(#${P}r)"/><path d="M22 100c4-12 14-17 28-17" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>${roupa}
+    <rect x="43" y="68" width="14" height="15" rx="6" fill="#dca37c"/></g>
+  <g class="av-cabeca">${cabeloAtras}
+    <circle cx="25" cy="51" r="6" fill="#e9b28b"/><circle cx="75" cy="51" r="6" fill="#e9b28b"/>
+    <circle cx="50" cy="48" r="25.5" fill="url(#${P}p)"/>
+    ${franja}
+    <path d="M36 41.5q5-3 9 0M55 41.5q4-3 9 0" stroke="${cab[1]}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g class="av-olhos"><ellipse cx="41" cy="49" rx="3.2" ry="3.8" fill="#2b1d16"/><ellipse cx="59" cy="49" rx="3.2" ry="3.8" fill="#2b1d16"/><circle cx="42.2" cy="47.6" r="1.2" fill="#fff"/><circle cx="60.2" cy="47.6" r="1.2" fill="#fff"/></g>
+    ${cilios}
+    <ellipse cx="35" cy="57.5" rx="4.6" ry="2.8" fill="#ff7f7f" opacity="${f?.5:.28}"/><ellipse cx="65" cy="57.5" rx="4.6" ry="2.8" fill="#ff7f7f" opacity="${f?.5:.28}"/>
+    <path d="M44 59q6 6 12 0" stroke="#9a3f2c" stroke-width="2.3" fill="${f?'#fff':'none'}" stroke-linecap="round"/>
+    <ellipse cx="40" cy="35" rx="9" ry="5.5" fill="url(#${P}b)"/>
+    ${chapeu}</g>
+  ${acess}</svg></span>`;
+}
+
 /* ---------- sons (gerados no próprio telemóvel, sem ficheiros) ---------- */
 const SOM={ctx:null,on:true};
 try{ SOM.on=localStorage.getItem('pagamentos_som')!=='0'; }catch(e){}
@@ -2252,7 +2346,7 @@ function aplicarTema(t){
   t=t||'classico';
   document.body.dataset.tema=t;
   iconesTema(t);
-  if(typeof renderFin==='function'&&document.getElementById('fin')) try{ renderFin(); }catch(e){}
+  try{ if(typeof renderAll==='function'&&typeof S!=='undefined') renderAll(); else if(document.getElementById('fin')) renderFin(); }catch(e){}
   const cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#eaf3fc',prosperidade:'#f8f2ff'}[t]||'#fff3c4';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',cor);
   document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===t));

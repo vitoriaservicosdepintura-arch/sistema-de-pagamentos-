@@ -42,6 +42,14 @@ tr.sab td{background:#f3f9ff}
 .tot-box{margin-top:10px;border-top:2px solid var(--line);padding-top:8px}
 .tot-box td{border-bottom:1px solid var(--line)}
 .tot-box tr.final td{font-weight:700;background:#fff3c4}
+tr.cat td{font-weight:700;color:var(--acc);border-bottom:0;padding-top:10px}
+tr.sub td{font-weight:600;background:#fdf6dc}
+tr.final td{font-weight:700;background:#fff3c4}
+.card table td{white-space:normal}
+.scroll{overflow-x:auto}
+.rep .card-rep{border-bottom:1px solid #eee;padding:8px 0 12px;margin-bottom:8px}
+.rep .card-rep .muted{color:#777;font-size:11px}
+.rep tr.cat td{color:#8a5e00;font-weight:bold}
 
 /* pré-visualização do PDF */
 #preview{display:none;position:fixed;inset:0;background:#fff;z-index:50;overflow:auto}
@@ -195,6 +203,7 @@ const eur=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'E
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0');
+const hh=v=>(Math.round((Number(v)||0)*100)/100).toLocaleString('pt-PT');
 function diaSemana(iso){ return new Date(iso+'T12:00:00').getDay(); }
 
 /* ---------- dados ---------- */
@@ -375,25 +384,56 @@ function renderOutros(){
     }).join('')}
     </tbody></table>`:'<p class="muted">Sem outros pagamentos neste mês.</p>';
 }
-function renderResumo(){
-  if(!S.workers.length){ document.getElementById('resumo').innerHTML='<p class="muted">Sem trabalhadores.</p>'; return; }
-  let total=0;
-  const cards=S.workers.map(w=>{
-    const c=calcWorker(w); total+=c.total;
-    return `<div class="card"><b>${esc(w.nome)}</b>
-      <div class="muted">${w.tipo==='hora'?eur(w.valor)+' / hora':eur(w.valor)+' / dia'}</div>
-      <table style="font-size:13px"><tbody>
-        <tr><td>Dias trabalhados</td><td class="r">${c.dias}</td></tr>
-        <tr><td>Horas normais</td><td class="r">${c.horas}</td></tr>
-        <tr><td>Horas extra</td><td class="r">${c.extras}</td></tr>
-        <tr><td>Valor normal</td><td class="r">${eur(c.vN)}</td></tr>
-        <tr><td>Valor horas extra</td><td class="r">${eur(c.vE)}</td></tr>
-        <tr><td>Outros pagamentos</td><td class="r ${c.vO<0?'neg':''}">${eur(c.vO)}</td></tr>
-        <tr><td><b>Total</b></td><td class="r big">${eur(c.total)}</td></tr>
-      </tbody></table></div>`;
+function resumoCategorias(){
+  // categorias do mês para cada trabalhador
+  const dmy=iso=>iso.split('-').reverse().join('/');
+  const ws=S.workers.map(w=>{
+    const c=calcWorker(w), t=taxas(w);
+    const outs=outrosMes().filter(o=>o.wid===w.id).sort((a,b)=>a.data.localeCompare(b.data));
+    const acr=outs.filter(o=>o.tipo!=='desconto'), des=outs.filter(o=>o.tipo==='desconto');
+    const soma=l=>l.reduce((s,o)=>s+(Number(o.valor)||0),0);
+    return {w,c,t,acr,des,vA:soma(acr),vD:soma(des)};
   });
-  document.getElementById('resumo').innerHTML=`<div class="cards">${cards.join('')}</div>
-    <div class="total">Total geral do mês: ${eur(total)}</div>`;
+  const cartoes=ws.map(({w,c,t,acr,des,vA,vD})=>{
+    const normal = w.tipo==='hora' ? `${hh(c.horas)} h × ${eur(w.valor)}` : `${c.dias} dias × ${eur(w.valor)}`;
+    const linhasO=(l,sinalTxt)=>l.map(o=>`<tr><td style="padding-left:18px">${esc(o.desc)||'—'} <span class="muted">(${dmy(o.data)})</span></td><td class="r">${sinalTxt}${eur(o.valor)}</td></tr>`).join('');
+    return `<div class="card"><b>${esc(w.nome)}</b>
+      <div class="muted">${c.dias} dias trabalhados</div>
+      <table style="font-size:13px"><tbody>
+        <tr class="cat"><td colspan="2">Trabalho</td></tr>
+        <tr><td style="padding-left:18px">Horas normais: ${normal}</td><td class="r">${eur(c.vN)}</td></tr>
+        <tr><td style="padding-left:18px">Horas extra: ${hh(c.extras)} h × ${eur(t.extra)}</td><td class="r">${eur(c.vE)}</td></tr>
+        <tr class="sub"><td>Subtotal trabalho</td><td class="r">${eur(c.vN+c.vE)}</td></tr>
+        <tr class="cat"><td colspan="2">Acréscimos</td></tr>
+        ${linhasO(acr,'+')||'<tr><td style="padding-left:18px" class="muted">Nenhum</td><td></td></tr>'}
+        <tr class="sub"><td>Subtotal acréscimos</td><td class="r">${eur(vA)}</td></tr>
+        <tr class="cat"><td colspan="2">Descontos</td></tr>
+        ${linhasO(des,'−')||'<tr><td style="padding-left:18px" class="muted">Nenhum</td><td></td></tr>'}
+        <tr class="sub"><td>Subtotal descontos</td><td class="r neg">${vD?'−':''}${eur(vD)}</td></tr>
+        <tr class="final"><td><b>Total a pagar</b></td><td class="r big">${eur(c.total)}</td></tr>
+      </tbody></table></div>`;
+  }).join('');
+  const tot=k=>ws.reduce((s,x)=>s+k(x),0);
+  const linha=(nome,f,cls='')=>`<tr class="${cls}"><td>${nome}</td>${ws.map(x=>`<td class="r">${eur(f(x))}</td>`).join('')}<td class="r"><b>${eur(tot(f))}</b></td></tr>`;
+  const tabela=`<div class="scroll"><table class="resumo-tab" style="font-size:13px"><thead><tr><th>Categoria</th>${ws.map(x=>`<th class="r">${esc(x.w.nome.split(' ')[0])}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>
+    ${linha('Horas normais',x=>x.c.vN)}
+    ${linha('Horas extra',x=>x.c.vE)}
+    ${linha('Acréscimos',x=>x.vA)}
+    ${linha('Descontos',x=>-x.vD)}
+    ${linha('Total a pagar',x=>x.c.total,'final')}
+  </tbody></table></div>`;
+  return {cartoes,tabela,total:tot(x=>x.c.total)};
+}
+function renderResumo(){
+  const el=document.getElementById('resumo');
+  if(!S.workers.length){ el.innerHTML='<p class="muted">Sem trabalhadores.</p>'; return; }
+  const r=resumoCategorias();
+  el.innerHTML=`<h3 style="margin-top:0">Por categoria</h3>${r.tabela}
+    <h3>Detalhe por trabalhador</h3><div class="cards">${r.cartoes}</div>
+    <div class="total">Total geral de ${MESES[ui.mes]}: ${eur(r.total)}</div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" data-act="rel-mes" style="flex:1">Relatório do mês (PDF / imagem)</button>
+    </div>`;
 }
 function renderAll(){
   renderControls(); renderWorkers(); renderRegistro(); renderSalvos(); renderOutros(); renderResumo();
@@ -465,7 +505,6 @@ function delOutro(id){
 function gerarRelatorio(){
   // mesmos dados e mesma soma dos "Registos salvos": todos os dias, de todos os meses
   const dmy=iso=>iso.split('-').reverse().join('/');
-  const hh=v=>(Math.round((Number(v)||0)*100)/100).toLocaleString('pt-PT');
   let total=0, corpo='', primeiro=null, ultimo=null;
   S.workers.forEach(w=>{
     const items=[]; const t={dias:0,horas:0,extras:0,vN:0,vE:0,vO:0,total:0};
@@ -551,8 +590,24 @@ function imprimirPDF(){
   try{ window.print(); }catch(e){}
   setTimeout(()=>{ if(!document.hidden) document.getElementById('aviso-pdf').style.display='block'; },1500);
 }
-function openPreview(){
-  document.getElementById('preview-doc').innerHTML=gerarRelatorio();
+function gerarRelatorioMes(){
+  const r=resumoCategorias(), dmy=iso=>iso.split('-').reverse().join('/');
+  const dias=S.workers.map(w=>{
+    const linhas=diasView().map(iso=>({iso,r:regOf(w.id,iso)})).filter(x=>x.r.h>0||x.r.e>0)
+      .map(x=>{const v=valoresDia(w,x.iso);return `<tr><td>${dmy(x.iso)}</td><td>${DIAS_C[diaSemana(x.iso)]}</td><td class="r">${hh(x.r.h)}</td><td class="r">${hh(x.r.e)}</td><td class="r">${eur(v.normal+v.extra)}</td></tr>`;}).join('');
+    return `<h3>${esc(w.nome)} — dias trabalhados</h3><table><thead><tr><th>Data</th><th>Dia</th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Valor</th></tr></thead><tbody>${linhas||'<tr><td colspan="5">Sem registos</td></tr>'}</tbody></table>`;
+  }).join('');
+  return `<div class="rep">
+    <h1>Relatório de ${MESES[ui.mes]} de ${ui.ano}</h1>
+    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
+    <h3>Resumo por categoria</h3>${r.tabela}
+    <div class="bloco">${r.cartoes.replace(/class="card"/g,'class="card-rep"')}</div>
+    <div class="bloco">${dias}</div>
+    <div class="geral">Total geral do mês: ${eur(r.total)}</div>
+  </div>`;
+}
+function openPreview(modo){
+  document.getElementById('preview-doc').innerHTML=modo==='mes'?gerarRelatorioMes():gerarRelatorio();
   document.getElementById('preview').classList.add('open');
   window.scrollTo(0,0);
 }
@@ -608,6 +663,7 @@ document.addEventListener('click',e=>{
   const id=b.dataset.id;
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
+    case 'rel-mes': openPreview('mes'); break;
     case 'fechar-pdf': closePreview(); break;
     case 'imprimir': imprimirPDF(); break;
     case 'png-share': partilharPNG(false); break;

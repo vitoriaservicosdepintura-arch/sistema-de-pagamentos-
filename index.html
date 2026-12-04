@@ -241,6 +241,10 @@ body:not(.logado) #tabbar{display:none}
 .modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:12px}
 .modal[hidden]{display:none}
 .modal-card{background:#fff;border-radius:16px;padding:12px;width:100%;max-width:560px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#scan-area{position:relative;touch-action:none}
+#scan-area .canto{display:none;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#18c964;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);touch-action:none}
+#scan-area.ajustar .canto{display:block}
+#scan-canvas{display:block}
 #scan-canvas,#ver-conteudo img{width:100%;height:auto;border-radius:8px;background:#eee}
 #ver-conteudo iframe{width:100%;height:70vh;border:0}
 .scan-ops{display:flex;gap:8px}.scan-ops>*{flex:1}
@@ -346,11 +350,13 @@ body:not(.logado) #tabbar{display:none}
     <div id="lista-o" style="margin-top:12px"></div>
 <div id="scan-box" class="modal" hidden>
   <div class="modal-card">
-    <b>Digitalização</b>
-    <canvas id="scan-canvas"></canvas>
+    <b>Digitalização <small id="scan-info" class="muted"></small></b>
+    <div id="scan-area"><canvas id="scan-canvas"></canvas>
+      <span class="canto" data-i="0"></span><span class="canto" data-i="1"></span><span class="canto" data-i="2"></span><span class="canto" data-i="3"></span></div>
     <div class="scan-ops">
-      <button type="button" class="sec" data-act="scan-modo" id="scan-modo">Ver original</button>
-      <button type="button" class="sec" data-act="scan-rodar">↻ Rodar</button>
+      <button type="button" class="sec" data-act="scan-ajustar" id="scan-ajustar">✂ Ajustar corte</button>
+      <button type="button" class="sec" data-act="scan-modo" id="scan-modo">Cores</button>
+      <button type="button" class="sec" data-act="scan-rodar">↻</button>
     </div>
     <div class="scan-ops">
       <button type="button" class="sec" data-act="scan-cancelar">Cancelar</button>
@@ -999,30 +1005,136 @@ function desenhar(img,rot,maxL=1600){
 }
 // efeito "documento digitalizado": cinzento, fundo branco, texto escuro e nítido
 function digitalizar(c){
-  const g=c.getContext('2d'), im=g.getImageData(0,0,c.width,c.height), d=im.data, hist=new Uint32Array(256), n=d.length/4;
-  for(let i=0;i<d.length;i+=4){ const y=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0; d[i]=y; hist[y]++; }
-  let acc=0,lo=0,hi=255; for(let v=0;v<256;v++){ acc+=hist[v]; if(acc<n*.02) lo=v; if(acc<n*.90) hi=v; }
-  if(hi<=lo+10) hi=lo+10;
-  for(let i=0;i<d.length;i+=4){ let y=(d[i]-lo)/(hi-lo); y=Math.min(1,Math.max(0,y)); y=y<.55?Math.pow(y/.55,1.6)*.55:1-Math.pow((1-y)/.45,2.2)*.45; const v=Math.round(y*255); d[i]=d[i+1]=d[i+2]=v; }
+  // efeito "documento digitalizado": divide pelo fundo (remove sombras), fundo branco e texto escuro
+  const W=c.width,H=c.height, g=c.getContext('2d'), im=g.getImageData(0,0,W,H), d=im.data;
+  const bw=Math.max(8,Math.round(W/24)), bh=Math.max(8,Math.round(H/24));
+  const t=document.createElement('canvas'); t.width=bw; t.height=bh; const tg=t.getContext('2d');
+  tg.imageSmoothingQuality='high'; tg.drawImage(c,0,0,bw,bh);
+  const u=document.createElement('canvas'); u.width=W; u.height=H; const ug=u.getContext('2d');
+  ug.imageSmoothingQuality='high'; ug.drawImage(t,0,0,W,H);
+  const bg=ug.getImageData(0,0,W,H).data;
+  for(let i=0;i<d.length;i+=4){
+    const y=d[i]*.299+d[i+1]*.587+d[i+2]*.114, b=Math.max(1,bg[i]*.299+bg[i+1]*.587+bg[i+2]*.114);
+    let v=Math.min(1,y/b);                    // 1 = papel
+    v=v>.86?1:Math.pow(v/.86,2.4);            // fundo branco, texto mais escuro
+    const o=Math.round(v*255); d[i]=d[i+1]=d[i+2]=o;
+  }
   g.putImageData(im,0,0); return c;
 }
-let scan=null;
+/* --- digitalização: deteta a folha, corta, endireita e aplica efeito de documento --- */
+let scan=null, filaScan=[];
+function cinzento(c,maxL){
+  const k=Math.min(1,maxL/Math.max(c.width,c.height)), w=Math.max(1,Math.round(c.width*k)), h=Math.max(1,Math.round(c.height*k));
+  const t=document.createElement('canvas'); t.width=w; t.height=h; t.getContext('2d').drawImage(c,0,0,w,h);
+  const d=t.getContext('2d').getImageData(0,0,w,h).data, g=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++) g[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;
+  return {g,w,h,k};
+}
+function otsu(g){
+  const hist=new Float64Array(256); g.forEach(v=>hist[v]++);
+  let tot=g.length,sum=0; for(let i=0;i<256;i++) sum+=i*hist[i];
+  let sB=0,wB=0,best=0,th=128;
+  for(let t=0;t<256;t++){ wB+=hist[t]; if(!wB) continue; const wF=tot-wB; if(!wF) break; sB+=t*hist[t];
+    const mB=sB/wB, mF=(sum-sB)/wF, v=wB*wF*(mB-mF)*(mB-mF); if(v>best){best=v;th=t;} }
+  return th;
+}
+function detetarFolha(c){
+  // a folha costuma ser a maior zona clara: encontra-a e devolve os 4 cantos
+  const {g,w,h,k}=cinzento(c,360), th=otsu(g), vis=new Uint8Array(w*h);
+  let melhor=null, melhorN=0;
+  for(let i=0;i<w*h;i++){
+    if(vis[i]||g[i]<=th) continue;
+    const pilha=[i]; vis[i]=1; let n=0, tl=[0,0,1e9], br=[0,0,-1e9], tr=[0,0,-1e9], bl=[0,0,1e9];
+    while(pilha.length){
+      const p=pilha.pop(), x=p%w, y=(p/w)|0; n++;
+      if(x+y<tl[2]) tl=[x,y,x+y]; if(x+y>br[2]) br=[x,y,x+y];
+      if(x-y>tr[2]) tr=[x,y,x-y]; if(x-y<bl[2]) bl=[x,y,x-y];
+      for(const q of [p-1,p+1,p-w,p+w]){
+        if(q<0||q>=w*h||vis[q]||g[q]<=th) continue;
+        if((q===p-1&&x===0)||(q===p+1&&x===w-1)) continue;
+        vis[q]=1; pilha.push(q);
+      }
+    }
+    if(n>melhorN){ melhorN=n; melhor=[tl,tr,br,bl]; }
+  }
+  const area=melhorN/(w*h);
+  if(!melhor||area<.12||area>.985) return {cantos:[[0,0],[c.width,0],[c.width,c.height],[0,c.height]],auto:false};
+  // aproxima um pouco os cantos do centro para não apanhar a borda da mesa
+  const q=melhor.map(([x,y])=>[x/k,y/k]), cx=q.reduce((s,p)=>s+p[0],0)/4, cy=q.reduce((s,p)=>s+p[1],0)/4;
+  return {cantos:q.map(([x,y])=>[x+(cx-x)*.015,y+(cy-y)*.015]),auto:true};
+}
+function homografia(src,dst){
+  // resolve H (8 incógnitas) que leva dst -> src
+  const A=[],b=[];
+  for(let i=0;i<4;i++){ const [x,y]=dst[i],[u,v]=src[i];
+    A.push([x,y,1,0,0,0,-u*x,-u*y]); b.push(u);
+    A.push([0,0,0,x,y,1,-v*x,-v*y]); b.push(v); }
+  for(let c=0;c<8;c++){ let p=c; for(let r=c+1;r<8;r++) if(Math.abs(A[r][c])>Math.abs(A[p][c])) p=r;
+    [A[c],A[p]]=[A[p],A[c]]; [b[c],b[p]]=[b[p],b[c]];
+    for(let r=0;r<8;r++){ if(r===c) continue; const f=A[r][c]/A[c][c]; for(let k=c;k<8;k++) A[r][k]-=f*A[c][k]; b[r]-=f*b[c]; } }
+  return b.map((v,i)=>v/A[i][i]).concat(1);
+}
+function endireitar(c,q){
+  const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  let W=Math.max(d(q[0],q[1]),d(q[3],q[2])), H=Math.max(d(q[0],q[3]),d(q[1],q[2]));
+  const k=Math.min(1,1600/Math.max(W,H)); W=Math.max(10,Math.round(W*k)); H=Math.max(10,Math.round(H*k));
+  const Hm=homografia(q,[[0,0],[W,0],[W,H],[0,H]]);
+  const sd=c.getContext('2d').getImageData(0,0,c.width,c.height).data, sw=c.width, sh=c.height;
+  const o=document.createElement('canvas'); o.width=W; o.height=H; const og=o.getContext('2d'), od=og.createImageData(W,H);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const z=Hm[6]*x+Hm[7]*y+1, u=(Hm[0]*x+Hm[1]*y+Hm[2])/z, v=(Hm[3]*x+Hm[4]*y+Hm[5])/z;
+    const xi=Math.min(sw-1,Math.max(0,u|0)), yi=Math.min(sh-1,Math.max(0,v|0)), si=(yi*sw+xi)*4, di=(y*W+x)*4;
+    od.data[di]=sd[si]; od.data[di+1]=sd[si+1]; od.data[di+2]=sd[si+2]; od.data[di+3]=255;
+  }
+  og.putImageData(od,0,0); return o;
+}
 async function abrirScan(file){
-  scan={img:await carregarImagem(file),rot:0,modo:'scan',nome:file.name||'digitalizacao.jpg'};
+  const img=await carregarImagem(file);
+  scan={img,rot:0,modo:'scan',ajustar:false,nome:file.name||'digitalizacao.jpg'};
+  prepararScan();
   document.getElementById('scan-box').hidden=false; pintarScan();
 }
-function pintarScan(){
-  const c=desenhar(scan.img,scan.rot); if(scan.modo==='scan') digitalizar(c);
-  const v=document.getElementById('scan-canvas'); v.width=c.width; v.height=c.height; v.getContext('2d').drawImage(c,0,0);
-  document.getElementById('scan-modo').textContent=scan.modo==='scan'?'Ver original':'Ver digitalizado';
+function prepararScan(){
+  scan.base=desenhar(scan.img,scan.rot);
+  const r=detetarFolha(scan.base); scan.cantos=r.cantos; scan.auto=r.auto;
 }
+function pintarScan(){
+  const v=document.getElementById('scan-canvas'), area=document.getElementById('scan-area');
+  let c;
+  if(scan.ajustar){ c=scan.base; }
+  else { c=endireitar(scan.base,scan.cantos); if(scan.modo==='scan') digitalizar(c); }
+  v.width=c.width; v.height=c.height; const g=v.getContext('2d'); g.drawImage(c,0,0);
+  area.classList.toggle('ajustar',scan.ajustar);
+  if(scan.ajustar){
+    g.strokeStyle='#18c964'; g.lineWidth=Math.max(3,c.width/200); g.fillStyle='rgba(24,201,100,.12)';
+    g.beginPath(); scan.cantos.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); g.closePath(); g.fill(); g.stroke();
+    area.querySelectorAll('.canto').forEach(h=>{ const [x,y]=scan.cantos[h.dataset.i]; h.style.left=(x/c.width*100)+'%'; h.style.top=(y/c.height*100)+'%'; });
+  }
+  document.getElementById('scan-modo').textContent=scan.modo==='scan'?'Cores':'P/B';
+  document.getElementById('scan-ajustar').textContent=scan.ajustar?'✔ Aplicar corte':'✂ Ajustar corte';
+  document.getElementById('scan-info').textContent=scan.ajustar?'· arraste os cantos verdes':(scan.auto?'· folha detetada e cortada':'· folha não detetada, ajuste o corte');
+}
+// arrastar os cantos
+(()=>{
+  const area=document.getElementById('scan-area'); let ativo=null;
+  area.addEventListener('pointerdown',e=>{ const h=e.target.closest('.canto'); if(!h||!scan||!scan.ajustar) return; ativo=+h.dataset.i; h.setPointerCapture(e.pointerId); e.preventDefault(); });
+  area.addEventListener('pointermove',e=>{ if(ativo===null) return;
+    const r=document.getElementById('scan-canvas').getBoundingClientRect();
+    const x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*scan.base.width, y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))*scan.base.height;
+    scan.cantos[ativo]=[x,y]; pintarScan(); });
+  const fim=()=>{ ativo=null; }; area.addEventListener('pointerup',fim); area.addEventListener('pointercancel',fim);
+})();
 async function usarScan(){
+  if(scan.ajustar){ scan.ajustar=false; pintarScan(); }
   const v=document.getElementById('scan-canvas');
-  const blob=await new Promise(r=>v.toBlob(r,'image/jpeg',.82));
+  const blob=await new Promise(r=>v.toBlob(r,'image/jpeg',.85));
   await juntarAnexo(blob,'image/jpeg',scan.nome);
   fecharScan();
 }
-function fecharScan(){ document.getElementById('scan-box').hidden=true; document.getElementById('in-camara').value=''; scan=null; }
+function fecharScan(){
+  document.getElementById('scan-box').hidden=true; document.getElementById('in-camara').value=''; scan=null;
+  const prox=filaScan.shift(); if(prox) abrirScan(prox);
+}
 async function juntarAnexo(blob,tipo,nome){
   const id='ax_'+uid()+Date.now().toString(36);
   try{ await anexoGuardar(id,blob); }catch(e){ alert('Não foi possível guardar o anexo: '+e.message); return; }
@@ -1032,9 +1144,10 @@ document.getElementById('in-camara').addEventListener('change',e=>{ const f=e.ta
 document.getElementById('in-ficheiro').addEventListener('change',async e=>{
   for(const f of e.target.files){
     if(f.type==='application/pdf'){ if(f.size>8e6){ alert('PDF demasiado grande (máx. 8 MB).'); continue; } await juntarAnexo(f,f.type,f.name); }
-    else if(f.type.startsWith('image/')){ const c=desenhar(await carregarImagem(f),0); const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82)); await juntarAnexo(b,'image/jpeg',f.name); }
+    else if(f.type.startsWith('image/')) filaScan.push(f);
   }
   e.target.value='';
+  if(!scan&&filaScan.length) abrirScan(filaScan.shift());
 });
 async function verAnexo(id,tipo){
   const u=await urlDe(id); if(!u){ alert('Anexo não encontrado neste telemóvel.'); return; }
@@ -1065,7 +1178,8 @@ document.addEventListener('click',e=>{
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
     case 'scan-modo': scan.modo=scan.modo==='scan'?'orig':'scan'; pintarScan(); break;
-    case 'scan-rodar': scan.rot=(scan.rot+90)%360; pintarScan(); break;
+    case 'scan-rodar': scan.rot=(scan.rot+90)%360; prepararScan(); pintarScan(); break;
+    case 'scan-ajustar': scan.ajustar=!scan.ajustar; pintarScan(); break;
     case 'scan-cancelar': fecharScan(); break;
     case 'scan-usar': usarScan(); break;
     case 'ver-anexo': verAnexo(id,b.dataset.tipo); break;

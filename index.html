@@ -652,6 +652,52 @@ body[data-tema=pintura] #fundo-tema i:nth-child(5),body[data-tema=pintura] #fund
   50%{transform:translate3d(-4vw,-64vh,var(--z)) scale(var(--s)) rotateY(-40deg) rotateX(20deg) rotateZ(-6deg)}
   75%{transform:translate3d(4vw,-96vh,var(--z)) scale(var(--s)) rotateY(50deg) rotateX(-12deg) rotateZ(8deg)}
   100%{transform:translate3d(0,-128vh,var(--z)) scale(var(--s)) rotateY(-30deg) rotateX(15deg) rotateZ(0)}}
+
+/* ================= PINTURA EM AZUL SUAVE ================= */
+body[data-tema=pintura]{--img-casa:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27><rect x=%2742%27 y=%2710%27 width=%277%27 height=%2714%27 fill=%27%23a2543c%27/><path d=%27M6 32 32 9l26 23z%27 fill=%27%23e07a5f%27/><path d=%27M6 32 32 9l4 3.5L12 33z%27 fill=%27%23f29c82%27/><rect x=%2712%27 y=%2730%27 width=%2740%27 height=%2728%27 rx=%272%27 fill=%27%23fff4e6%27/><rect x=%2712%27 y=%2730%27 width=%2740%27 height=%275%27 fill=%27%23f3dcc6%27/><rect x=%2727%27 y=%2740%27 width=%2710%27 height=%2718%27 rx=%272%27 fill=%27%239b7fd4%27/><circle cx=%2734.5%27 cy=%2749%27 r=%271.2%27 fill=%27%23fff%27/><rect x=%2716%27 y=%2738%27 width=%278%27 height=%278%27 rx=%271.5%27 fill=%27%239fc6f2%27/><rect x=%2740%27 y=%2738%27 width=%278%27 height=%278%27 rx=%271.5%27 fill=%27%239fc6f2%27/><path d=%27M20 38v8M16 42h8M44 38v8M40 42h8%27 stroke=%27%23fff%27 stroke-width=%271.2%27/></svg>');--img-rolo:url('data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27><rect x=%276%27 y=%278%27 width=%2742%27 height=%2716%27 rx=%278%27 fill=%27%23ee9478%27/><rect x=%276%27 y=%278%27 width=%2742%27 height=%276%27 rx=%273%27 fill=%27%23f6b8a4%27/><path d=%27M14 24v2c0 2 2 2 2 0v-2zM26 24v4c0 2 2 2 2 0v-4zM38 24v2c0 2 2 2 2 0v-2z%27 fill=%27%23ee9478%27/><path d=%27M48 13h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H34v8%27 fill=%27none%27 stroke=%27%237d8a99%27 stroke-width=%273.5%27 stroke-linejoin=%27round%27/><rect x=%2729%27 y=%2738%27 width=%2710%27 height=%2724%27 rx=%274%27 fill=%27%235b9bd5%27/><rect x=%2731%27 y=%2740%27 width=%273%27 height=%2720%27 rx=%271.5%27 fill=%27%238fbde8%27/></svg>')}
+body[data-tema=pintura]{--bg:#eef5fc;--ink:#24405e;--acc:#3d7fc1;--line:#cfe0f2;--topo:rgba(234,243,252,.96);--th:#e3eefa;--card2:rgba(248,251,255,.96);--suave:#5b7896;--campo:#fbfdff;
+  --i1a:#cfe6ff;--i1b:#4a8fd4;--i1s:#2f6aa6;--i2a:#d7ecff;--i2b:#5b9bd5;--i2s:#3d73a6;--i3a:#c9efe6;--i3b:#3fae98;--i3s:#2a7a6a;--i4a:#ffe6a8;--i4b:#e0a530;--i4s:#a8761a;--i5a:#ddd8ff;--i5b:#7b6fd4;--i5s:#564aa6;
+  background:linear-gradient(170deg,#eaf3fc,#f5f9ff 50%,#e6f0fb) !important}
+body[data-tema=pintura] button:not(.sec):not(.del):not(.mini):not(.mini-x):not(.fx-btn):not(.fx-sec):not(.fx-ed):not(.sv-cab):not([data-tab-btn]):not([data-act=tema]){background:linear-gradient(135deg,#7fb6ea,#3d7fc1) !important;color:#fff}
+body[data-tema=pintura] #fundo-tema i:nth-child(1){background:#cfe3fa !important}
+body[data-tema=pintura] #fundo-tema i:nth-child(2){background:#dbe9fb !important}
+body[data-tema=pintura] #fundo-tema::before{background:linear-gradient(90deg,#bcd8f6,#dbe9fb) !important}
+body[data-tema=pintura] #fundo-tema::after{background:linear-gradient(90deg,#c9efe6,#d7e6fb) !important}
+/* objetos em destaque: maiores, nítidos e em maior número */
+body[data-tema=pintura] #fundo-tema i:nth-child(n+3){opacity:1 !important;filter:drop-shadow(0 14px 14px rgba(40,80,130,.28)) !important;animation-name:flutua3d !important;animation-timing-function:ease-in-out !important;
+  position:absolute;top:auto !important;bottom:-120px;width:96px !important;height:96px !important;border-radius:0 !important;background-color:transparent !important;background-repeat:no-repeat;background-size:contain;background-position:center}
+body[data-tema=pintura] #fundo-tema i:nth-child(3){background-image:var(--img-rolo) !important;left:70% !important}
+body[data-tema=pintura] #fundo-tema i:nth-child(4){background-image:var(--img-casa) !important;left:22% !important}
+body[data-tema=pintura] #fundo-tema i:nth-child(5),body[data-tema=pintura] #fundo-tema i:nth-child(9){width:118px !important;height:118px !important}
+body[data-tema=pintura] #login{background:linear-gradient(160deg,#f3f8fe 0%,#cfe3fa 45%,#7fb6ea 100%) !important}
+body[data-tema=pintura] .lg-coin{background:radial-gradient(circle at 35% 30%,#d7ecff,#3d7fc1) !important;box-shadow:0 8px 18px rgba(61,127,193,.45) !important}
+body[data-tema=pintura] #btn-entrar{background:linear-gradient(135deg,#7fb6ea,#3d7fc1) !important}
+body[data-tema=pintura] .lg-card h1{color:#24405e !important}
+
+/* ================= FINANCEIRO CLARO EM TODOS OS TEMAS ================= */
+body{--fxbg2:linear-gradient(170deg,#fffaf0,#fdf1d4 60%,#fbe8bd);--fx1:#c98a10;--fx2:#e07b28;--fxtx:#5b4300;--fxsub:#9c8340;--fxb:#ecdca8;--fxg:rgba(201,138,16,.25)}
+body[data-tema=dinheiro]{--fxbg2:linear-gradient(170deg,#f4fbf6,#e3f5ea 60%,#d6efdf);--fx1:#1f8a4c;--fx2:#d9a520;--fxtx:#1d4d33;--fxsub:#4f7d62;--fxb:#cfe8d8;--fxg:rgba(31,138,76,.22)}
+body[data-tema=pintura]{--fxbg2:linear-gradient(170deg,#f5f9ff,#e6f0fb 60%,#dbe9f9);--fx1:#3d7fc1;--fx2:#f2b134;--fxtx:#24405e;--fxsub:#5b7896;--fxb:#cfe0f2;--fxg:rgba(61,127,193,.22)}
+body[data-tema=prosperidade]{--fxbg2:linear-gradient(170deg,#fbf8ff,#f0e8ff 60%,#fff3dc);--fx1:#7a4fc4;--fx2:#d4a017;--fxtx:#3f2b63;--fxsub:#7b6a99;--fxb:#e5d9f6;--fxg:rgba(122,79,196,.22)}
+body section[data-tab=fin]{background:var(--fxbg2) !important;border-color:var(--fxb) !important;color:var(--fxtx) !important}
+body section[data-tab=fin] h2{color:var(--fx1) !important}
+body .fx-hero,body .fx-card,body .fx-item,body .fx-form{background:rgba(255,255,255,.82) !important;border-color:var(--fxb) !important;box-shadow:0 10px 24px var(--fxg) !important}
+body .fx-graf{background:rgba(255,255,255,.6) !important;border-color:var(--fxb) !important}
+body .fx-grande,body .fx-pct b,body .fx-card-top,body .fx-card-top b,body .fx-graf-tit,body .fx-graf-tit b,body .fx-hist,body .fx-hist>b,body .fx-item b,body .fx-card-val b,body .fx-mini b,body .fx-b em{color:var(--fxtx) !important;text-shadow:none !important}
+body .fx-num small,body .fx-pct small,body .fx-mini,body .fx-card-val,body .fx-item small,body .fx-graf-tit span,body .fx-col>span,body .fx-vazio,body .fx-form label{color:var(--fxsub) !important}
+body .fx-card-val b.c,body .fx-card-top span{color:var(--fx1) !important}
+body .fx-trilho{stroke:var(--fxb) !important}
+body .fx-anel svg{filter:drop-shadow(0 4px 8px var(--fxg)) !important}
+body .fx-b.c{background:linear-gradient(90deg,color-mix(in srgb,var(--fx1) 75%,#000),color-mix(in srgb,var(--fx1) 55%,#fff) 50%,color-mix(in srgb,var(--fx1) 75%,#000)) !important;box-shadow:0 6px 14px var(--fxg) !important}
+body .fx-barra{background:color-mix(in srgb,var(--fxb) 60%,#fff) !important}
+body .fx-barra div{background:linear-gradient(90deg,var(--fx1),var(--fx2)) !important;box-shadow:none !important}
+body .fx-chao{background-image:linear-gradient(var(--fxb) 1px,transparent 1px),linear-gradient(90deg,var(--fxb) 1px,transparent 1px) !important}
+body .fx-btn{background:linear-gradient(90deg,var(--fx1),color-mix(in srgb,var(--fx1) 60%,var(--fx2))) !important;color:#fff !important;box-shadow:0 6px 16px var(--fxg) !important}
+body .fx-sec{color:var(--fx1) !important;border-color:var(--fxb) !important;background:#fff !important}
+body .dot.c{background:var(--fx1) !important;box-shadow:none !important}
+body .fx-form input,body .fx-form select{background:#fff !important;border-color:var(--fxb) !important;color:var(--fxtx) !important}
+body .fx-item button{background:#fde3dc !important;border-color:#f3b7a6 !important}
+body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !important;border-color:color-mix(in srgb,var(--fx1) 40%,#fff) !important}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -745,7 +791,7 @@ body[data-tema=pintura] #fundo-tema i:nth-child(5),body[data-tema=pintura] #fund
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v31</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v32</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1771,7 +1817,7 @@ const ICONES={
 };
 const LOGO={classico:'💶',dinheiro:'💶',pintura:'🎨',prosperidade:'🌟'};
 const MOEDA_LOGIN={classico:'€',dinheiro:'€',pintura:'🖌',prosperidade:'✦'};
-const CORES_FIN={classico:['#ffd36b','#ff9f43','#ffe9a8','#e0a84a'],dinheiro:['#ffe08a','#4dffa6','#b8f5d0','#ffc94d'],pintura:['#e07a5f','#f2b134','#5fbf8f','#9b7fd4'],prosperidade:['#ffd36b','#c49bff','#ff9cc4','#8fe3b0']};
+const CORES_FIN={classico:['#c98a10','#e07b28','#a88a1e','#9c6a3a'],dinheiro:['#1f8a4c','#d9a520','#2fb3a0','#7aa83a'],pintura:['#3d7fc1','#f2b134','#4fb3a0','#7b6fd4'],prosperidade:['#7a4fc4','#d4a017','#e0679a','#3fae6a']};
 function iconesTema(t){
   document.querySelectorAll('svg symbol[id^="i-"]').forEach(sym=>{
     if(!(sym.id in ICONES_ORIG)) ICONES_ORIG[sym.id]=sym.innerHTML;
@@ -1787,7 +1833,7 @@ function aplicarTema(t){
   document.body.dataset.tema=t;
   iconesTema(t);
   if(typeof renderFin==='function'&&document.getElementById('fin')) try{ renderFin(); }catch(e){}
-  const cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#fff6f0',prosperidade:'#f8f2ff'}[t]||'#fff3c4';
+  const cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#eaf3fc',prosperidade:'#f8f2ff'}[t]||'#fff3c4';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',cor);
   document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===t));
   try{ localStorage.setItem('pagamentos_tema',t); }catch(e){}

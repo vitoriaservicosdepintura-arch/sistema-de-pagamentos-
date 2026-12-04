@@ -435,6 +435,111 @@ body[data-tema=prosperidade] #fundo-tema i{position:absolute;bottom:-30px;width:
 #fundo-tema i:nth-child(12){left:47%;animation-duration:28s;animation-delay:14s}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
+
+/* ================= TEMAS COMPLETOS ================= */
+/* ícones 3D: cada tema tem a sua paleta */
+body[data-tema=dinheiro]{--i1a:#ffe48a;--i1b:#c99a1a;--i1s:#8a6a0c;--i2a:#5fe0a0;--i2b:#138a4c;--i2s:#0b5c32;--i3a:#9be8b8;--i3b:#2f9e63;--i3s:#1d6b41;--i4a:#ffd36b;--i4b:#d99a10;--i4s:#9a6c08;--i5a:#6ee7d8;--i5b:#11857a;--i5s:#0a5a52}
+body[data-tema=pintura]{--i1a:#ffc2ab;--i1b:#e07a5f;--i1s:#b0533b;--i2a:#bfe0ff;--i2b:#5b9bd5;--i2s:#3d73a6;--i3a:#c9f0dc;--i3b:#5fbf8f;--i3s:#3f8f66;--i4a:#ffe3a3;--i4b:#f2b134;--i4s:#b57f17;--i5a:#e5d6ff;--i5b:#9b7fd4;--i5s:#6f56a6}
+body[data-tema=prosperidade]{--i1a:#ffe9a8;--i1b:#d4a017;--i1s:#93700c;--i2a:#d7c2ff;--i2b:#7a4fc4;--i2s:#55338f;--i3a:#b8f0c8;--i3b:#3fae6a;--i3s:#2a7a49;--i4a:#ffc9de;--i4b:#e0679a;--i4s:#a8456f;--i5a:#a8dcff;--i5b:#3d7bd6;--i5s:#2a5699}
+body[data-tema]:not([data-tema=classico]) .c-ciano{--a:var(--i1a);--b:var(--i1b);--s:var(--i1s)}
+body[data-tema]:not([data-tema=classico]) .c-azul{--a:var(--i2a);--b:var(--i2b);--s:var(--i2s)}
+body[data-tema]:not([data-tema=classico]) .c-verde{--a:var(--i3a);--b:var(--i3b);--s:var(--i3s)}
+body[data-tema]:not([data-tema=classico]) .c-laranja{--a:var(--i4a);--b:var(--i4b);--s:var(--i4s)}
+body[data-tema]:not([data-tema=classico]) .c-roxo{--a:var(--i5a);--b:var(--i5b);--s:var(--i5s)}
+body[data-tema]:not([data-tema=classico]) .g3d .seg.c-azul{--a:var(--i2a);--b:var(--i2b);--s:var(--i2s)}
+body[data-tema]:not([data-tema=classico]) .g3d .seg.c-verde{--a:var(--i3a);--b:var(--i3b);--s:var(--i3s)}
+body[data-tema]:not([data-tema=classico]) .g3d .seg.c-laranja{--a:var(--i4a);--b:var(--i4b);--s:var(--i4s)}
+body[data-tema]:not([data-tema=classico]) .g3d .seg.c-roxo{--a:var(--i5a);--b:var(--i5b);--s:var(--i5s)}
+body[data-tema]:not([data-tema=classico]) .leg i.c-azul{--a:var(--i2a);--b:var(--i2b)}
+body[data-tema]:not([data-tema=classico]) .leg i.c-roxo{--a:var(--i5a);--b:var(--i5b)}
+body[data-tema]:not([data-tema=classico]) .leg i.c-laranja{--a:var(--i4a);--b:var(--i4b)}
+body[data-tema]:not([data-tema=classico]) #tabbar{background:var(--card2);border-color:var(--line)}
+body[data-tema]:not([data-tema=classico]) #tabbar button{color:var(--suave)}
+body[data-tema]:not([data-tema=classico]) #tabbar button.ativo{color:var(--ink)}
+@media (min-width:900px){body[data-tema]:not([data-tema=classico]) #tabbar button.ativo{background:var(--th)}}
+body[data-tema]:not([data-tema=classico]) .tot-box tr.final td,body[data-tema]:not([data-tema=classico]) tr.final td{background:var(--th)}
+body[data-tema]:not([data-tema=classico]) .kpi-total{background:linear-gradient(135deg,var(--i3a),var(--i3b));box-shadow:0 5px 0 var(--i3s),0 10px 18px rgba(0,0,0,.15)}
+body[data-tema]:not([data-tema=classico]) .kpi-total.geral{background:linear-gradient(135deg,var(--i1a),var(--i1b));box-shadow:0 5px 0 var(--i1s),0 10px 18px rgba(0,0,0,.15)}
+body[data-tema]:not([data-tema=classico]) .painel{background:var(--card2);border-color:var(--line)}
+body[data-tema]:not([data-tema=classico]) .btn-salvar-reg{background:linear-gradient(135deg,var(--i3a),var(--i3b));box-shadow:0 4px 0 var(--i3s)}
+
+/* ---- FINANCEIRO por tema ---- */
+body[data-tema=dinheiro] section[data-tab=fin]{background:linear-gradient(170deg,#052417,#0a3a25 55%,#06281a);border-color:#155c3a;color:#e6fff1}
+body[data-tema=dinheiro] section[data-tab=fin] h2{color:#ffe08a}
+body[data-tema=dinheiro] .fx-hero,body[data-tema=dinheiro] .fx-card,body[data-tema=dinheiro] .fx-item,body[data-tema=dinheiro] .fx-form{border-color:rgba(255,224,138,.22)}
+body[data-tema=dinheiro] .fx-graf{border-color:rgba(255,224,138,.18)}
+body[data-tema=dinheiro] .fx-b.c{background:linear-gradient(90deg,#b8860b,#ffe08a 50%,#b8860b);box-shadow:0 0 14px rgba(255,214,102,.55)}
+body[data-tema=dinheiro] .fx-barra div{background:linear-gradient(90deg,#2fd07a,#ffe08a);box-shadow:0 0 12px rgba(255,214,102,.6)}
+body[data-tema=dinheiro] .fx-chao{background-image:linear-gradient(rgba(255,214,102,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,214,102,.3) 1px,transparent 1px)}
+body[data-tema=dinheiro] .fx-grande{text-shadow:0 0 18px rgba(255,214,102,.55)}
+body[data-tema=dinheiro] .fx-btn{background:linear-gradient(90deg,#e8b923,#5fe0a0);color:#062a1b;box-shadow:0 0 18px rgba(255,214,102,.4)}
+body[data-tema=dinheiro] .dot.c{background:#ffe08a;box-shadow:0 0 8px #ffe08a}
+body[data-tema=dinheiro] .fx-card-top span{color:#ffe08a}
+body[data-tema=dinheiro] .fx-form input,body[data-tema=dinheiro] .fx-form select{background:#0b3322;border-color:#1f6b45;color:#fff}
+
+body[data-tema=prosperidade] section[data-tab=fin]{background:linear-gradient(170deg,#1c0f36,#2c1752 55%,#190c30);border-color:#4a2f80;color:#f3ecff}
+body[data-tema=prosperidade] section[data-tab=fin] h2{color:#ffd36b}
+body[data-tema=prosperidade] .fx-hero,body[data-tema=prosperidade] .fx-card,body[data-tema=prosperidade] .fx-item,body[data-tema=prosperidade] .fx-form,body[data-tema=prosperidade] .fx-graf{border-color:rgba(255,211,107,.22)}
+body[data-tema=prosperidade] .fx-b.c{background:linear-gradient(90deg,#7a4fc4,#d7c2ff 50%,#7a4fc4);box-shadow:0 0 14px rgba(196,155,255,.6)}
+body[data-tema=prosperidade] .fx-barra div{background:linear-gradient(90deg,#c49bff,#ffd36b);box-shadow:0 0 12px rgba(255,211,107,.6)}
+body[data-tema=prosperidade] .fx-chao{background-image:linear-gradient(rgba(255,211,107,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(196,155,255,.3) 1px,transparent 1px)}
+body[data-tema=prosperidade] .fx-grande{text-shadow:0 0 18px rgba(255,211,107,.55)}
+body[data-tema=prosperidade] .fx-btn{background:linear-gradient(90deg,#ffd36b,#c49bff);color:#24103f;box-shadow:0 0 18px rgba(255,211,107,.4)}
+body[data-tema=prosperidade] .dot.c{background:#d7c2ff;box-shadow:0 0 8px #c49bff}
+body[data-tema=prosperidade] .fx-card-top span{color:#ffd36b}
+body[data-tema=prosperidade] .fx-form input,body[data-tema=prosperidade] .fx-form select{background:#2a1650;border-color:#55338f;color:#fff}
+
+/* Pintura: financeiro claro, como uma tela */
+body[data-tema=pintura] section[data-tab=fin]{background:linear-gradient(170deg,#fffaf5,#fdeee4 60%,#f6e9ff);border-color:#f0dccf;color:#4a3a33}
+body[data-tema=pintura] section[data-tab=fin] h2{color:#d4694a}
+body[data-tema=pintura] .fx-hero,body[data-tema=pintura] .fx-card,body[data-tema=pintura] .fx-item,body[data-tema=pintura] .fx-form{background:rgba(255,255,255,.8);border-color:#f0dccf;box-shadow:0 8px 20px rgba(160,100,70,.12)}
+body[data-tema=pintura] .fx-graf{background:rgba(255,255,255,.6);border-color:#f0dccf}
+body[data-tema=pintura] .fx-grande,body[data-tema=pintura] .fx-pct b,body[data-tema=pintura] .fx-card-top,body[data-tema=pintura] .fx-graf-tit,body[data-tema=pintura] .fx-hist,body[data-tema=pintura] .fx-card-val b,body[data-tema=pintura] .fx-mini b{color:#4a3a33;text-shadow:none}
+body[data-tema=pintura] .fx-num small,body[data-tema=pintura] .fx-pct small,body[data-tema=pintura] .fx-mini,body[data-tema=pintura] .fx-card-val,body[data-tema=pintura] .fx-item small,body[data-tema=pintura] .fx-graf-tit span,body[data-tema=pintura] .fx-col>span,body[data-tema=pintura] .fx-vazio,body[data-tema=pintura] .fx-form label{color:#8a6d61}
+body[data-tema=pintura] .fx-b em{color:#4a3a33}
+body[data-tema=pintura] .fx-trilho{stroke:rgba(160,100,70,.12)}
+body[data-tema=pintura] .fx-anel svg{filter:drop-shadow(0 3px 6px rgba(160,100,70,.25))}
+body[data-tema=pintura] .fx-b.c{background:linear-gradient(90deg,#5b9bd5,#bfe0ff 50%,#5b9bd5);box-shadow:none}
+body[data-tema=pintura] .fx-barra{background:#f6e6dc}
+body[data-tema=pintura] .fx-barra div{background:linear-gradient(90deg,#e07a5f,#f2b134,#5fbf8f);box-shadow:none}
+body[data-tema=pintura] .fx-chao{background-image:linear-gradient(rgba(224,122,95,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(91,155,213,.25) 1px,transparent 1px)}
+body[data-tema=pintura] .fx-btn{background:linear-gradient(90deg,#e07a5f,#f2b134);color:#fff;box-shadow:0 6px 14px rgba(224,122,95,.3)}
+body[data-tema=pintura] .fx-sec{color:#d4694a;border-color:#e9c8b8}
+body[data-tema=pintura] .dot.c{background:#5b9bd5;box-shadow:none}
+body[data-tema=pintura] .fx-card-top span{color:#d4694a}
+body[data-tema=pintura] .fx-form input,body[data-tema=pintura] .fx-form select{background:#fff;border-color:#f0dccf;color:#4a3a33}
+body[data-tema=pintura] .fx-item button{background:#fde3dc;border-color:#f3b7a6}
+
+/* ---- fundos mais ricos ---- */
+/* Dinheiro: notas de euro e moedas */
+body[data-tema=dinheiro] #fundo-tema i:nth-child(3n){width:70px;height:36px;border-radius:5px;opacity:.26;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 7px,transparent 8px),linear-gradient(135deg,#bfe9c9,#58b07b);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),inset 0 0 0 5px rgba(31,138,76,.25)}
+/* Pintura: faixas pintadas a rolo que aparecem e desaparecem */
+body[data-tema=pintura] #fundo-tema::before,body[data-tema=pintura] #fundo-tema::after{content:"";position:absolute;left:-10%;height:120px;width:0;border-radius:60px;opacity:.35;animation:pRolo 16s ease-in-out infinite}
+body[data-tema=pintura] #fundo-tema::before{top:18%;background:linear-gradient(90deg,#ffcdb5,#ffe3a3);transform:rotate(-8deg)}
+body[data-tema=pintura] #fundo-tema::after{top:62%;background:linear-gradient(90deg,#c9e1ff,#e5d6ff);transform:rotate(6deg);animation-delay:8s}
+@keyframes pRolo{0%{width:0;opacity:0}10%{opacity:.35}50%{width:125%;opacity:.35}80%{width:125%;opacity:0}100%{width:125%;opacity:0}}
+/* Prosperidade: folhas a crescer junto às estrelas */
+body[data-tema=prosperidade] #fundo-tema i:nth-child(4n){width:18px;height:28px;clip-path:none;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#b8f0c8,#3fae6a);opacity:0}
+
+/* ---- ecrã de entrada por tema ---- */
+body[data-tema=dinheiro] #login{background:linear-gradient(160deg,#e6f6ec 0%,#8fd6aa 45%,#138a4c 100%);background-size:200% 200%}
+body[data-tema=pintura] #login{background:linear-gradient(160deg,#fff6f0 0%,#ffd8c4 40%,#c9e1ff 75%,#e5d6ff 100%);background-size:200% 200%}
+body[data-tema=pintura] .lg-moedas span{border-radius:42% 58% 63% 37%/45% 40% 60% 55%;color:transparent;background:radial-gradient(circle at 35% 30%,#fff,#f2a98f)}
+body[data-tema=pintura] .lg-moedas span:nth-child(3n){background:radial-gradient(circle at 35% 30%,#fff,#9fc6f2)}
+body[data-tema=pintura] .lg-moedas span:nth-child(3n+1){background:radial-gradient(circle at 35% 30%,#fff,#c7b4f2)}
+body[data-tema=pintura] .lg-coin{background:radial-gradient(circle at 35% 30%,#ffd8c4,#e07a5f);box-shadow:0 8px 18px rgba(224,122,95,.45)}
+body[data-tema=pintura] .lg-card h1{color:#4a3a33}
+body[data-tema=pintura] #btn-entrar{background:linear-gradient(135deg,#ee9478,#d4694a)}
+body[data-tema=prosperidade] #login{background:linear-gradient(160deg,#f6efff 0%,#d7c2ff 45%,#5f3dc4 100%);background-size:200% 200%}
+body[data-tema=prosperidade] .lg-moedas span{border-radius:0;color:transparent;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);background:radial-gradient(circle,#fff,#ffd36b)}
+body[data-tema=prosperidade] .lg-coin{background:radial-gradient(circle at 35% 30%,#ffe9a8,#7a4fc4);box-shadow:0 8px 18px rgba(122,79,196,.45)}
+body[data-tema=prosperidade] .lg-card h1{color:#3f2b63}
+body[data-tema=prosperidade] #btn-entrar{background:linear-gradient(135deg,#a07de0,#7a4fc4)}
+body[data-tema=dinheiro] .lg-card h1{color:#1d4d33}
+body[data-tema=dinheiro] #btn-entrar{background:linear-gradient(135deg,#2fb36a,#1f8a4c)}
+
 /* ==== versão para computador (ecrãs largos) ==== */
 @media (min-width:900px){
   body{font-size:15px}
@@ -526,7 +631,7 @@ body[data-tema=prosperidade] #fundo-tema i{position:absolute;bottom:-30px;width:
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v28</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v29</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1421,7 +1526,7 @@ function renderFin(){
   const meses=[...Array(12).keys()].filter(m=>d.porW.some(x=>x.mesR[m]));
   const maxV=Math.max(1,...meses.map(m=>d.porW.reduce((s,x)=>s+x.mesR[m],0)));
   // anel: parte de cada trabalhador no total lançado
-  const cores=['#39ff9f','#00e5ff','#ffd36b','#c49bff'];
+  const cores=CORES_FIN[document.body.dataset.tema]||CORES_FIN.classico;
   let acum=0; const arcos=d.porW.map((x,i)=>{ const f=d.rec>0?x.rec/d.rec:0, a=`<circle cx="60" cy="60" r="52" class="fx-prog" style="stroke:${cores[i%4]};--c:${C};--off:${C*(1-f)};transform:rotate(${acum*360}deg);transform-origin:60px 60px"/>`; acum+=f; return a; }).join('');
   const lst=(S.fin||[]).filter(f=>f.data.startsWith(d.ano)).sort((a,b)=>b.data.localeCompare(a.data));
   const opcW=S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('');
@@ -1527,10 +1632,47 @@ document.addEventListener('change',e=>{
 });
 
 
+
+/* ícones próprios de cada tema (o mesmo sítio da app, desenho diferente) */
+const ICONES_ORIG={};
+const ICONES={
+  dinheiro:{
+    'i-carteira':'<rect x="3" y="3.5" width="18" height="15.5" rx="2.5"/><rect x="5" y="19" width="3" height="2" rx=".6"/><rect x="16" y="19" width="3" height="2" rx=".6"/><circle cx="12" cy="11.2" r="4.3" fill="#000" opacity=".22"/><circle cx="12" cy="11.2" r="1.7" fill="#fff"/><rect x="11.4" y="6" width="1.2" height="2.4" fill="#fff"/>',
+    'i-registo':'<rect x="1.5" y="6" width="21" height="12.5" rx="2"/><circle cx="12" cy="12.25" r="3.4" fill="#000" opacity=".2"/><path fill="#000" opacity=".35" d="M12.9 10.3c-1.3-.5-2.6.1-2.9 1.1h2.3v.8H9.9v.4h2.4v.8H10c.4 1.1 1.7 1.6 2.9 1.1l.3.8c-1.8.7-3.7-.1-4.2-1.9H8.4v-.8H9c0-.1 0-.3 0-.4h-.6v-.8H9c.5-1.8 2.4-2.6 4.2-1.9z"/><circle cx="4.8" cy="9" r="1" fill="#000" opacity=".2"/><circle cx="19.2" cy="15.5" r="1" fill="#000" opacity=".2"/>',
+    'i-grafico':'<rect x="3" y="14" width="3.6" height="7" rx="1.2"/><rect x="8.6" y="11" width="3.6" height="10" rx="1.2"/><rect x="14.2" y="8" width="3.6" height="13" rx="1.2"/><path d="M2.5 11.5l5-5 3.5 2.6L17.6 3H15V1.4h5.2v5.2h-1.6V4.2L11.2 11.4 7.6 8.8l-3.9 3.9z"/>'
+  },
+  pintura:{
+    'i-carteira':'<ellipse cx="12" cy="7" rx="7.5" ry="2.4"/><path d="M4.5 7.5h15l-1.5 11.6a2 2 0 0 1-2 1.9H8a2 2 0 0 1-2-1.9z"/><path fill="#000" opacity=".2" d="M5 9.5h14l-.2 1.6c-.1.8-1 .8-1 0v-.6h-1.3v2.4c0 1-1.4 1-1.4 0v-2.4h-1.6v1.3c0 .9-1.3.9-1.3 0v-1.3H9.4v3c0 1-1.4 1-1.4 0v-3H6.3l-.1.8c-.1.8-1 .8-1.1 0z"/><path d="M4 7.5C4 1.5 20 1.5 20 7.5" fill="none" stroke="#fff" stroke-width="1.5"/>',
+    'i-equipa':'<path d="M7.2 7.4c.4-2.9 2.4-4.4 4.8-4.4s4.4 1.5 4.8 4.4z"/><rect x="6.2" y="7" width="11.6" height="1.6" rx=".8"/><circle cx="12" cy="10.6" r="3.2"/><path d="M4.8 21c0-4 3.2-6.7 7.2-6.7s7.2 2.7 7.2 6.7z"/><rect x="17.5" y="13.5" width="2" height="7" rx="1" fill="#000" opacity=".25"/>',
+    'i-registo':'<rect x="2.5" y="3" width="15" height="6.4" rx="2.2"/><path d="M17.5 5.2h2.3a1.2 1.2 0 0 1 1.2 1.2v4a1.2 1.2 0 0 1-1.2 1.2h-7.3v2.6h-2v-4.6h8.3V7.2h-1.3z"/><rect x="9.8" y="14" width="3.4" height="8" rx="1.5"/><path fill="#000" opacity=".18" d="M2.5 7h15v2.4h-15z"/>',
+    'i-moedas':'<path d="M14.2 2.8l7 7-7.4 7.4-7-7z"/><path fill="#000" opacity=".2" d="M8.8 8.2l7 7-1.4 1.4-7-7z"/><path d="M6.4 11.2l6.4 6.4-1.8 1.8C9.2 21.2 6 21.6 3 22c.4-3 .8-6.2 2.6-8z"/>',
+    'i-grafico':'<path d="M12 2.8c5.2 0 9.2 3.6 9.2 8.1 0 2.6-2 4.2-4.2 4.2h-1.7c-1 0-1.6.9-1.2 1.8.6 1.2-.2 2.3-1.7 2.3C7.7 19.2 2.8 15.4 2.8 10.7 2.8 6.4 7 2.8 12 2.8z"/><circle cx="7.4" cy="10.4" r="1.6" fill="#000" opacity=".25"/><circle cx="10" cy="6.6" r="1.6" fill="#000" opacity=".25"/><circle cx="14.6" cy="6.6" r="1.6" fill="#000" opacity=".25"/><circle cx="17.3" cy="10.2" r="1.6" fill="#000" opacity=".25"/>'
+  },
+  prosperidade:{
+    'i-carteira':'<path d="M7 3.5h10l4.2 5.2L12 20.5 2.8 8.7z"/><path fill="#000" opacity=".18" d="M2.8 8.7h18.4L12 20.5z"/><path fill="#fff" opacity=".5" d="M7 3.5l2.2 5.2L12 3.5z"/>',
+    'i-registo':'<path d="M11 21.5v-7.2C6.8 14.3 3.6 11.6 3.6 7c4.2 0 7.4 2.5 7.4 6.4.6-5.2 3.5-8.4 9.4-8.4 0 5.6-3.1 9-7.4 9.2v7.3z"/>',
+    'i-moedas':'<path d="M12 2.4l2.9 6 6.6.9-4.8 4.5 1.2 6.5L12 17.1l-5.9 3.2 1.2-6.5-4.8-4.5 6.6-.9z"/>',
+    'i-grafico':'<path d="M3 20.5h18v1.5H3z"/><path d="M4 17.5l5-5.2 3.6 3 6.2-7.2h-3V6.4H21v5.2h-1.6v-2.6l-6.6 7.6-3.6-3-4 4.2z"/><circle cx="18.5" cy="3.5" r="1.6" fill="#fff" opacity=".7"/>'
+  }
+};
+const LOGO={classico:'💶',dinheiro:'💶',pintura:'🎨',prosperidade:'🌟'};
+const MOEDA_LOGIN={classico:'€',dinheiro:'€',pintura:'🖌',prosperidade:'✦'};
+const CORES_FIN={classico:['#39ff9f','#00e5ff','#ffd36b','#c49bff'],dinheiro:['#ffe08a','#4dffa6','#b8f5d0','#ffc94d'],pintura:['#e07a5f','#5b9bd5','#5fbf8f','#9b7fd4'],prosperidade:['#ffd36b','#c49bff','#ff9cc4','#8fe3b0']};
+function iconesTema(t){
+  document.querySelectorAll('svg symbol[id^="i-"]').forEach(sym=>{
+    if(!(sym.id in ICONES_ORIG)) ICONES_ORIG[sym.id]=sym.innerHTML;
+    sym.innerHTML=(ICONES[t]&&ICONES[t][sym.id])||ICONES_ORIG[sym.id];
+  });
+  const lg=document.getElementById('logo-emoji'); if(lg) lg.textContent=LOGO[t]||'💶';
+  const co=document.querySelector('.lg-coin'); if(co) co.textContent=MOEDA_LOGIN[t]||'€';
+}
+
 /* ---------- temas ---------- */
 function aplicarTema(t){
   t=t||'classico';
   document.body.dataset.tema=t;
+  iconesTema(t);
+  if(typeof renderFin==='function'&&document.getElementById('fin')) try{ renderFin(); }catch(e){}
   const cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#fff6f0',prosperidade:'#f8f2ff'}[t]||'#fff3c4';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',cor);
   document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===t));

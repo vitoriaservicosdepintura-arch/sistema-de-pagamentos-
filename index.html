@@ -173,7 +173,7 @@ section h2{display:flex;align-items:center;gap:12px;font-size:20px}
 #tabbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
   background:rgba(255,253,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(91,67,0,.25)}
 #tabbar button{background:none;border:0;min-height:0;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:7px;color:#9c8340;font-size:11px}
-#tabbar button b{font-weight:600}
+#tabbar button b{font-weight:600;text-align:center;line-height:1.15}
 #tabbar .ic3d{width:40px;height:40px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;filter:saturate(.55) brightness(1.05);opacity:.8}
 #tabbar button.ativo{color:var(--ink)}
 #tabbar button.ativo .ic3d{filter:none;opacity:1;transform:translateY(-7px) scale(1.1)}
@@ -244,7 +244,7 @@ body:not(.logado) #tabbar{display:none}
   </section>
 
   <section data-tab="registo">
-    <h2><span class="ic3d c-verde"><svg><use href="#i-registo"/></svg></span>Registo do mês</h2>
+    <h2><span class="ic3d c-verde"><svg><use href="#i-registo"/></svg></span>Pagamentos</h2>
     <div class="row" style="margin-bottom:12px"><label>Trabalhador<select id="sel-trab"></select></label><span id="msg-reg" class="muted">Salvo automaticamente ao alterar</span></div>
     <button type="button" data-act="repetir" style="width:100%;margin-bottom:6px">↻ Repetir semana (seg. a sex.)</button>
     <p id="msg-rep" class="muted" style="margin:0 0 10px">Copia as horas da última semana registada para a semana seguinte, para todos os trabalhadores. As horas extra ficam vazias.</p>
@@ -255,9 +255,10 @@ body:not(.logado) #tabbar{display:none}
   </section>
 
   <section data-tab="outros">
-    <h2><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span>Outros pagamentos</h2>
+    <h2><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span>Pagamentos adicionais</h2>
     <p class="muted" style="margin-top:-6px">Acréscimos e descontos</p>
-    <form id="form-o" class="row">
+    <button type="button" data-act="toggle-o" class="sec" style="width:100%">➕ Adicionar pagamento adicional ▾</button>
+    <form id="form-o" class="row" style="display:none;margin-top:10px">
       <label>Trabalhador<select name="wid" id="o-wid" required></select></label>
       <label>Data<input type="date" name="data" required></label>
       <label>Descrição<input name="desc" placeholder="ex: galosina, subsídio…"></label>
@@ -277,8 +278,8 @@ body:not(.logado) #tabbar{display:none}
 </main>
 <nav id="tabbar">
   <button type="button" data-tab-btn="equipa"><span class="ic3d c-azul"><svg><use href="#i-equipa"/></svg></span><b>Equipa</b></button>
-  <button type="button" data-tab-btn="registo"><span class="ic3d c-verde"><svg><use href="#i-registo"/></svg></span><b>Registo</b></button>
-  <button type="button" data-tab-btn="outros"><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span><b>Pagamentos</b></button>
+  <button type="button" data-tab-btn="registo"><span class="ic3d c-verde"><svg><use href="#i-registo"/></svg></span><b>Pagamentos</b></button>
+  <button type="button" data-tab-btn="outros"><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span><b>Pagamentos adicionais</b></button>
   <button type="button" data-tab-btn="resumo"><span class="ic3d c-roxo"><svg><use href="#i-grafico"/></svg></span><b>Resumo</b></button>
 </nav>
 
@@ -479,7 +480,7 @@ function salvosHTML(){
       <table class="tot-box" style="font-size:13px"><tbody>
         <tr><td>Horas normais (${hh(t.horas)} h)</td><td class="r">${eur(t.vN)}</td></tr>
         <tr><td>Horas extra (${hh(t.extras)} h × ${eur(taxas(w).extra)})</td><td class="r">${eur(t.vE)}</td></tr>
-        <tr><td>Outros pagamentos</td><td class="r ${t.vO<0?'neg':''}">${eur(t.vO)}</td></tr>
+        <tr><td>Pagamentos adicionais</td><td class="r ${t.vO<0?'neg':''}">${eur(t.vO)}</td></tr>
         <tr class="final"><td><b>Valor total</b></td><td class="r big">${eur(t.total)}</td></tr>
       </tbody></table></div>`;
   }).join('') || '<p class="muted">Sem trabalhadores.</p>';
@@ -510,7 +511,7 @@ function renderOutros(){
         <td class="r ${desc?'neg':'pos'}">${desc?'−':'+'}${eur(o.valor)}</td>
         <td><button type="button" class="del" data-act="del-o" data-id="${o.id}">×</button></td></tr>`;
     }).join('')}
-    </tbody></table>`:'<p class="muted">Sem outros pagamentos neste mês.</p>';
+    </tbody></table>`:'<p class="muted">Sem pagamentos adicionais neste mês.</p>';
 }
 function resumoCategorias(){
   // categorias do mês para cada trabalhador
@@ -618,6 +619,8 @@ fo.addEventListener('submit',e=>{
   save();
   ui={ano:+data.slice(0,4),mes:+data.slice(5,7)-1};   // mostra o mês do pagamento
   fo.reset(); f.data.value=data;
+  fo.style.display='none';
+  const bt=document.querySelector('[data-act=toggle-o]'); if(bt) bt.textContent='➕ Adicionar pagamento adicional ▾';
   renderAll();
 });
 function delOutro(id){
@@ -822,6 +825,11 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
+    case 'toggle-o': {
+      const abrir=fo.style.display==='none';
+      fo.style.display=abrir?'':'none';
+      b.textContent=abrir?'➕ Fechar ▴':'➕ Adicionar pagamento adicional ▾';
+      break; }
     case 'toggle-reg': {
       const r=document.getElementById('registro'), abrir=r.style.display==='none';
       r.style.display=abrir?'':'none';

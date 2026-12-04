@@ -347,9 +347,11 @@ body:not(.logado) #tabbar{display:none}
       <label>Trabalhador<select name="wid" id="o-wid" required></select></label>
       <label>Data<input type="date" name="data" required></label>
       <label>Descrição<input name="desc" placeholder="ex: galosina, subsídio…"></label>
-      <label>Valor (€)<input name="valor" type="number" inputmode="decimal" step="0.01" min="0.01" class="num" required></label>
+      <label id="lb-valor">Valor (€)<input name="valor" type="number" inputmode="decimal" step="0.01" min="0.01" class="num"></label>
+      <label id="lb-horas" style="display:none">Horas a descontar<input name="horas" type="number" inputmode="decimal" step="any" min="0" class="num"></label>
+      <p id="calc-horas" class="muted" style="display:none;flex:1 1 100%;margin:0"></p>
       <label>Tipo
-        <select name="tipo"><option value="acrescimo">Acréscimo (+)</option><option value="desconto">Desconto (−)</option></select>
+        <select name="tipo"><option value="acrescimo">Acréscimo (+)</option><option value="desconto">Desconto (−)</option><option value="horas">Descontar horas (−)</option></select>
       </label>
       <div class="anexo-box">
         <span class="anexo-tit">Comprovativo (recibo, talão, documento)</span>
@@ -547,7 +549,7 @@ function renderWorkers(){
         <button type="button" class="del" data-act="del-w" data-id="${w.id}">Excluir</button>
       </div>
     </div>`).join(''):'<p class="muted">Nenhum trabalhador ainda.</p>';
-  document.getElementById('o-wid').innerHTML=S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('');
+  document.getElementById('o-wid').innerHTML=(S.workers.length>1?'<option value="__todos">Ambos os trabalhadores</option>':'')+S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('');
 }
 function renderRegistro(){
   const sel=trabSel(), el=document.getElementById('registro');
@@ -648,7 +650,7 @@ function renderOutros(){
   el.innerHTML=lst.length?lst.map(o=>{
     const w=S.workers.find(x=>x.id===o.wid), desc=o.tipo==='desconto';
     return `<div class="pa-item">
-      <div class="pa-top"><div><b>${esc(o.desc)||'—'}</b><small>${o.data.split('-').reverse().join('/')} · ${esc(w?w.nome:'(removido)')} · ${desc?'Desconto':'Acréscimo'}</small></div>
+      <div class="pa-top"><div><b>${esc(o.desc)||'—'}</b><small>${o.data.split('-').reverse().join('/')} · ${esc(w?w.nome:'(removido)')} · ${o.horas?`Desconto de ${hh(o.horas)} h × ${eur(w?taxas(w).hr:0)}`:desc?'Desconto':'Acréscimo'}</small></div>
         <span class="${desc?'neg':'pos'}" style="font-weight:700;white-space:nowrap">${desc?'−':'+'}${eur(o.valor)}</span></div>
       <div class="anexos" data-anexos="${o.id}">${(o.anexos||[]).map(a=>`<button type="button" class="mini" data-act="ver-anexo" data-id="${a.id}" data-tipo="${esc(a.tipo)}">${a.tipo==='application/pdf'?'PDF':''}</button>`).join('')}</div>
       <div class="pa-acoes"><button type="button" class="del" data-act="del-o" data-id="${o.id}">Excluir</button></div>
@@ -814,14 +816,34 @@ function delWorker(id){
 }
 
 /* ---------- outros pagamentos ---------- */
+function atualizarTipoO(){
+  const f=fo.elements, porHoras=f.tipo.value==='horas';
+  document.getElementById('lb-valor').style.display=porHoras?'none':'';
+  document.getElementById('lb-horas').style.display=porHoras?'':'none';
+  const info=document.getElementById('calc-horas'), h=Number(f.horas.value)||0;
+  info.style.display=porHoras?'':'none';
+  if(porHoras){
+    const alvos=f.wid.value==='__todos'?S.workers:S.workers.filter(w=>w.id===f.wid.value);
+    info.textContent=alvos.map(w=>`${w.nome.split(' ')[0]}: ${hh(h)} h × ${eur(taxas(w).hr)} = −${eur(h*taxas(w).hr)}`).join(' · ');
+  }
+}
+fo.addEventListener('input',atualizarTipoO);
+fo.addEventListener('change',atualizarTipoO);
 fo.addEventListener('submit',e=>{
   e.preventDefault();
   const f=fo.elements;
-  const valor=Number(f.valor.value);
-  if(!f.wid.value||!f.data.value||!(valor>0)) return;
-  const data=f.data.value;
+  const porHoras=f.tipo.value==='horas', horas=Number(f.horas.value), valor=Number(f.valor.value);
+  if(!f.wid.value||!f.data.value){ alert('Escolha o trabalhador e a data.'); return; }
+  if(porHoras?!(horas>0):!(valor>0)){ alert(porHoras?'Escreva as horas a descontar.':'Escreva o valor.'); return; }
+  const data=f.data.value, alvos=f.wid.value==='__todos'?S.workers:S.workers.filter(w=>w.id===f.wid.value);
   const anexos=novosAnexos.map(a=>({id:a.id,tipo:a.tipo,nome:a.nome}));
-  S.outros.push({id:uid(),wid:f.wid.value,data,desc:f.desc.value.trim(),valor,tipo:f.tipo.value,anexos});
+  alvos.forEach(w=>{
+    if(porHoras){
+      const v=Math.round(horas*taxas(w).hr*100)/100;
+      S.outros.push({id:uid(),wid:w.id,data,desc:f.desc.value.trim()||`Desconto de ${hh(horas)} h`,valor:v,horas,tipo:'desconto',anexos:anexos.map(a=>({...a}))});
+    } else S.outros.push({id:uid(),wid:w.id,data,desc:f.desc.value.trim(),valor,tipo:f.tipo.value,anexos:anexos.map(a=>({...a}))});
+  });
+  atualizarTipoO();
   novosAnexos=[]; mostrarNovos();
   save();
   ui={ano:+data.slice(0,4),mes:+data.slice(5,7)-1};   // mostra o mês do pagamento
@@ -832,8 +854,10 @@ fo.addEventListener('submit',e=>{
 });
 function delOutro(id){
   if(!confirm('Excluir este pagamento?')) return;
-  const o=S.outros.find(x=>x.id===id); (o&&o.anexos||[]).forEach(a=>anexoApagar(a.id));
+  const o=S.outros.find(x=>x.id===id);
   S.outros=S.outros.filter(o=>o.id!==id);
+  // só apaga o ficheiro se nenhum outro pagamento o usar (ex.: lançado para os dois)
+  (o&&o.anexos||[]).forEach(a=>{ if(!S.outros.some(x=>(x.anexos||[]).some(y=>y.id===a.id))) anexoApagar(a.id); });
   save(); renderOutros(); renderResumo(); renderSalvos();
 }
 

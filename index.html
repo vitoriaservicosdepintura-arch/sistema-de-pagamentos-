@@ -432,7 +432,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v24</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v26</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -698,7 +698,7 @@ function renderWorkers(){
         <button type="button" class="del" data-act="del-w" data-id="${w.id}">Excluir</button>
       </div>
     </div>`).join(''):'<p class="muted">Nenhum trabalhador ainda.</p>';
-  document.getElementById('o-wid').innerHTML=(S.workers.length>1?'<option value="__todos">Ambos os trabalhadores</option>':'')+S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('');
+  document.getElementById('o-wid').innerHTML=S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('')+(S.workers.length>1?'<option value="__todos">Ambos os trabalhadores</option>':'');   // "Ambos" no fim
 }
 function renderRegistro(){
   const sel=trabSel(), el=document.getElementById('registro');

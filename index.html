@@ -55,6 +55,12 @@ tr.final td{font-weight:700;background:#fff3c4}
 .rep-salvos .tot-box{margin-top:8px;border-top:2px solid #e5d28f}
 .rep-salvos tr.final td{background:#fff3c4;font-weight:bold}
 .rep-salvos .big{font-size:15px}
+.comprov{margin-top:22px;border-top:3px solid #e5d28f;padding-top:8px}
+.comprov h2{font-size:16px;color:#8a5e00}
+.comp-item{border:1px solid #e5d28f;border-radius:10px;padding:10px;margin-bottom:12px;page-break-inside:avoid;break-inside:avoid}
+.comp-cab{font-size:13px;margin-bottom:8px}
+.comp-img{display:block;width:100%;max-height:900px;object-fit:contain;margin:6px 0;border-radius:6px;border:1px solid #eee}
+@media print{.comp-img{max-height:240mm}}
 .rep-app{font-size:13px;color:#333}
 .rep-app .rep{font-size:13px}
 .rep-app h2{font-size:17px}
@@ -600,7 +606,22 @@ function relatorioSalvos(){
     <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
     ${r.html}
     <div class="geral">Total geral: ${eur(r.geral)}</div>
+    ${comprovativosHTML()}
   </div>`;
+}
+function comprovativosHTML(){
+  // pagamentos adicionais com comprovativos anexados (imagens já carregadas em "urls")
+  const dmy=iso=>iso.split('-').reverse().join('/');
+  const lst=S.outros.filter(o=>(o.anexos||[]).length).sort((a,b)=>a.data.localeCompare(b.data));
+  if(!lst.length) return '';
+  return `<div class="comprov"><h2>Comprovativos dos pagamentos adicionais</h2>${lst.map(o=>{
+    const w=S.workers.find(x=>x.id===o.wid), desc=o.tipo==='desconto';
+    return `<div class="comp-item">
+      <div class="comp-cab"><b>${esc(o.desc)||'—'}</b> · ${dmy(o.data)} · ${esc(w?w.nome:'')} · ${desc?'−':'+'}${eur(o.valor)}</div>
+      ${o.anexos.map(a=>a.tipo==='application/pdf'
+        ?`<p class="muted">📄 PDF anexado: ${esc(a.nome||'documento.pdf')} (abra na app para ver)</p>`
+        :(urls.get(a.id)?`<img class="comp-img" src="${urls.get(a.id)}" alt="Comprovativo">`:'<p class="muted">Imagem não encontrada neste telemóvel.</p>')).join('')}
+    </div>`;}).join('')}</div>`;
 }
 function renderOutros(){
   const lst=outrosMes().sort((a,b)=>a.data.localeCompare(b.data));
@@ -887,8 +908,11 @@ function gerarRelatorio(semTitulo){
     ${secoes}
   </div>`;
 }
-function openPreview(modo){
-  document.getElementById('preview-doc').innerHTML=relatorioSalvos();   // o que se imprime: só os registos salvos
+async function openPreview(modo){
+  // carregar primeiro as imagens anexadas, para entrarem no PDF e na imagem
+  for(const o of S.outros) for(const a of (o.anexos||[])) if(a.tipo!=='application/pdf') await urlDe(a.id);
+  document.getElementById('preview-doc').innerHTML=relatorioSalvos();
+  await Promise.all([...document.querySelectorAll('#preview-doc img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
   document.getElementById('preview').classList.add('open');
   window.scrollTo(0,0);
 }

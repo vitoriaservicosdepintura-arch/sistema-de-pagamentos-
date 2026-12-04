@@ -50,6 +50,8 @@ tr.final td{font-weight:700;background:#fff3c4}
 .rep .card-rep{border-bottom:1px solid #eee;padding:8px 0 12px;margin-bottom:8px}
 .rep .card-rep .muted{color:#777;font-size:11px}
 .rep tr.cat td{color:#8a5e00;font-weight:bold}
+.rep .mes-rel{border-top:3px solid #e5d28f;margin-top:22px;padding-top:6px}
+.rep .mes-rel h2{font-size:18px}
 
 /* pré-visualização do PDF */
 #preview{display:none;position:fixed;inset:0;background:#fff;z-index:50;overflow:auto}
@@ -109,7 +111,7 @@ input.num{width:100%}
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
-    <button type="button" data-act="pdf">Visualizar / PDF</button>
+    <button type="button" data-act="pdf">Relatório completo (PDF / imagem)</button>
   </div>
 </header>
 
@@ -398,7 +400,7 @@ function resumoCategorias(){
     const normal = w.tipo==='hora' ? `${hh(c.horas)} h × ${eur(w.valor)}` : `${c.dias} dias × ${eur(w.valor)}`;
     const linhasO=(l,sinalTxt)=>l.map(o=>`<tr><td style="padding-left:18px">${esc(o.desc)||'—'} <span class="muted">(${dmy(o.data)})</span></td><td class="r">${sinalTxt}${eur(o.valor)}</td></tr>`).join('');
     return `<div class="card"><b>${esc(w.nome)}</b>
-      <div class="muted">${c.dias} dias trabalhados</div>
+      <div class="muted">${c.dias} ${c.dias===1?"dia trabalhado":"dias trabalhados"}</div>
       <table style="font-size:13px"><tbody>
         <tr class="cat"><td colspan="2">Trabalho</td></tr>
         <tr><td style="padding-left:18px">Horas normais: ${normal}</td><td class="r">${eur(c.vN)}</td></tr>
@@ -422,7 +424,7 @@ function resumoCategorias(){
     ${linha('Descontos',x=>-x.vD)}
     ${linha('Total a pagar',x=>x.c.total,'final')}
   </tbody></table></div>`;
-  return {cartoes,tabela,total:tot(x=>x.c.total)};
+  return {cartoes,tabela,total:tot(x=>x.c.total),ws};
 }
 function renderResumo(){
   const el=document.getElementById('resumo');
@@ -502,63 +504,6 @@ function delOutro(id){
 }
 
 /* ---------- relatório / pré-visualização ---------- */
-function gerarRelatorio(){
-  // mesmos dados e mesma soma dos "Registos salvos": todos os dias, de todos os meses
-  const dmy=iso=>iso.split('-').reverse().join('/');
-  let total=0, corpo='', primeiro=null, ultimo=null;
-  S.workers.forEach(w=>{
-    const items=[]; const t={dias:0,horas:0,extras:0,vN:0,vE:0,vO:0,total:0};
-    mesesComDados(w).forEach(m=>noMes(m,()=>{
-      const c=calcWorker(w);
-      ['dias','horas','extras','vN','vE','vO','total'].forEach(k=>t[k]+=c[k]);
-      diasView().forEach(iso=>{ const r=regOf(w.id,iso); if(r.h>0||r.e>0) items.push({iso,r,v:valoresDia(w,iso)}); });
-    }));
-    items.sort((a,b)=>a.iso.localeCompare(b.iso));
-    total+=t.total;
-    if(items.length){
-      if(!primeiro||items[0].iso<primeiro) primeiro=items[0].iso;
-      if(!ultimo||items[items.length-1].iso>ultimo) ultimo=items[items.length-1].iso;
-    }
-    // agrupar por semana (segunda a domingo), mesmo que atravesse dois meses
-    const segunda=iso=>{ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d; };
-    const linhas=[]; let semKey=null, sH=0,sE=0,sV=0,ini=null;
-    const fechar=()=>{ if(semKey){ const fim=new Date(ini); fim.setDate(fim.getDate()+6);
-      const f=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1);
-      linhas.push(`<tr class="sub"><td colspan="2">Semana ${f(ini)} a ${f(fim)}</td><td class="r">${Math.round(sH*100)/100}</td><td class="r">${Math.round(sE*100)/100}</td><td class="r">${eur(sV)}</td></tr>`);} };
-    items.forEach(x=>{
-      const seg=segunda(x.iso), k=seg.toDateString();
-      sH+=x.r.h||0; sE+=x.r.e||0; sV+=x.v.normal+x.v.extra;
-      linhas.push(`<tr><td>${dmy(x.iso)}</td><td>${DIAS[diaSemana(x.iso)]}</td><td class="r">${hh(x.r.h)}</td><td class="r">${hh(x.r.e)}</td><td class="r">${eur(x.v.normal+x.v.extra)}</td></tr>`);
-    });
-    const outHtml=S.outros.filter(o=>o.wid===w.id).sort((a,b)=>a.data.localeCompare(b.data)).map(o=>
-      `<tr><td>${dmy(o.data)}</td><td>${esc(o.desc)||'—'}</td>
-       <td>${o.tipo==='desconto'?'Desconto':'Acréscimo'}</td><td class="r">${sinal(o)<0?'−':'+'}${eur(o.valor)}</td></tr>`).join('');
-    const n=v=>Math.round(v*100)/100;
-    const normalDetalhe = w.tipo==='hora' ? `${hh(t.horas)} h × ${eur(w.valor)}` : `${t.dias} dias × ${eur(w.valor)}`;
-    corpo+=`<div class="bloco">
-      <h2>${esc(w.nome)}</h2>
-      <div><b>Pagamento:</b> ${w.tipo==='hora'?'por hora, '+eur(w.valor)+'/h':'por dia, '+eur(w.valor)+'/dia'} · extra ×${w.mult}</div>
-      <h3>Dias trabalhados</h3>
-      <table><thead><tr><th>Data</th><th>Dia</th><th class="r">Horas</th><th class="r">H. extra</th><th class="r">Valor</th></tr></thead>
-      <tbody>${linhas.join('')||'<tr><td colspan="5">Sem registos</td></tr>'}</tbody></table>
-      ${outHtml?`<h3>Outros pagamentos</h3><table><thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th class="r">Valor</th></tr></thead><tbody>${outHtml}</tbody></table>`:''}
-      <h3>Soma total</h3>
-      <table class="tot">
-        <tr><td>Horas normais: ${normalDetalhe}</td><td class="r">${eur(t.vN)}</td></tr>
-        <tr><td>Horas extra: ${hh(t.extras)} h × ${eur(taxas(w).extra)}</td><td class="r">${eur(t.vE)}</td></tr>
-        <tr><td>Outros pagamentos</td><td class="r">${eur(t.vO)}</td></tr>
-        <tr class="final"><td>Valor total a pagar a ${esc(w.nome)}</td><td class="r">${eur(t.total)}</td></tr>
-      </table>
-    </div>`;
-  });
-  const periodo=primeiro?`${dmy(primeiro)} a ${dmy(ultimo)}`:'sem registos';
-  return `<div class="rep">
-    <h1>Pagamentos — ${periodo}</h1>
-    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
-    ${corpo||'<p>Sem trabalhadores.</p>'}
-    <div class="geral">Total geral: ${eur(total)}</div>
-  </div>`;
-}
 let pngFile=null;
 async function baixarPNG(btn){
   if(typeof html2canvas!=='function'){ alert('Para gerar a imagem é preciso ligação à internet.'); return; }
@@ -590,20 +535,61 @@ function imprimirPDF(){
   try{ window.print(); }catch(e){}
   setTimeout(()=>{ if(!document.hidden) document.getElementById('aviso-pdf').style.display='block'; },1500);
 }
-function gerarRelatorioMes(){
+function corpoMes(){
   const r=resumoCategorias(), dmy=iso=>iso.split('-').reverse().join('/');
   const dias=S.workers.map(w=>{
     const linhas=diasView().map(iso=>({iso,r:regOf(w.id,iso)})).filter(x=>x.r.h>0||x.r.e>0)
       .map(x=>{const v=valoresDia(w,x.iso);return `<tr><td>${dmy(x.iso)}</td><td>${DIAS_C[diaSemana(x.iso)]}</td><td class="r">${hh(x.r.h)}</td><td class="r">${hh(x.r.e)}</td><td class="r">${eur(v.normal+v.extra)}</td></tr>`;}).join('');
     return `<h3>${esc(w.nome)} — dias trabalhados</h3><table><thead><tr><th>Data</th><th>Dia</th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Valor</th></tr></thead><tbody>${linhas||'<tr><td colspan="5">Sem registos</td></tr>'}</tbody></table>`;
   }).join('');
+  return {r,html:`<h3>Resumo por categoria</h3>${r.tabela}
+    <div class="bloco">${r.cartoes.replace(/class="card"/g,'class="card-rep"')}</div>
+    <div class="bloco">${dias}</div>
+    <div class="geral">Total de ${MESES[ui.mes]} de ${ui.ano}: ${eur(r.total)}</div>`};
+}
+function gerarRelatorioMes(){
+  const {html}=corpoMes();
   return `<div class="rep">
     <h1>Relatório de ${MESES[ui.mes]} de ${ui.ano}</h1>
     <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
-    <h3>Resumo por categoria</h3>${r.tabela}
-    <div class="bloco">${r.cartoes.replace(/class="card"/g,'class="card-rep"')}</div>
-    <div class="bloco">${dias}</div>
-    <div class="geral">Total geral do mês: ${eur(r.total)}</div>
+    ${html}
+  </div>`;
+}
+function mesesRegistados(){
+  const set=new Set();
+  Object.keys(S.regs).forEach(m=>{
+    if(Object.values(S.regs[m]).some(dw=>Object.values(dw).some(x=>x.h>0||x.e>0))) set.add(m);
+  });
+  S.outros.forEach(o=>set.add(o.data.slice(0,7)));
+  return [...set].sort();
+}
+function gerarRelatorio(){
+  // todos os meses com horas registadas, cada um por categorias, e o total de todos
+  const meses=mesesRegistados();
+  if(!meses.length) return '<div class="rep"><h1>Relatório</h1><p>Ainda não há horas registadas.</p></div>';
+  const acc={};
+  S.workers.forEach(w=>acc[w.id]={nome:w.nome,vN:0,vE:0,vA:0,vD:0,total:0,horas:0,extras:0,dias:0});
+  const secoes=meses.map(m=>noMes(m,()=>{
+    const {r,html}=corpoMes();
+    r.ws.forEach(x=>{ const a=acc[x.w.id]; if(!a) return;
+      a.vN+=x.c.vN; a.vE+=x.c.vE; a.vA+=x.vA; a.vD+=x.vD; a.total+=x.c.total; a.horas+=x.c.horas; a.extras+=x.c.extras; a.dias+=x.c.dias; });
+    return `<div class="mes-rel"><h2>${MESES[ui.mes]} de ${ui.ano}</h2>${html}</div>`;
+  })).join('');
+  const L=Object.values(acc), soma=f=>L.reduce((s,a)=>s+f(a),0);
+  const linha=(nome,f,cls='')=>`<tr class="${cls}"><td>${nome}</td>${L.map(a=>`<td class="r">${eur(f(a))}</td>`).join('')}<td class="r"><b>${eur(soma(f))}</b></td></tr>`;
+  const nomeMes=m=>MESES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+  const periodo=meses.length>1?`${nomeMes(meses[0])} a ${nomeMes(meses[meses.length-1])}`:nomeMes(meses[0]);
+  const totalTab=`<table><thead><tr><th>Categoria</th>${L.map(a=>`<th class="r">${esc(a.nome.split(' ')[0])}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>
+    ${linha('Horas normais',a=>a.vN)}${linha('Horas extra',a=>a.vE)}${linha('Acréscimos',a=>a.vA)}${linha('Descontos',a=>-a.vD)}${linha('Total a pagar',a=>a.total,'final')}
+  </tbody></table>
+  <table><thead><tr><th>Trabalhador</th><th class="r">Dias</th><th class="r">Horas</th><th class="r">Extra</th></tr></thead><tbody>
+    ${L.map(a=>`<tr><td>${esc(a.nome)}</td><td class="r">${a.dias}</td><td class="r">${hh(a.horas)}</td><td class="r">${hh(a.extras)}</td></tr>`).join('')}
+  </tbody></table>`;
+  return `<div class="rep">
+    <h1>Relatório — ${periodo}</h1>
+    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')} · ${meses.length} ${meses.length>1?'meses':'mês'} com registos</p>
+    <div class="bloco"><h2>Total de todos os meses</h2>${totalTab}<div class="geral">Total geral: ${eur(soma(a=>a.total))}</div></div>
+    ${secoes}
   </div>`;
 }
 function openPreview(modo){

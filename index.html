@@ -50,6 +50,11 @@ tr.final td{font-weight:700;background:#fff3c4}
 .rep .card-rep{border-bottom:1px solid #eee;padding:8px 0 12px;margin-bottom:8px}
 .rep .card-rep .muted{color:#777;font-size:11px}
 .rep tr.cat td{color:#8a5e00;font-weight:bold}
+.rep-salvos .card{border:1px solid #e5d28f;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff;page-break-inside:avoid}
+.rep-salvos .card b{font-size:15px;color:#8a5e00}
+.rep-salvos .tot-box{margin-top:8px;border-top:2px solid #e5d28f}
+.rep-salvos tr.final td{background:#fff3c4;font-weight:bold}
+.rep-salvos .big{font-size:15px}
 .rep-app{font-size:13px;color:#333}
 .rep-app .rep{font-size:13px}
 .rep-app h2{font-size:17px}
@@ -243,7 +248,8 @@ body:not(.logado) #tabbar{display:none}
     <div class="row" style="margin-bottom:12px"><label>Trabalhador<select id="sel-trab"></select></label><span id="msg-reg" class="muted">Salvo automaticamente ao alterar</span></div>
     <button type="button" data-act="repetir" style="width:100%;margin-bottom:6px">↻ Repetir semana (seg. a sex.)</button>
     <p id="msg-rep" class="muted" style="margin:0 0 10px">Copia as horas da última semana registada para a semana seguinte, para todos os trabalhadores. As horas extra ficam vazias.</p>
-    <div id="registro"></div>
+    <button type="button" id="btn-reg" data-act="toggle-reg" class="sec" style="width:100%">📝 Abrir registo de horas ▾</button>
+    <div id="registro" style="display:none;margin-top:10px"></div>
     <h3>Registos salvos por trabalhador</h3>
     <div id="salvos"></div>
   </section>
@@ -450,28 +456,47 @@ function noMes(m,fn){
   const old=ui; ui={ano:+m.slice(0,4),mes:+m.slice(5,7)-1};
   try{ return fn(); } finally{ ui=old; }
 }
-function renderSalvos(){
-  // todos os dias de todos os meses numa só lista, com uma soma total única
-  document.getElementById('salvos').innerHTML=S.workers.map(w=>{
+function salvosHTML(){
+  // todos os dias de todos os meses numa só lista, com uma soma total única por trabalhador
+  let geral=0, primeiro=null, ultimo=null;
+  const html=S.workers.map(w=>{
     const linhas=[]; const t={horas:0,extras:0,vN:0,vE:0,vO:0,total:0};
     mesesComDados(w).forEach(m=>noMes(m,()=>{
       const c=calcWorker(w);
       ['horas','extras','vN','vE','vO','total'].forEach(k=>t[k]+=c[k]);
       diasView().forEach(iso=>{
         const r=regOf(w.id,iso);
-        if(r.h>0||r.e>0) linhas.push(`<tr><td>${iso.slice(8)}/${iso.slice(5,7)}/${iso.slice(0,4)}</td><td>${DIAS_C[diaSemana(iso)]}</td><td class="r">${r.h||0}</td><td class="r">${r.e||0}</td></tr>`);
+        if(r.h>0||r.e>0){
+          if(!primeiro||iso<primeiro) primeiro=iso;
+          if(!ultimo||iso>ultimo) ultimo=iso;
+          linhas.push(`<tr><td>${iso.slice(8)}/${iso.slice(5,7)}/${iso.slice(0,4)}</td><td>${DIAS_C[diaSemana(iso)]}</td><td class="r">${hh(r.h)}</td><td class="r">${hh(r.e)}</td></tr>`);
+        }
       });
     }));
-    const tx=taxas(w).extra, n=v=>Math.round(v*100)/100;
+    geral+=t.total;
     return `<div class="card" style="margin-bottom:12px"><b>${esc(w.nome)}</b>
       ${linhas.length?`<table style="font-size:13px"><thead><tr><th>Dia</th><th></th><th class="r">Horas</th><th class="r">Extra</th></tr></thead><tbody>${linhas.join('')}</tbody></table>`:'<p class="muted">Sem horas salvas.</p>'}
       <table class="tot-box" style="font-size:13px"><tbody>
-        <tr><td>Horas normais (${n(t.horas)} h)</td><td class="r">${eur(t.vN)}</td></tr>
-        <tr><td>Horas extra (${n(t.extras)} h × ${eur(tx)})</td><td class="r">${eur(t.vE)}</td></tr>
+        <tr><td>Horas normais (${hh(t.horas)} h)</td><td class="r">${eur(t.vN)}</td></tr>
+        <tr><td>Horas extra (${hh(t.extras)} h × ${eur(taxas(w).extra)})</td><td class="r">${eur(t.vE)}</td></tr>
         <tr><td>Outros pagamentos</td><td class="r ${t.vO<0?'neg':''}">${eur(t.vO)}</td></tr>
         <tr class="final"><td><b>Valor total</b></td><td class="r big">${eur(t.total)}</td></tr>
       </tbody></table></div>`;
   }).join('') || '<p class="muted">Sem trabalhadores.</p>';
+  return {html,geral,primeiro,ultimo};
+}
+function renderSalvos(){
+  document.getElementById('salvos').innerHTML=salvosHTML().html;
+}
+function relatorioSalvos(){
+  const r=salvosHTML(), dmy=iso=>iso.split('-').reverse().join('/');
+  const periodo=r.primeiro?`${dmy(r.primeiro)} a ${dmy(r.ultimo)}`:'sem registos';
+  return `<div class="rep rep-salvos">
+    <h1>Pagamentos — ${periodo}</h1>
+    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
+    ${r.html}
+    <div class="geral">Total geral: ${eur(r.geral)}</div>
+  </div>`;
 }
 function renderOutros(){
   const lst=outrosMes().sort((a,b)=>a.data.localeCompare(b.data));
@@ -692,7 +717,7 @@ function gerarRelatorio(semTitulo){
   </div>`;
 }
 function openPreview(modo){
-  document.getElementById('preview-doc').innerHTML=modo==='mes'?gerarRelatorioMes():gerarRelatorio();
+  document.getElementById('preview-doc').innerHTML=relatorioSalvos();   // o que se imprime: só os registos salvos
   document.getElementById('preview').classList.add('open');
   window.scrollTo(0,0);
 }
@@ -797,6 +822,11 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
+    case 'toggle-reg': {
+      const r=document.getElementById('registro'), abrir=r.style.display==='none';
+      r.style.display=abrir?'':'none';
+      b.textContent=abrir?'📝 Fechar registo de horas ▴':'📝 Abrir registo de horas ▾';
+      break; }
     case 'rel-mes': openPreview('mes'); break;
     case 'fechar-pdf': closePreview(); break;
     case 'imprimir': imprimirPDF(); break;

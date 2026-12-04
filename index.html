@@ -50,6 +50,9 @@ tr.final td{font-weight:700;background:#fff3c4}
 .rep .card-rep{border-bottom:1px solid #eee;padding:8px 0 12px;margin-bottom:8px}
 .rep .card-rep .muted{color:#777;font-size:11px}
 .rep tr.cat td{color:#8a5e00;font-weight:bold}
+.rep-app{font-size:13px;color:#333}
+.rep-app .rep{font-size:13px}
+.rep-app h2{font-size:17px}
 .rep .mes-rel{border-top:3px solid #e5d28f;margin-top:22px;padding-top:6px}
 .rep .mes-rel h2{font-size:18px}
 
@@ -170,7 +173,7 @@ body:not(.logado){overflow:hidden}
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
-    <button type="button" data-act="pdf">Relatório completo (PDF / imagem)</button>
+    <button type="button" data-act="pdf">Relatório (PDF / imagem)</button>
   </div>
 </header>
 
@@ -229,7 +232,7 @@ body:not(.logado){overflow:hidden}
   </section>
 
   <section>
-    <h2>4. Resumo do mês</h2>
+    <h2>4. Resumo de todos os meses</h2>
     <div id="resumo"></div>
   </section>
 </main>
@@ -488,12 +491,9 @@ function resumoCategorias(){
 function renderResumo(){
   const el=document.getElementById('resumo');
   if(!S.workers.length){ el.innerHTML='<p class="muted">Sem trabalhadores.</p>'; return; }
-  const r=resumoCategorias();
-  el.innerHTML=`<h3 style="margin-top:0">Por categoria</h3>${r.tabela}
-    <h3>Detalhe por trabalhador</h3><div class="cards">${r.cartoes}</div>
-    <div class="total">Total geral de ${MESES[ui.mes]}: ${eur(r.total)}</div>
+  el.innerHTML=`<div class="rep rep-app">${gerarRelatorio(true)}</div>
     <div class="row" style="margin-top:12px">
-      <button type="button" data-act="rel-mes" style="flex:1">Relatório do mês (PDF / imagem)</button>
+      <button type="button" data-act="pdf" style="flex:1">Relatório (PDF / imagem)</button>
     </div>`;
 }
 function renderAll(){
@@ -622,10 +622,10 @@ function mesesRegistados(){
   S.outros.forEach(o=>set.add(o.data.slice(0,7)));
   return [...set].sort();
 }
-function gerarRelatorio(){
+function gerarRelatorio(semTitulo){
   // todos os meses com horas registadas, cada um por categorias, e o total de todos
   const meses=mesesRegistados();
-  if(!meses.length) return '<div class="rep"><h1>Relatório</h1><p>Ainda não há horas registadas.</p></div>';
+  if(!meses.length) return semTitulo?'<p class="muted">Ainda não há horas registadas.</p>':'<div class="rep"><h1>Relatório</h1><p>Ainda não há horas registadas.</p></div>';
   const acc={};
   S.workers.forEach(w=>acc[w.id]={nome:w.nome,vN:0,vE:0,vA:0,vD:0,total:0,horas:0,extras:0,dias:0});
   const secoes=meses.map(m=>noMes(m,()=>{
@@ -644,9 +644,10 @@ function gerarRelatorio(){
   <table><thead><tr><th>Trabalhador</th><th class="r">Dias</th><th class="r">Horas</th><th class="r">Extra</th></tr></thead><tbody>
     ${L.map(a=>`<tr><td>${esc(a.nome)}</td><td class="r">${a.dias}</td><td class="r">${hh(a.horas)}</td><td class="r">${hh(a.extras)}</td></tr>`).join('')}
   </tbody></table>`;
+  const cab=semTitulo?`<p class="muted">${periodo} · ${meses.length} ${meses.length>1?'meses':'mês'} com registos</p>`:`<h1>Relatório — ${periodo}</h1>
+    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')} · ${meses.length} ${meses.length>1?'meses':'mês'} com registos</p>`;
   return `<div class="rep">
-    <h1>Relatório — ${periodo}</h1>
-    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')} · ${meses.length} ${meses.length>1?'meses':'mês'} com registos</p>
+    ${cab}
     <div class="bloco"><h2>Total de todos os meses</h2>${totalTab}<div class="geral">Total geral: ${eur(soma(a=>a.total))}</div></div>
     ${secoes}
   </div>`;
@@ -731,6 +732,7 @@ function aoAlterar(e){
   const t=e.target;
   if(t.id==='sel-trab'){ wsel=t.value; renderRegistro(); return; }
   if(!t.dataset.k) return;
+  if(e.type==='change') return;   // já foi guardado pelo evento 'input'; evita redesenhar e perder o toque seguinte
   const v=Math.max(0,Number(t.value)||0);
   setReg(t.dataset.wid,t.dataset.iso,t.dataset.k,v);
   renderSalvos(); renderResumo();

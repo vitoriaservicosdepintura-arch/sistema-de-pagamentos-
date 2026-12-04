@@ -259,8 +259,6 @@ body:not(.logado) #tabbar{display:none}
 .fx-acoes{display:flex;gap:6px}
 .fx-item .fx-ed{background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.5)}
 .fx-sec{flex:1;background:transparent;color:#7ff6ff;border:1px solid #2a4485}
-.backup-box{margin-top:18px;padding:14px;border-radius:14px;background:#f0f7ff;border:1px solid #c9ddf5}
-.backup-box .anexo-btns{margin-top:0}
 /* ---- anexos ---- */
 .anexo-box{flex:1 1 100%;border:1px dashed #d9c27a;border-radius:14px;padding:10px;background:#fffdf5}
 .anexo-tit{font-size:12px;color:#7a5c00}
@@ -434,7 +432,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v25</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v24</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -474,15 +472,6 @@ section[data-tab=fin] h2{color:#7ff6ff}
     </form>
     <h3>Trabalhadores salvos</h3>
     <div id="lista-trab" class="cards"></div>
-    <div class="backup-box">
-      <h3 style="margin-top:0">🔄 Passar os dados para outro aparelho</h3>
-      <p class="muted" style="margin:0 0 10px">No aparelho que tem os dados, toque em <b>Exportar</b> e envie o ficheiro para si (WhatsApp, email…). No outro aparelho, toque em <b>Importar</b> e escolha esse ficheiro.</p>
-      <div class="anexo-btns">
-        <button type="button" data-act="exportar">⬆ Exportar dados</button>
-        <label class="btn-anexo" style="flex-direction:row !important;padding:10px">⬇ Importar dados<input type="file" id="in-importar" accept=".json,application/json" hidden></label>
-      </div>
-      <p id="msg-backup" class="muted" style="margin:8px 0 0"></p>
-    </div>
   </section>
 
   <section data-tab="registo">
@@ -709,7 +698,7 @@ function renderWorkers(){
         <button type="button" class="del" data-act="del-w" data-id="${w.id}">Excluir</button>
       </div>
     </div>`).join(''):'<p class="muted">Nenhum trabalhador ainda.</p>';
-  document.getElementById('o-wid').innerHTML=S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('')+(S.workers.length>1?'<option value="__todos">Ambos os trabalhadores</option>':'');   // "Ambos" no fim, para não ser escolhido por engano
+  document.getElementById('o-wid').innerHTML=(S.workers.length>1?'<option value="__todos">Ambos os trabalhadores</option>':'')+S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('');
 }
 function renderRegistro(){
   const sel=trabSel(), el=document.getElementById('registro');
@@ -1362,36 +1351,6 @@ document.addEventListener('change',e=>{
   if(e.target.id==='ff-sem') aplicarSemana();
 });
 
-
-/* ---------- passar dados entre aparelhos (exportar / importar) ---------- */
-function blobParaB64(b){ return new Promise(ok=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.readAsDataURL(b); }); }
-async function exportarDados(){
-  const msg=document.getElementById('msg-backup'); msg.textContent='A preparar…';
-  const anexos={};
-  for(const o of S.outros) for(const a of (o.anexos||[])){ if(anexos[a.id]) continue; const b=await anexoLer(a.id); if(b) anexos[a.id]=await blobParaB64(b); }
-  const dados={app:'pagamentos',versao:1,exportado:new Date().toISOString(),estado:S,anexos};
-  const nome='pagamentos_dados_'+isoDe(new Date())+'.json';
-  const file=new File([JSON.stringify(dados)],nome,{type:'application/json'});
-  try{
-    if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'Dados dos pagamentos'}); }
-    else { const u=URL.createObjectURL(file), a=document.createElement('a'); a.href=u; a.download=nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
-    msg.textContent='✔ Ficheiro "'+nome+'" criado. Abra-o no outro aparelho com Importar.';
-  }catch(e){ msg.textContent=e.name==='AbortError'?'':'Não foi possível exportar: '+e.message; }
-}
-async function importarDados(file){
-  const msg=document.getElementById('msg-backup');
-  try{
-    const d=JSON.parse(await file.text());
-    if(d.app!=='pagamentos'||!d.estado||!Array.isArray(d.estado.workers)) throw new Error('este ficheiro não é uma cópia da app de pagamentos');
-    if(!confirm('Substituir os dados deste aparelho pelos do ficheiro (exportado em '+new Date(d.exportado).toLocaleString('pt-PT')+')?')) return;
-    for(const [id,url] of Object.entries(d.anexos||{})){ const b=await (await fetch(url)).blob(); await anexoGuardar(id,b); }
-    S=d.estado; S.regs=S.regs||{}; S.outros=S.outros||[]; S.fin=S.fin||[];
-    save(); renderAll();
-    msg.textContent='✔ Dados importados: '+S.workers.length+' trabalhadores, '+S.outros.length+' pagamentos adicionais, '+S.fin.length+' valores lançados.';
-  }catch(e){ msg.textContent='Não foi possível importar: '+e.message; }
-}
-document.getElementById('in-importar').addEventListener('change',e=>{ const f=e.target.files[0]; if(f) importarDados(f); e.target.value=''; });
-
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){
   document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('ativa',s.dataset.tab===t));
@@ -1623,7 +1582,6 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
     case 'sair': sair(); break;
-    case 'exportar': exportarDados(); break;
     case 'svf-abrir': svForm={wid:b.dataset.wid,tipo:b.dataset.tipo}; salvoAberto[b.dataset.wid]=true; renderSalvos(); break;
     case 'svf-fechar': svForm=null; renderSalvos(); break;
     case 'svf-horas': {

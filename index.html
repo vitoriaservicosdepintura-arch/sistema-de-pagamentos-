@@ -721,6 +721,11 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
 .rep-total tr.final td{background:#fff3c4;font-weight:bold}
 .rep-total .neg{color:#c62828}
 .rep-total .trab-tit{font-size:14px;margin:12px 0 4px;color:#222}
+
+.fx-modo{display:inline-flex !important;gap:0;border:1px solid var(--fxb,#ecdca8);border-radius:10px;overflow:hidden;background:#fff}
+.fx-modo button{min-height:0 !important;padding:5px 12px !important;font-size:12px !important;border:0 !important;border-radius:0 !important;background:transparent !important;color:var(--fxsub,#9c8340) !important;box-shadow:none !important}
+.fx-modo button.on{background:var(--fx1,#c98a10) !important;color:#fff !important}
+.fx-sub-mes{margin:2px 0 4px;font-size:12px;color:var(--fxsub,#9c8340)}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -815,7 +820,7 @@ body .fx-item .fx-ed{background:color-mix(in srgb,var(--fx1) 12%,#fff) !importan
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v38</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v39</small> <small id="nuvem" class="nuvem"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1858,6 +1863,7 @@ function finDados(){
   const tot=k=>porW.reduce((s,x)=>s+x[k],0);
   return {ano,porW,ganho:tot('ganho'),rec:tot('rec'),falta:tot('falta')};
 }
+let finModo='dia';
 function renderFin(){
   const el=document.getElementById('fin'); if(!el) return;
   const d=finDados(), C=2*Math.PI*52, nLanc=(S.fin||[]).filter(f=>f.data.startsWith(d.ano)).length;
@@ -1893,12 +1899,22 @@ function renderFin(){
       </div>`;}).join('')}</div>
 
     <div class="fx-graf">
-      <div class="fx-graf-tit"><b>Lançado por mês</b><span><i class="dot c"></i>Recebido</span></div>
-      ${meses.length?`<div class="fx-palco"><div class="fx-chao"></div><div class="fx-cols" style="--n:${meses.length}">${meses.map((m,i)=>{
+      <div class="fx-graf-tit"><b>${finModo==='dia'?'Lançado por dia':'Lançado por mês'}</b><span class="fx-modo"><button type="button" class="${finModo==='dia'?'on':''}" data-act="fin-modo" data-m="dia">Dia</button><button type="button" class="${finModo==='mes'?'on':''}" data-act="fin-modo" data-m="mes">Mês</button></span></div>
+      ${finModo==='dia'?(()=>{
+        // dias do mês escolhido em cima; se não houver lançamentos, o último mês com lançamentos
+        const doAno=(S.fin||[]).filter(f=>f.data.startsWith(d.ano));
+        let mm=d.ano+'-'+pad(ui.mes+1);
+        if(!doAno.some(f=>f.data.startsWith(mm))&&doAno.length) mm=doAno.map(f=>f.data.slice(0,7)).sort().pop();
+        const porDia={}; doAno.filter(f=>f.data.startsWith(mm)).forEach(f=>{ porDia[f.data]=(porDia[f.data]||0)+(Number(f.valor)||0); });
+        const dias=Object.keys(porDia).sort(), mx=Math.max(1,...Object.values(porDia));
+        return dias.length?`<p class="fx-sub-mes">${MESES[+mm.slice(5,7)-1]} ${mm.slice(0,4)}</p><div class="fx-palco"><div class="fx-chao"></div><div class="fx-cols" style="--n:${dias.length}">${dias.map((dd,i)=>`<div class="fx-col"><div class="fx-par">
+          <div class="fx-b c solo" style="--h:${porDia[dd]/mx*100}%;animation-delay:${.2+i*.1}s"><em>${eur(porDia[dd])}</em></div>
+        </div><span>${dd.slice(8)}/${dd.slice(5,7)}</span></div>`).join('')}</div></div>`:'<p class="fx-vazio">Ainda não há valores lançados em '+d.ano+'.</p>';
+      })():(meses.length?`<div class="fx-palco"><div class="fx-chao"></div><div class="fx-cols" style="--n:${meses.length}">${meses.map((m,i)=>{
         const r=d.porW.reduce((s,x)=>s+x.mesR[m],0);
         return `<div class="fx-col"><div class="fx-par">
           <div class="fx-b c solo" style="--h:${r/maxV*100}%;animation-delay:${.2+i*.12}s"><em>${eur(r)}</em></div>
-        </div><span>${curto[m]}</span></div>`;}).join('')}</div></div>`:'<p class="fx-vazio">Ainda não há valores lançados em '+d.ano+'.</p>'}
+        </div><span>${curto[m]}</span></div>`;}).join('')}</div></div>`:'<p class="fx-vazio">Ainda não há valores lançados em '+d.ano+'.</p>')}
     </div>
 
     <button type="button" class="fx-btn" data-act="fin-novo">${finForm?'✕ Fechar':'＋ Lançar valor recebido'}</button>
@@ -2259,6 +2275,7 @@ document.addEventListener('click',e=>{
   const id=b.dataset.id;
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
+    case 'fin-modo': finModo=b.dataset.m; renderFin(); break;
     case 'rt-ver': abrirRelTotal(); break;
     case 'rt-pdf': abrirRelTotal().then(ok=>{ if(ok) imprimirPDF(); }); break;
     case 'rt-png': abrirRelTotal().then(ok=>{ if(ok) baixarPNG(document.querySelector('#preview [data-act=png]')); }); break;

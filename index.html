@@ -291,7 +291,7 @@ body:not(.logado) #tabbar{display:none}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v17</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v18</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1305,6 +1305,16 @@ document.addEventListener('click',e=>{
 renderAll();
 fo.elements.data.value=isoDay(1);
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
+<script>
+if('serviceWorker' in navigator){
+  // procura sempre a versão nova ao abrir/voltar à app e recarrega sozinha quando chega
+  let recarregou=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!recarregou){ recarregou=true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    reg.update();
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) reg.update(); });
+  }).catch(()=>{});
+}
+</script>
 </body>
 </html>

@@ -180,6 +180,39 @@ section h2{display:flex;align-items:center;gap:12px;font-size:20px}
 #tabbar button:active .ic3d{transform:translateY(1px) scale(.95);box-shadow:0 1px 0 var(--s),inset 0 2px 0 rgba(255,255,255,.4)}
 body:not(.logado) #tabbar{display:none}
 @media print{#tabbar{display:none !important}}
+
+/* ---- painel de gráficos 3D ---- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{display:flex;align-items:center;gap:10px;background:#fffdf5;border:1px solid var(--line);border-radius:14px;padding:12px 10px;animation:abre .4s ease both}
+.kpi .ic3d{width:38px;height:38px;border-radius:12px}
+.kpi small{display:block;font-size:12px;color:#9c8340}
+.kpi b{font-size:17px;color:var(--ink);white-space:nowrap}
+.painel{margin-top:14px;padding:14px 10px 10px;border-radius:16px;background:linear-gradient(180deg,#fffdf5,#fbf1d2);border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff}
+.painel h3{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.leg{font-size:11px;font-weight:500;color:#7a5c00;display:flex;align-items:center;gap:4px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:linear-gradient(145deg,var(--a),var(--b));margin-left:6px}
+.g3d{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;height:190px;align-items:end;padding:8px 6px 0 2px;
+  perspective:600px;background:repeating-linear-gradient(to top,transparent 0 37px,rgba(176,122,0,.12) 37px 38px)}
+.g3d .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.g3d .val{font-size:10px;font-weight:700;color:#5b4300;margin-bottom:8px;white-space:nowrap}
+.g3d .pilar{position:relative;width:72%;max-width:44px;display:flex;flex-direction:column-reverse;transform-origin:bottom;
+  animation:cresce .9s cubic-bezier(.2,1.3,.4,1) both;transform-style:preserve-3d}
+.g3d .seg{--a:#6cb6ff;--b:#2363d8;--s:#16429a;position:relative;min-height:3px;background:linear-gradient(90deg,var(--b),var(--a) 45%,var(--b))}
+.g3d .seg:first-child{border-radius:0 0 3px 3px}
+/* topo e lateral do prisma */
+.g3d .pilar::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:rgba(255,255,255,.55);transform:skewX(-45deg);transform-origin:bottom;z-index:2;
+  margin-left:3px;border-radius:2px 2px 0 0;filter:brightness(1.1)}
+.g3d .pilar:has(.seg) ::after{content:""}
+.g3d .seg::after{content:"";position:absolute;top:-3px;bottom:3px;right:-6px;width:6px;background:var(--s);transform:skewY(-45deg);transform-origin:left;opacity:.85}
+.g3d .pilar:not(:has(.seg))::before{display:none}
+.g3d .rot{font-size:10px;margin-top:6px;color:#7a5c00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.g3d .seg.c-azul{--a:#6cb6ff;--b:#2363d8;--s:#16429a}
+.g3d .seg.c-verde{--a:#6fe3a0;--b:#16a35a;--s:#0d6e3c}
+.g3d .seg.c-laranja{--a:#ffd36b;--b:#f08a00;--s:#a85d00}
+.g3d .seg.c-roxo{--a:#c49bff;--b:#7a3fe0;--s:#52249e}
+.g3d .seg+.seg{border-bottom:1px solid rgba(255,255,255,.5)}
+@keyframes cresce{0%{transform:scaleY(0) rotateX(25deg);opacity:0}60%{opacity:1}100%{transform:scaleY(1) rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.g3d .pilar{animation:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -272,7 +305,7 @@ body:not(.logado) #tabbar{display:none}
   </section>
 
   <section data-tab="resumo">
-    <h2><span class="ic3d c-roxo"><svg><use href="#i-grafico"/></svg></span>Resumo de todos os meses</h2>
+    <h2><span class="ic3d c-roxo"><svg><use href="#i-grafico"/></svg></span>Resumo</h2>
     <div id="resumo"></div>
   </section>
 </main>
@@ -553,10 +586,59 @@ function resumoCategorias(){
   </tbody></table></div>`;
   return {cartoes,tabela,total:tot(x=>x.c.total),ws};
 }
+function dadosAno(ano){
+  // por mês: trabalho (horas + extra), adicionais (acréscimos − descontos), dias trabalhados
+  const meses=[];
+  for(let m=0;m<12;m++){
+    const k=ano+'-'+pad(m+1); let trab=0, adic=0, dias=0, extra=0;
+    noMes(k,()=>{ S.workers.forEach(w=>{ const c=calcWorker(w); trab+=c.vN+c.vE; adic+=c.vO; dias+=c.dias; extra+=c.extras; }); });
+    meses.push({m,trab,adic,dias,extra,total:trab+adic});
+  }
+  const porW=S.workers.map(w=>{ let total=0,dias=0;
+    for(let m=0;m<12;m++) noMes(ano+'-'+pad(m+1),()=>{ const c=calcWorker(w); total+=c.total; dias+=c.dias; });
+    return {nome:w.nome,total,dias}; });
+  return {meses,porW};
+}
+function barras3D(itens,opts){
+  // itens: [{rotulo, partes:[{v,cor}] , dica}]
+  const max=Math.max(1,...itens.map(i=>i.partes.reduce((s,p)=>s+Math.max(0,p.v),0)));
+  return `<div class="g3d" style="--n:${itens.length}">${itens.map((it,i)=>{
+    const tot=it.partes.reduce((s,p)=>s+Math.max(0,p.v),0);
+    const segs=it.partes.filter(p=>p.v>0).map(p=>`<div class="seg ${p.cor}" style="flex:${p.v}"></div>`).join('');
+    return `<div class="col" title="${esc(it.dica||'')}">
+      <div class="val">${tot?(opts.fmt?opts.fmt(tot):tot):''}</div>
+      <div class="pilar" style="height:${Math.max(tot?6:0,tot/max*100)}%;animation-delay:${i*60}ms">${segs}</div>
+      <div class="rot">${it.rotulo}</div></div>`;
+  }).join('')}</div>`;
+}
 function renderResumo(){
   const el=document.getElementById('resumo');
   if(!S.workers.length){ el.innerHTML='<p class="muted">Sem trabalhadores.</p>'; return; }
-  el.innerHTML=`<div class="rep rep-app">${gerarRelatorio(true)}</div>
+  const ano=ui.ano, d=dadosAno(ano), soma=k=>d.meses.reduce((s,x)=>s+x[k],0);
+  const curto=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const k0=v=>v>=1000?(v/1000).toLocaleString('pt-PT',{maximumFractionDigits:1})+'k':Math.round(v)+'';
+  const kpi=(cor,sym,rot,val)=>`<div class="kpi"><span class="ic3d ${cor}"><svg><use href="#${sym}"/></svg></span><div><small>${rot}</small><b>${val}</b></div></div>`;
+  const ativos=d.meses.filter(x=>x.total||x.dias).length;
+  el.innerHTML=`
+    <div class="kpis">
+      ${kpi('c-verde','i-moedas','Total ganho '+ano,eur(soma('total')))}
+      ${kpi('c-azul','i-registo','Horas e extras',eur(soma('trab')))}
+      ${kpi('c-laranja','i-moedas','Adicionais',eur(soma('adic')))}
+      ${kpi('c-roxo','i-grafico','Dias trabalhados',soma('dias')+' dias')}
+    </div>
+    <p class="muted" style="margin:6px 0 0">${ativos} ${ativos===1?'mês':'meses'} com registos em ${ano} · ${hh(soma('extra'))} h extra</p>
+    <div class="painel">
+      <h3>Ganhos por mês <span class="leg"><i class="c-azul"></i>Horas <i class="c-laranja"></i>Adicionais</span></h3>
+      ${barras3D(d.meses.map(x=>({rotulo:curto[x.m],partes:[{v:x.trab,cor:'c-azul'},{v:x.adic,cor:'c-laranja'}],dica:eur(x.total)})),{fmt:k0})}
+    </div>
+    <div class="painel">
+      <h3>Dias trabalhados por mês</h3>
+      ${barras3D(d.meses.map(x=>({rotulo:curto[x.m],partes:[{v:x.dias,cor:'c-roxo'}]})),{})}
+    </div>
+    <div class="painel">
+      <h3>Por trabalhador em ${ano}</h3>
+      ${barras3D(d.porW.map(w=>({rotulo:esc(w.nome.split(' ')[0]),partes:[{v:w.total,cor:'c-verde'}],dica:w.dias+' dias'})),{fmt:v=>eur(v)})}
+    </div>
     <div class="row" style="margin-top:12px">
       <button type="button" data-act="pdf" style="flex:1">Relatório (PDF / imagem)</button>
     </div>`;

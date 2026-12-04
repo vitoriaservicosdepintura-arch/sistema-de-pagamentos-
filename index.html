@@ -354,6 +354,57 @@ section[data-tab=fin] h2{color:#7ff6ff}
 .fx-item button{min-height:0;width:36px;height:36px;padding:0;background:rgba(255,80,80,.2);border:1px solid rgba(255,80,80,.5)}
 .fx-vazio{color:#8fb0d9;margin:6px 0}
 @media (prefers-reduced-motion:reduce){.fx *,.fx-hero,.fx-cols{animation:none !important}}
+
+/* ==== versão para computador (ecrãs largos) ==== */
+@media (min-width:900px){
+  body{font-size:15px}
+  /* menu passa a barra lateral à esquerda */
+  #tabbar{left:16px;top:96px;bottom:auto;right:auto;width:200px;grid-template-columns:1fr;gap:6px;padding:12px;border-radius:20px}
+  #tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 10px;border-radius:14px;font-size:14px}
+  #tabbar button b{font-size:14px;text-align:left}
+  #tabbar button.ativo{background:#fff3c4}
+  #tabbar button.ativo .ic3d{transform:scale(1.05)}
+  #tabbar .ic3d{width:40px;height:40px}
+  header{padding:12px 24px 12px 240px;flex-wrap:nowrap}
+  header h1{width:auto !important;flex:1}
+  header .row{width:auto;grid-template-columns:180px 120px auto;align-items:end}
+  header .row button{grid-column:auto;white-space:nowrap}
+  main{margin-left:232px !important;margin-right:auto;max-width:1180px;padding:20px 24px 40px !important}
+  section{padding:22px}
+  section h2{font-size:24px}
+  /* formulários e listas em várias colunas */
+  #form-w .row label{flex:1 1 calc(33% - 10px)}
+  #form-o label{flex:1 1 calc(33% - 10px)}
+  .anexo-btns{max-width:520px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  #salvos{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;align-items:start}
+  #salvos .card{margin-bottom:0 !important}
+  #registro{max-width:640px}
+  #lista-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+  #lista-o .pa-item{margin:0}
+  /* resumo: trabalhadores lado a lado */
+  #resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+  #resumo>.trab-res{margin:0}
+  #resumo>.kpi-total.geral,#resumo>.row{grid-column:1/-1}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .g3d{height:230px}
+  /* financeiro: painel e cartões em grelha, gráfico grande */
+  .fx{grid-template-columns:1.2fr 1fr;align-items:start}
+  .fx-hero{grid-column:1;grid-row:1;padding:22px}
+  .fx-anel{width:150px;height:150px}
+  .fx-grande{font-size:38px}
+  .fx-trab{grid-column:2;grid-row:1 / span 2}
+  .fx-graf{grid-column:1;grid-row:2}
+  .fx-palco{height:300px}
+  .fx-btn,.fx-form,.fx-hist{grid-column:1/-1}
+  .fx-hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  .fx-hist>b{grid-column:1/-1}
+  .modal-card{max-width:760px}
+  #login .lg-card{max-width:420px}
+}
+@media (min-width:1400px){
+  main{max-width:1320px}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -381,7 +432,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v23</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v24</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>

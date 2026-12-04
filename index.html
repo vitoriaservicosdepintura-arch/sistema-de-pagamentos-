@@ -247,6 +247,18 @@ body:not(.logado) #tabbar{display:none}
 .fin-tit{font-weight:700;color:#0d6e3c;margin-bottom:4px}
 .fin-box .tot-box tr.final td{background:#d9f5e3}
 .fin-box td.acoes button{min-height:0;width:32px;height:32px;padding:0;border-radius:8px}
+/* ---- horas descontadas e salvar registo ---- */
+.dh-box{margin-top:10px;padding:10px;border-radius:12px;background:#fff1f0;border:1px solid #f3c4bf}
+.dh-tit{font-weight:700;color:#b3261e;margin-bottom:6px}
+.dh-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f3d6d2}
+.dh-item:last-child{border-bottom:0}
+.dh-item small{display:block;color:#9c8340;font-size:12px}
+.dh-item span{display:flex;gap:6px}
+.dh-item button{min-height:0;width:34px;height:34px;padding:0;border-radius:9px}
+.btn-salvar-reg{width:100%;margin-top:12px;font-weight:700;background:linear-gradient(135deg,#3ccf7e,#128a4b);box-shadow:0 4px 0 #0d6e3c}
+.fx-acoes{display:flex;gap:6px}
+.fx-item .fx-ed{background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.5)}
+.fx-sec{flex:1;background:transparent;color:#7ff6ff;border:1px solid #2a4485}
 /* ---- anexos ---- */
 .anexo-box{flex:1 1 100%;border:1px dashed #d9c27a;border-radius:14px;padding:10px;background:#fffdf5}
 .anexo-tit{font-size:12px;color:#7a5c00}
@@ -369,7 +381,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v22</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v23</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -648,7 +660,7 @@ function renderRegistro(){
       <td class="r"><input class="num" type="number" inputmode="decimal" min="0" step="any" value="${r.h||''}" data-wid="${sel.id}" data-iso="${iso}" data-k="h"></td>
       <td class="r"><input class="num" type="number" inputmode="decimal" min="0" step="any" value="${r.e||''}" title="Horas extra" data-wid="${sel.id}" data-iso="${iso}" data-k="e"></td></tr>`;
   });
-  el.innerHTML=h+'</tbody></table>';
+  el.innerHTML=h+'</tbody></table><button type="button" class="btn-salvar-reg" data-act="reg-salvar">💾 Salvar registo</button>';
 }
 function mesesComDados(w){
   const set=new Set([mk()]);
@@ -709,11 +721,24 @@ function salvosHTML(app){
         <tr><td>Pagamentos adicionais</td><td class="r ${t.vO+descH.v<0?'neg':''}">${eur(t.vO+descH.v)}</td></tr>
         <tr class="final"><td><b>Valor total</b></td><td class="r big">${eur(t.total)}</td></tr>
       </tbody></table>
+      ${app&&dh.length?descontosHTML(w,dh):''}
       ${app?'':finHTML}
       ${app?acoesCartao(w):''}
     </div>`;
   }).join('') || '<p class="muted">Sem trabalhadores.</p>';
   return {html,geral,geralRec,primeiro,ultimo};
+}
+let dhEdit=null, finEdit=null;
+function descontosHTML(w,dh){
+  const dmy=iso=>iso.split('-').reverse().join('/');
+  return `<div class="dh-box"><div class="dh-tit">⏱ Horas descontadas</div>${dh.sort((a,b)=>a.data.localeCompare(b.data)).map(o=>
+    dhEdit===o.id?`<div class="sv-form">
+      <label>Data<input type="date" id="dhe-data" value="${o.data}"></label>
+      <label>Horas<input type="number" inputmode="decimal" step="any" min="0" id="dhe-horas" value="${o.horas}"></label>
+      <label style="flex:1 1 100%">Motivo<input id="dhe-nota" value="${esc(o.desc)}"></label>
+      <button type="button" class="sec" data-act="dh-cancelar">Cancelar</button><button type="button" data-act="dh-salvar" data-id="${o.id}">💾 Salvar</button></div>`
+    :`<div class="dh-item"><div><b>${hh(o.horas)} h · −${eur(o.valor)}</b><small>${dmy(o.data)} · ${esc(o.desc)}</small></div>
+      <span><button type="button" class="sec" data-act="dh-editar" data-id="${o.id}" title="Editar">✏️</button><button type="button" class="del" data-act="dh-excluir" data-id="${o.id}" title="Excluir">🗑</button></span></div>`).join('')}</div>`;
 }
 function acoesCartao(w){
   const hoje=isoDe(new Date()), f=svForm&&svForm.wid===w.id?svForm.tipo:null;
@@ -1218,7 +1243,13 @@ function renderFin(){
     </div>`:''}
 
     <div class="fx-hist"><b>Histórico de ${d.ano}</b>
-      ${lst.length?lst.map(f=>{ const w=S.workers.find(x=>x.id===f.wid); return `<div class="fx-item"><div><b>${eur(f.valor)}</b><small>${f.data.split('-').reverse().join('/')} · ${esc(w?w.nome:'')} · ${esc(f.forma||'')}${f.nota?' · '+esc(f.nota):''}</small></div><button type="button" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></div>`; }).join(''):'<p class="fx-vazio">Nenhum valor lançado.</p>'}
+      ${lst.length?lst.map(f=>{ const w=S.workers.find(x=>x.id===f.wid); if(finEdit===f.id) return `<div class="fx-form">
+        <label>Data<input type="date" id="fe-data" value="${f.data}"></label>
+        <label>Valor (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="fe-valor" value="${f.valor}"></label>
+        <label>Forma<select id="fe-forma">${['MBWAY','Transferência','Dinheiro','Outro'].map(x=>`<option ${x===f.forma?'selected':''}>${x}</option>`).join('')}</select></label>
+        <label>Nota<input id="fe-nota" value="${esc(f.nota||'')}"></label>
+        <button type="button" class="fx-sec" data-act="fin-ed-cancelar">Cancelar</button><button type="button" class="fx-btn" style="flex:1" data-act="fin-ed-salvar" data-id="${f.id}">💾 Salvar</button></div>`;
+      return `<div class="fx-item"><div><b>${eur(f.valor)}</b><small>${f.data.split('-').reverse().join('/')} · ${esc(w?w.nome:'')} · ${esc(f.forma||'')}${f.nota?' · '+esc(f.nota):''}</small></div><span class="fx-acoes"><button type="button" class="fx-ed" data-act="fin-editar" data-id="${f.id}" title="Editar">✏️</button><button type="button" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></span></div>`; }).join(''):'<p class="fx-vazio">Nenhum valor lançado.</p>'}
     </div>
   </div>`;
   contar(el);
@@ -1553,6 +1584,32 @@ document.addEventListener('click',e=>{
       b.textContent=abrir?'📝 Fechar registo de horas ▴':'📝 Abrir registo de horas ▾';
       break; }
     case 'rel-mes': openPreview('mes'); break;
+    case 'reg-salvar': {
+      // grava também o que estiver a ser escrito agora
+      document.querySelectorAll('#registro input[data-k]').forEach(i=>setReg(i.dataset.wid,i.dataset.iso,i.dataset.k,Math.max(0,Number(i.value)||0)));
+      save(); renderSalvos(); renderResumo(); renderFin();
+      const r=document.getElementById('registro'); r.style.display='none';
+      const bt=document.getElementById('btn-reg'); if(bt) bt.textContent='📝 Abrir registo de horas ▾';
+      document.getElementById('msg-reg').textContent='✔ Registo salvo às '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+      document.getElementById('salvos').scrollIntoView({behavior:'smooth'});
+      break; }
+    case 'dh-editar': dhEdit=id; renderSalvos(); break;
+    case 'dh-cancelar': dhEdit=null; renderSalvos(); break;
+    case 'dh-salvar': {
+      const o=S.outros.find(x=>x.id===id), w=o&&S.workers.find(x=>x.id===o.wid), h=Number(document.getElementById('dhe-horas').value), data=document.getElementById('dhe-data').value;
+      if(!o||!(h>0)||!data){ alert('Escreva as horas e a data.'); break; }
+      o.horas=h; o.data=data; o.valor=Math.round(h*taxas(w).hr*100)/100; const nt=document.getElementById('dhe-nota').value.trim(); o.desc=(!nt||/^Desconto de .* h$/.test(nt))?`Desconto de ${hh(h)} h`:nt;
+      save(); dhEdit=null; renderAll(); break; }
+    case 'dh-excluir':
+      if(!confirm('Excluir este desconto de horas?')) break;
+      S.outros=S.outros.filter(x=>x.id!==id); save(); renderAll(); break;
+    case 'fin-editar': finEdit=id; renderFin(); break;
+    case 'fin-ed-cancelar': finEdit=null; renderFin(); break;
+    case 'fin-ed-salvar': {
+      const f=S.fin.find(x=>x.id===id), v=Number(document.getElementById('fe-valor').value), data=document.getElementById('fe-data').value;
+      if(!f||!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
+      f.valor=v; f.data=data; f.forma=document.getElementById('fe-forma').value; f.nota=document.getElementById('fe-nota').value.trim();
+      save(); finEdit=null; renderFin(); renderSalvos(); break; }
     case 'fechar-pdf': closePreview(); break;
     case 'imprimir': imprimirPDF(); break;
     case 'png-share': partilharPNG(false); break;

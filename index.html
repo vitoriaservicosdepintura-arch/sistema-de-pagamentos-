@@ -74,6 +74,7 @@ tr.final td{font-weight:700;background:#fff3c4}
 
 @media print{
   body > *:not(#preview){display:none !important}
+  #login{display:none !important}
   .pv-bar,#aviso-pdf{display:none !important}
   #preview{display:block !important;position:static}
   #preview-doc{padding:0;max-width:none}
@@ -102,12 +103,70 @@ input.num{width:100%}
 .pv-bar span button{flex:1}
 #preview-doc{padding:12px}
 .rep table.tot{width:100%}
+
+/* ---- login animado ---- */
+#login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;
+  background:linear-gradient(160deg,#fff3c4 0%,#f4d27a 45%,#b07a00 100%);background-size:200% 200%;animation:lgFundo 10s ease-in-out infinite}
+body.logado #login{display:none}
+body:not(.logado){overflow:hidden}
+@keyframes lgFundo{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.lg-moedas span{position:absolute;bottom:-60px;font-size:28px;font-weight:800;color:#fff8dc;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffe69a,#c98f00);
+  box-shadow:0 4px 10px rgba(91,67,0,.25);opacity:.85;animation:lgSobe linear infinite}
+.lg-moedas span:nth-child(1){left:6%;animation-duration:9s}
+.lg-moedas span:nth-child(2){left:20%;animation-duration:12s;animation-delay:2s;transform:scale(.7)}
+.lg-moedas span:nth-child(3){left:34%;animation-duration:10s;animation-delay:4s}
+.lg-moedas span:nth-child(4){left:50%;animation-duration:13s;animation-delay:1s}
+.lg-moedas span:nth-child(5){left:64%;animation-duration:9.5s;animation-delay:3s}
+.lg-moedas span:nth-child(6){left:78%;animation-duration:11s;animation-delay:5s}
+.lg-moedas span:nth-child(7){left:90%;animation-duration:12.5s;animation-delay:.5s}
+.lg-moedas span:nth-child(8){left:42%;animation-duration:14s;animation-delay:6s}
+@keyframes lgSobe{0%{transform:translateY(0) rotateY(0)}100%{transform:translateY(-115vh) rotateY(720deg)}}
+.lg-card{position:relative;width:100%;max-width:380px;background:rgba(255,255,255,.94);border-radius:22px;padding:26px 22px 20px;
+  box-shadow:0 20px 50px rgba(91,67,0,.35);display:flex;flex-direction:column;gap:12px;animation:lgEntra .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes lgEntra{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+.lg-card h1{text-align:center;font-size:26px;color:#5b4300;margin:0}
+.lg-sub{text-align:center;margin:-6px 0 6px;color:#9c8340;font-size:14px}
+.lg-logo{display:flex;justify-content:center;perspective:400px}
+.lg-coin{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;color:#fff8dc;
+  background:radial-gradient(circle at 35% 30%,#ffe69a,#b07a00);box-shadow:0 8px 18px rgba(176,122,0,.45),inset 0 -4px 0 rgba(0,0,0,.12);
+  animation:lgGira 3.5s ease-in-out infinite}
+@keyframes lgGira{0%,60%,100%{transform:rotateY(0)}80%{transform:rotateY(360deg)}}
+.lg-card label{font-size:13px}
+.lg-pass{display:flex;gap:6px}
+.lg-pass input{flex:1}
+.lg-pass button{min-height:0;padding:0 12px;background:#fff;border:1px solid #d9c27a;color:#5b4300}
+.lg-check{flex-direction:row !important;align-items:center;gap:8px !important;font-size:14px !important}
+.lg-check input{width:auto}
+#btn-entrar{font-size:17px;font-weight:700;margin-top:4px;transition:transform .15s}
+#btn-entrar:active{transform:scale(.97)}
+#lg-erro{min-height:20px;margin:0;text-align:center;color:#c62828;font-size:14px}
+.lg-card.treme{animation:lgTreme .4s}
+@keyframes lgTreme{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#login.sai{animation:lgSai .5s ease forwards}
+@keyframes lgSai{to{opacity:0;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#login *,#login{animation:none !important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
+<div id="login">
+  <div class="lg-moedas" aria-hidden="true"><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span></div>
+  <form id="form-login" class="lg-card" novalidate>
+    <div class="lg-logo"><div class="lg-coin">€</div></div>
+    <h1>Pagamentos</h1>
+    <p class="lg-sub">Horas, extras e pagamentos da equipa</p>
+    <label>Email<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+    <label>Senha
+      <span class="lg-pass"><input type="password" name="senha" autocomplete="current-password" required><button type="button" id="ver-senha" aria-label="Mostrar senha">👁</button></span>
+    </label>
+    <label class="lg-check"><input type="checkbox" name="manter" checked> Manter sessão iniciada</label>
+    <button type="submit" id="btn-entrar">Entrar</button>
+    <p id="lg-erro" role="alert"></p>
+  </form>
+</div>
 <header>
-  <h1>💶 Sistema de Pagamentos</h1>
+  <h1>💶 Sistema de Pagamentos <button type="button" class="sec" data-act="sair" style="float:right;min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -630,6 +689,41 @@ function repetirSemana(){
   msg.textContent=`✔ Semana ${dmy(novaSeg)} a ${dmy(novaSex)} criada (${n} dias). Preencha as horas extra se houver.`;
 }
 
+/* ---------- login ---------- */
+// guarda-se só uma impressão digital (SHA-256) do email e da senha, não a senha em si
+const ACESSO='9bdb3a41da73b6f877ea122273b5a44c10ac92dea89b8558183e95e5cbd07601';
+const SESS='pagamentos_sessao';
+async function impressao(email,senha){
+  const b=new TextEncoder().encode(email.trim().toLowerCase()+'|'+senha);
+  const h=await crypto.subtle.digest('SHA-256',b);
+  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function sessaoAtiva(){ try{ return localStorage.getItem(SESS)===ACESSO||sessionStorage.getItem(SESS)===ACESSO; }catch(e){ return false; } }
+if(sessaoAtiva()) document.body.classList.add('logado');
+document.getElementById('ver-senha').addEventListener('click',()=>{
+  const i=document.querySelector('#form-login [name=senha]'); i.type=i.type==='password'?'text':'password';
+});
+document.getElementById('form-login').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target.elements, erro=document.getElementById('lg-erro'), card=e.target;
+  erro.textContent='';
+  let ok=false;
+  try{ ok=(await impressao(f.email.value,f.senha.value))===ACESSO; }catch(x){ erro.textContent='Abra a app pelo endereço https do Vercel.'; return; }
+  if(!ok){
+    erro.textContent='Email ou senha incorretos.';
+    card.classList.remove('treme'); void card.offsetWidth; card.classList.add('treme');
+    return;
+  }
+  try{ (f.manter.checked?localStorage:sessionStorage).setItem(SESS,ACESSO); }catch(x){}
+  f.senha.value='';
+  const L=document.getElementById('login'); L.classList.add('sai');
+  setTimeout(()=>{ document.body.classList.add('logado'); L.classList.remove('sai'); },480);
+});
+function sair(){
+  try{ localStorage.removeItem(SESS); sessionStorage.removeItem(SESS); }catch(e){}
+  document.body.classList.remove('logado');
+}
+
 /* ---------- eventos ---------- */
 document.getElementById('mes').addEventListener('change',e=>{ ui.mes=+e.target.value; renderAll(); });
 document.getElementById('ano').addEventListener('change',e=>{ ui.ano=+e.target.value; renderAll(); });
@@ -649,6 +743,7 @@ document.addEventListener('click',e=>{
   const id=b.dataset.id;
   switch(b.dataset.act){
     case 'pdf': openPreview(); break;
+    case 'sair': sair(); break;
     case 'rel-mes': openPreview('mes'); break;
     case 'fechar-pdf': closePreview(); break;
     case 'imprimir': imprimirPDF(); break;

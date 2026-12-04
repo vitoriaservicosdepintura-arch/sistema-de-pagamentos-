@@ -259,6 +259,8 @@ body:not(.logado) #tabbar{display:none}
 .fx-acoes{display:flex;gap:6px}
 .fx-item .fx-ed{background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.5)}
 .fx-sec{flex:1;background:transparent;color:#7ff6ff;border:1px solid #2a4485}
+.nuvem{font-size:11px;font-weight:500;color:#9c8340;margin-left:4px}
+.nuvem.ok{color:#128a4b}.nuvem.erro{color:#c62828}
 /* ---- anexos ---- */
 .anexo-box{flex:1 1 100%;border:1px dashed #d9c27a;border-radius:14px;padding:10px;background:#fffdf5}
 .anexo-tit{font-size:12px;color:#7a5c00}
@@ -407,6 +409,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -432,7 +435,7 @@ section[data-tab=fin] h2{color:#7ff6ff}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v26</small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>💶 Pagamentos <small style="font-size:11px;font-weight:500;color:#9c8340">v27</small> <small id="nuvem" class="nuvem"></small></span><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -605,9 +608,78 @@ function load(){
   }catch(e){}
   return seed();
 }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function save(semMarcar){
+  if(!semMarcar) S.atualizado=Date.now();
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+  if(!semMarcar) agendarEnvio();
+}
 
 let S=load();
+
+/* ---------- nuvem (Supabase): os mesmos dados no telemóvel e no computador ---------- */
+const SB_URL='https://wehpnwotlifxbfpxqtqs.supabase.co', SB_KEY='sb_publishable_qWUX1JhISr66eUYPHxlycg_863RGs4R';
+let sb=null, nuvemUid=null, envioT=null, aSincronizar=false;
+try{ if(window.supabase) sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}}); }catch(e){ sb=null; }
+function estadoNuvem(txt,cls){ const el=document.getElementById('nuvem'); if(el){ el.textContent=txt; el.className='nuvem '+(cls||''); } }
+const temDados=x=>Object.values(x.regs||{}).some(m=>Object.values(m).some(d=>Object.values(d).some(r=>r.h>0||r.e>0)))||(x.outros||[]).length>0||(x.fin||[]).length>0;
+const marcaLocal=()=>S.atualizado||(temDados(S)?1:0);
+async function entrarNuvem(email,senha){
+  if(!sb) return 'A ligação à nuvem não carregou (sem internet?).';
+  let r=await sb.auth.signInWithPassword({email,password:senha});
+  if(r.error&&/invalid/i.test(r.error.message)){
+    // primeira vez: cria a conta com o mesmo email e senha da app
+    const c=await sb.auth.signUp({email,password:senha});
+    if(c.error) return c.error.message;
+    r=await sb.auth.signInWithPassword({email,password:senha});
+  }
+  if(r.error) return r.error.message;
+  nuvemUid=r.data.user.id; return null;
+}
+async function sincronizar(){
+  if(!sb||!nuvemUid||aSincronizar) return;
+  aSincronizar=true; estadoNuvem('☁ a sincronizar…');
+  try{
+    const {data,error}=await sb.from('estado').select('dados,atualizado').eq('user_id',nuvemUid).maybeSingle();
+    if(error) throw error;
+    const loc=marcaLocal(), rem=data?Number(data.atualizado):-1;
+    if(data&&rem>loc){
+      // a nuvem tem a versão mais recente: usar essa
+      S=data.dados; S.regs=S.regs||{}; S.outros=S.outros||[]; S.fin=S.fin||[]; S.atualizado=rem;
+      save(true); renderAll();
+    } else if(!data||loc>rem){
+      await enviarAgora();
+    }
+    await subirAnexos();
+    estadoNuvem('☁ sincronizado','ok');
+  }catch(e){ estadoNuvem('☁ sem ligação','erro'); }
+  finally{ aSincronizar=false; }
+}
+async function enviarAgora(){
+  if(!sb||!nuvemUid) return;
+  const {error}=await sb.from('estado').upsert({user_id:nuvemUid,dados:S,atualizado:marcaLocal(),updated_at:new Date().toISOString()});
+  if(error) throw error;
+}
+function agendarEnvio(){
+  if(!sb||!nuvemUid) return;
+  clearTimeout(envioT); estadoNuvem('☁ a guardar…');
+  envioT=setTimeout(async()=>{ try{ await enviarAgora(); await subirAnexos(); estadoNuvem('☁ sincronizado','ok'); }catch(e){ estadoNuvem('☁ guardado só aqui (sem ligação)','erro'); } },800);
+}
+const caminhoAnexo=id=>nuvemUid+'/'+id;
+function anexosNaNuvem(){ try{ return new Set(JSON.parse(localStorage.getItem('anexos_na_nuvem')||'[]')); }catch(e){ return new Set(); } }
+async function subirAnexos(){
+  if(!sb||!nuvemUid) return;
+  const feitos=anexosNaNuvem(), ids=new Set(); S.outros.forEach(o=>(o.anexos||[]).forEach(a=>ids.add(a.id)));
+  for(const id of ids){
+    if(feitos.has(id)) continue;
+    const b=await anexoLerLocal(id); if(!b) continue;
+    const {error}=await sb.storage.from('anexos').upload(caminhoAnexo(id),b,{upsert:true,contentType:b.type||'application/octet-stream'});
+    if(!error) feitos.add(id);
+  }
+  try{ localStorage.setItem('anexos_na_nuvem',JSON.stringify([...feitos])); }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sincronizar(); });
+window.addEventListener('online',()=>sincronizar());
+
 const hoje=new Date();
 let ui={ano:hoje.getFullYear(),mes:hoje.getMonth()};   // abre no mês atual
 let wsel=null;
@@ -1200,6 +1272,12 @@ async function impressao(email,senha){
 }
 function sessaoAtiva(){ try{ return localStorage.getItem(SESS)===ACESSO||sessionStorage.getItem(SESS)===ACESSO; }catch(e){ return false; } }
 if(sessaoAtiva()) document.body.classList.add('logado');
+(async()=>{
+  if(!sb) { estadoNuvem('☁ sem ligação','erro'); return; }
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session){ nuvemUid=data.session.user.id; sincronizar(); }
+  else if(navigator.onLine){ document.body.classList.remove('logado'); }   // entrar uma vez para ligar à nuvem
+})();
 document.getElementById('ver-senha').addEventListener('click',()=>{
   const i=document.querySelector('#form-login [name=senha]'); i.type=i.type==='password'?'text':'password';
 });
@@ -1214,13 +1292,19 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
     card.classList.remove('treme'); void card.offsetWidth; card.classList.add('treme');
     return;
   }
+  const btn=document.getElementById('btn-entrar'); btn.disabled=true; btn.textContent='A entrar…';
+  const falha=await entrarNuvem(f.email.value.trim(),f.senha.value);
+  btn.disabled=false; btn.textContent='Entrar';
+  if(falha&&navigator.onLine){ erro.textContent='Não foi possível ligar à nuvem: '+falha; return; }
   try{ (f.manter.checked?localStorage:sessionStorage).setItem(SESS,ACESSO); }catch(x){}
   f.senha.value='';
+  sincronizar();
   const L=document.getElementById('login'); L.classList.add('sai');
   setTimeout(()=>{ document.body.classList.add('logado'); L.classList.remove('sai'); },480);
 });
 function sair(){
   try{ localStorage.removeItem(SESS); sessionStorage.removeItem(SESS); }catch(e){}
+  if(sb) sb.auth.signOut().catch(()=>{}); nuvemUid=null;
   document.body.classList.remove('logado');
 }
 
@@ -1370,8 +1454,16 @@ let dbP=null;
 function db(){ return dbP||(dbP=new Promise((ok,ko)=>{ const r=indexedDB.open('pagamentos_anexos',1);
   r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); })); }
 async function anexoGuardar(id,blob){ const d=await db(); return new Promise((ok,ko)=>{ const t=d.transaction('f','readwrite'); t.objectStore('f').put(blob,id); t.oncomplete=ok; t.onerror=()=>ko(t.error); }); }
-async function anexoLer(id){ const d=await db(); return new Promise(ok=>{ const q=d.transaction('f').objectStore('f').get(id); q.onsuccess=()=>ok(q.result); q.onerror=()=>ok(null); }); }
-async function anexoApagar(id){ try{ const d=await db(); d.transaction('f','readwrite').objectStore('f').delete(id); }catch(e){} }
+async function anexoLerLocal(id){ const d=await db(); return new Promise(ok=>{ const q=d.transaction('f').objectStore('f').get(id); q.onsuccess=()=>ok(q.result); q.onerror=()=>ok(null); }); }
+async function anexoLer(id){
+  let b=await anexoLerLocal(id);
+  if(!b&&sb&&nuvemUid){
+    const {data}=await sb.storage.from('anexos').download(caminhoAnexo(id));
+    if(data){ b=data; try{ await anexoGuardar(id,b); }catch(e){} }
+  }
+  return b;
+}
+async function anexoApagar(id){ try{ const d=await db(); d.transaction('f','readwrite').objectStore('f').delete(id); }catch(e){} if(sb&&nuvemUid) sb.storage.from('anexos').remove([caminhoAnexo(id)]).catch(()=>{}); }
 // as janelas ficam fora das secções para aparecerem por cima de tudo (incluindo o menu)
 ['scan-box','ver-anexo'].forEach(id=>document.body.appendChild(document.getElementById(id)));
 let novosAnexos=[];

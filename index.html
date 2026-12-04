@@ -108,7 +108,8 @@ input.num{width:100%}
 <main>
   <section>
     <h2>1. Trabalhadores</h2>
-    <form id="form-w">
+    <button type="button" id="abrir-w" data-act="abrir-w" style="width:100%">+ Adicionar trabalhador</button>
+    <form id="form-w" style="display:none;margin-top:12px">
       <input type="hidden" name="wid">
       <div class="row">
         <label>Nome<input name="nome" required></label>
@@ -136,7 +137,8 @@ input.num{width:100%}
   <section>
     <h2>2. Registo do mês</h2>
     <div class="row" style="margin-bottom:12px"><label>Trabalhador<select id="sel-trab"></select></label><span id="msg-reg" class="muted">Salvo automaticamente ao alterar</span></div>
-    <p class="muted">Horas normais e horas extra podem ser registadas em qualquer dia, incluindo sábados e domingos.</p>
+    <button type="button" data-act="repetir" style="width:100%;margin-bottom:6px">↻ Repetir semana (seg. a sex.)</button>
+    <p id="msg-rep" class="muted" style="margin:0 0 10px">Copia as horas da última semana registada para a semana seguinte, para todos os trabalhadores. As horas extra ficam vazias.</p>
     <div id="registro"></div>
     <h3>Registos salvos por trabalhador</h3>
     <div id="salvos"></div>
@@ -415,6 +417,10 @@ fw.addEventListener('submit',e=>{
 function limparFormW(){
   fw.reset(); fw.elements.wid.value='';
   fw.querySelector('[type=submit]').textContent='Salvar';
+  fw.style.display='none'; document.getElementById('abrir-w').style.display='';
+}
+function abrirFormW(){
+  fw.style.display=''; document.getElementById('abrir-w').style.display='none';
 }
 document.getElementById('cancel-w').addEventListener('click',limparFormW);
 function editWorker(id){
@@ -423,6 +429,7 @@ function editWorker(id){
   f.wid.value=w.id; f.nome.value=w.nome; f.tipo.value=w.tipo; f.valor.value=w.valor;
   f.horasDia.value=w.horasDia; f.mult.value=w.mult; f.mbway.value=w.mbway||'';
   f.banco.value=w.banco||''; f.iban.value=w.iban||''; f.notas.value=w.notas||'';
+  abrirFormW();
   fw.querySelector('[type=submit]').textContent='Salvar alterações';
   fw.scrollIntoView({behavior:'smooth'});
 }
@@ -554,6 +561,34 @@ function closePreview(){
 }
 
 
+/* ---------- repetir semana ---------- */
+const isoDe=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const somaDias=(iso,n)=>{ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()+n); return isoDe(d); };
+const segundaDe=iso=>somaDias(iso,-((diaSemana(iso)+6)%7));
+function repetirSemana(){
+  const msg=document.getElementById('msg-rep');
+  // última data (seg. a sex.) com horas normais, em qualquer trabalhador
+  let ultima=null;
+  for(const m in S.regs) for(const wid in S.regs[m]) for(const iso in S.regs[m][wid]){
+    const dw=diaSemana(iso);
+    if(dw>=1&&dw<=5&&S.regs[m][wid][iso].h>0&&(!ultima||iso>ultima)) ultima=iso;
+  }
+  if(!ultima){ msg.textContent='Ainda não há nenhuma semana com horas para repetir.'; return; }
+  const seg=segundaDe(ultima), novaSeg=somaDias(seg,7), novaSex=somaDias(novaSeg,4);
+  const dmy=iso=>iso.split('-').reverse().join('/');
+  if(!confirm(`Copiar as horas de ${dmy(seg)} a ${dmy(somaDias(seg,4))} para ${dmy(novaSeg)} a ${dmy(novaSex)}?`)) return;
+  let n=0;
+  S.workers.forEach(w=>{
+    for(let i=0;i<5;i++){
+      const de=somaDias(seg,i), para=somaDias(novaSeg,i), h=regOf(w.id,de).h||0;
+      if(h>0){ setReg(w.id,para,'h',h); n++; }
+    }
+  });
+  ui={ano:+novaSeg.slice(0,4),mes:+novaSeg.slice(5,7)-1};
+  renderAll();
+  msg.textContent=`✔ Semana ${dmy(novaSeg)} a ${dmy(novaSex)} criada (${n} dias). Preencha as horas extra se houver.`;
+}
+
 /* ---------- eventos ---------- */
 document.getElementById('mes').addEventListener('change',e=>{ ui.mes=+e.target.value; renderAll(); });
 document.getElementById('ano').addEventListener('change',e=>{ ui.ano=+e.target.value; renderAll(); });
@@ -579,6 +614,8 @@ document.addEventListener('click',e=>{
     case 'png-fechar': document.getElementById('img-box').style.display='none'; break;
     case 'png': baixarPNG(b); break;
     case 'edit-w': editWorker(id); break;
+    case 'abrir-w': abrirFormW(); document.getElementById('msg-w').textContent=''; break;
+    case 'repetir': repetirSemana(); break;
     case 'del-w': delWorker(id); break;
     case 'del-o': delOutro(id); break;
   }

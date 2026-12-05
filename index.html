@@ -596,10 +596,10 @@ if(renderer){
   const mFace=new THREE.MeshStandardMaterial({map:tFace,metalness:.15,roughness:.9,envMapIntensity:.35});
   const geoM=new THREE.CylinderGeometry(0.5,0.5,0.1,56);
   const moedas=[], FOSCO=new THREE.Color(0xeef2f8);
-  for(let i=0;i<11;i++){
+  for(let i=0;i<5;i++){
     const lado=mLado.clone(), face=mFace.clone(); [lado,face].forEach(x=>{ x.transparent=true; x.userData.cor=x.color.clone(); });
     const m=new THREE.Mesh(geoM,[lado,face,face]);
-    m.userData={a:i/11*Math.PI*2,r:2.7+(i%3)*.4,y:((i*37)%11-5)*.45,v:.07+(i%4)*.015,giro:.18+(i%5)*.05,fase:i*1.7,s:.7+(i%3)*.22};
+    m.userData={a:i/5*Math.PI*2,r:2.7+(i%3)*.4,y:((i*37)%11-5)*.45,v:.07+(i%4)*.015,giro:.18+(i%5)*.05,fase:i*1.7,s:.7+(i%3)*.22};
     m.scale.setScalar(m.userData.s); cena.add(m); moedas.push(m);
   }
 

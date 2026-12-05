@@ -864,6 +864,12 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 .cl-nome{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cl-visto{font-size:11.5px;color:var(--suave,#9c8340);font-weight:500}
 .cl-online{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--suave,#9c8340)}
+
+.fx-passos{grid-column:1/-1;background:#fff;border:1px solid var(--fxb,#ecdca8);border-radius:18px;padding:16px;box-shadow:0 10px 24px var(--fxg,rgba(0,0,0,.08));color:var(--fxtx,#5b4300)}
+.fx-passos ol{margin:10px 0 0;padding-left:20px;display:grid;gap:10px}
+.fx-passos li span{display:block;margin-bottom:6px}
+.fx-passos .fx-btn{width:auto;padding:10px 16px;min-height:0}
+.fx-orfao{color:#c62828;font-weight:700}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -961,7 +967,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v48</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v49</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2163,8 +2169,12 @@ function renderFin(){
   let acum=0; const arcos=d.porW.map((x,i)=>{ const f=d.rec>0?x.rec/d.rec:0, a=`<circle cx="60" cy="60" r="52" class="fx-prog" style="stroke:${cores[i%4]};--c:${C};--off:${C*(1-f)};transform:rotate(${acum*360}deg);transform-origin:60px 60px"/>`; acum+=f; return a; }).join('');
   const lst=(S.fin||[]).filter(f=>f.data.startsWith(d.ano)).sort((a,b)=>b.data.localeCompare(a.data));
   const opcW=S.workers.map(w=>`<option value="${w.id}">${esc(w.nome)}</option>`).join('');
+  const passos=!S.workers.length?`<div class="fx-passos"><b>👋 Bem-vindo ao MkonPay! Comece por aqui:</b>
+      <ol><li><span>Adicione a sua equipa: nome e valor por hora.</span><button type="button" class="fx-btn" data-act="ir-equipa">Adicionar trabalhador</button></li>
+      <li><span>Marque as horas de cada dia em Pagamentos.</span></li>
+      <li><span>Lance aqui os valores que pagou: aparecem no gráfico e no relatório.</span></li></ol></div>`:'';
   el.innerHTML=`
-  <div class="fx">
+  <div class="fx">${passos}
     <div class="fx-hero">
       <div class="fx-anel">
         <svg viewBox="0 0 120 120"><defs><linearGradient id="fxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39ff9f"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>
@@ -2220,12 +2230,13 @@ function renderFin(){
 
     <div class="fx-hist"><b>Histórico de ${d.ano}</b>
       ${lst.length?lst.map(f=>{ const w=S.workers.find(x=>x.id===f.wid); if(finEdit===f.id) return `<div class="fx-form">
+        <label style="flex:1 1 100%">Trabalhador<select id="fe-w">${w?'':'<option value="">— escolha —</option>'}${S.workers.map(x=>`<option value="${x.id}" ${x.id===f.wid?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>
         <label>Data<input type="date" id="fe-data" value="${f.data}"></label>
         <label>Valor (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="fe-valor" value="${f.valor}"></label>
         <label>Forma<select id="fe-forma">${['MBWAY','Transferência','Dinheiro','Outro'].map(x=>`<option ${x===f.forma?'selected':''}>${x}</option>`).join('')}</select></label>
         <label>Nota<input id="fe-nota" value="${esc(f.nota||'')}"></label>
         <button type="button" class="fx-sec" data-act="fin-ed-cancelar">Cancelar</button><button type="button" class="fx-btn" style="flex:1" data-act="fin-ed-salvar" data-id="${f.id}">💾 Salvar</button></div>`;
-      return `<div class="fx-item"><div><b>${eur(f.valor)}</b><small>${f.data.split('-').reverse().join('/')} · ${esc(w?w.nome:'')} · ${esc(f.forma||'')}${f.nota?' · '+esc(f.nota):''}</small></div><span class="fx-acoes"><button type="button" class="fx-ed" data-act="fin-editar" data-id="${f.id}" title="Editar">✏️</button><button type="button" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></span></div>`; }).join(''):'<p class="fx-vazio">Nenhum valor lançado.</p>'}
+      return `<div class="fx-item"><div><b>${eur(f.valor)}</b><small>${f.data.split('-').reverse().join('/')} · ${w?esc(w.nome):'<span class="fx-orfao">⚠ sem trabalhador — toque em ✏️ para escolher</span>'} · ${esc(f.forma||'')}${f.nota?' · '+esc(f.nota):''}</small></div><span class="fx-acoes"><button type="button" class="fx-ed" data-act="fin-editar" data-id="${f.id}" title="Editar">✏️</button><button type="button" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></span></div>`; }).join(''):'<p class="fx-vazio">Nenhum valor lançado.</p>'}
     </div>
   </div>`;
   contar(el);
@@ -2788,9 +2799,12 @@ document.addEventListener('click',e=>{
       if(!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
       S.fin=S.fin||[]; S.fin.push({id:uid(),wid:b.dataset.wid,data,valor:v,forma:document.getElementById('svf-forma').value,nota:document.getElementById('svf-nota').value.trim()});
       save(); svForm=null; renderSalvos(); break; }
-    case 'fin-novo': finForm=!finForm; renderFin(); break;
+    case 'fin-novo': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores no Financeiro.'; break; } finForm=!finForm; renderFin(); break;
+    case 'ir-equipa': mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent=''; break;
+    case 'ir-registo': mostrarTab('registo'); break;
     case 'fin-lancar': {
-      const v=Number(document.getElementById('ff-valor').value), data=document.getElementById('ff-data').value;
+      const v=Number(document.getElementById('ff-valor').value), data=document.getElementById('ff-data').value, fw_=document.getElementById('ff-w').value;
+      if(!fw_||!S.workers.some(w=>w.id===fw_)){ alert('Escolha o trabalhador. Se ainda não tem, adicione-o primeiro em Equipa.'); break; }
       if(!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
       S.fin=S.fin||[]; S.fin.push({id:uid(),wid:document.getElementById('ff-w').value,data,valor:v,forma:document.getElementById('ff-forma').value,nota:document.getElementById('ff-nota').value.trim(),semana:document.getElementById('ff-sem').value||undefined});
       save(); finForm=false; renderFin(); renderSalvos(); break; }
@@ -2853,7 +2867,8 @@ document.addEventListener('click',e=>{
     case 'fin-ed-salvar': {
       const f=S.fin.find(x=>x.id===id), v=Number(document.getElementById('fe-valor').value), data=document.getElementById('fe-data').value;
       if(!f||!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
-      f.valor=v; f.data=data; f.forma=document.getElementById('fe-forma').value; f.nota=document.getElementById('fe-nota').value.trim();
+      const nw=document.getElementById('fe-w').value; if(!nw){ alert('Escolha o trabalhador deste valor.'); break; }
+      f.wid=nw; f.valor=v; f.data=data; f.forma=document.getElementById('fe-forma').value; f.nota=document.getElementById('fe-nota').value.trim();
       save(); finEdit=null; renderFin(); renderSalvos(); break; }
     case 'fechar-pdf': som('saida'); closePreview(); break;
     case 'imprimir': imprimirPDF(); break;

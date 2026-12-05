@@ -857,6 +857,13 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 .cl-acoes button{min-height:0;padding:6px 12px;font-size:13px}
 .cl-est{font-size:13px;font-weight:700;margin-right:auto}
 .cl-wa{padding:6px 10px;border-radius:10px;border:1px solid var(--line);text-decoration:none}
+
+.pt{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;background:#b8c0c8;box-shadow:0 0 0 3px rgba(184,192,200,.25)}
+.pt.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:ptPulso 1.8s ease-in-out infinite}
+@keyframes ptPulso{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.cl-nome{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cl-visto{font-size:11.5px;color:var(--suave,#9c8340);font-weight:500}
+.cl-online{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--suave,#9c8340)}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -954,7 +961,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v47</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v48</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1188,9 +1195,17 @@ async function lerConta(){
   const {data}=await sb.from('contas').select('username,email,plano,estado,preco').eq('user_id',nuvemUid).maybeSingle();
   return data||null;
 }
+let presT=null;
+function presenca(online){ if(!sb||!nuvemUid) return; sb.rpc('marcar_presenca',{online}).then(()=>{},()=>{}); }
+function iniciarPresenca(){
+  clearInterval(presT); presenca(true);
+  presT=setInterval(()=>{ if(!document.hidden&&document.body.classList.contains('logado')) presenca(true); },60000);
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&nuvemUid&&document.body.classList.contains('logado')) presenca(true); });
 function linkWhats(txt){ return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt); }
 async function sincronizar(){
   if(!sb||!nuvemUid||aSincronizar) return;
+  if(!presT) iniciarPresenca();
   aSincronizar=true; estadoNuvem('☁ a sincronizar…');
   try{
     const {data,error}=await sb.from('estado').select('dados,atualizado').eq('user_id',nuvemUid).maybeSingle();
@@ -2034,6 +2049,7 @@ function mostrarPendente(c){
   el.hidden=false;
 }
 function sair(){
+  presenca(false); clearInterval(presT); presT=null;
   try{ document.getElementById('lg-erro').textContent=''; }catch(e){}
   try{ localStorage.removeItem(SESS); sessionStorage.removeItem(SESS); }catch(e){}
   if(sb) sb.auth.signOut().catch(()=>{}); nuvemUid=null;
@@ -2054,15 +2070,20 @@ async function renderClientes(){
   const el=document.getElementById('clientes'); if(!el) return;
   if(!sb||!nuvemUid){ el.innerHTML='<p class="muted">Entre com ligação à internet para ver os clientes.</p>'; return; }
   const [{data:cs,error},{data:ls}]=await Promise.all([
-    sb.from('contas').select('user_id,username,email,plano,estado,preco,criado_em,ativado_em').neq('plano','dono').order('criado_em',{ascending:false}),
+    sb.from('contas').select('user_id,username,email,plano,estado,preco,criado_em,ativado_em,visto_em').neq('plano','dono').order('criado_em',{ascending:false}),
     sb.from('leads').select('id,nome,contacto,interesse,criado_em').order('criado_em',{ascending:false}).limit(50)]);
   if(error){ el.innerHTML='<p class="muted">Não foi possível ler os clientes.</p>'; return; }
   const dt=d=>new Date(d).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'});
   const pend=(cs||[]).filter(c=>c.estado==='pendente').length, ativos=(cs||[]).filter(c=>c.estado==='ativo');
   const mrr=ativos.reduce((a,c)=>a+(Number(c.preco)||0),0);
-  el.innerHTML=`<div class="cl-kpis"><div><small>A aguardar</small><b>${pend}</b></div><div><small>Ativos</small><b>${ativos.length}</b></div><div><small>Receita mensal</small><b>${eur(mrr)}</b></div></div>
+  const agora=Date.now(), online=c=>c.visto_em&&agora-new Date(c.visto_em).getTime()<150000;
+  const visto=c=>{ if(online(c)) return 'online agora'; if(!c.visto_em) return 'offline'; const m=Math.round((agora-new Date(c.visto_em).getTime())/60000);
+    return 'visto há '+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' dias'); };
+  const nOnline=(cs||[]).filter(online).length;
+  el.innerHTML=`<p class="cl-online"><i class="pt on"></i>${nOnline} ${nOnline===1?'cliente ligado':'clientes ligados'} agora · atualiza sozinho</p>
+    <div class="cl-kpis"><div><small>A aguardar</small><b>${pend}</b></div><div><small>Ativos</small><b>${ativos.length}</b></div><div><small>Receita mensal</small><b>${eur(mrr)}</b></div></div>
     ${(cs||[]).map(c=>`<div class="cl-item est-${c.estado}">
-      <div class="cl-top"><b>${esc(c.username)}</b><span class="cl-plano p-${c.plano}">${NOME_PLANO[c.plano]} · ${eur(c.preco)}/mês</span></div>
+      <div class="cl-top"><span class="cl-nome"><i class="pt ${online(c)?'on':''}" title="${visto(c)}"></i><b>${esc(c.username)}</b><small class="cl-visto">${visto(c)}</small></span><span class="cl-plano p-${c.plano}">${NOME_PLANO[c.plano]} · ${eur(c.preco)}/mês</span></div>
       <small>${esc(c.email)} · registo ${dt(c.criado_em)}${c.ativado_em?' · ativo desde '+dt(c.ativado_em):''}</small>
       <div class="cl-acoes"><span class="cl-est">${c.estado==='ativo'?'✅ Ativo':c.estado==='pendente'?'⏳ Pendente':'⛔ Suspenso'}</span>
         ${c.estado!=='ativo'?`<button type="button" data-act="cl-estado" data-id="${c.user_id}" data-e="ativo">Ativar</button>`:''}
@@ -2074,6 +2095,8 @@ async function renderClientes(){
     <h3 style="margin-top:18px">Contactos deixados no chat</h3>
     ${(ls||[]).map(l=>`<div class="cl-item"><div class="cl-top"><span><b>${esc(l.nome)}</b> · ${esc(l.contacto)}</span><button type="button" class="del" style="min-height:0;padding:5px 10px;font-size:13px" data-act="lead-remover" data-id="${l.id}" title="Remover contacto">🗑</button></div><small>${esc(l.interesse||'')} · ${dt(l.criado_em)}</small></div>`).join('')||'<p class="muted">Sem contactos ainda.</p>'}`;
 }
+// enquanto o separador Clientes está aberto, atualiza a lista a cada 30 segundos
+setInterval(()=>{ const sec=document.querySelector('section[data-tab=clientes]'); if(sec&&sec.classList.contains('ativa')&&!document.hidden) renderClientes(); },30000);
 async function removerCliente(id,nome){
   if(!confirm(`Remover o cliente "${nome}"?\n\nA conta e todos os dados deste cliente são apagados e não podem ser recuperados.`)) return;
   const {error}=await sb.rpc('remover_cliente',{alvo:id});

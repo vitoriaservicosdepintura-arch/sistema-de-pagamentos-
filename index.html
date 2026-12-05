@@ -595,9 +595,10 @@ if(renderer){
   const mLado=new THREE.MeshStandardMaterial({color:0xc99a3a,metalness:.25,roughness:.85,envMapIntensity:.35});
   const mFace=new THREE.MeshStandardMaterial({map:tFace,metalness:.15,roughness:.9,envMapIntensity:.35});
   const geoM=new THREE.CylinderGeometry(0.5,0.5,0.1,56);
-  const moedas=[];
+  const moedas=[], FOSCO=new THREE.Color(0xeef2f8);
   for(let i=0;i<11;i++){
-    const m=new THREE.Mesh(geoM,[mLado,mFace,mFace]);
+    const lado=mLado.clone(), face=mFace.clone(); [lado,face].forEach(x=>{ x.transparent=true; x.userData.cor=x.color.clone(); });
+    const m=new THREE.Mesh(geoM,[lado,face,face]);
     m.userData={a:i/11*Math.PI*2,r:2.7+(i%3)*.4,y:((i*37)%11-5)*.45,v:.07+(i%4)*.015,giro:.18+(i%5)*.05,fase:i*1.7,s:.7+(i%3)*.22};
     m.scale.setScalar(m.userData.s); cena.add(m); moedas.push(m);
   }
@@ -642,7 +643,13 @@ if(renderer){
     moedas.forEach((m,i)=>{ const u=m.userData; if(!reduzir) u.a+=dt*u.v*(1+p*.3);
       const r=u.r*(movel?.75:1)*(1+p*.25);
       m.position.set(tel.position.x+Math.cos(u.a)*r, tel.position.y+u.y+Math.sin(t*.35+u.fase)*.18, tel.position.z+Math.sin(u.a)*r*(movel?.45:.9));
-      m.rotation.x=Math.PI/2+(reduzir?0:Math.sin(t*u.giro+u.fase)*.55); m.rotation.z=reduzir?0:t*u.giro*.5+u.fase; });
+      m.rotation.x=Math.PI/2+(reduzir?0:Math.sin(t*u.giro+u.fase)*.55); m.rotation.z=reduzir?0:t*u.giro*.5+u.fase;
+      // à frente do telemóvel a moeda fica fosca (vidro leitoso); atrás e ao passar fica nítida
+      const frente=THREE.MathUtils.smoothstep(m.position.z-tel.position.z,.2,1.8);
+      const mats=m.material; for(let k=0;k<2;k++){ const mt=mats[k];
+        mt.opacity=1-.68*frente; mt.depthWrite=frente<.05;
+        mt.color.copy(mt.userData.cor).lerp(FOSCO,.65*frente); mt.roughness=.85+.15*frente; }
+      m.renderOrder=frente>.05?2:0; });
     renderer.render(cena,cam);
   }
   quadro();

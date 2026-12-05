@@ -954,7 +954,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v44</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v45</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2025,6 +2025,8 @@ function sair(){
   if(sb) sb.auth.signOut().catch(()=>{}); nuvemUid=null;
   document.body.classList.remove('logado');
 }
+// botão Sair: depois de sair, volta à página principal do MkonPay
+function sairParaSite(){ sair(); setTimeout(()=>{ location.href='/?saiu=1'; },350); }
 
 
 
@@ -2706,7 +2708,7 @@ document.addEventListener('click',e=>{
     case 'rt-png': abrirRelTotal().then(ok=>{ if(ok) baixarPNG(document.querySelector('#preview [data-act=png]')); }); break;
     case 'rt-todas': RT.cats=RT_CATS.map(c=>c[0]); rtGuardar(); renderRelTotal(); break;
     case 'rt-nenhuma': RT.cats=[]; rtGuardar(); renderRelTotal(); break;
-    case 'sair': sair(); break;
+    case 'sair': sairParaSite(); break;
     case 'clientes': mostrarTab('clientes'); renderClientes(); break;
     case 'cl-estado': mudarEstadoCliente(b.dataset.id,b.dataset.e); break;
     case 'tema-abrir': somBotoes(); document.getElementById('tema-menu').hidden=false; aplicarTema(document.body.dataset.tema); break;

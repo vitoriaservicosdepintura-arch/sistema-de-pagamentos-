@@ -942,7 +942,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
     <div class="lg-logo"><div class="lg-coin">€</div></div>
     <h1>MkonPay</h1>
     <p class="lg-sub">Horas, extras e pagamentos da equipa</p>
-    <label>Email<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+    <label>Email ou nome de utilizador<input type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label>Senha
       <span class="lg-pass"><input type="password" name="senha" autocomplete="current-password" required><button type="button" id="ver-senha" aria-label="Mostrar senha">👁</button></span>
     </label>
@@ -954,7 +954,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v46</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v47</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1164,6 +1164,20 @@ const temDados=x=>Object.values(x.regs||{}).some(m=>Object.values(m).some(d=>Obj
 const marcaLocal=()=>S.atualizado||(temDados(S)?1:0);
 async function entrarNuvem(email,senha){
   if(!sb) return 'SEM_REDE';
+  email=email.trim();
+  if(!email.includes('@')){
+    // entrar com o nome de utilizador: o servidor procura o email da conta
+    let d;
+    try{
+      const r=await fetch(SB_URL+'/functions/v1/entrar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({utilizador:email,senha})});
+      d=await r.json();
+    }catch(e){ return 'SEM_REDE'; }
+    if(!d||!d.access_token) return d&&d.error==='indisponivel'?'SEM_REDE':'PEDE_ANTIGA';
+    const {data,error}=await sb.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});
+    if(error||!data.user) return 'PEDE_ANTIGA';
+    nuvemUid=data.user.id; return null;
+  }
+  email=email.toLowerCase();
   let r;
   try{ r=await sb.auth.signInWithPassword({email,password:senha}); }catch(e){ return 'SEM_REDE'; }
   if(r.error) return /invalid/i.test(r.error.message)?'PEDE_ANTIGA':(/fetch|network/i.test(r.error.message)?'SEM_REDE':r.error.message);
@@ -1979,7 +1993,7 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
   const f=e.target.elements, erro=document.getElementById('lg-erro'), card=e.target;
   erro.textContent=''; document.getElementById('lg-pend').hidden=true;
   const email=f.email.value.trim(), senha=f.senha.value;
-  if(!email||!senha){ erro.textContent='Escreva o email e a senha.'; return; }
+  if(!email||!senha){ erro.textContent='Escreva o email (ou nome de utilizador) e a senha.'; return; }
   let donoOk=false;
   try{ donoOk=(await impressao(email,senha))===ACESSO; }catch(x){}
   const btn=document.getElementById('btn-entrar'); btn.disabled=true; btn.textContent='A entrar…';
@@ -1990,7 +2004,7 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
   if(falha==='SEM_REDE'){
     if(!donoOk){ erro.textContent='Sem ligação à internet. Tente outra vez.'; return; }
     conta={dono:true};                         // o dono pode entrar sem internet
-  } else if(falha){ erro.textContent='Email ou senha incorretos.'; treme(); return; }
+  } else if(falha){ erro.innerHTML=`Email/utilizador ou senha incorretos. <a href="${linkWhats('Olá! Esqueci-me da senha do MkonPay. O meu email/utilizador é: '+email)}" target="_blank" rel="noopener">Esqueceu-se da senha?</a>`; treme(); return; }
   else {
     const c=await lerConta();
     if(donoOk||(c&&c.plano==='dono')) conta={dono:true};
@@ -2055,7 +2069,7 @@ async function renderClientes(){
         ${c.estado==='ativo'?`<button type="button" class="sec" data-act="cl-estado" data-id="${c.user_id}" data-e="suspenso">Suspender</button>`:''}
         <button type="button" class="sec" data-act="cl-senha" data-id="${c.user_id}" data-n="${esc(c.username)}" title="Definir nova senha">🔑</button>
         <button type="button" class="del" data-act="cl-remover" data-id="${c.user_id}" data-n="${esc(c.username)}" title="Remover cliente">🗑</button>
-        <a class="sec cl-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Olá '+c.username+'! A sua conta MkonPay (plano '+NOME_PLANO[c.plano]+') já está ativa. Entre em https://mkonpay.vercel.app/app com o seu email.')}">💬</a></div>
+        <a class="sec cl-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Olá '+c.username+'! A sua conta MkonPay (plano '+NOME_PLANO[c.plano]+') já está ativa. Entre em https://mkonpay.vercel.app/app com o seu email ou com o nome de utilizador '+c.username+' e a sua senha.')}">💬</a></div>
     </div>`).join('')||'<p class="muted">Ainda não há registos de clientes.</p>'}
     <h3 style="margin-top:18px">Contactos deixados no chat</h3>
     ${(ls||[]).map(l=>`<div class="cl-item"><div class="cl-top"><span><b>${esc(l.nome)}</b> · ${esc(l.contacto)}</span><button type="button" class="del" style="min-height:0;padding:5px 10px;font-size:13px" data-act="lead-remover" data-id="${l.id}" title="Remover contacto">🗑</button></div><small>${esc(l.interesse||'')} · ${dt(l.criado_em)}</small></div>`).join('')||'<p class="muted">Sem contactos ainda.</p>'}`;

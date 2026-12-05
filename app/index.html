@@ -845,6 +845,9 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 .plano-tag[data-p=prata]{background:linear-gradient(135deg,#f4f6f8,#9aa4ae);color:#2d3640}
 .plano-tag[data-p=ouro]{background:linear-gradient(135deg,#ffe58a,#d4a017);color:#5b3e00}
 #tabbar.cinco{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tabbar.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.plano-oculto{display:none !important}
+.plano-bloq{margin:0 0 8px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px}
 .cl-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .cl-kpis div{background:var(--campo,#fffdf5);border:1px solid var(--line);border-radius:12px;padding:10px}
 .cl-kpis small{display:block;color:var(--suave,#9c8340);font-size:11px}.cl-kpis b{font-size:17px}
@@ -967,7 +970,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v50</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v51</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1442,7 +1445,7 @@ function acoesCartao(w){
   const hoje=isoDe(new Date()), f=svForm&&svForm.wid===w.id?svForm.tipo:null;
   const taxa=taxas(w).hr;
   return `<div class="sv-acoes">
-    <button type="button" class="sec" data-act="svf-abrir" data-wid="${w.id}" data-tipo="horas">⏱ Descontar horas</button>
+    ${PLANO==='bronze'?'':`<button type="button" class="sec" data-act="svf-abrir" data-wid="${w.id}" data-tipo="horas">⏱ Descontar horas</button>`}
   </div>
   ${f==='horas'?`<div class="sv-form" data-wid="${w.id}">
     <label>Data<input type="date" id="svf-data" value="${hoje}"></label>
@@ -2070,7 +2073,16 @@ function sairParaSite(){ sair(); setTimeout(()=>{ location.href='/?saiu=1'; },35
 (()=>{
   const t=document.getElementById('plano-tag'); if(t&&!E_DONO){ t.textContent='Plano '+NOME_PLANO[PLANO]; t.dataset.p=PLANO; }
   if(!E_DONO) document.querySelectorAll('.so-dono').forEach(x=>x.remove());
-  if(PLANO==='bronze'){ document.querySelectorAll('[data-tab-btn=relat],section[data-tab=relat]').forEach(x=>x.remove()); document.getElementById('tabbar').classList.add('cinco'); }
+  if(PLANO==='bronze'){
+    // Bronze: sem Relatório total, sem Pagamentos adicionais e sem Repetir semana
+    ['scan-box','ver-anexo'].forEach(id=>{ const el=document.getElementById(id); if(el) document.body.appendChild(el); });
+    document.querySelectorAll('[data-tab-btn=relat],section[data-tab=relat],[data-tab-btn=outros],section[data-tab=outros]').forEach(x=>x.classList.add('plano-oculto'));
+    document.getElementById('tabbar').classList.add('quatro');
+    const rep=document.querySelector('[data-act=repetir]');
+    if(rep){ const n=document.createElement('p'); n.className='muted plano-bloq';
+      n.innerHTML=`🔒 <b>Repetir semana</b> e <b>Pagamentos adicionais</b> estão nos planos Prata e Ouro. <a target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay de Bronze para Prata.')}">Mudar de plano</a>`;
+      rep.replaceWith(n); const mr=document.getElementById('msg-rep'); if(mr) mr.remove(); }
+  }
 })();
 async function renderClientes(){
   const el=document.getElementById('clientes'); if(!el) return;
@@ -2533,6 +2545,7 @@ document.body.appendChild(document.getElementById('tema-menu'));
 
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){
+  if(document.querySelector(`section[data-tab=${t}].plano-oculto`)) t='fin';
   document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('ativa',s.dataset.tab===t));
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('ativo',b.dataset.tabBtn===t));
   try{ localStorage.setItem('pagamentos_tab',t); }catch(e){}
@@ -2562,7 +2575,7 @@ async function anexoLer(id){
 }
 async function anexoApagar(id){ try{ const d=await db(); d.transaction('f','readwrite').objectStore('f').delete(id); }catch(e){} if(sb&&nuvemUid) sb.storage.from('anexos').remove([caminhoAnexo(id)]).catch(()=>{}); }
 // as janelas ficam fora das secções para aparecerem por cima de tudo (incluindo o menu)
-['scan-box','ver-anexo'].forEach(id=>document.body.appendChild(document.getElementById(id)));
+['scan-box','ver-anexo'].forEach(id=>{ const el=document.getElementById(id); if(el) document.body.appendChild(el); });
 let novosAnexos=[];
 const urls=new Map();
 async function urlDe(id){ if(urls.has(id)) return urls.get(id); const b=await anexoLer(id); if(!b) return null; const u=URL.createObjectURL(b); urls.set(id,u); return u; }
@@ -2878,7 +2891,7 @@ document.addEventListener('click',e=>{
     case 'png': baixarPNG(b); break;
     case 'edit-w': editWorker(id); break;
     case 'abrir-w': abrirFormW(); document.getElementById('msg-w').textContent=''; break;
-    case 'repetir': repetirSemana(); break;
+    case 'repetir': if(PLANO==='bronze') break; repetirSemana(); break;
     case 'del-w': delWorker(id); break;
     case 'del-o': delOutro(id); break;
   }

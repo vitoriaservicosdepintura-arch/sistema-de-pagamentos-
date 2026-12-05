@@ -14,7 +14,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --noite:#0e2a4a; --planta:#2f6db5; --ceu:#dcebfa; --papel:#f6f9fd; --moeda:#e8b530; --tinta:#13253b; --suave:#5a6f88;
@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
 #cena{position:absolute;inset:0;width:100%;height:100%}
 .hero-grade{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;background-image:linear-gradient(rgba(140,190,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,255,.12) 1px,transparent 1px);background-size:70px 70px;transform:perspective(700px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
 .hero-texto{position:absolute;left:max(5vw,20px);top:50%;transform:translateY(-50%);width:min(560px,90vw);z-index:2;perspective:900px}
-.hero-texto h1{font-size:clamp(40px,5.8vw,80px);font-weight:800}
+.hero-texto h1{font-family:'Manrope',var(--display);font-size:clamp(40px,5.8vw,80px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .hero-texto p{font-size:clamp(17px,1.6vw,21px);color:#c9daef;max-width:30em;margin:20px 0 28px}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;border:0;font:700 16px var(--texto);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -65,8 +65,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
 .legendas{position:absolute;inset:0;pointer-events:none;z-index:2;perspective:1000px}
 .leg{position:absolute;left:max(5vw,20px);top:50%;width:min(540px,88vw);transform:translateY(-50%) rotateX(-75deg) translateZ(-160px);transform-origin:50% 100%;opacity:0;transition:transform .9s cubic-bezier(.2,1.2,.35,1),opacity .5s}
 .leg.on{transform:translateY(-50%);opacity:1}
-.leg .num{font-family:var(--display);font-weight:800;font-size:22px;color:var(--moeda)}
-.leg h2{font-size:clamp(34px,4.8vw,66px);font-weight:700;color:#fff;margin:8px 0 14px;
+.leg .num{font-family:'Manrope',var(--display);font-weight:800;font-size:22px;color:var(--moeda)}
+.leg h2{font-family:'Manrope',var(--display);letter-spacing:-.03em;font-size:clamp(34px,4.8vw,66px);font-weight:800;color:#fff;margin:8px 0 14px;
   text-shadow:0 1px 0 #b9d1ee,0 2px 0 #93b6e0,0 3px 0 #6f9bd2,0 10px 22px rgba(0,0,0,.4)}
 .leg p{font-size:19px;color:#c9daef;margin:0;max-width:28em}
 .hero-texto,.legendas .leg{will-change:transform,opacity}
@@ -162,6 +162,10 @@ legend{font-weight:600;font-size:15px;margin-bottom:10px}
 .btn-whats[disabled]{opacity:.6;cursor:wait}
 .aviso{margin:14px 0 0;font-size:14.5px;color:var(--suave)}
 .erro{margin:12px 0 0;color:#b3261e;font-weight:600;min-height:1em}
+.erro-campo{display:block;color:#b3261e !important;font-weight:600 !important}
+.erro-campo:empty{display:none}
+.campo input[aria-invalid=true]{border-color:#b3261e}
+#u-ajuda b{color:var(--planta)}
 .sucesso{display:none;text-align:center}
 .sucesso.on{display:block}
 .sucesso .ok{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#dff5e7;color:var(--verde)}
@@ -294,13 +298,13 @@ footer a{color:#fff}
       <article class="plano prata" data-plano="prata">
         <span class="selo">Mais escolhido</span>
         <h3>Prata</h3><p class="para">Para equipas até 10 pessoas</p>
-        <div class="preco">19,90 €<small> / mês</small></div>
+        <div class="preco">15,90 €<small> / mês</small></div>
         <ul><li>Até 10 trabalhadores</li><li>Tudo o que o Bronze tem</li><li>Relatório total com categorias à escolha</li><li>Resumo por mês e por trabalhador</li><li>Ajuda no WhatsApp em dias úteis</li></ul>
         <button type="button" class="btn" data-escolher="prata">Escolher Prata</button>
       </article>
       <article class="plano ouro" data-plano="ouro">
         <h3>Ouro</h3><p class="para">Para empresas em crescimento</p>
-        <div class="preco">34,90 €<small> / mês</small></div>
+        <div class="preco">21,90 €<small> / mês</small></div>
         <ul><li>Trabalhadores ilimitados</li><li>Tudo o que o Prata tem</li><li>Nós registamos a sua equipa por si</li><li>30 minutos de formação por videochamada</li><li>Ajuda prioritária no WhatsApp</li></ul>
         <button type="button" class="btn" data-escolher="ouro">Escolher Ouro</button>
       </article>
@@ -324,17 +328,18 @@ footer a{color:#fff}
     <div>
       <form class="cartao" id="form-registo" novalidate>
         <div id="reg-campos">
-          <label class="campo">Nome de utilizador<input name="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]{3,30}" placeholder="ex: pinturas_silva"><small>3 a 30 letras ou números, sem espaços.</small></label>
-          <label class="campo">Email<input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="nome@empresa.pt"></label>
+          <label class="campo">Nome de utilizador<input name="username" autocomplete="nickname" autocapitalize="none" spellcheck="false" required maxlength="40" placeholder="ex: Pinturas Silva"><small id="u-ajuda">Pode usar o nome da empresa.</small><small class="erro-campo" id="u-erro"></small></label>
+          <label class="campo">Email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" required placeholder="nome@empresa.pt"><small class="erro-campo" id="e-erro"></small></label>
           <label class="campo">Senha
             <span class="senha-linha"><input type="password" name="senha" autocomplete="new-password" required minlength="8" placeholder="mínimo 8 caracteres"><button type="button" id="ver-senha" aria-label="Mostrar senha">Mostrar</button></span>
+            <small class="erro-campo" id="s-erro"></small>
           </label>
           <fieldset>
-            <legend>Plano</legend>
+            <legend>Plano</legend><small class="erro-campo" id="p-erro" style="margin:-4px 0 8px"></small>
             <div class="escolha">
               <label class="bronze"><input type="radio" name="plano" value="bronze"><span>Bronze<small>9,90 €/mês</small></span></label>
-              <label class="prata"><input type="radio" name="plano" value="prata"><span>Prata<small>19,90 €/mês</small></span></label>
-              <label class="ouro"><input type="radio" name="plano" value="ouro"><span>Ouro<small>34,90 €/mês</small></span></label>
+              <label class="prata"><input type="radio" name="plano" value="prata"><span>Prata<small>15,90 €/mês</small></span></label>
+              <label class="ouro"><input type="radio" name="plano" value="ouro"><span>Ouro<small>21,90 €/mês</small></span></label>
             </div>
           </fieldset>
           <button type="submit" class="btn btn-whats" id="btn-registo">
@@ -397,7 +402,7 @@ footer a{color:#fff}
 const WHATS='351965838589';
 const SB_URL='https://wehpnwotlifxbfpxqtqs.supabase.co', SB_KEY='sb_publishable_qWUX1JhISr66eUYPHxlycg_863RGs4R';
 const CHAT_URL='https://wgvxcbfnqzhzjwecoqvg.supabase.co/functions/v1/agente-mkonpay';
-const PLANOS={bronze:{nome:'Bronze',preco:'9,90 €'},prata:{nome:'Prata',preco:'19,90 €'},ouro:{nome:'Ouro',preco:'34,90 €'}};
+const PLANOS={bronze:{nome:'Bronze',preco:'9,90 €'},prata:{nome:'Prata',preco:'15,90 €'},ouro:{nome:'Ouro',preco:'21,90 €'}};
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const linkWhats=t=>'https://wa.me/'+WHATS+'?text='+encodeURIComponent(t);
 // cliente sem guardar sessão: o registo não deixa ninguém com sessão aberta nesta página
@@ -443,26 +448,38 @@ function escolherPlano(id){
 /* ---------- registo: cria a conta (pendente) e abre o WhatsApp com o pedido ---------- */
 const fr=document.getElementById('form-registo'), erroR=document.getElementById('reg-erro');
 document.getElementById('ver-senha').addEventListener('click',e=>{ const i=fr.senha; const ver=i.type==='password'; i.type=ver?'text':'password'; e.target.textContent=ver?'Esconder':'Mostrar'; });
+// o nome de utilizador aceita espaços e acentos: é convertido para um formato válido (ex.: "João Silva" → "Joao_Silva")
+const normalizarU=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/\s+/g,'_').replace(/[^A-Za-z0-9_.-]/g,'').replace(/_+/g,'_').slice(0,30);
+const uAjuda=document.getElementById('u-ajuda');
+fr.username.addEventListener('input',()=>{ const v=fr.username.value, n=normalizarU(v);
+  uAjuda.innerHTML=v&&n!==v.trim()&&!v.includes('@')&&n.length>=3?`Fica guardado como <b>${n}</b>`:'Pode usar o nome da empresa.'; });
+function erroCampo(id,campo,txt){
+  const el=document.getElementById(id); el.textContent=txt;
+  if(campo){ campo.setAttribute('aria-invalid','true'); campo.focus({preventScroll:true}); }
+  (campo||el).scrollIntoView({behavior:reduzir?'auto':'smooth',block:'center'});
+}
+fr.addEventListener('input',e=>{ if(e.target.name){ e.target.removeAttribute('aria-invalid'); const m={username:'u-erro',email:'e-erro',senha:'s-erro',plano:'p-erro'}[e.target.name]; if(m) document.getElementById(m).textContent=''; } });
 fr.addEventListener('submit',async e=>{
-  e.preventDefault(); erroR.textContent='';
-  const u=fr.username.value.trim(), email=fr.email.value.trim().toLowerCase(), senha=fr.senha.value, plano=(fr.querySelector('input[name=plano]:checked')||{}).value;
-  if(!/^[A-Za-z0-9_.-]{3,30}$/.test(u)){ erroR.textContent='O nome de utilizador deve ter 3 a 30 letras, números, ponto, hífen ou _ (sem espaços).'; fr.username.focus(); return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ erroR.textContent='Escreva um email válido, por exemplo nome@empresa.pt.'; fr.email.focus(); return; }
-  if(senha.length<8){ erroR.textContent='A senha precisa de pelo menos 8 caracteres.'; fr.senha.focus(); return; }
-  if(!plano){ erroR.textContent='Escolha um plano: Bronze, Prata ou Ouro.'; return; }
-  if(!sb){ erroR.textContent='Sem ligação ao servidor. Verifique a internet e tente outra vez.'; return; }
+  e.preventDefault(); erroR.textContent=''; ['u-erro','e-erro','s-erro','p-erro'].forEach(id=>document.getElementById(id).textContent='');
+  const bruto=fr.username.value.trim(), u=normalizarU(bruto), email=fr.email.value.trim().toLowerCase(), senha=fr.senha.value, plano=(fr.querySelector('input[name=plano]:checked')||{}).value;
+  if(bruto.includes('@')){ erroCampo('u-erro',fr.username,'Aqui vai o nome de utilizador, não o email. Ex.: Pinturas Silva.'); return; }
+  if(u.length<3){ erroCampo('u-erro',fr.username,'Escreva um nome de utilizador com pelo menos 3 letras ou números.'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ erroCampo('e-erro',fr.email,'Escreva um email válido, por exemplo nome@empresa.pt.'); return; }
+  if(senha.length<8){ erroCampo('s-erro',fr.senha,'A senha precisa de pelo menos 8 caracteres.'); return; }
+  if(!plano){ erroCampo('p-erro',null,'Escolha um plano: Bronze, Prata ou Ouro.'); return; }
+  if(!sb){ erroR.textContent='Sem ligação ao servidor. Verifique a internet e tente outra vez.'; erroR.scrollIntoView({block:'center'}); return; }
   const btn=document.getElementById('btn-registo'); btn.disabled=true;
   try{
     const {data:livre,error:e1}=await sb.rpc('nome_disponivel',{u});
     if(e1) throw e1;
-    if(!livre){ erroR.textContent='Esse nome de utilizador já está a ser usado. Escolha outro.'; fr.username.focus(); return; }
+    if(!livre){ erroCampo('u-erro',fr.username,`O nome "${u}" já está a ser usado. Escolha outro.`); return; }
     const {error}=await sb.auth.signUp({email,password:senha,options:{data:{username:u,plano}}});
     if(error){
-      if(/already|registered|exist/i.test(error.message)) erroR.textContent='Este email já tem conta. Entre na app ou fale connosco no WhatsApp.';
-      else if(/password/i.test(error.message)) erroR.textContent='Escolha uma senha mais forte (letras e números, mínimo 8).';
+      if(/already|registered|exist/i.test(error.message)){ erroCampo('e-erro',fr.email,'Este email já tem conta. Entre na app ou fale connosco no WhatsApp.'); return; }
+      else if(/password/i.test(error.message)){ erroCampo('s-erro',fr.senha,'Escolha uma senha mais forte (letras e números, mínimo 8).'); return; }
       else if(/rate|many/i.test(error.message)) erroR.textContent='Muitos registos seguidos. Aguarde um minuto e tente outra vez.';
       else erroR.textContent='Não foi possível criar a conta. Tente outra vez ou fale connosco no WhatsApp.';
-      return;
+      erroR.scrollIntoView({block:'center'}); return;
     }
     await sb.auth.signOut().catch(()=>{});
     const P=PLANOS[plano], quando=new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'});
@@ -475,7 +492,7 @@ fr.addEventListener('submit',async e=>{
     fr.senha.value='';
     setTimeout(()=>{ location.href=link; },1400);
   }catch(x){
-    erroR.textContent='Sem ligação ao servidor. Verifique a internet e tente outra vez.';
+    erroR.textContent='Sem ligação ao servidor. Verifique a internet e tente outra vez.'; erroR.scrollIntoView({block:'center'});
   }finally{ btn.disabled=false; }
 });
 

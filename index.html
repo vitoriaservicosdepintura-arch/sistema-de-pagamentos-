@@ -473,7 +473,11 @@ fr.addEventListener('submit',async e=>{
     const {data:livre,error:e1}=await sb.rpc('nome_disponivel',{u});
     if(e1) throw e1;
     if(!livre){ erroCampo('u-erro',fr.username,`O nome "${u}" já está a ser usado. Escolha outro.`); return; }
-    const {error}=await sb.auth.signUp({email,password:senha,options:{data:{username:u,plano}}});
+    const {data:reg,error}=await sb.auth.signUp({email,password:senha,options:{data:{username:u,plano}}});
+    // o Supabase não devolve erro quando o email já existe: devolve um utilizador sem identidades
+    if(!error&&reg&&reg.user&&Array.isArray(reg.user.identities)&&reg.user.identities.length===0){
+      erroCampo('e-erro',fr.email,'Este email já tem conta. Entre na app com a senha que escolheu no primeiro registo, ou fale connosco no WhatsApp.'); return;
+    }
     if(error){
       if(/already|registered|exist/i.test(error.message)){ erroCampo('e-erro',fr.email,'Este email já tem conta. Entre na app ou fale connosco no WhatsApp.'); return; }
       else if(/password/i.test(error.message)){ erroCampo('s-erro',fr.senha,'Escolha uma senha mais forte (letras e números, mínimo 8).'); return; }

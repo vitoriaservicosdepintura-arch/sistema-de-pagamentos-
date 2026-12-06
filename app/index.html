@@ -1158,6 +1158,28 @@ main > section.sec-outros.ativa{margin-top:14px}
 .em-gear{display:inline-block;animation:emGira 6s linear infinite}
 @keyframes emGira{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.em-gear,.pp-col i{animation:none !important}}
+
+/* metas: lembrete e percurso */
+.mf-lemb{margin-top:12px;padding:12px;border-radius:14px;background:rgba(242,177,52,.1);border:1px dashed rgba(242,177,52,.6)}
+.mf-lemb>b{display:block;margin-bottom:6px}
+.mf-lemb select{width:100%}
+.mt-lemb{display:block;margin:4px 0 2px;font-size:12.5px;color:var(--suave,#9c8340)}
+.mt-lemb.devido{color:#c06a00;font-weight:700;animation:pmPisca 1.6s ease-in-out infinite}
+.pm-meta{background:#fff;border:1px solid var(--fxb);border-radius:16px;padding:10px 12px 8px;margin-top:8px}
+.pm-cab{display:flex;align-items:center;gap:10px}
+.pm-cab>div{flex:1;min-width:0}.pm-cab b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm-cab small{font-size:12px;color:var(--fxsub)}
+.pm-pct{font-size:18px !important;color:#1f8a4c;flex:none}
+.pm-svg{width:100%;height:auto;display:block;overflow:visible;margin-top:2px}
+.pm-feito{animation:pmCaminho 2s cubic-bezier(.25,.9,.3,1) both}
+@keyframes pmCaminho{from{stroke-dasharray:0 100}}
+.pm-viajante{filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.pm-meta.feita .pm-viajante circle{stroke:#2fbf71}
+.pm-lemb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fxsub);padding-top:4px}
+.pm-lemb.devido{color:#c06a00}
+.pm-lemb button,.lb-bt{margin-left:auto;min-height:0 !important;padding:6px 12px !important;border-radius:10px !important;font-size:13px !important;background:linear-gradient(160deg,#ffcf5a,#f2994a) !important;color:#5a3300 !important;border:0 !important;box-shadow:0 3px 0 #c86d1c !important;font-weight:700;white-space:nowrap}
+.lb-x{min-height:0 !important;width:28px;height:28px;padding:0 !important;border-radius:8px !important;background:transparent !important;color:var(--fxsub) !important;border:1px solid var(--fxb) !important;box-shadow:none !important}
+@keyframes pmPisca{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.pm-feito,.mt-lemb.devido{animation:none !important}}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1259,7 +1281,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v59</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v60</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2498,9 +2520,10 @@ function htmlMetas(){
       ${metaIcone(m.icone,64,'mt-flut')}
       <h3>${esc(m.desc)}</h3>
       ${m.prevista?`<small class="mt-data">Data prevista: ${dmY(m.prevista)}</small>`:''}
+      ${m.freq&&!ok?(()=>{ const l=lembMeta(m); return `<small class="mt-lemb ${l.devido?'devido':''}">🔔 ${FREQ_TXT[m.freq]} · ${l.devido?'hoje é dia de juntar':'próximo '+dmY(l.proxima)} · ${eur(l.valor)}</small>`; })():''}
       <div class="mt-barra ${cor}"><i style="--p:${pct.toFixed(1)}%"></i></div>
       <div class="mt-val"><span class="mt-g">Guardado: ${eur(g)}</span><span class="mt-pct">${ok?'🎉 Meta atingida!':Math.floor(pct)+'%'}</span><b>Meta: ${eur(m.alvo)}</b></div>
-      ${metaDep===m.id?`<div class="mt-dep"><label>Valor (€)<input type="number" inputmode="decimal" step="0.01" id="md-valor" placeholder="ex: 50"></label><label>Data<input type="date" id="md-data" value="${hojeISO()}"></label>
+      ${metaDep===m.id?`<div class="mt-dep"><label>Valor (€)<input type="number" inputmode="decimal" step="0.01" id="md-valor" placeholder="ex: 50" value="${m.freq?lembMeta(m).valor.toFixed(2).replace(/\.00$/,''):''}"></label><label>Data<input type="date" id="md-data" value="${hojeISO()}"></label>
         <div class="mt-dep-bt"><button type="button" class="sec" data-act="meta-dep-cancelar">Cancelar</button><button type="button" data-act="meta-dep-guardar" data-id="${m.id}">Guardar</button></div>
         <small class="muted">Para retirar dinheiro da meta, escreva um valor negativo.</small></div>`
         :`<div class="mt-acoes"><button type="button" data-act="meta-dep" data-id="${m.id}">＋ Juntar valor</button><button type="button" class="sec" data-act="meta-editar" data-id="${m.id}" title="Editar">✏️</button><button type="button" class="del" data-act="meta-apagar" data-id="${m.id}" title="Apagar">🗑</button></div>`}
@@ -2517,6 +2540,15 @@ function formMetaHTML(){
       <label>Valor da meta (€)<input id="mf-alvo" type="number" inputmode="decimal" step="0.01" min="0" value="${m?m.alvo:''}" placeholder="ex: 5000"></label>
       ${m?'':`<label>Já tenho (€)<input id="mf-ja" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0"></label>`}
       <label>Data prevista<input id="mf-data" type="date" value="${m&&m.prevista?m.prevista:''}"></label>
+    </div>
+    <div class="mf-lemb">
+      <b>🔔 Lembrete para juntar dinheiro</b>
+      <div class="mt-form-grid">
+        <label style="grid-column:1/-1">Com que frequência<select id="mf-freq">${[['','Sem lembrete'],['semana','Todas as semanas'],['quinzena','De 15 em 15 dias'],['mes','Todos os meses']].map(([k,t])=>`<option value="${k}" ${(m?m.freq||'':'semana')===k?'selected':''}>${t}</option>`).join('')}</select></label>
+        <label>A partir de<input id="mf-ini" type="date" value="${m&&m.lembIni?m.lembIni:hojeISO()}"></label>
+        <label>Valor a juntar (€)<input id="mf-lval" type="number" inputmode="decimal" step="0.01" min="0" value="${m&&m.lembValor?m.lembValor:''}" placeholder="automático"></label>
+      </div>
+      <small class="muted">Deixe o valor em branco e a app calcula quanto juntar para chegar à data prevista.</small>
     </div>
     <details class="mf-trocar"><summary>Trocar o ícone</summary><div class="mf-grade">${Object.keys(META_ICONES).map(k=>`<button type="button" data-act="mf-ic" data-ic="${k}" class="nb ${k===ic?'on':''}">${META_ICONES[k][0]}</button>`).join('')}</div></details>
     ${m&&(m.dep||[]).length?`<details class="mf-deps"><summary>Valores juntados (${m.dep.length})</summary>${m.dep.map(d=>`<div class="mf-dep"><span>${dmY(d.data)}</span><b>${eur(d.valor)}</b><button type="button" class="del" data-act="meta-dep-apagar" data-id="${m.id}" data-d="${d.id}">🗑</button></div>`).join('')}</details>`:''}
@@ -2546,10 +2578,11 @@ function guardarMeta(){
   if(!desc){ erro.textContent='Escreva o que quer conseguir.'; return; }
   if(!(alvo>0)){ erro.textContent='Escreva o valor da meta.'; return; }
   const icone=metaForm.icone||iconeLocal(desc)||'objetivo';
+  const freq=document.getElementById('mf-freq').value, lembIni=document.getElementById('mf-ini').value||hojeISO(), lembValor=Number(document.getElementById('mf-lval').value)||0;
   let m;
-  if(metaForm.id){ m=S.metas.find(x=>x.id===metaForm.id); Object.assign(m,{desc,alvo,prevista,icone}); }
+  if(metaForm.id){ m=S.metas.find(x=>x.id===metaForm.id); Object.assign(m,{desc,alvo,prevista,icone,freq,lembIni,lembValor}); }
   else{
-    m={id:uid(),desc,alvo,prevista,icone,dep:[],criada:hojeISO()};
+    m={id:uid(),desc,alvo,prevista,icone,freq,lembIni,lembValor,dep:[],criada:hojeISO()};
     const ja=Number((document.getElementById('mf-ja')||{}).value); if(ja>0) m.dep.push({id:uid(),data:hojeISO(),valor:ja});
     S.metas.unshift(m);
   }
@@ -2561,8 +2594,8 @@ function juntarMeta(id){
   const m=S.metas.find(x=>x.id===id), v=Number(document.getElementById('md-valor').value), data=document.getElementById('md-data').value||hojeISO();
   if(!m||!v){ alert('Escreva o valor.'); return; }
   const antes=(m.dep||[]).reduce((s,d)=>s+(Number(d.valor)||0),0);
-  m.dep=m.dep||[]; m.dep.push({id:uid(),data,valor:v});
-  metaDep=null; save(); renderCarteira();
+  m.dep=m.dep||[]; m.dep.push({id:uid(),data,valor:v}); if(m.freq){ const l=lembMeta(m); if(l.ultima) m.lembOk=l.ultima; }
+  metaDep=null; save(); renderCarteira(); try{ renderFin(); }catch(e){}
   if(antes<m.alvo&&antes+v>=m.alvo) festejar();
 }
 function festejar(){
@@ -2720,6 +2753,48 @@ function anel3d(cats,total,CORES){
       <circle r="${(R+r)/2}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2 7"/></g></g>
   </svg>`;
 }
+
+/* ----- metas: lembretes e percurso no Painel ----- */
+const FREQ_TXT={semana:'Semanal',quinzena:'Quinzenal',mes:'Mensal'};
+const metaGuardado=m=>(m.dep||[]).reduce((s,d)=>s+(Number(d.valor)||0),0);
+function passoData(iso,freq,k){ const d=new Date(iso+'T12:00:00'); if(freq==='mes') d.setMonth(d.getMonth()+k); else d.setDate(d.getDate()+k*(freq==='quinzena'?14:7)); return isoDe(d); }
+function lembMeta(m){
+  const hoje=hojeISO(), ini=m.lembIni||m.criada||hoje, g=metaGuardado(m), falta=Math.max(0,m.alvo-g);
+  let k=0, ultima=null; while(passoData(ini,m.freq,k)<=hoje&&k<2000){ ultima=passoData(ini,m.freq,k); k++; }
+  const proxima=passoData(ini,m.freq,k);
+  let valor=m.lembValor||0;
+  if(!valor){ if(m.prevista&&m.prevista>hoje){ let n=0; while(passoData(proxima,m.freq,n)<=m.prevista&&n<2000) n++; valor=falta/Math.max(1,n+(ultima&&m.lembOk!==ultima?1:0)); } else valor=falta/(m.freq==='mes'?6:m.freq==='quinzena'?12:24); }
+  valor=Math.min(falta,Math.ceil(valor*100)/100);
+  const juntouDesde=ultima&&(m.dep||[]).some(d=>d.data>=ultima&&d.valor>0);
+  return {ultima,proxima,valor,devido:!!(ultima&&falta>0&&!juntouDesde&&m.lembOk!==ultima)};
+}
+const metasDevidas=()=>(S.metas||[]).filter(m=>m.freq&&lembMeta(m).devido);
+function painelMetas(){
+  const lst=(S.metas||[]); if(!lst.length) return '';
+  const D='M14 66C64 8 110 104 162 50S262 2 306 44';
+  return `<div class="pf pm">
+    <div class="pf-tit"><b>🎯 Percurso das metas</b><button type="button" class="nb pf-ver" data-act="ir-tab" data-t="carteira">Ver metas</button></div>
+    ${lst.slice(0,4).map((m,i)=>{ const g=metaGuardado(m), pct=m.alvo>0?Math.min(100,g/m.alvo*100):0, ok=pct>=100, mi=META_ICONES[m.icone]||META_ICONES.objetivo;
+      const l=m.freq&&!ok?lembMeta(m):null, id='pmr'+i+'_'+m.id.slice(0,4), dur=(1.2+pct/60).toFixed(2);
+      let dias=''; if(m.prevista&&!ok){ const n=Math.ceil((new Date(m.prevista)-new Date(hojeISO()))/864e5); dias=n>=0?`faltam ${n} dias`:`passou a data`; }
+      return `<div class="pm-meta ${ok?'feita':''}">
+        <div class="pm-cab">${ic3dEmo(mi[0],mi[1],38,'mt-flut')}<div><b>${esc(m.desc)}</b><small>${eur(g)} de ${eur(m.alvo)}${dias?' · '+dias:''}</small></div><b class="pm-pct">${ok?'🎉':Math.floor(pct)+'%'}</b></div>
+        <svg class="pm-svg" viewBox="0 0 320 96" aria-hidden="true">
+          <defs><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset=".5" stop-color="#2fbf71"/><stop offset="1" stop-color="#1f8a4c"/></linearGradient></defs>
+          <path d="${D}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="18" stroke-linecap="round" transform="translate(0 5)"/>
+          <path id="${id}" d="${D}" fill="none" stroke="#e9e4d4" stroke-width="16" stroke-linecap="round"/>
+          <path d="${D}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <path d="${D}" pathLength="100" fill="none" stroke="url(#${id}g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${pct.toFixed(2)} 100" class="pm-feito" style="--p:${pct.toFixed(2)};animation-duration:${dur}s"/>
+          ${[25,50,75].map(k=>`<text font-size="9" dy="-11" text-anchor="middle" fill="${pct>=k?'#1f8a4c':'#b5ab8f'}" font-weight="700"><textPath href="#${id}" startOffset="${k}%">${k}%</textPath></text>`).join('')}
+          <circle cx="14" cy="66" r="6" fill="#fff" stroke="#ffcf5a" stroke-width="3"/>
+          <g transform="translate(306 44)"><line x1="0" y1="0" x2="0" y2="-30" stroke="#6b5a3a" stroke-width="2.5"/><path d="M0 -30h18l-5 6 5 6H0z" fill="${ok?'#2fbf71':'#e0533a'}"/><circle r="4" fill="#6b5a3a"/></g>
+          <g class="pm-viajante"><animateMotion begin="indefinite" dur="${dur}s" fill="freeze" keyPoints="0;${(pct/100).toFixed(3)}" keyTimes="0;1" calcMode="spline" keySplines=".25 .9 .3 1"><mpath href="#${id}"/></animateMotion>
+            <ellipse cy="15" rx="12" ry="4" fill="rgba(0,0,0,.2)"/><circle r="15" fill="#fff" stroke="#ffcf5a" stroke-width="3"/><text y="6" font-size="17" text-anchor="middle">${mi[0]}</text></g>
+        </svg>
+        ${l?`<div class="pm-lemb ${l.devido?'devido':''}">🔔 ${l.devido?`Hoje é dia de juntar <b>${eur(l.valor)}</b>`:`${FREQ_TXT[m.freq]}: junte ${eur(l.valor)} · próximo ${dmY(l.proxima)}`}${l.devido?`<button type="button" class="nb" data-act="meta-ir-juntar" data-id="${m.id}">＋ Juntar</button>`:''}</div>`:''}
+      </div>`; }).join('')}
+  </div>`;
+}
 /* ----- lembretes: aniversários e pedidos ----- */
 function proxAniv(w){
   if(!w.nasc) return null; const hoje=new Date(); hoje.setHours(0,0,0,0);
@@ -2733,6 +2808,8 @@ function lembretesHTML(){
   if(PODE.pedidos){ const hoje=isoDe(new Date()), em7=isoDe(new Date(Date.now()+7*864e5));
     (S.pedidos||[]).filter(x=>x.estado!=='pago'&&x.estado!=='feito'&&x.prazo&&x.prazo<=em7).forEach(x=>{ const atras=x.prazo<hoje, hj=x.prazo===hoje;
       it.push({ord:atras?-2:(hj?-1:(new Date(x.prazo)-new Date(hoje))/864e5),html:`<div class="lb-i ${atras?'atras':hj?'hoje':''}" data-act="ir-pedidos">${ic3dEmo('📋',atras?'c-laranja':'c-azul',34)}<div><b>${esc(x.cliente)}</b><small>${atras?'⚠ atrasado desde ':hj?'entrega hoje · ':'entrega '}${atras||!hj?dmY(x.prazo):''} · ${esc(x.desc||'')}</small></div>${botaoWhats(x.whatsapp,'Olá '+x.cliente.split(' ')[0]+'! ',true)}</div>`}); }); }
+  metasDevidas().forEach(m=>{ const l=lembMeta(m), mi=META_ICONES[m.icone]||META_ICONES.objetivo;
+    it.push({ord:-1.5,html:`<div class="lb-i hoje lb-meta">${ic3dEmo(mi[0],mi[1],34,'mt-flut')}<div><b>Juntar para: ${esc(m.desc)}</b><small>sugerido ${eur(l.valor)} · ${FREQ_TXT[m.freq].toLowerCase()}</small></div><button type="button" class="nb lb-bt" data-act="meta-ir-juntar" data-id="${m.id}">＋ Juntar</button><button type="button" class="nb lb-x" data-act="meta-adiar" data-id="${m.id}" title="Lembrar na próxima vez">✕</button></div>`}); });
   if(!it.length) return '';
   return `<div class="lb"><div class="pf-tit"><b>🔔 Lembretes</b></div>${it.sort((a,b)=>a.ord-b.ord).slice(0,8).map(x=>x.html).join('')}</div>`;
 }
@@ -2742,9 +2819,11 @@ function avisarLembretes(){
   if(visto===hoje) return;
   const aniv=S.workers.filter(w=>{ const a=proxAniv(w); return a&&a.dias===0; });
   const ped=PODE.pedidos?(S.pedidos||[]).filter(x=>x.estado!=='pago'&&x.estado!=='feito'&&x.prazo&&x.prazo<=hoje):[];
-  if(!aniv.length&&!ped.length) return;
+  const mts=metasDevidas();
+  if(!aniv.length&&!ped.length&&!mts.length) return;
+  try{ if(mts.length&&'Notification' in window&&Notification.permission==='granted') new Notification('Hora de juntar para as suas metas',{body:mts.map(m=>m.desc+': '+eur(lembMeta(m).valor)).join('\n'),icon:'icon-192.png'}); }catch(e){}
   try{ localStorage.setItem('pagamentos_lb_dia',hoje); }catch(e){}
-  toast([aniv.length?`🎂 Hoje faz anos: ${aniv.map(w=>w.nome.split(' ')[0]).join(', ')}`:'',ped.length?`📋 ${ped.length} ${ped.length===1?'pedido para hoje ou atrasado':'pedidos para hoje ou atrasados'}`:''].filter(Boolean).join('<br>'));
+  toast([aniv.length?`🎂 Hoje faz anos: ${aniv.map(w=>w.nome.split(' ')[0]).join(', ')}`:'',ped.length?`📋 ${ped.length} ${ped.length===1?'pedido para hoje ou atrasado':'pedidos para hoje ou atrasados'}`:'',mts.length?`🎯 Hoje é dia de juntar: ${mts.map(m=>esc(m.desc)+' ('+eur(lembMeta(m).valor)+')').join(', ')}`:''].filter(Boolean).join('<br>'));
 }
 function toast(html){
   const t=document.createElement('div'); t.className='toast-lb'; t.innerHTML=html; document.body.appendChild(t);
@@ -3084,7 +3163,7 @@ function renderFin(){
       })()}
     </div>
 
-    ${painelFinanceiro()}${painelPedidos()}
+    ${painelMetas()}${painelFinanceiro()}${painelPedidos()}
     <button type="button" class="fx-btn" data-act="ir-lancar">＋ Lançar valor recebido <small>(em Pagamentos)</small></button>
 
     <div class="fx-hist"><b>Histórico de ${d.ano}</b>
@@ -3099,6 +3178,7 @@ function renderFin(){
     </div>
   </div>`;
   contar(el);
+  el.querySelectorAll('.pm-svg animateMotion').forEach(a=>{ try{ a.beginElement(); }catch(e){} });
 }
 function contar(raiz){
   // números a subir de 0 até ao valor
@@ -3672,6 +3752,8 @@ document.addEventListener('click',e=>{
     case 'meta-apagar': { const m=S.metas.find(x=>x.id===b.dataset.id); if(m&&confirm(`Apagar a meta "${m.desc}"?`)){ S.metas=S.metas.filter(x=>x.id!==m.id); save(); renderCarteira(); } break; }
     case 'meta-dep': metaDep=b.dataset.id; renderCarteira(); setTimeout(()=>{ const i=document.getElementById('md-valor'); if(i) i.focus(); },50); break;
     case 'meta-dep-cancelar': metaDep=null; renderCarteira(); break;
+    case 'meta-ir-juntar': metaDep=b.dataset.id; mostrarTab('carteira'); renderCarteira(); setTimeout(()=>{ const i=document.getElementById('md-valor'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },120); break;
+    case 'meta-adiar': { const m=S.metas.find(x=>x.id===b.dataset.id); if(m){ const l=lembMeta(m); m.lembOk=l.ultima; save(); renderFin(); } break; }
     case 'meta-dep-guardar': juntarMeta(b.dataset.id); break;
     case 'meta-dep-apagar': { const m=S.metas.find(x=>x.id===b.dataset.id); if(m&&confirm('Apagar este valor da meta?')){ m.dep=m.dep.filter(d=>d.id!==b.dataset.d); save(); renderCarteira(); } break; }
     case 'mov-novo': movForm={tipo:b.dataset.t,cat:''}; renderCarteira(); break;

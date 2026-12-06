@@ -836,6 +836,37 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 /* ---- contas, planos e clientes ---- */
 .lg-pend{margin-top:10px;padding:12px;border-radius:14px;background:#fff8e1;border:1px solid #f0d58a;color:#5b4300;font-size:14px;text-align:left}
 .lg-pend p{margin:6px 0 10px}
+.lg-pagar{display:block;width:100%;margin:0 0 8px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#1f9d55,#167a42);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.lg-outra{display:block;margin-top:10px;text-align:center;font-size:13px;color:#7a5a00}
+.pagar-modal{z-index:300}
+#ver-anexo{z-index:310}
+.pg-card{max-width:460px;padding:18px;gap:12px;color:#1c2733}
+.pg-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pg-cab b{font-size:18px}.pg-cab span{font-size:24px;font-weight:800;color:#1e7a43;white-space:nowrap}.pg-cab small{font-size:13px;font-weight:600;color:#64748b}
+.pg-passo{margin:2px 0 0;font-size:14px}
+.pg-dados{display:grid;gap:8px}
+.pg-d{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e3e8f0;border-radius:12px;background:#f7f9fc}
+.pg-d>span{font-size:20px}.pg-d div{flex:1;min-width:0}.pg-d small{display:block;color:#64748b;font-size:12px}.pg-d b{font-size:15px;overflow-wrap:anywhere}
+.pg-d button{padding:6px 10px;font-size:13px}
+.pg-ops .btn-link{font-size:14px;white-space:nowrap}
+.pg-nota{margin:0;font-size:13px;color:#475569}
+.pg-form{display:grid;gap:10px}.pg-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg-form label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#334155}
+.pg-form input,.pg-form select{width:100%;padding:10px;border:1px solid #cfd8e3;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:#1c2733}
+.pg-form button[type=submit]{padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#1f9d55,#167a42);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.pg-form button[disabled]{opacity:.6}
+#pg-foto-ver img{display:block;max-height:110px;margin-top:6px;border-radius:8px}
+.pg-estado{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4}.pg-estado.pend{background:#fff8e1;color:#5b4300}.pg-estado.ok{background:#e8f7ee;color:#1e6b3a}.pg-estado.rec{background:#fdecec;color:#8a1f1f}
+.pg-ops{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#faixa-teste.pag .ft-sel{background:#1f9d55}
+button.pl-up{border:0;font:inherit;cursor:pointer;width:100%}
+.crm-at.pag{border-color:#9fd8b4;background:#effaf3}
+.crm-at-bts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.crm-pg-chip{display:inline-block;margin:8px 0 0;padding:5px 9px;border-radius:999px;background:#effaf3;color:#1e6b3a;font-size:12px;font-weight:700}
+.crm-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.crm-cfg label{display:grid;gap:4px;font-size:12px;font-weight:600;color:#475569}
+.crm-cfg input{padding:9px;border:1px solid #cfd8e3;border-radius:10px;font:inherit}
+@media (max-width:420px){.pg-2{grid-template-columns:1fr}}
 .lg-whats{display:inline-block;padding:9px 14px;border-radius:12px;background:#25d366;color:#fff !important;font-weight:700;text-decoration:none}
 .lg-novo{margin:10px 0 0;font-size:13px;color:#9c8340;text-align:center}
 .lg-novo a{color:#b07a00;font-weight:700}
@@ -1543,7 +1574,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v77</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v78</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1727,6 +1758,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </div>
     <img id="img-out" style="width:100%;background:#fff;border-radius:8px" alt="Pagamentos">
 </div>
+<div id="pagar" class="modal pagar-modal" hidden role="dialog" aria-label="Pagar o plano"><div class="modal-card pg-card" id="pagar-card"></div></div>
 <div id="preview">
   <div class="pv-bar">
     <b>Pré-visualização do PDF</b>
@@ -1746,7 +1778,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 const CONTA=(()=>{ try{ return JSON.parse(localStorage.getItem('pagamentos_conta')||'null'); }catch(e){ return null; } })();
 const E_DONO=!CONTA||CONTA.dono;
 const PLANO=E_DONO?'dono':(CONTA.plano||'bronze');
-const contaValida=c=>!!c&&(c.estado==='ativo'||(c.estado==='teste'&&Date.parse(c.teste_ate)>Date.now()));
+const contaValida=c=>!!c&&((c.estado==='ativo'&&(!c.pago_ate||Date.parse(c.pago_ate)+6*864e5>Date.now()))||(c.estado==='teste'&&Date.parse(c.teste_ate)>Date.now()));
 const TESTE=!E_DONO&&!!CONTA&&CONTA.estado==='teste';   // conta em teste grátis de 14 dias
 const KEY='sistema_pagamentos_android_v1'+(E_DONO?'':':'+CONTA.uid);
 const WHATS='351965838589';
@@ -1872,7 +1904,7 @@ async function entrarNuvem(email,senha){
 }
 async function lerConta(){
   if(!sb||!nuvemUid) return null;
-  const {data}=await sb.from('contas').select('username,email,plano,estado,preco,teste_ate').eq('user_id',nuvemUid).maybeSingle();
+  const {data}=await sb.from('contas').select('username,email,plano,estado,preco,teste_ate,pago_ate').eq('user_id',nuvemUid).maybeSingle();
   return data||null;
 }
 let presT=null;
@@ -2767,7 +2799,7 @@ if(sessaoAtiva()&&!RECUP) document.body.classList.add('logado');
   const {data}=await sb.auth.getSession();
   if(data&&data.session&&E_DONO&&(data.session.user.email||'').toLowerCase()!=='vitoriaservicosdepintura@gmail.com'){ await sb.auth.signOut().catch(()=>{}); document.body.classList.remove('logado'); return; }   // sessão de outra conta neste aparelho
   if(data&&data.session){ nuvemUid=data.session.user.id;
-    if(!E_DONO){ const c=await lerConta(); if(c&&!contaValida(c)){ sair(); mostrarPendente(c); return; } if(c&&(c.plano!==CONTA.plano||c.estado!==CONTA.estado||c.teste_ate!==CONTA.teste_ate)){ CONTA.plano=c.plano; CONTA.estado=c.estado; CONTA.teste_ate=c.teste_ate; try{ localStorage.setItem('pagamentos_conta',JSON.stringify(CONTA)); }catch(e){} location.reload(); return; } }
+    if(!E_DONO){ const c=await lerConta(); if(c&&!contaValida(c)){ bloquearConta(c); return; } if(c&&CONTA&&CONTA.pago_ate!==c.pago_ate){ CONTA.pago_ate=c.pago_ate; try{ localStorage.setItem('pagamentos_conta',JSON.stringify(CONTA)); }catch(e){} setTimeout(faixaTeste,0); } if(c&&(c.plano!==CONTA.plano||c.estado!==CONTA.estado||c.teste_ate!==CONTA.teste_ate)){ CONTA.plano=c.plano; CONTA.estado=c.estado; CONTA.teste_ate=c.teste_ate; CONTA.pago_ate=c.pago_ate; try{ localStorage.setItem('pagamentos_conta',JSON.stringify(CONTA)); }catch(e){} location.reload(); return; } }
     sincronizar(); }
   else if(navigator.onLine){ document.body.classList.remove('logado'); }   // entrar uma vez para ligar à nuvem
 })();
@@ -2795,8 +2827,8 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
     const c=await lerConta();
     if(donoOk||(c&&c.plano==='dono')) conta={dono:true};
     else if(!c){ erro.textContent='Conta não encontrada. Faça o registo na página inicial.'; await sb.auth.signOut().catch(()=>{}); return; }
-    else if(!contaValida(c)){ await sb.auth.signOut().catch(()=>{}); nuvemUid=null; mostrarPendente(c); return; }
-    else conta={dono:false,uid:nuvemUid,plano:c.plano,username:c.username,estado:c.estado,teste_ate:c.teste_ate};
+    else if(!contaValida(c)){ bloquearConta(c); return; }
+    else conta={dono:false,uid:nuvemUid,plano:c.plano,username:c.username,estado:c.estado,teste_ate:c.teste_ate,pago_ate:c.pago_ate,preco:c.preco};
   }
   const guardar=f.manter.checked?localStorage:sessionStorage;
   try{
@@ -2888,11 +2920,20 @@ if(RECUP){
 }
 function mostrarPendente(c){
   const el=document.getElementById('lg-pend'); if(!el) return;
-  const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso'||c.estado==='banido', fimTeste=c.estado==='teste';
-  el.innerHTML=`<b>${c.estado==='banido'?'⛔ Conta bloqueada':suspensa?'⏸ Conta pausada':fimTeste?'🧪 O seu teste grátis terminou':'⏳ Conta a aguardar ativação'}</b>
-    <p>Olá <b>${esc(c.username)}</b>! ${suspensa?'O acesso a esta conta está suspenso.':fimTeste?`Os 14 dias grátis do plano <b>${plano}</b> acabaram. Os seus dados ficam guardados: confirme o pagamento${c.preco?` (${eur(c.preco)}/mês)`:''} e continua exatamente onde parou.`:`O seu plano <b>${plano}</b>${c.preco?` (${eur(c.preco)}/mês)`:''} fica ativo assim que o pagamento for confirmado.`}</p>
-    <a class="lg-whats" target="_blank" rel="noopener" href="${linkWhats(`Olá! Sou ${c.username} (${c.email}). ${suspensa?'A minha conta MkonPay está suspensa, podem ajudar?':`${fimTeste?'Terminei o teste grátis e quero':'Quero'} ativar o meu plano ${plano} do MkonPay.`}`)}">💬 Falar no WhatsApp</a>`;
-  el.hidden=false;
+  const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso'||c.estado==='banido', fimTeste=c.estado==='teste', vencida=c.estado==='ativo'&&!!c.pago_ate;
+  el.innerHTML=`<b>${c.estado==='banido'?'⛔ Conta bloqueada':suspensa?'⏸ Conta pausada':fimTeste?'🧪 O seu teste grátis terminou':vencida?'💳 A mensalidade está por pagar':'⏳ Conta a aguardar ativação'}</b>
+    <p>Olá <b>${esc(c.username)}</b>! ${suspensa?'O acesso a esta conta está suspenso.':fimTeste?`Os 14 dias grátis do plano <b>${plano}</b> acabaram. Os seus dados ficam guardados: confirme o pagamento${c.preco?` (${eur(c.preco)}/mês)`:''} e continua exatamente onde parou.`:vencida?`O plano <b>${plano}</b> venceu a ${new Date(c.pago_ate).toLocaleDateString('pt-PT')}. Os seus dados estão guardados: pague${c.preco?` ${eur(c.preco)}`:''}, avise-nos aqui e continua onde parou.`:`O seu plano <b>${plano}</b>${c.preco?` (${eur(c.preco)}/mês)`:''} fica ativo assim que o pagamento for confirmado.`}</p>
+    ${!suspensa?`<button type="button" class="lg-pagar" data-act="pg-abrir-bloq">💳 Pagar e ativar</button>`:''}
+    <a class="lg-whats" target="_blank" rel="noopener" href="${linkWhats(`Olá! Sou ${c.username} (${c.email}). ${suspensa?'A minha conta MkonPay está suspensa, podem ajudar?':`${fimTeste?'Terminei o teste grátis e quero':'Quero'} ativar o meu plano ${plano} do MkonPay.`}`)}">💬 Falar no WhatsApp</a>
+    <a href="#" class="lg-outra" data-act="pg-outra">Entrar com outra conta</a>`;
+  el.hidden=false; PEND_CONTA=c;
+}
+let PEND_CONTA=null;
+// conta sem acesso: fecha a app mas mantém a ligação, para o cliente poder avisar que pagou
+function bloquearConta(c){
+  presenca(false); clearInterval(presT); presT=null;
+  try{ localStorage.removeItem(SESS); sessionStorage.removeItem(SESS); }catch(e){}
+  document.body.classList.remove('logado'); mostrarPendente(c);
 }
 function sair(){
   presenca(false); clearInterval(presT); presT=null;
@@ -2903,6 +2944,59 @@ function sair(){
 }
 // botão Sair: depois de sair, volta à página principal do MkonPay
 function sairParaSite(){ sair(); setTimeout(()=>{ location.href='/?saiu=1'; },350); }
+/* ================= PAGAR O PLANO (cliente avisa, o dono confirma) ================= */
+const PRECO_PLANO={bronze:9.9,prata:15.9,ouro:21.9};
+let PG={conta:null,cfg:{},avisos:[],foto:null,enviando:false};
+async function lerAvisos(){ const r=await sb.from('pedidos_pagamento').select('id,valor,metodo,estado,nota,criado_em,decidido_em').order('criado_em',{ascending:false}).limit(5); PG.avisos=r.data||[]; }
+async function abrirPagar(conta){
+  document.getElementById('pagar').hidden=false; PG.foto=null;
+  PG.conta=conta||{plano:PLANO,username:CONTA&&CONTA.username,preco:(CONTA&&CONTA.preco)||PRECO_PLANO[PLANO]};
+  document.getElementById('pagar-card').innerHTML='<p class="crm-vazio">A carregar…</p>';
+  if(!sb||!nuvemUid){ PG.cfg={}; PG.avisos=[]; desenharPagar('Precisa de ligação à internet para avisar o pagamento.'); return; }
+  const a=await sb.from('config_pagamento').select('mbway,iban,titular,nota').maybeSingle(); PG.cfg=a.data||{};
+  await lerAvisos(); desenharPagar();
+}
+function desenharPagar(erro){
+  const c=PG.conta, cfg=PG.cfg||{}, plano=NOME_PLANO[c.plano]||c.plano, valor=+c.preco||PRECO_PLANO[c.plano]||0;
+  const ult=PG.avisos[0], pend=PG.avisos.find(x=>x.estado==='pendente');
+  const linha=(e,t,v,cp)=>v?`<div class="pg-d"><span>${e}</span><div><small>${t}</small><b>${esc(v)}</b></div>${cp?`<button type="button" class="sec" data-act="pg-copiar" data-t="${esc(v)}">Copiar</button>`:''}</div>`:'';
+  const estado=pend?`<div class="pg-estado pend">⏳ Recebemos o seu aviso de ${eur(pend.valor)} (${new Date(pend.criado_em).toLocaleDateString('pt-PT')}). Assim que confirmarmos, a conta fica ativa por mais 1 mês${PEND_CONTA?': depois é só entrar com a sua senha':''}.</div>`
+    :ult&&ult.estado==='recusado'?`<div class="pg-estado rec">✖ O último aviso não foi confirmado${ult.nota?': '+esc(ult.nota):''}. Pode enviar outro.</div>`
+    :ult&&ult.estado==='confirmado'&&Date.now()-Date.parse(ult.decidido_em)<7*864e5?`<div class="pg-estado ok">✅ O último pagamento foi confirmado. Obrigado!</div>`:'';
+  document.getElementById('pagar-card').innerHTML=`
+    <div class="pg-cab"><b>💳 Plano ${esc(plano)}</b><span>${eur(valor)}<small> / mês</small></span></div>
+    ${estado}${erro?`<div class="pg-estado rec">${esc(erro)}</div>`:''}
+    <p class="pg-passo"><b>1.</b> Pague por um destes meios:</p>
+    <div class="pg-dados">${cfg.mbway||cfg.iban?linha('📱','MB WAY',cfg.mbway,true)+linha('🏦','IBAN',cfg.iban,true)+linha('👤','Titular',cfg.titular,false):`<div class="pg-d"><span>💬</span><div><small>Dados de pagamento</small><b>Peça-os no WhatsApp</b></div></div>`}${cfg.nota?`<p class="pg-nota">${esc(cfg.nota)}</p>`:''}</div>
+    ${pend?'':'<p class="pg-passo"><b>2.</b> Avise-nos aqui. Confirmamos e a conta fica ativa por mais 1 mês.</p>'}
+    ${pend?'':`<form class="pg-form" id="pg-form">
+      <div class="pg-2"><label>Valor pago (€)<input name="valor" inputmode="decimal" value="${valor.toFixed(2).replace('.',',')}" required></label>
+      <label>Como pagou<select name="metodo"><option value="mbway">MB WAY</option><option value="transferencia">Transferência</option><option value="dinheiro">Dinheiro</option><option value="outro">Outro</option></select></label></div>
+      <label>Referência ou nota (opcional)<input name="ref" maxlength="200" placeholder="Ex.: pago hoje às 14h"></label>
+      <label>Comprovativo, foto ou captura (opcional)<input type="file" name="foto" accept="image/*"><span id="pg-foto-ver"></span></label>
+      <button type="submit" id="pg-enviar">✅ Já paguei</button>
+    </form>`}
+    <div class="pg-ops"><a class="btn-link" target="_blank" rel="noopener" href="${linkWhats(`Olá! Sou ${c.username||''} e tenho uma dúvida sobre o pagamento do plano ${plano} do MkonPay.`)}">💬 Dúvidas no WhatsApp</a><button type="button" class="sec" data-act="pg-fechar">Fechar</button></div>`;
+}
+function reduzirFoto(file){ return new Promise((ok,falha)=>{ const u=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{ let q=.72, lado=1400, url='';
+    for(let i=0;i<6;i++){ const k=Math.min(1,lado/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.round(im.width*k); cv.height=Math.round(im.height*k);
+      const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height); url=cv.toDataURL('image/jpeg',q);
+      if(url.length<600000) break; lado*=.8; q=Math.max(.45,q-.08); }
+    URL.revokeObjectURL(u); url.length<690000?ok(url):falha(new Error('grande')); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); falha(new Error('imagem')); }; im.src=u; }); }
+document.addEventListener('change',async e=>{ const i=e.target; if(!i.closest||!i.closest('#pg-form')||i.name!=='foto') return;
+  const v=document.getElementById('pg-foto-ver'); PG.foto=null; v.textContent=''; const f=i.files&&i.files[0]; if(!f) return;
+  v.textContent='A preparar…'; try{ PG.foto=await reduzirFoto(f); v.innerHTML=`<img src="${PG.foto}" alt="Comprovativo">`; }catch(x){ v.textContent='Não foi possível usar esta imagem. Escolha outra.'; i.value=''; } });
+document.addEventListener('submit',async e=>{ if(e.target.id!=='pg-form') return; e.preventDefault(); if(PG.enviando) return;
+  const f=e.target.elements, valor=Math.round((Number(String(f.valor.value).replace(',','.'))||0)*100)/100;
+  if(!(valor>0)){ desenharPagar('Escreva o valor que pagou.'); return; }
+  PG.enviando=true; const bt=document.getElementById('pg-enviar'); bt.disabled=true; bt.textContent='A enviar…';
+  const {error}=await sb.from('pedidos_pagamento').insert({valor,plano:PG.conta.plano,metodo:f.metodo.value,referencia:f.ref.value.trim().slice(0,200)||null,comprovativo:PG.foto});
+  PG.enviando=false;
+  if(error){ desenharPagar(/row-level|policy/i.test(error.message)?'Já tem avisos à espera de confirmação. Aguarde ou fale connosco no WhatsApp.':'Não foi possível enviar. Verifique a ligação e tente outra vez.'); return; }
+  await lerAvisos(); desenharPagar(); toast('✅ <b>Aviso enviado</b><br>Vamos confirmar o pagamento em breve.');
+});
 
 
 
@@ -3528,14 +3622,19 @@ function aplicarMenu(){
   sub.innerHTML=it.map(([k,n,e,c,ok])=>`<button type="button" class="nb tb-si ${at===k?'ativo':''}" data-act="ir-tab" data-t="${k}" title="${n}">${ic3dEmo(e,c,30)}<b>${n}${ok?'':' 🔒'}</b></button>`).join('');
 }
 /* ----- faixa do teste grátis ----- */
+function diasPago(){ if(!CONTA||!CONTA.pago_ate||TESTE||E_DONO) return null; return Math.round((Date.parse(CONTA.pago_ate)-Date.parse(new Date().toLocaleDateString('sv')))/864e5); }
 function faixaTeste(){
-  if(!TESTE) return; let f=document.getElementById('faixa-teste');
+  const dp=diasPago();
+  if(!TESTE&&!(dp!==null&&dp<=5)){ const v=document.getElementById('faixa-teste'); if(v){ v.remove(); document.body.classList.remove('em-teste'); } return; }
+  let f=document.getElementById('faixa-teste');
   if(!f){ f=document.createElement('div'); f.id='faixa-teste'; if(matchMedia('(min-width:900px)').matches) document.querySelector('main').prepend(f); else document.querySelector('body > header').append(f); document.body.classList.add('em-teste'); }
+  if(!TESTE){ f.classList.add('pag');
+    f.innerHTML=`<span class="ft-sel">💳 MENSALIDADE</span><span class="ft-txt">Plano <b>${NOME_PLANO[PLANO]}</b> · ${dp>1?`renova em <b>${dp} dias</b>`:dp===1?'renova <b>amanhã</b>':dp===0?'renova <b>hoje</b>':`venceu há <b>${-dp} ${dp===-1?'dia':'dias'}</b>, o acesso para dentro de ${5+dp} ${5+dp===1?'dia':'dias'}`}</span><button type="button" class="ft-bt" data-act="pg-abrir">Pagar agora</button>`; return; }
   const t=tempoTeste();
   if(t==='terminou'){ location.reload(); return; }
-  f.innerHTML=`<span class="ft-sel">🧪 MODO TESTE</span><span class="ft-txt">Plano <b>${NOME_PLANO[PLANO]}</b> grátis · faltam <b>${t}</b></span><a class="ft-bt" target="_blank" rel="noopener" href="${linkWhats('Olá! Estou a testar o MkonPay (plano '+NOME_PLANO[PLANO]+') e quero ativar o plano.')}">Ativar plano</a>`;
+  f.innerHTML=`<span class="ft-sel">🧪 MODO TESTE</span><span class="ft-txt">Plano <b>${NOME_PLANO[PLANO]}</b> grátis · faltam <b>${t}</b></span><button type="button" class="ft-bt" data-act="pg-abrir">Ativar plano</button>`;
 }
-if(TESTE){ setTimeout(faixaTeste,0); setInterval(faixaTeste,60000); }
+if(!E_DONO&&CONTA){ setTimeout(faixaTeste,0); setInterval(faixaTeste,60000); }
 /* ----- janela com os detalhes do plano (ao passar o rato / tocar no selo) ----- */
 const PLANO_INFO={
   bronze:{preco:'9,90 €/mês',inc:['Até 3 funcionários','Horas sem limite de dias','Valores recebidos e Financeiro automático','Painel com gráficos 3D','1 meta com lembrete','Cadastro com foto ou logótipo','WhatsApp da equipa e aniversários','Relatório de pagamentos simples, em PDF e imagem'],nao:['Relatório colorido','Pedidos de clientes','Pagamentos adicionais e descontos','Repetir semana','Relatório total','Avisos no telemóvel']},
@@ -3553,7 +3652,8 @@ function desenharPlanoTag(){
     ${TESTE?`<span class="pl-teste"><b>🧪 Teste grátis · ${tempoTeste()==='terminou'?'terminou':'faltam '+tempoTeste()}</b>Durante o teste: até ${LIM_TESTE.trab} funcionários, ${LIM_TESTE.metas} meta, ${LIM_TESTE.pedidos} pedidos, relatórios com marca “TESTE” e sem Relatório total nem logótipo nos relatórios.</span>`:''}
     <span class="pl-uso">${uso.map(([e,n,u,L])=>`<span class="pl-u ${L!==Infinity&&u>=L?'cheio':''}"><em>${e}</em><span>${n}</span><b>${u} / ${lim(L)}</b>${L!==Infinity?`<i class="pl-bar"><i style="width:${Math.min(100,u/L*100)}%"></i></i>`:''}</span>`).join('')}</span>
     <span class="pl-lista">${I.inc.map(x=>`<span class="pl-ok">✓ ${x}</span>`).join('')}${I.nao.map(x=>`<span class="pl-nao">🔒 ${x}</span>`).join('')}</span>
-    ${TESTE?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Estou a testar o MkonPay (plano '+NOME_PLANO[PLANO]+') e quero ativar o plano.')}">✅ Ativar o plano ${NOME_PLANO[PLANO]}</a>`:PLANO!=='ouro'?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para um plano superior.')}">⬆ Mudar de plano</a>`:''}
+    ${CONTA&&CONTA.pago_ate&&!TESTE?`<span class="pl-teste"><b>💳 Pago até ${new Date(CONTA.pago_ate).toLocaleDateString('pt-PT')}</b></span>`:''}
+    ${TESTE?`<button type="button" class="pl-up" data-act="pg-abrir">✅ Ativar o plano ${NOME_PLANO[PLANO]}</button>`:`<button type="button" class="pl-up" data-act="pg-abrir">💳 Pagar mensalidade</button>`}${!TESTE&&PLANO!=='ouro'?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para um plano superior.')}">⬆ Mudar de plano</a>`:''}
   </span>`;
 }
 document.addEventListener('click',e=>{ const t=document.getElementById('plano-tag'); if(!t) return;
@@ -3623,7 +3723,7 @@ async function renderClientes(){
 // enquanto o separador Clientes está aberto, atualiza a lista a cada 30 segundos
 setInterval(()=>{ const sec=document.querySelector('section[data-tab=clientes]'); if(sec&&sec.classList.contains('ativa')&&!document.hidden) renderClientes(); },30000);
 /* ================= CENTRAL DE CLIENTES (página própria do dono) ================= */
-let CRM={contas:[],leads:[],pags:[],t:0}, crmSec='geral', crmFiltro='todos', crmBusca='', crmT=null;
+let CRM={contas:[],leads:[],pags:[],avisos:[],cfg:{},t:0}, crmSec='geral', crmFiltro='todos', crmBusca='', crmT=null;
 const crmOnline=c=>c.visto_em&&Date.now()-new Date(c.visto_em).getTime()<150000;
 const crmVisto=c=>{ if(crmOnline(c)) return 'online agora'; if(!c.visto_em) return 'ainda não entrou'; const m=Math.round((Date.now()-new Date(c.visto_em).getTime())/60000); return 'visto há '+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' dias'); };
 const crmDt=d=>d?new Date(d).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—';
@@ -3650,8 +3750,9 @@ async function carregarCRM(silencioso){
   const [a,b,c]=await Promise.all([sb.from('contas').select('*').neq('plano','dono').order('criado_em',{ascending:false}),
     sb.from('leads').select('*').order('criado_em',{ascending:false}).limit(200),
     sb.from('cliente_pagamentos').select('*').order('pago_em',{ascending:false}).limit(500)]);
+  const [d,e]=await Promise.all([sb.from('pedidos_pagamento').select('*').order('criado_em',{ascending:false}).limit(100),sb.from('config_pagamento').select('*').maybeSingle()]);
   if(a.error){ corpo.innerHTML='<p class="crm-vazio">Não foi possível ler os clientes: '+esc(a.error.message)+'</p>'; return; }
-  CRM={contas:a.data||[],leads:b.data||[],pags:c.error?null:(c.data||[]),t:Date.now()};
+  CRM={contas:a.data||[],leads:b.data||[],pags:c.error?null:(c.data||[]),avisos:d.error?[]:(d.data||[]),cfg:e.data||{},t:Date.now()};
   const on=CRM.contas.filter(crmOnline).length, bd=document.getElementById('crm-badge'); if(bd) bd.textContent=on?on:'';
   document.getElementById('crm-estado').textContent=`${on} ${on===1?'cliente online':'clientes online'} · atualizado às ${new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}`;
   const foco=document.activeElement; if(silencioso&&foco&&foco.closest&&foco.closest('#crm-corpo')&&/INPUT|TEXTAREA|SELECT/.test(foco.tagName)) return;   // não interrompe quem está a escrever
@@ -3710,10 +3811,21 @@ function crmGeralHTML(){
       <div class="crm-cart"><h3>Receita recebida · 6 meses</h3>
         ${CRM.pags===null?'<p class="crm-vazio">Falta ativar o registo de pagamentos na base de dados.</p>':`<div class="crm-barras din">${meses.map((x,i)=>`<div class="crm-bc" title="${x.k}: ${eur(x.v)}"><b>${x.v?Math.round(x.v)+'€':''}</b><i style="height:${x.v/mxM*100}%;animation-delay:${i*60}ms"></i><small>${x.rot}</small></div>`).join('')}</div>`}</div>
     </div>
-    <div class="crm-cart"><h3>Precisa da sua atenção</h3>${atencao.length?atencao.map(a=>`<div class="crm-at ${a.cls}"><span>${a.e}</span><div><b>${esc(a.c.username)}</b><small>${a.txt}</small></div>${crmBtWa(a.c,a.m)}</div>`).join(''):'<p class="crm-vazio">Tudo em ordem 👌</p>'}</div>`;
+    <div class="crm-cart"><h3>Precisa da sua atenção</h3>${atencao.length?atencao.map(a=>`<div class="crm-at ${a.cls}"><span>${a.e}</span><div><b>${esc(a.c.username)}</b><small>${a.txt}</small></div>${a.aviso?crmBtAviso(a.aviso):crmBtWa(a.c,a.m)}</div>`).join(''):'<p class="crm-vazio">Tudo em ordem 👌</p>'}</div>
+    <div class="crm-cart"><h3>💳 Dados de pagamento que os clientes veem</h3>
+      <p class="crm-nota">Aparecem no botão “Pagar” da app. O cliente paga, toca em “Já paguei” e o aviso chega aqui para confirmar com um toque.</p>
+      <div class="crm-cfg"><label>MB WAY (telemóvel)<input id="cfg-mbway" inputmode="tel" value="${esc(CRM.cfg.mbway||'')}" placeholder="9xx xxx xxx"></label>
+      <label>IBAN<input id="cfg-iban" value="${esc(CRM.cfg.iban||'')}" placeholder="PT50 …"></label>
+      <label>Titular<input id="cfg-titular" value="${esc(CRM.cfg.titular||'')}" placeholder="Nome do titular"></label>
+      <label>Nota para o cliente<input id="cfg-nota" value="${esc(CRM.cfg.nota||'')}" placeholder="Ex.: indique o seu nome de utilizador"></label></div>
+      <p style="margin:10px 0 0"><button type="button" class="nb a-ok" data-act="crm-cfg-guardar">Guardar dados de pagamento</button></p></div>`;
 }
+const METODO={mbway:'MB WAY',transferencia:'transferência',dinheiro:'dinheiro',outro:'outro meio'};
+function crmBtAviso(v){ return `<span class="crm-at-bts">${v.comprovativo?`<button type="button" class="nb" data-act="crm-comp" data-a="${v.id}" title="Ver comprovativo">🧾</button>`:''}<button type="button" class="nb a-ok" data-act="crm-confirmar" data-a="${v.id}">✅ Confirmar</button><button type="button" class="nb a-mal" data-act="crm-recusar" data-a="${v.id}" title="Não recebi">✖</button></span>`; }
 function crmAtencao(){
   const r=[], agora=Date.now();
+  (CRM.avisos||[]).filter(v=>v.estado==='pendente').forEach(v=>{ const c=CRM.contas.find(x=>x.user_id===v.user_id); if(c) r.push({c,e:'💳',cls:'pag',aviso:v,
+    txt:`diz que pagou ${eur(v.valor)} por ${METODO[v.metodo]||'outro meio'}${v.referencia?' · '+esc(v.referencia):''} · ${new Date(v.criado_em).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`}); });
   CRM.contas.forEach(c=>{ const [k]=crmSituacao(c);
     if(k==='teste'&&Date.parse(c.teste_ate)-agora<864e5) r.push({c,e:'⏳',cls:'teste',txt:'o teste acaba em menos de 24 h',m:'teste_fim'});
     if(k==='fimteste') r.push({c,e:'⌛',cls:'fim',txt:'teste terminou e ainda não pagou',m:'recuperar'});
@@ -3749,6 +3861,7 @@ function crmCartao(c){
       <div><small>${k==='teste'||k==='fimteste'?'Teste até':'Pago até'}</small><b>${k==='teste'||k==='fimteste'?crmDt(c.teste_ate):crmDt(c.pago_ate)}</b></div>
       <div><small>Ativo desde</small><b>${crmDt(c.ativado_em)}</b></div>
     </div>
+    ${(CRM.avisos||[]).some(v=>v.user_id===c.user_id&&v.estado==='pendente')?`<span class="crm-pg-chip">💳 Avisou que pagou: confirme em Visão geral</span>`:''}
     <div class="crm-c-acoes">
       <button type="button" class="nb a-ok" data-act="crm-ativar" data-id="${c.user_id}">💶 ${k==='pagante'||k==='atraso'?'Renovar +1 mês':'Ativar (pagou)'}</button>
       ${k==='teste'||k==='fimteste'||k==='pendente'?`<button type="button" class="nb" data-act="crm-teste" data-id="${c.user_id}" data-d="3">🧪 +3 dias</button><button type="button" class="nb" data-act="crm-teste" data-id="${c.user_id}" data-d="7">🧪 +7 dias</button>`:''}
@@ -3767,8 +3880,8 @@ const CRM_MSG={
   ajuda:c=>`Olá ${c.username}! Aqui é a equipa MkonPay. Em que o podemos ajudar?`,
   teste_fim:c=>`Olá ${c.username}! O seu teste grátis do MkonPay (plano ${NOME_PLANO[c.plano]}) termina em breve. Quer ativar o plano por ${eur(c.preco)}/mês e continuar com todos os seus dados?`,
   recuperar:c=>`Olá ${c.username}! O seu teste do MkonPay terminou, mas os seus dados continuam guardados. Ative hoje o plano ${NOME_PLANO[c.plano]} e continue exatamente onde parou. Posso ajudar?`,
-  atraso:c=>`Olá ${c.username}! O pagamento do seu plano MkonPay ${NOME_PLANO[c.plano]} (${eur(c.preco)}) está em atraso. Pode confirmar o pagamento para não perder o acesso?`,
-  renovar:c=>`Olá ${c.username}! O seu plano MkonPay ${NOME_PLANO[c.plano]} renova a ${crmDt(c.pago_ate)} (${eur(c.preco)}). Obrigado por continuar connosco! 🙌`,
+  atraso:c=>`Olá ${c.username}! O pagamento do seu plano MkonPay ${NOME_PLANO[c.plano]} (${eur(c.preco)}) está em atraso. Pode pagar e tocar em 💳 Pagar › Já paguei dentro da app, para não perder o acesso?`,
+  renovar:c=>`Olá ${c.username}! O seu plano MkonPay ${NOME_PLANO[c.plano]} renova a ${crmDt(c.pago_ate)} (${eur(c.preco)}). Pode pagar e avisar-nos dentro da app, no botão 💳 Pagar. Obrigado por continuar connosco! 🙌`,
   ativo:c=>`Olá ${c.username}! ✅ A sua conta MkonPay (plano ${NOME_PLANO[c.plano]}) está ativa. Entre em https://mkonpay.vercel.app/app com o seu email ou nome de utilizador e a sua senha.`,
   volta:c=>`Olá ${c.username}! Sentimos a sua falta no MkonPay 😊 Já registou as horas desta semana? Se precisar de ajuda, estamos aqui.`,
   indicar:c=>`Olá ${c.username}! Obrigado por usar o MkonPay 🙏 Indique um amigo ou colega: quando ele ativar um plano, oferecemos-lhe 1 mês grátis. Basta partilhar https://mkonpay.vercel.app`,
@@ -3799,6 +3912,26 @@ async function crmPagamento(id){
   const ok=await crmAtualizar(id,patch,`✅ ${esc(c.username)} ativo até ${crmDt(patch.pago_ate)}`);
   if(ok&&valor>0){ const {error}=await sb.from('cliente_pagamentos').insert({user_id:id,valor,plano:c.plano}); if(!error) carregarCRM(true); }
   if(ok&&confirm('Enviar ao cliente a mensagem de conta ativa no WhatsApp?')) crmWhats(id,'ativo');
+}
+async function crmConfirmar(aid){
+  const v=(CRM.avisos||[]).find(x=>x.id===aid); if(!v) return; const c=CRM.contas.find(x=>x.user_id===v.user_id)||{username:'cliente'};
+  if(!confirm(`Confirmar que recebeu ${eur(v.valor)} de ${c.username}? A conta fica ativa por mais 1 mês.`)) return;
+  const {data,error}=await sb.rpc('confirmar_pagamento',{p_id:aid});
+  if(error){ toast('⚠️ Não foi possível confirmar: '+esc(error.message)); return; }
+  toast(`✅ ${esc(c.username)} ativo até ${crmDt(data)}`); await carregarCRM(true);
+  if(c.user_id&&confirm('Enviar ao cliente a mensagem de conta ativa no WhatsApp?')) crmWhats(c.user_id,'ativo');
+}
+async function crmRecusar(aid){
+  const v=(CRM.avisos||[]).find(x=>x.id===aid); if(!v) return;
+  const nota=prompt('Motivo (o cliente vai ver):','Não encontrámos o pagamento'); if(nota===null) return;
+  const {error}=await sb.rpc('recusar_pagamento',{p_id:aid,p_nota:nota});
+  if(error){ toast('⚠️ '+esc(error.message)); return; } toast('Aviso recusado'); carregarCRM(true);
+}
+async function crmGuardarCfg(){
+  const g=id=>document.getElementById(id).value.trim().slice(0,120);
+  const patch={mbway:g('cfg-mbway')||null,iban:g('cfg-iban').toUpperCase()||null,titular:g('cfg-titular')||null,nota:g('cfg-nota')||null,atualizado_em:new Date().toISOString()};
+  const {error}=await sb.from('config_pagamento').update(patch).eq('id',1);
+  if(error){ toast('⚠️ Não foi possível guardar: '+esc(error.message)); return; } CRM.cfg=patch; toast('💳 Dados de pagamento guardados');
 }
 function crmEstado(id,e){
   const c=CRM.contas.find(x=>x.user_id===id); if(!c) return;
@@ -4624,6 +4757,15 @@ document.addEventListener('click',e=>{
     case 'crm-filtro': crmFiltro=b.dataset.f; desenharCRM(); break;
     case 'crm-filtro-on': crmSec='clientes'; crmFiltro='online'; desenharCRM(); break;
     case 'crm-ativar': crmPagamento(b.dataset.id); break;
+    case 'crm-confirmar': crmConfirmar(b.dataset.a); break;
+    case 'crm-recusar': crmRecusar(b.dataset.a); break;
+    case 'crm-cfg-guardar': crmGuardarCfg(); break;
+    case 'crm-comp': { const v=(CRM.avisos||[]).find(x=>x.id===b.dataset.a); if(v&&v.comprovativo){ document.getElementById('ver-conteudo').innerHTML=`<img src="${v.comprovativo}" alt="Comprovativo">`; const a=document.getElementById('ver-baixar'); a.href=v.comprovativo; a.download='comprovativo.jpg'; document.getElementById('ver-anexo').hidden=false; } break; }
+    case 'pg-abrir': e.preventDefault(); abrirPagar(); break;
+    case 'pg-abrir-bloq': e.preventDefault(); if(PEND_CONTA) abrirPagar(PEND_CONTA); break;
+    case 'pg-fechar': document.getElementById('pagar').hidden=true; break;
+    case 'pg-copiar': try{ navigator.clipboard.writeText(b.dataset.t); b.textContent='✓ Copiado'; }catch(x){} break;
+    case 'pg-outra': e.preventDefault(); if(sb) sb.auth.signOut().catch(()=>{}); nuvemUid=null; PEND_CONTA=null; document.getElementById('lg-pend').hidden=true; break;
     case 'crm-estado': crmEstado(b.dataset.id,b.dataset.e); break;
     case 'crm-teste': crmTeste(b.dataset.id,+b.dataset.d||3); break;
     case 'crm-wa': crmWhats(b.dataset.id,b.dataset.m,b.dataset.lead); break;

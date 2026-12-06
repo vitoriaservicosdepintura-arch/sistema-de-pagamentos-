@@ -1245,6 +1245,21 @@ main > section.sec-outros.ativa{margin-top:14px}
 .lg-msg.ok{color:#1f6b3a;background:#e8f7ee;border-radius:12px;padding:10px 12px}
 .lg-msg a{color:#b07a00;font-weight:700}
 @media (prefers-reduced-motion:reduce){.lg-mk svg{animation:none}}
+
+/* teste grátis */
+#faixa-teste{position:relative;z-index:4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 12px;font-size:13.5px;color:#2a2000;
+  background:repeating-linear-gradient(135deg,#ffd84d 0 18px,#ffcc1f 18px 36px);border-bottom:2px solid #c99a00;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ft-sel{background:#1d1d1d;color:#ffd84d;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:8px;font-size:12px;animation:ftPisca 2.4s ease-in-out infinite}
+@keyframes ftPisca{50%{opacity:.6}}
+.ft-bt{background:#1fa855;color:#fff !important;font-weight:800;padding:5px 12px;border-radius:9px;text-decoration:none;white-space:nowrap}
+#faixa-teste{border-radius:16px;border:2px solid #c99a00;margin-bottom:2px}
+header #faixa-teste{width:100%;padding:6px 8px;font-size:12.5px;gap:6px}
+.plano-tag.teste{white-space:nowrap}
+.plano-tag.teste{background:repeating-linear-gradient(135deg,#ffd84d 0 8px,#ffc61a 8px 16px) !important;color:#2a2000 !important;border:1.5px solid #1d1d1d}
+.pl-teste{display:block;margin:-2px 0 10px;padding:9px 10px;border-radius:12px;background:#1d1d1d;color:#ffe680;font-size:12.5px}
+.pl-teste b{display:block;color:#ffd84d;margin-bottom:3px}
+.rep-teste-faixa{background:#ffd84d;color:#2a2000;font-weight:800;text-align:center;padding:6px;border-radius:8px;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep-teste{position:absolute;left:0;right:0;text-align:center;font-size:64px;font-weight:900;color:rgba(200,30,30,.13);transform:rotate(-24deg);pointer-events:none;letter-spacing:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1343,7 +1358,7 @@ main > section.sec-outros.ativa{margin-top:14px}
     <button type="submit" id="btn-entrar">Entrar</button>
     <p id="lg-erro" role="alert"></p>
     <div id="lg-pend" class="lg-pend" hidden></div>
-    <p class="lg-novo">Ainda não tem conta? <a href="/#planos">Escolha um plano</a></p>
+    <p class="lg-novo">Ainda não tem conta? <a href="/#registo">Teste grátis 3 dias</a></p>
   </form>
   <form id="form-recuperar" class="lg-card" novalidate hidden>
     <div class="lg-logo"><div class="lg-mk"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="lgrnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="lgrb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="lgrg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="lgro" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="lgrf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#lgrf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#lgrnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#lgrb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#lgrg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#lgro)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></div></div>
@@ -1370,7 +1385,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v67</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v68</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1560,12 +1575,15 @@ main > section.sec-outros.ativa{margin-top:14px}
 const CONTA=(()=>{ try{ return JSON.parse(localStorage.getItem('pagamentos_conta')||'null'); }catch(e){ return null; } })();
 const E_DONO=!CONTA||CONTA.dono;
 const PLANO=E_DONO?'dono':(CONTA.plano||'bronze');
+const contaValida=c=>!!c&&(c.estado==='ativo'||(c.estado==='teste'&&Date.parse(c.teste_ate)>Date.now()));
+const TESTE=!E_DONO&&!!CONTA&&CONTA.estado==='teste';   // conta em teste grátis de 3 dias
 const KEY='sistema_pagamentos_android_v1'+(E_DONO?'':':'+CONTA.uid);
 const WHATS='351965838589';
 const LIMITE_TRAB={bronze:3,prata:10,ouro:Infinity,dono:Infinity};
 const NOME_PLANO={bronze:'Bronze',prata:'Prata',ouro:'Ouro',dono:'Dono'};
 const LIMITE_DIAS={bronze:2,prata:Infinity,ouro:Infinity,dono:Infinity};   // dias com horas por trabalhador em cada mês
-const LIMITE_METAS={bronze:1,prata:Infinity,ouro:Infinity,dono:Infinity};
+const LIMITE_METAS={bronze:1,prata:5,ouro:Infinity,dono:Infinity};
+const LIMITE_PED={bronze:0,prata:30,ouro:Infinity,dono:Infinity};   // pedidos novos por mês
 const ANOS=[2026,2027,2028];
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DIAS_C=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -1638,7 +1656,7 @@ async function entrarNuvem(email,senha){
 }
 async function lerConta(){
   if(!sb||!nuvemUid) return null;
-  const {data}=await sb.from('contas').select('username,email,plano,estado,preco').eq('user_id',nuvemUid).maybeSingle();
+  const {data}=await sb.from('contas').select('username,email,plano,estado,preco,teste_ate').eq('user_id',nuvemUid).maybeSingle();
   return data||null;
 }
 let presT=null;
@@ -1955,19 +1973,21 @@ function estiloDoc(){
 function renderPvOpc(){
   const el=document.getElementById('pv-opc'); if(!el) return;
   const wids=repWids();
-  el.innerHTML=`<div class="pv-est"><button type="button" class="nb ${REP_EST!=='simples'?'on':''}" data-act="rep-est" data-e="cores">🎨 Colorido completo</button><button type="button" class="nb ${REP_EST==='simples'?'on':''}" data-act="rep-est" data-e="simples">📄 Simples</button></div>
+  el.innerHTML=`<div class="pv-est"><button type="button" class="nb ${REP_EST!=='simples'?'on':''}" data-act="rep-est" data-e="cores">${PODE.colorido?'🎨':'🔒'} Colorido completo</button><button type="button" class="nb ${REP_EST==='simples'?'on':''}" data-act="rep-est" data-e="simples">📄 Simples</button></div>
     ${REP_MODO==='pag'&&S.workers.length>1?`<div class="pv-ws">${S.workers.map(w=>`<label class="${wids.includes(w.id)?'on':''}"><input type="checkbox" data-rep-w="${w.id}" ${wids.includes(w.id)?'checked':''}>${avatar(w,26)}${esc(w.nome.split(' ')[0])}</label>`).join('')}</div>`:''}`;
 }
 async function refazerPreview(){
   const doc=document.getElementById('preview-doc');
   doc.innerHTML=REP_MODO==='total'?relatorioTotal():REP_MODO==='pedidos'?relatorioPedidos():relatorioSalvos(); estiloDoc(); renderPvOpc();
+  if(TESTE){ const r=doc.querySelector('.rep'); if(r){ r.style.position='relative'; r.insertAdjacentHTML('afterbegin','<div class="rep-teste-faixa">🧪 Relatório gerado no teste grátis do MkonPay</div>');
+    const n=Math.min(12,Math.max(2,Math.round(r.querySelectorAll('tr,.card,.bloco,.rc-w').length/8))); for(let i=0;i<n;i++) r.insertAdjacentHTML('beforeend',`<div class="rep-teste" style="top:${((i+.5)/n*100).toFixed(1)}%">VERSÃO DE TESTE</div>`); } }
   await Promise.all([...doc.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
 }
 function htmlRelPag(){
   const wids=repWids(), um=wids.length===1?wids[0]:'';
   return `<div class="rel-pag"><b>📄 Relatório</b>
     <select id="rp-w" aria-label="Trabalhador do relatório"><option value="">Todos os trabalhadores</option>${S.workers.map(w=>`<option value="${w.id}" ${um===w.id&&S.workers.length>1?'selected':''}>${esc(w.nome)}</option>`).join('')}</select>
-    <div class="pv-est"><button type="button" class="nb ${REP_EST!=='simples'?'on':''}" data-act="rep-est" data-e="cores">🎨 Colorido</button><button type="button" class="nb ${REP_EST==='simples'?'on':''}" data-act="rep-est" data-e="simples">📄 Simples</button></div>
+    <div class="pv-est"><button type="button" class="nb ${REP_EST!=='simples'?'on':''}" data-act="rep-est" data-e="cores">${PODE.colorido?'🎨':'🔒'} Colorido</button><button type="button" class="nb ${REP_EST==='simples'?'on':''}" data-act="rep-est" data-e="simples">📄 Simples</button></div>
     <button type="button" class="nb rp-ger" data-act="pdf">Gerar PDF / imagem</button></div>`;
 }
 function renderRelPag(){ const el=document.getElementById('rel-pag'); if(el) el.innerHTML=S.workers.length?htmlRelPag():''; }
@@ -2510,7 +2530,7 @@ if(sessaoAtiva()&&!RECUP) document.body.classList.add('logado');
   const {data}=await sb.auth.getSession();
   if(data&&data.session&&E_DONO&&(data.session.user.email||'').toLowerCase()!=='vitoriaservicosdepintura@gmail.com'){ await sb.auth.signOut().catch(()=>{}); document.body.classList.remove('logado'); return; }   // sessão de outra conta neste aparelho
   if(data&&data.session){ nuvemUid=data.session.user.id;
-    if(!E_DONO){ const c=await lerConta(); if(c&&c.estado!=='ativo'){ sair(); mostrarPendente(c); return; } if(c&&c.plano!==CONTA.plano){ CONTA.plano=c.plano; try{ localStorage.setItem('pagamentos_conta',JSON.stringify(CONTA)); }catch(e){} location.reload(); return; } }
+    if(!E_DONO){ const c=await lerConta(); if(c&&!contaValida(c)){ sair(); mostrarPendente(c); return; } if(c&&(c.plano!==CONTA.plano||c.estado!==CONTA.estado||c.teste_ate!==CONTA.teste_ate)){ CONTA.plano=c.plano; CONTA.estado=c.estado; CONTA.teste_ate=c.teste_ate; try{ localStorage.setItem('pagamentos_conta',JSON.stringify(CONTA)); }catch(e){} location.reload(); return; } }
     sincronizar(); }
   else if(navigator.onLine){ document.body.classList.remove('logado'); }   // entrar uma vez para ligar à nuvem
 })();
@@ -2538,8 +2558,8 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
     const c=await lerConta();
     if(donoOk||(c&&c.plano==='dono')) conta={dono:true};
     else if(!c){ erro.textContent='Conta não encontrada. Faça o registo na página inicial.'; await sb.auth.signOut().catch(()=>{}); return; }
-    else if(c.estado!=='ativo'){ await sb.auth.signOut().catch(()=>{}); nuvemUid=null; mostrarPendente(c); return; }
-    else conta={dono:false,uid:nuvemUid,plano:c.plano,username:c.username};
+    else if(!contaValida(c)){ await sb.auth.signOut().catch(()=>{}); nuvemUid=null; mostrarPendente(c); return; }
+    else conta={dono:false,uid:nuvemUid,plano:c.plano,username:c.username,estado:c.estado,teste_ate:c.teste_ate};
   }
   const guardar=f.manter.checked?localStorage:sessionStorage;
   try{
@@ -2547,13 +2567,14 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
     if(conta.dono) localStorage.removeItem('pagamentos_conta'); else localStorage.setItem('pagamentos_conta',JSON.stringify(conta));
   }catch(x){}
   f.senha.value='';
-  const mudou=conta.dono?!E_DONO:(E_DONO||CONTA.uid!==conta.uid||CONTA.plano!==conta.plano);
+  const mudou=conta.dono?!E_DONO:(E_DONO||CONTA.uid!==conta.uid||CONTA.plano!==conta.plano||CONTA.estado!==conta.estado);
   if(mudou){ location.reload(); return; }      // carrega os dados desta conta
   sincronizar();
   const L=document.getElementById('login'); L.classList.add('sai');
   setTimeout(()=>{ document.body.classList.add('logado'); L.classList.remove('sai'); },480);
   setTimeout(()=>{ try{ avisarLembretes(); }catch(e){} },6500);
   mostrarIntro(document.body.dataset.tema);
+  if(conta.estado==='teste') setTimeout(()=>toast(`🧪 <b>Entrou em modo de teste</b><br>Plano ${NOME_PLANO[conta.plano]} grátis durante 3 dias.`),5600);
 });
 /* ----- esqueceu a senha ----- */
 const EMAIL_DONO='vitoriaservicosdepintura@gmail.com', REC_KEY='mkonpay_nova_senha';
@@ -2620,10 +2641,10 @@ if(RECUP){
 }
 function mostrarPendente(c){
   const el=document.getElementById('lg-pend'); if(!el) return;
-  const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso';
-  el.innerHTML=`<b>${suspensa?'⛔ Conta suspensa':'⏳ Conta a aguardar ativação'}</b>
-    <p>Olá <b>${esc(c.username)}</b>! ${suspensa?'O acesso a esta conta está suspenso.':`O seu plano <b>${plano}</b>${c.preco?` (${eur(c.preco)}/mês)`:''} fica ativo assim que o pagamento for confirmado.`}</p>
-    <a class="lg-whats" target="_blank" rel="noopener" href="${linkWhats(`Olá! Sou ${c.username} (${c.email}). ${suspensa?'A minha conta MkonPay está suspensa, podem ajudar?':`Quero ativar o meu plano ${plano} do MkonPay.`}`)}">💬 Falar no WhatsApp</a>`;
+  const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso', fimTeste=c.estado==='teste';
+  el.innerHTML=`<b>${suspensa?'⛔ Conta suspensa':fimTeste?'🧪 O seu teste grátis terminou':'⏳ Conta a aguardar ativação'}</b>
+    <p>Olá <b>${esc(c.username)}</b>! ${suspensa?'O acesso a esta conta está suspenso.':fimTeste?`Os 3 dias grátis do plano <b>${plano}</b> acabaram. Os seus dados ficam guardados: confirme o pagamento${c.preco?` (${eur(c.preco)}/mês)`:''} e continua exatamente onde parou.`:`O seu plano <b>${plano}</b>${c.preco?` (${eur(c.preco)}/mês)`:''} fica ativo assim que o pagamento for confirmado.`}</p>
+    <a class="lg-whats" target="_blank" rel="noopener" href="${linkWhats(`Olá! Sou ${c.username} (${c.email}). ${suspensa?'A minha conta MkonPay está suspensa, podem ajudar?':`${fimTeste?'Terminei o teste grátis e quero':'Quero'} ativar o meu plano ${plano} do MkonPay.`}`)}">💬 Falar no WhatsApp</a>`;
   el.hidden=false;
 }
 function sair(){
@@ -2842,7 +2863,15 @@ const EXEMPLOS={
   prof:['ex: cabeleireira por conta própria','ex: eletricista','ex: consultor financeiro','ex: fotógrafo','ex: personal trainer','ex: explicadora','ex: canalizador']
 };
 const exemplo=k=>{ const l=EXEMPLOS[k]||['']; return l[Math.floor(Math.random()*l.length)]; };
-const PODE={pedidos:PLANO!=='bronze', relatorio:PLANO!=='bronze', marcaRelatorio:PLANO==='ouro'||PLANO==='dono'};
+const PODE={pedidos:PLANO!=='bronze', relatorio:PLANO==='ouro'||PLANO==='dono', marcaRelatorio:PLANO==='ouro'||PLANO==='dono', notif:PLANO==='ouro'||PLANO==='dono', colorido:PLANO!=='bronze'};
+// teste grátis: as funções mais importantes ficam limitadas
+const LIM_TESTE={trab:2,metas:1,pedidos:5};
+if(TESTE){ LIMITE_TRAB[PLANO]=Math.min(LIMITE_TRAB[PLANO],LIM_TESTE.trab); LIMITE_METAS[PLANO]=Math.min(LIMITE_METAS[PLANO],LIM_TESTE.metas);
+  LIMITE_PED[PLANO]=Math.min(LIMITE_PED[PLANO],LIM_TESTE.pedidos); PODE.relatorio=false; PODE.marcaRelatorio=false; PODE.notif=false; }
+if(!PODE.colorido) REP_EST='simples';
+const pedidosNoMes=()=>{ const m=hojeISO().slice(0,7); return (S.pedidos||[]).filter(p=>TESTE||(p.criado||'').startsWith(m)).length; };
+function tempoTeste(){ const ms=Date.parse(CONTA&&CONTA.teste_ate)-Date.now(); if(!(ms>0)) return 'terminou'; const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
+  return d?`${d} ${d===1?'dia':'dias'} e ${h} h`:h?`${h} h e ${m} min`:`${m} min`; }
 function numWhats(n){ let d=String(n||'').replace(/\D/g,''); if(d.startsWith('00')) d=d.slice(2); if(d.length===9&&/^[29]/.test(d)) d='351'+d; return d.length>=9?d:''; }
 function whatsW(w,peq){ return numWhats(w.whats)?botaoWhats(w.whats,'Olá '+w.nome.split(' ')[0]+'! ',peq)
   :`<button type="button" class="nb wa-bt sem ${peq?'peq':''}" data-act="wa-registar" data-id="${w.id}" title="Registar o WhatsApp de ${esc(w.nome)}" aria-label="Registar WhatsApp"><svg><use href="#i-whats"/></svg><i>+</i></button>`; }
@@ -3007,7 +3036,7 @@ function avisarLembretes(){
   const ped=PODE.pedidos?(S.pedidos||[]).filter(x=>x.estado!=='pago'&&x.estado!=='feito'&&x.prazo&&x.prazo<=hoje):[];
   const mts=metasDevidas();
   if(!aniv.length&&!ped.length&&!mts.length) return;
-  try{ if(mts.length&&'Notification' in window&&Notification.permission==='granted') new Notification('Hora de juntar para as suas metas',{body:mts.map(m=>m.desc+': '+eur(lembMeta(m).valor)).join('\n'),icon:'icon-192.png'}); }catch(e){}
+  try{ if(PODE.notif&&mts.length&&'Notification' in window&&Notification.permission==='granted') new Notification('Hora de juntar para as suas metas',{body:mts.map(m=>m.desc+': '+eur(lembMeta(m).valor)).join('\n'),icon:'icon-192.png'}); }catch(e){}
   try{ localStorage.setItem('pagamentos_lb_dia',hoje); }catch(e){}
   toast([aniv.length?`🎂 Hoje faz anos: ${aniv.map(w=>w.nome.split(' ')[0]).join(', ')}`:'',ped.length?`📋 ${ped.length} ${ped.length===1?'pedido para hoje ou atrasado':'pedidos para hoje ou atrasados'}`:'',mts.length?`🎯 Hoje é dia de juntar: ${mts.map(m=>esc(m.desc)+' ('+eur(lembMeta(m).valor)+')').join(', ')}`:''].filter(Boolean).join('<br>'));
 }
@@ -3022,7 +3051,7 @@ setInterval(()=>{
   (S.pedidos||[]).forEach(x=>{ if(!x.lembrete||x.avisado===x.lembrete||x.estado==='pago') return;
     if(new Date(x.lembrete)<=agora){ x.avisado=x.lembrete; save();
       toast(`⏰ Lembrete: <b>${esc(x.cliente)}</b><br>${esc(x.desc||'')}`);
-      try{ if('Notification' in window&&Notification.permission==='granted') new Notification('Lembrete: '+x.cliente,{body:x.desc||'',icon:'icon-192.png'}); }catch(e){}
+      try{ if(PODE.notif&&'Notification' in window&&Notification.permission==='granted') new Notification('Lembrete: '+x.cliente,{body:x.desc||'',icon:'icon-192.png'}); }catch(e){}
     } });
 },30000);
 
@@ -3051,7 +3080,7 @@ function renderPedidos(){
       <p id="pd-erro" class="erro-txt"></p>
     </div>`:`<button type="button" class="ct-criar" data-act="ped-novo">＋ Novo pedido</button>`}
     <div class="pd-filtros"><b class="pd-sub">⏳ Em aberto (${lst.length})</b>
-      ${'Notification' in window&&Notification.permission!=='granted'?`<button type="button" class="nb pd-notif" data-act="ped-notif">🔔 Ativar avisos</button>`:''}</div>
+      ${PODE.notif?('Notification' in window&&Notification.permission!=='granted'?`<button type="button" class="nb pd-notif" data-act="ped-notif">🔔 Ativar avisos no telemóvel</button>`:''):`<span class="pd-notif muted">🔒 Avisos no telemóvel: plano Ouro</span>`}</div>
     <div class="pd-lista">${lst.map(p=>{ const atras=p.prazo&&p.prazo<hoje&&!['feito','pago'].includes(p.estado), e=EST_PED[p.estado]||EST_PED.novo;
       return `<article class="pd-card est-${p.estado} ${atras?'atras':''}">
         <div class="pd-top">${ic3dEmo(e[1],atras?'c-laranja':p.estado==='pago'?'c-verde':'c-azul',40)}<div class="pd-txt"><b>${esc(p.cliente)}</b><small>${esc(p.desc||'')}</small></div>${botaoWhats(p.whatsapp,'Olá '+p.cliente.split(' ')[0]+'! ')}</div>
@@ -3181,22 +3210,33 @@ function aplicarMenu(){
   const atual=(document.querySelector('main > section.ativa')||{}).dataset; const at=atual?atual.tab:'';
   sub.innerHTML=it.map(([k,n,e,c,ok])=>`<button type="button" class="nb tb-si ${at===k?'ativo':''}" data-act="ir-tab" data-t="${k}" title="${n}">${ic3dEmo(e,c,30)}<b>${n}${ok?'':' 🔒'}</b></button>`).join('');
 }
+/* ----- faixa do teste grátis ----- */
+function faixaTeste(){
+  if(!TESTE) return; let f=document.getElementById('faixa-teste');
+  if(!f){ f=document.createElement('div'); f.id='faixa-teste'; if(matchMedia('(min-width:900px)').matches) document.querySelector('main').prepend(f); else document.querySelector('body > header').append(f); document.body.classList.add('em-teste'); }
+  const t=tempoTeste();
+  if(t==='terminou'){ location.reload(); return; }
+  f.innerHTML=`<span class="ft-sel">🧪 MODO TESTE</span><span class="ft-txt">Plano <b>${NOME_PLANO[PLANO]}</b> grátis · faltam <b>${t}</b></span><a class="ft-bt" target="_blank" rel="noopener" href="${linkWhats('Olá! Estou a testar o MkonPay (plano '+NOME_PLANO[PLANO]+') e quero ativar o plano.')}">Ativar plano</a>`;
+}
+if(TESTE){ setTimeout(faixaTeste,0); setInterval(faixaTeste,60000); }
 /* ----- janela com os detalhes do plano (ao passar o rato / tocar no selo) ----- */
 const PLANO_INFO={
-  bronze:{preco:'9,90 €/mês',inc:['Até 3 funcionários','2 dias de horas por funcionário em cada mês','Valores recebidos e Financeiro automático','Painel com gráficos 3D','1 meta com lembrete','Cadastro com foto ou logótipo','WhatsApp da equipa e aniversários','Relatórios em PDF e imagem'],nao:['Pedidos e lembretes','Pagamentos adicionais e descontos','Repetir semana','Relatório total']},
-  prata:{preco:'15,90 €/mês',inc:['Até 10 funcionários','Horas sem limite de dias','Tudo o que o Bronze tem','Metas ilimitadas','Pedidos de clientes com lembretes','Pagamentos adicionais e descontos','Repetir semana','Relatório total','Ajuda no WhatsApp em dias úteis'],nao:['Logótipo nos relatórios']},
-  ouro:{preco:'21,90 €/mês',inc:['Funcionários ilimitados','Tudo o que o Prata tem','Logótipo e dados nos relatórios','Configuração feita por nós','Formação de 30 minutos','Ajuda prioritária no WhatsApp'],nao:[]}
+  bronze:{preco:'9,90 €/mês',inc:['Até 3 funcionários','2 dias de horas por funcionário em cada mês','Valores recebidos e Financeiro automático','Painel com gráficos 3D','1 meta com lembrete','Cadastro com foto ou logótipo','WhatsApp da equipa e aniversários','Relatório de pagamentos simples, em PDF e imagem'],nao:['Relatório colorido','Pedidos de clientes','Pagamentos adicionais e descontos','Repetir semana','Relatório total','Avisos no telemóvel']},
+  prata:{preco:'15,90 €/mês',inc:['Até 10 funcionários','Horas sem limite de dias','Tudo o que o Bronze tem','Até 5 metas','Até 30 pedidos de clientes por mês','Pagamentos adicionais e recibos','Repetir semana','Relatórios coloridos ou simples','Ajuda no WhatsApp em dias úteis'],nao:['Relatório total','Avisos no telemóvel','Logótipo nos relatórios']},
+  ouro:{preco:'21,90 €/mês',inc:['Funcionários ilimitados','Tudo o que o Prata tem','Metas e pedidos ilimitados','Avisos no telemóvel de pedidos e metas','Relatório total','Logótipo e dados nos relatórios','Configuração feita por nós','Formação de 30 minutos','Ajuda prioritária no WhatsApp'],nao:[]}
 };
 function desenharPlanoTag(){
   const t=document.getElementById('plano-tag'); if(!t||E_DONO) return;
   const I=PLANO_INFO[PLANO]||PLANO_INFO.bronze, lim=x=>x===Infinity?'∞':x;
   const maxDias=Math.max(0,...S.workers.map(w=>diasUsados(w.id,mk())));
-  const uso=[['👷','Funcionários',S.workers.length,LIMITE_TRAB[PLANO]],['📅','Dias de horas (mês)',maxDias,LIMITE_DIAS[PLANO]],['🎯','Metas',(S.metas||[]).length,LIMITE_METAS[PLANO]]];
-  t.innerHTML=`Plano ${NOME_PLANO[PLANO]}<span class="pl-pop" role="dialog" aria-label="Detalhes do plano ${NOME_PLANO[PLANO]}">
+  const uso=[['👷','Funcionários',S.workers.length,LIMITE_TRAB[PLANO]],['📅','Dias de horas (mês)',maxDias,LIMITE_DIAS[PLANO]],['🎯','Metas',(S.metas||[]).length,LIMITE_METAS[PLANO]],...(LIMITE_PED[PLANO]>0?[['📋',TESTE?'Pedidos (teste)':'Pedidos (mês)',pedidosNoMes(),LIMITE_PED[PLANO]]]:[])];
+  t.classList.toggle('teste',TESTE);
+  t.innerHTML=`${TESTE?'🧪 Teste · ':'Plano '}${NOME_PLANO[PLANO]}<span class="pl-pop" role="dialog" aria-label="Detalhes do plano ${NOME_PLANO[PLANO]}">
     <span class="pl-cab"><b>Plano ${NOME_PLANO[PLANO]}</b><i>${I.preco}</i></span>
+    ${TESTE?`<span class="pl-teste"><b>🧪 Teste grátis · ${tempoTeste()==='terminou'?'terminou':'faltam '+tempoTeste()}</b>Durante o teste: até ${LIM_TESTE.trab} funcionários, ${LIM_TESTE.metas} meta, ${LIM_TESTE.pedidos} pedidos, relatórios com marca “TESTE” e sem Relatório total nem logótipo nos relatórios.</span>`:''}
     <span class="pl-uso">${uso.map(([e,n,u,L])=>`<span class="pl-u ${L!==Infinity&&u>=L?'cheio':''}"><em>${e}</em><span>${n}</span><b>${u} / ${lim(L)}</b>${L!==Infinity?`<i class="pl-bar"><i style="width:${Math.min(100,u/L*100)}%"></i></i>`:''}</span>`).join('')}</span>
     <span class="pl-lista">${I.inc.map(x=>`<span class="pl-ok">✓ ${x}</span>`).join('')}${I.nao.map(x=>`<span class="pl-nao">🔒 ${x}</span>`).join('')}</span>
-    ${PLANO!=='ouro'?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para um plano superior.')}">⬆ Mudar de plano</a>`:''}
+    ${TESTE?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Estou a testar o MkonPay (plano '+NOME_PLANO[PLANO]+') e quero ativar o plano.')}">✅ Ativar o plano ${NOME_PLANO[PLANO]}</a>`:PLANO!=='ouro'?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para um plano superior.')}">⬆ Mudar de plano</a>`:''}
   </span>`;
 }
 document.addEventListener('click',e=>{ const t=document.getElementById('plano-tag'); if(!t) return;
@@ -3209,8 +3249,8 @@ function renderMais(){
   const el=document.getElementById('mais'); if(!el) return;
   const pend=(S.pedidos||[]).filter(x=>!['feito','pago'].includes(x.estado)).length;
   const t=[['carteira','Metas','🎯','c-roxo',`${(S.metas||[]).length} ${(S.metas||[]).length===1?'meta':'metas'}`,true],
-    ['pedidos','Pedidos e lembretes','📋','c-laranja',PODE.pedidos?`${pend} em aberto`:'Plano Prata',PODE.pedidos],
-    ['relat','Relatório total','📑','c-azul',PODE.relatorio?'PDF e imagem':'Plano Prata',PODE.relatorio]];
+    ['pedidos','Pedidos e lembretes','📋','c-laranja',PODE.pedidos?`${pend} em aberto${LIMITE_PED[PLANO]!==Infinity?` · ${pedidosNoMes()}/${LIMITE_PED[PLANO]}`:''}`:'Plano Prata',PODE.pedidos],
+    ['relat','Relatório total','📑','c-azul',PODE.relatorio?'PDF e imagem':TESTE?'Depois de ativar':'Plano Ouro',PODE.relatorio]];
   if(E_DONO) t.push(['clientes','Clientes','👑','c-laranja','Contas e pedidos do site',true]);
   t.push(['empresa','Cadastro','⚙️','c-ciano',EMP().nome?esc(EMP().nome):'Pessoal ou empresarial',true]);
   el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'}" data-act="ir-tab" data-t="${k}">${ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
@@ -3222,10 +3262,11 @@ try{ document.body.classList.toggle('menu-rec',menuRecolhido); }catch(e){}
 (()=>{
   const t=document.getElementById('plano-tag'); if(t&&!E_DONO){ t.dataset.p=PLANO; t.tabIndex=0; t.setAttribute('role','button'); t.setAttribute('aria-haspopup','dialog'); desenharPlanoTag(); }
   if(!E_DONO) document.querySelectorAll('.so-dono').forEach(x=>x.remove());
+  if(!PODE.relatorio) document.querySelectorAll('[data-tab-btn=relat],section[data-tab=relat]').forEach(x=>x.classList.add('plano-oculto'));
   if(PLANO==='bronze'){
-    // Bronze: sem Relatório total, sem Pagamentos adicionais e sem Repetir semana
+    // Bronze: sem Pagamentos adicionais e sem Repetir semana
     ['scan-box','ver-anexo'].forEach(id=>{ const el=document.getElementById(id); if(el) document.body.appendChild(el); });
-    document.querySelectorAll('[data-tab-btn=relat],section[data-tab=relat],section.sec-outros').forEach(x=>x.classList.add('plano-oculto'));
+    document.querySelectorAll('section.sec-outros').forEach(x=>x.classList.add('plano-oculto'));
 
     const rep=document.querySelector('[data-act=repetir]');
     if(rep){ const n=document.createElement('p'); n.className='muted plano-bloq';
@@ -3237,22 +3278,22 @@ async function renderClientes(){
   const el=document.getElementById('clientes'); if(!el) return;
   if(!sb||!nuvemUid){ el.innerHTML='<p class="muted">Entre com ligação à internet para ver os clientes.</p>'; return; }
   const [{data:cs,error},{data:ls}]=await Promise.all([
-    sb.from('contas').select('user_id,username,email,plano,estado,preco,criado_em,ativado_em,visto_em').neq('plano','dono').order('criado_em',{ascending:false}),
+    sb.from('contas').select('user_id,username,email,plano,estado,preco,criado_em,ativado_em,visto_em,teste_ate').neq('plano','dono').order('criado_em',{ascending:false}),
     sb.from('leads').select('id,nome,contacto,interesse,criado_em').order('criado_em',{ascending:false}).limit(50)]);
   if(error){ el.innerHTML='<p class="muted">Não foi possível ler os clientes.</p>'; return; }
   const dt=d=>new Date(d).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'});
-  const pend=(cs||[]).filter(c=>c.estado==='pendente').length, ativos=(cs||[]).filter(c=>c.estado==='ativo');
+  const pend=(cs||[]).filter(c=>c.estado==='pendente'||c.estado==='teste').length, ativos=(cs||[]).filter(c=>c.estado==='ativo');
   const mrr=ativos.reduce((a,c)=>a+(Number(c.preco)||0),0);
   const agora=Date.now(), online=c=>c.visto_em&&agora-new Date(c.visto_em).getTime()<150000;
   const visto=c=>{ if(online(c)) return 'online agora'; if(!c.visto_em) return 'offline'; const m=Math.round((agora-new Date(c.visto_em).getTime())/60000);
     return 'visto há '+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' dias'); };
   const nOnline=(cs||[]).filter(online).length;
   el.innerHTML=`<p class="cl-online"><i class="pt on"></i>${nOnline} ${nOnline===1?'cliente ligado':'clientes ligados'} agora · atualiza sozinho</p>
-    <div class="cl-kpis"><div><small>A aguardar</small><b>${pend}</b></div><div><small>Ativos</small><b>${ativos.length}</b></div><div><small>Receita mensal</small><b>${eur(mrr)}</b></div></div>
+    <div class="cl-kpis"><div><small>Teste / a aguardar</small><b>${pend}</b></div><div><small>Ativos</small><b>${ativos.length}</b></div><div><small>Receita mensal</small><b>${eur(mrr)}</b></div></div>
     ${(cs||[]).map(c=>`<div class="cl-item est-${c.estado}">
       <div class="cl-top"><span class="cl-nome"><i class="pt ${online(c)?'on':''}" title="${visto(c)}"></i><b>${esc(c.username)}</b><small class="cl-visto">${visto(c)}</small></span><span class="cl-plano p-${c.plano}">${NOME_PLANO[c.plano]} · ${eur(c.preco)}/mês</span></div>
       <small>${esc(c.email)} · registo ${dt(c.criado_em)}${c.ativado_em?' · ativo desde '+dt(c.ativado_em):''}</small>
-      <div class="cl-acoes"><span class="cl-est">${c.estado==='ativo'?'✅ Ativo':c.estado==='pendente'?'⏳ Pendente':'⛔ Suspenso'}</span>
+      <div class="cl-acoes"><span class="cl-est">${c.estado==='ativo'?'✅ Ativo':c.estado==='pendente'?'⏳ Pendente':c.estado==='teste'?(Date.parse(c.teste_ate)>Date.now()?'🧪 Em teste até '+dt(c.teste_ate):'🧪 Teste terminou'):'⛔ Suspenso'}</span>
         ${c.estado!=='ativo'?`<button type="button" data-act="cl-estado" data-id="${c.user_id}" data-e="ativo">Ativar</button>`:''}
         ${c.estado==='ativo'?`<button type="button" class="sec" data-act="cl-estado" data-id="${c.user_id}" data-e="suspenso">Suspender</button>`:''}
         <button type="button" class="sec" data-act="cl-senha" data-id="${c.user_id}" data-n="${esc(c.username)}" title="Definir nova senha">🔑</button>
@@ -3936,14 +3977,16 @@ document.addEventListener('click',e=>{
   const id=b.dataset.id;
   switch(b.dataset.act){
     case 'pdf': som('transicao'); openPreview(); break;
-    case 'rep-est': REP_EST=b.dataset.e; try{ localStorage.setItem('pagamentos_rep_estilo',REP_EST); }catch(e){}
+    case 'rep-est': if(b.dataset.e==='cores'&&!PODE.colorido){ som('toque'); alert('O relatório colorido completo está nos planos Prata e Ouro. No Bronze o relatório é simples.'); break; }
+      REP_EST=b.dataset.e; try{ localStorage.setItem('pagamentos_rep_estilo',REP_EST); }catch(e){}
       renderRelPag(); renderRelTotal(); if(document.getElementById('preview').classList.contains('open')) refazerPreview(); som('toque'); break;
     case 'menu-recolher': menuRecolhido=!menuRecolhido; try{ localStorage.setItem('pagamentos_menu_rec',menuRecolhido?'1':''); }catch(e){} aplicarMenu(); som('toque'); break;
     case 'menu-mais': maisAberto=!maisAberto; aplicarMenu(); if(window.innerWidth<900||!maisAberto) mostrarTab('mais'); som('toque'); break;
-    case 'ir-tab': if(b.dataset.t==='relat'&&!PODE.relatorio){ const m=document.getElementById('mais'); if(!m.querySelector('.bloq-box')) m.insertAdjacentHTML('beforeend','<div style="margin-top:14px">'+bloqueado('Relatório total','Prata')+'</div>'); som('toque'); break; } mostrarTab(b.dataset.t); break;
+    case 'ir-tab': if(b.dataset.t==='relat'&&!PODE.relatorio){ const m=document.getElementById('mais'); if(!m.querySelector('.bloq-box')) m.insertAdjacentHTML('beforeend','<div style="margin-top:14px">'+bloqueado('Relatório total','Ouro')+'</div>'); som('toque'); break; } mostrarTab(b.dataset.t); break;
     case 'ir-fin': mostrarTab('despesas'); break;
     case 'ir-pedidos': mostrarTab('pedidos'); break;
-    case 'ped-novo': pedForm={}; renderPedidos(); setTimeout(()=>{ const i=document.getElementById('pd-cli'); if(i) i.focus(); },50); break;
+    case 'ped-novo': if(pedidosNoMes()>=LIMITE_PED[PLANO]){ som('toque'); const pe=document.getElementById('pedidos'); if(pe&&!pe.querySelector('.bloq-box')) pe.insertAdjacentHTML('afterbegin',bloqueado('Mais pedidos','Ouro').replace('Disponível a partir do plano Ouro.',TESTE?`No teste grátis pode criar ${LIMITE_PED[PLANO]} pedidos. Ative o plano para continuar.`:`O plano ${NOME_PLANO[PLANO]} permite ${LIMITE_PED[PLANO]} pedidos novos por mês. No Ouro são ilimitados.`)); break; }
+      pedForm={}; renderPedidos(); setTimeout(()=>{ const i=document.getElementById('pd-cli'); if(i) i.focus(); },50); break;
     case 'ped-editar': pedForm={id:b.dataset.id}; renderPedidos(); window.scrollTo({top:0,behavior:'smooth'}); break;
     case 'ped-cancelar': pedForm=null; renderPedidos(); break;
     case 'ped-guardar': guardarPedido(); break;

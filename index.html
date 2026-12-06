@@ -217,6 +217,11 @@ footer a{color:#fff}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .marca-svg{width:40px;height:37px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.plano .selo.gratis{background:#ffd84d;color:#2a2000}
+.teste-box{margin-top:30px;padding:22px;border-radius:22px;background:repeating-linear-gradient(135deg,rgba(255,216,77,.16) 0 18px,rgba(255,216,77,.08) 18px 36px);border:2px dashed #ffd84d;color:#e9f1fb;max-width:860px}
+.teste-box .tb-sel{display:inline-block;background:#ffd84d;color:#2a2000;font-weight:900;padding:4px 12px;border-radius:9px;letter-spacing:.5px}
+.teste-box h3{font-family:var(--display);font-size:24px;margin:12px 0 8px;color:#fff}
+.teste-box ul{margin:8px 0 10px 18px;line-height:1.6}.teste-box p{color:#c9d8ec}
 </style>
 </head>
 <body>
@@ -241,7 +246,7 @@ footer a{color:#fff}
       <h1>A sua equipa e o seu dinheiro, sob controlo.</h1>
       <p>Para qualquer negócio, pequeno ou grande: horas da equipa, valores recebidos, despesas, metas de poupança e pedidos dos clientes. O MkonPay faz as contas, mostra tudo em gráficos 3D e põe o WhatsApp da equipa a um toque — no telemóvel e no computador.</p>
       <div class="acoes">
-        <a class="btn btn-moeda" href="#planos">Ver planos</a>
+        <a class="btn btn-moeda" href="#registo">Testar grátis 3 dias</a>
         <a class="btn btn-vidro" href="#como">Ver como funciona</a>
       </div>
     </div>
@@ -302,26 +307,34 @@ footer a{color:#fff}
     <p class="intro">Preço por mês para a empresa inteira, não por funcionário. Todos os planos funcionam no telemóvel e no computador, com os mesmos dados nos dois. Na app, passe o rato ou toque no selo do plano para ver o que inclui.</p>
     <div class="planos">
       <article class="plano bronze" data-plano="bronze">
+        <span class="selo gratis">3 dias grátis</span>
         <h3>Bronze</h3><p class="para">Para quem trabalha com 1 a 3 pessoas</p>
         <div class="preco">9,90 €<small> / mês</small></div>
-        <ul><li>Até 3 funcionários</li><li>2 dias de horas por funcionário em cada mês</li><li>Valores recebidos e Financeiro automático com gráficos 3D</li><li>1 meta com percurso e lembrete</li><li>Cadastro com foto ou logótipo, WhatsApp da equipa e aniversários</li><li>Relatórios em PDF e imagem, colorido ou simples</li></ul>
-        <button type="button" class="btn" data-escolher="bronze">Escolher Bronze</button>
+        <ul><li>Até 3 funcionários</li><li>2 dias de horas por funcionário em cada mês</li><li>Valores recebidos e Financeiro automático com gráficos 3D</li><li>1 meta com percurso e lembrete</li><li>Cadastro com foto ou logótipo, WhatsApp da equipa e aniversários</li><li>Relatório de pagamentos simples, em PDF e imagem</li></ul>
+        <button type="button" class="btn" data-escolher="bronze">Testar Bronze grátis</button>
       </article>
       <article class="plano prata" data-plano="prata">
-        <span class="selo">Mais escolhido</span>
+        <span class="selo">Mais escolhido · 3 dias grátis</span>
         <h3>Prata</h3><p class="para">Para equipas até 10 pessoas</p>
         <div class="preco">15,90 €<small> / mês</small></div>
-        <ul><li>Até 10 funcionários</li><li>Horas sem limite de dias</li><li>Metas ilimitadas</li><li>Pedidos de clientes com prazos e lembretes</li><li>Pagamentos adicionais: despesas, adiantamentos e descontos, com recibos em fotografia</li><li>Repetir semana com um toque</li><li>Relatório total com categorias à escolha</li><li>Ajuda no WhatsApp em dias úteis</li></ul>
-        <button type="button" class="btn" data-escolher="prata">Escolher Prata</button>
+        <ul><li>Até 10 funcionários</li><li>Horas sem limite de dias</li><li>Até 5 metas</li><li>Até 30 pedidos de clientes por mês, com lembretes</li><li>Pagamentos adicionais: despesas, adiantamentos e descontos, com recibos em fotografia</li><li>Repetir semana com um toque</li><li>Relatórios coloridos ou simples</li><li>Ajuda no WhatsApp em dias úteis</li></ul>
+        <button type="button" class="btn" data-escolher="prata">Testar Prata grátis</button>
       </article>
       <article class="plano ouro" data-plano="ouro">
+        <span class="selo gratis">3 dias grátis</span>
         <h3>Ouro</h3><p class="para">Para empresas em crescimento</p>
         <div class="preco">21,90 €<small> / mês</small></div>
-        <ul><li>Funcionários ilimitados</li><li>Tudo o que o Prata tem</li><li>Logótipo e dados da empresa nos relatórios em PDF e imagem</li><li>Nós registamos a sua equipa por si</li><li>30 minutos de formação por videochamada</li><li>Ajuda prioritária no WhatsApp</li></ul>
-        <button type="button" class="btn" data-escolher="ouro">Escolher Ouro</button>
+        <ul><li>Funcionários ilimitados</li><li>Tudo o que o Prata tem</li><li>Metas e pedidos ilimitados</li><li>Avisos no telemóvel de pedidos e metas</li><li>Relatório total com categorias à escolha</li><li>Logótipo e dados da empresa nos relatórios</li><li>Nós registamos a sua equipa por si e 30 minutos de formação</li><li>Ajuda prioritária no WhatsApp</li></ul>
+        <button type="button" class="btn" data-escolher="ouro">Testar Ouro grátis</button>
       </article>
     </div>
-    <p class="nota-planos">O pagamento é combinado no WhatsApp. A sua conta fica ativa assim que o pagamento for confirmado.</p>
+    <div class="teste-box">
+      <div class="tb-sel">🧪 Teste grátis</div>
+      <h3>Experimente qualquer plano durante 3 dias, sem pagar nada.</h3>
+      <p>Crie a conta, escolha o plano e entre logo na app. Durante o teste tem tudo o que o plano inclui, com estes limites:</p>
+      <ul><li>até 2 funcionários</li><li>1 meta e até 5 pedidos</li><li>relatórios com a marca “TESTE”</li><li>sem Relatório total, sem avisos no telemóvel e sem logótipo nos relatórios</li></ul>
+      <p>No fim dos 3 dias combine o pagamento no WhatsApp: a conta é ativada e continua com todos os dados que registou.</p>
+    </div>
   </div>
 </section>
 
@@ -329,12 +342,12 @@ footer a{color:#fff}
   <div class="largura registo-grelha">
     <div>
       <h2 class="titulo" id="registo-t">Crie a sua conta.</h2>
-      <p class="intro">Leva um minuto. O pedido segue para o nosso WhatsApp com os seus dados, sem a senha.</p>
+      <p class="intro">Leva um minuto e pode usar a app logo a seguir, 3 dias grátis.</p>
       <ol class="passos-reg">
         <li>Escolha um nome de utilizador, o seu email e uma senha.</li>
-        <li>Escolha o plano: Bronze, Prata ou Ouro.</li>
-        <li>O WhatsApp abre com o pedido pronto. É só enviar.</li>
-        <li>Depois do pagamento, entra na app com o seu email ou nome de utilizador e a senha.</li>
+        <li>Escolha o plano que quer testar: Bronze, Prata ou Ouro.</li>
+        <li>Entre logo na app: tem 3 dias grátis, em modo de teste.</li>
+        <li>Gostou? Combine o pagamento no WhatsApp e a conta fica ativa, com todos os seus dados.</li>
       </ol>
     </div>
     <div>
@@ -356,17 +369,18 @@ footer a{color:#fff}
           </fieldset>
           <button type="submit" class="btn btn-whats" id="btn-registo">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-            Criar conta e enviar pedido
+            Criar conta e testar grátis
           </button>
-          <p class="aviso">Ao criar a conta aceita ser contactado no WhatsApp sobre o pagamento do plano.</p>
+          <p class="aviso">Ao criar a conta aceita ser contactado no WhatsApp sobre o seu teste e o pagamento do plano.</p>
           <p class="erro" id="reg-erro" role="alert"></p>
         </div>
         <div class="sucesso" id="reg-ok" aria-live="polite">
           <div class="ok">✓</div>
-          <h3>Conta criada</h3>
-          <p id="reg-ok-txt">A abrir o WhatsApp com o seu pedido…</p>
-          <a class="btn btn-whats" id="reg-whats" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a>
-          <p class="aviso">Depois do pagamento, entre em <a href="/app/">mkonpay.vercel.app/app</a> com o seu email (ou nome de utilizador) e a senha que escolheu.</p>
+          <h3>Conta criada · teste grátis ativo</h3>
+          <p id="reg-ok-txt">Já pode entrar e testar durante 3 dias.</p>
+          <a class="btn btn-moeda" id="reg-entrar" href="/app/">🧪 Entrar e começar o teste</a>
+          <a class="btn btn-whats" id="reg-whats" href="#" target="_blank" rel="noopener" style="margin-top:10px">Falar connosco no WhatsApp</a>
+          <p class="aviso">Entre em <a href="/app/">mkonpay.vercel.app/app</a> com o seu email (ou nome de utilizador) e a senha que escolheu. Ao fim de 3 dias, combine o pagamento no WhatsApp para continuar.</p>
         </div>
       </form>
     </div>
@@ -379,7 +393,8 @@ footer a{color:#fff}
     <div style="margin-top:30px">
       <details><summary>Preciso de instalar alguma coisa?</summary><p>Não. O MkonPay abre no navegador do telemóvel ou do computador. No telemóvel pode adicioná-lo ao ecrã principal e fica como uma app.</p></details>
       <details><summary>Os meus dados ficam guardados onde?</summary><p>Na sua conta, na nuvem, e no aparelho que está a usar. O telemóvel e o computador mostram os mesmos dados quando entra com o mesmo email. Só a sua conta vê os seus registos.</p></details>
-      <details><summary>Quando fica a conta ativa?</summary><p>Assim que confirmarmos o pagamento combinado no WhatsApp. Até lá, ao entrar na app aparece o aviso de conta a aguardar ativação.</p></details>
+      <details><summary>Como funciona o teste grátis?</summary><p>Ao criar a conta entra logo na app, com o plano que escolheu, durante 3 dias e sem pagar. No teste pode registar até 2 funcionários, 1 meta e 5 pedidos; os relatórios saem com a marca “TESTE” e o Relatório total, os avisos no telemóvel e o logótipo nos relatórios ficam para depois. No topo da app vê quanto tempo falta.</p></details>
+      <details><summary>Quando fica a conta ativa?</summary><p>Assim que confirmarmos o pagamento combinado no WhatsApp, durante ou depois do teste. Os dados que registou no teste ficam guardados.</p></details>
       <details><summary>Posso mudar de plano depois?</summary><p>Pode. Fale connosco no WhatsApp e mudamos o plano da sua conta, sem perder os registos.</p></details>
       <details><summary>Posso usar no computador?</summary><p>Pode. Abra <a href="/app/">mkonpay.vercel.app/app</a> no computador e entre com o mesmo email (ou nome de utilizador) e senha do telemóvel: aparecem os mesmos dados nos dois. No Chrome ou no Edge pode clicar em “⬇ Instalar”, no topo da app, para a ter como programa no computador, com ícone próprio.</p></details>
       <details><summary>Esqueci-me da senha. E agora?</summary><p>No ecrã de entrada toque em “Esqueceu a sua senha?”, escreva o email e a nova senha duas vezes. Recebe um email: toque no link e a nova senha fica ativa.</p></details>
@@ -503,14 +518,13 @@ fr.addEventListener('submit',async e=>{
     }
     await sb.auth.signOut().catch(()=>{});
     const P=PLANOS[plano], quando=new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'});
-    const texto=`Olá! 👋 Novo pedido de registo vindo do site MkonPay.\n\n🏷️ Plano: ${P.nome} — ${P.preco}/mês\n👤 Utilizador: ${u}\n📧 Email: ${email}\n🗓️ Data: ${quando}\n\nA conta já foi criada e aguarda ativação depois do pagamento. Como posso pagar?`;
+    const texto=`Olá! 👋 Comecei o teste grátis do MkonPay.\n\n🏷️ Plano: ${P.nome} — ${P.preco}/mês\n👤 Utilizador: ${u}\n📧 Email: ${email}\n🗓️ Data: ${quando}\n\nTenho uma dúvida / quero saber como ativar depois do teste.`;
     const link=linkWhats(texto);
     document.getElementById('reg-campos').hidden=true;
-    document.getElementById('reg-ok-txt').textContent=`Plano ${P.nome} (${P.preco}/mês) para ${u}. A abrir o WhatsApp com o seu pedido…`;
+    document.getElementById('reg-ok-txt').textContent=`Plano ${P.nome} (${P.preco}/mês) para ${u}. Tem 3 dias grátis: entre já com o seu email ou utilizador e a senha.`;
     document.getElementById('reg-whats').href=link;
     document.getElementById('reg-ok').classList.add('on');
     fr.senha.value='';
-    setTimeout(()=>{ location.href=link; },1400);
   }catch(x){
     erroR.textContent='Sem ligação ao servidor. Verifique a internet e tente outra vez.'; erroR.scrollIntoView({block:'center'});
   }finally{ btn.disabled=false; }

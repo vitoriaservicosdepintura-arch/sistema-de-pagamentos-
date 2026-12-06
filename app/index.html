@@ -1001,18 +1001,19 @@ main > section.sec-outros.ativa{margin-top:14px}
 .gx-pt{width:10px;height:10px;border-radius:50%;background:var(--cor);box-shadow:0 0 0 3px color-mix(in srgb,var(--cor) 25%,transparent)}
 .pf-donut-box{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
 @media (max-width:420px){.pf-donut-box{grid-template-columns:1fr}.pf-palco{margin:0 auto}}
-.pf-palco{width:150px;height:150px;perspective:600px}
-.pf-donut{position:relative;width:100%;height:100%;border-radius:50%;background:conic-gradient(var(--fatias));transform:rotateX(48deg);transform-style:preserve-3d;
-  box-shadow:0 1px 0 rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.16),0 3px 0 rgba(0,0,0,.14),0 4px 0 rgba(0,0,0,.12),0 5px 0 rgba(0,0,0,.1),0 6px 0 rgba(0,0,0,.08),0 18px 26px rgba(0,0,0,.18);
-  animation:pfGira 1.4s cubic-bezier(.2,1,.3,1) both,pfOnda 6s ease-in-out 1.4s infinite}
-@keyframes pfGira{from{transform:rotateX(48deg) rotateZ(-200deg) scale(.4);opacity:0}}
-@keyframes pfOnda{50%{transform:rotateX(40deg) rotateZ(8deg)}}
-.pf-furo{position:absolute;inset:26%;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;box-shadow:inset 0 3px 8px rgba(0,0,0,.12)}
-.pf-furo small{font-size:10px;color:var(--fxsub)}.pf-furo b{font-size:12px}
+.pf-palco{position:relative;width:170px;height:150px;animation:pfEntra 1.2s cubic-bezier(.2,1.3,.4,1) both}
+.pf-anel{width:100%;height:auto;overflow:visible;display:block}
+.pf-gira{animation:pfRoda 18s linear infinite;transform-origin:0 0}
+@keyframes pfRoda{to{transform:rotate(360deg)}}
+@keyframes pfEntra{from{opacity:0;transform:translateY(24px) scale(.5) rotate(-12deg)}}
+.pf-centro{position:absolute;left:50%;top:30px;transform:translateX(-50%);filter:drop-shadow(0 10px 8px rgba(0,0,0,.25))}
+.pf-total{text-align:center;margin-top:2px;line-height:1.15}
+.pf-total small{display:block;font-size:11px;color:var(--fxsub)}.pf-total b{font-size:15px}
 .pf-leg{display:grid;gap:6px}
 .pf-li{display:flex;align-items:center;gap:8px;font-size:13px;animation:pfSobe .6s ease both}
 .pf-li>i{width:9px;height:9px;border-radius:50%;flex:none}
-.pf-li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-li .pf-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-li .ic3d{flex:none}
 /* lembretes */
 .lb-i{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin-top:6px;background:#fff;border:1px solid var(--fxb);cursor:default}
 .lb-i[data-act]{cursor:pointer}
@@ -1063,7 +1064,7 @@ main > section.sec-outros.ativa{margin-top:14px}
 .bloq-box{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:26px 16px;background:var(--card2,#fff);border:1px dashed var(--line);border-radius:20px}
 .bloq-box b{font-size:18px}.bloq-box p{margin:0;color:var(--suave,#9c8340)}
 .btn-wa{display:inline-block;padding:10px 16px;border-radius:12px;background:#1fa855;color:#fff !important;font-weight:700;text-decoration:none}
-@media (prefers-reduced-motion:reduce){.pf-k,.pf-donut,.pf-li,.toast-lb{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.pf-k,.pf-palco,.pf-gira,.pf-li,.toast-lb{animation:none !important}}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1165,7 +1166,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v55</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v56</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2549,12 +2550,32 @@ function painelFinanceiro(){
     </div>
     <div class="fx-graf pf-graf">${graficoGrupos(grupos,'Entradas e saídas por mês',['#2fbf71','#ff6b4a'],[{nome:'Entradas',cor:'#2fbf71'},{nome:'Saídas',cor:'#ff6b4a'}])}</div>
     ${cats.length?`<div class="pf-donut-box">
-      <div class="pf-palco"><div class="pf-donut" style="--fatias:${fatias}"><div class="pf-furo"><small>Saídas</small><b>${eur(sai)}</b></div></div></div>
-      <div class="pf-leg">${cats.slice(0,8).map(([k,v],i)=>{ const c=catDe(k); return `<div class="pf-li" style="animation-delay:${.3+i*.08}s"><i style="background:${CORES[i%CORES.length]}"></i>${ic3dEmo(c[2],c[3],28)}<span>${c[1]}</span><b>${Math.round(v/sai*100)}%</b></div>`; }).join('')}</div>
+      <div class="pf-palco">${anel3d(cats,sai,CORES)}<div class="pf-centro">${ic3dEmo(catDe(cats[0][0])[2],catDe(cats[0][0])[3],40,'mt-flut')}</div><div class="pf-total"><small>Saídas</small><b>${eur(sai)}</b></div></div>
+      <div class="pf-leg">${cats.slice(0,8).map(([k,v],i)=>{ const c=catDe(k); return `<div class="pf-li" style="animation-delay:${.3+i*.08}s"><i style="background:${CORES[i%CORES.length]}"></i>${ic3dEmo(c[2],c[3],28)}<span class="pf-nm">${c[1]}</span><b>${Math.round(v/sai*100)}%</b></div>`; }).join('')}</div>
     </div>`:''}
   </div>`;
 }
 
+function anel3d(cats,total,CORES){
+  const R=80,r=48,P=n=>n.toFixed(2), gap=cats.length>1?.05:0;
+  const seg=(a0,a1)=>{ const c=Math.cos,sn=Math.sin, g=a1-a0>Math.PI?1:0;
+    return `M${P(R*c(a0))} ${P(R*sn(a0))}A${R} ${R} 0 ${g} 1 ${P(R*c(a1))} ${P(R*sn(a1))}L${P(r*c(a1))} ${P(r*sn(a1))}A${r} ${r} 0 ${g} 0 ${P(r*c(a0))} ${P(r*sn(a0))}Z`; };
+  let acc=-Math.PI/2; const fat=cats.map(([k,v],i)=>{ let a0=acc, a1=acc+v/total*Math.PI*2; acc=a1;
+    if(cats.length===1){ a0=-Math.PI/2; a1=a0+Math.PI*2-.0001; }
+    return {d:cats.length===1?null:seg(a0+gap/2,a1-gap/2),cor:CORES[i%CORES.length],mid:(a0+a1)/2}; });
+  const anel=(cor,esc)=>fat.map((f,i)=>f.d?`<path d="${f.d}" fill="${cor||f.cor}"${esc?` opacity="${esc}"`:''}/>`
+      :`<path d="M${R} 0A${R} ${R} 0 1 1 ${-R} 0A${R} ${R} 0 1 1 ${R} 0ZM${r} 0A${r} ${r} 0 1 0 ${-r} 0A${r} ${r} 0 1 0 ${r} 0Z" fill-rule="evenodd" fill="${cor||f.cor}"${esc?` opacity="${esc}"`:''}/>`).join('');
+  const prof=14; let camadas='';
+  for(let i=prof;i>=1;i--) camadas+=`<g transform="translate(0 ${i})"><g transform="scale(1 .58)"><g class="pf-gira">${anel()}${anel('#000',(.18+.22*i/prof).toFixed(2))}</g></g></g>`;
+  return `<svg class="pf-anel" viewBox="-96 -64 192 132" aria-hidden="true">
+    <defs><radialGradient id="pfBrilho" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
+    <filter id="pfSombra" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <ellipse cx="0" cy="${prof+52}" rx="78" ry="14" fill="rgba(0,0,0,.22)" filter="url(#pfSombra)"/>
+    ${camadas}
+    <g transform="scale(1 .58)"><g class="pf-gira">${anel()}${anel('url(#pfBrilho)')}
+      <circle r="${(R+r)/2}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2 7"/></g></g>
+  </svg>`;
+}
 /* ----- lembretes: aniversários e pedidos ----- */
 function proxAniv(w){
   if(!w.nasc) return null; const hoje=new Date(); hoje.setHours(0,0,0,0);

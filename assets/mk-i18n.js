@@ -7,7 +7,7 @@
   const ATRS=['placeholder','title','aria-label','alt'];
   const LETRA=/[A-Za-zÀ-ÿ]/;
   const NUM=/\d+(?:[.,:\/]\d+)*/g;
-  const ORIG=new WeakMap(), FEITO=new WeakMap(), ATR=new WeakMap(), DIC={}, TENT={};
+  const ORIG=new WeakMap(), FEITO=new WeakMap(), ATR=new WeakMap(), DIC={}, TENT={}, PEND={};
   const CFG={ignorar:null, dadosUtilizador:null, espera:150};
   const BASE={pt:'PT',en:'GB',es:'ES'};
   const bandeiraImg=p=>{ p=String(p||'').toUpperCase(); return /^[A-Z]{2}$/.test(p)?`<img class="mki-band" src="https://flagcdn.com/w40/${p.toLowerCase()}.png" alt="" width="20" height="15" loading="lazy">`:'<span class="mki-band-g">🌍</span>'; };
@@ -63,10 +63,10 @@
     aplicar=true;
     textos.forEach(n=>{ const pt=ORIG.get(n);
       if(code==='pt'){ if(n.data!==pt) n.data=pt; FEITO.delete(n); return; }
-      const novo=traduzirTexto(pt,D,falta); if(novo!=null){ if(n.data!==novo) n.data=novo; FEITO.set(n,novo); } else if(n.data!==pt&&!FEITO.has(n)) n.data=pt; });
+      const novo=traduzirTexto(pt,D,falta); if(novo!=null){ if(n.data!==novo) n.data=novo; FEITO.set(n,novo); } else { if(n.data!==pt) n.data=pt; FEITO.delete(n); } });   // ainda sem tradução: mostra o original, nunca o idioma anterior
     atrs.forEach(([el,a])=>{ const m=ATR.get(el)[a];
       if(code==='pt'){ if(el.getAttribute(a)!==m.pt) el.setAttribute(a,m.pt); m.tr=null; return; }
-      const novo=traduzirTexto(m.pt,D,falta); if(novo!=null){ el.setAttribute(a,novo); m.tr=novo; } });
+      const novo=traduzirTexto(m.pt,D,falta); if(novo!=null){ el.setAttribute(a,novo); m.tr=novo; } else if(el.getAttribute(a)!==m.pt){ el.setAttribute(a,m.pt); m.tr=null; } });
     setTimeout(()=>{ aplicar=false; },0);
     return [...falta];
   }
@@ -83,18 +83,25 @@
   async function traduzirPagina(code){
     const meu=++pedido;
     if(code==='pt'){ aplicarTudo('pt'); mostrarAviso(false); clearTimeout(T); setTimeout(()=>{ if(IDIOMA.code==='pt') aplicarTudo('pt'); },400); return; }
-    await carregarDic(code); if(meu!==pedido) return;
-    const falta=aplicarTudo(code); if(!falta.length){ mostrarAviso(false); return; }
+    await carregarDic(code); if(meu!==pedido||IDIOMA.code!==code) return;
+    const P=PEND[code]||(PEND[code]=new Set());
+    const falta=aplicarTudo(code).filter(t=>!P.has(t));       // o que já está a ser traduzido não se pede outra vez
+    if(!falta.length){ if(!P.size) mostrarAviso(false); return; }
+    falta.forEach(t=>P.add(t));
     mostrarAviso(true,'🌐 '+IDIOMA.nome+'…');
     const lotes=[]; for(let i=0;i<falta.length;i+=120) lotes.push(falta.slice(i,i+120));
+    let semResposta=0;
     await Promise.all(lotes.map(async l=>{ try{
       const r=await fetch(TR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:code,texts:l})}); const d=await r.json();
-      (d.out||[]).forEach((t,i)=>{ if(t) DIC[code][l[i]]=t; }); if(meu===pedido) aplicarTudo(code);
-    }catch(e){} }));
-    guardar(code); if(meu!==pedido) return;
-    const resta=aplicarTudo(code); mostrarAviso(false);
-    // o serviço gratuito tem limite por minuto: o que faltar volta a ser pedido sozinho
-    if(resta.length&&(TENT[code]=(TENT[code]||0)+1)<=4) setTimeout(()=>{ if(IDIOMA.code===code) traduzirPagina(code); },8000*TENT[code]);
+      (d.out||[]).forEach((t,i)=>{ if(t) DIC[code][l[i]]=t; else semResposta++; });
+    }catch(e){ semResposta+=l.length; } finally{ l.forEach(t=>P.delete(t)); }
+      if(IDIOMA.code===code) aplicarTudo(code);                  // aplica logo o que chegou, mesmo que outro pedido tenha começado
+    }));
+    guardar(code);
+    if(IDIOMA.code!==code){ if(IDIOMA.code==='pt'||!(PEND[IDIOMA.code]||new Set()).size) mostrarAviso(false); return; }
+    aplicarTudo(code); if(!P.size) mostrarAviso(false);
+    // o serviço gratuito tem limite por minuto: o que faltar volta a ser pedido sozinho, com intervalos
+    if(semResposta&&(TENT[code]=(TENT[code]||0)+1)<=4) setTimeout(()=>{ if(IDIOMA.code===code) traduzirPagina(code); },8000*TENT[code]);
   }
   // janelas de confirmação do navegador também traduzidas (com o que já está guardado)
   function traduzirFrase(txt){
@@ -195,12 +202,13 @@
     IDIOMA={code,nome:nome||code,rtl:!!rtl,pais:pais||BASE[code]||null}; window.IDIOMA=IDIOMA;
     try{ localStorage.setItem('mk_lang',JSON.stringify(IDIOMA)); }catch(e){}
     document.documentElement.lang=code==='pt'?'pt-PT':code;
-    desenhar(); traduzirPagina(code);
+    TENT[code]=0; desenhar(); traduzirPagina(code);
     if(explicito&&CFG.aoEscolher) try{ CFG.aoEscolher(IDIOMA,mudou); }catch(e){}
   }
   function init(opts){
     Object.assign(CFG,opts||{});
-    new MutationObserver(()=>{ uCache=null; if(aplicar||IDIOMA.code==='pt') return; clearTimeout(T); T=setTimeout(()=>traduzirPagina(IDIOMA.code),CFG.espera); })
+    const proprio=m=>{ const n=m.target.nodeType===1?m.target:m.target.parentElement; return !n||!!(n.closest&&n.closest('[data-notr]')); };
+    new MutationObserver(ms=>{ if(aplicar||IDIOMA.code==='pt'||ms.every(proprio)) return; uCache=null; clearTimeout(T); T=setTimeout(()=>traduzirPagina(IDIOMA.code),CFG.espera); })
       .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATRS});
     let g=null; try{ g=JSON.parse(localStorage.getItem('mk_lang')||'null'); }catch(e){}
     if(!g){ const n=(navigator.language||'pt').toLowerCase(); if(n.startsWith('en')) g={code:'en',nome:'English'}; else if(n.startsWith('es')) g={code:'es',nome:'Español'}; }

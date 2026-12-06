@@ -681,8 +681,12 @@ async function traduzirPagina(code){
     const r=await fetch(TR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:code,texts:l})}); const d=await r.json();
     (d.out||[]).forEach((t,i)=>{ if(t) TR_DIC[code][l[i]]=t; }); if(meu===trPedido) trAplicarTudo(code);
   }catch(e){} }));
-  trGuardar(code); if(meu===trPedido){ trAplicarTudo(code); trMostrarAviso(false); }
+  trGuardar(code); if(meu!==trPedido) return;
+  const resta=trAplicarTudo(code); trMostrarAviso(false);
+  // o serviço gratuito tem limite por minuto: o que faltar volta a ser pedido sozinho
+  if(resta.length&&(trTentativas[code]=(trTentativas[code]||0)+1)<=4) setTimeout(()=>{ if(IDIOMA.code===code) traduzirPagina(code); },8000*trTentativas[code]);
 }
+const trTentativas={};
 function desenharIdiomas(){
   document.getElementById('idioma-cod').textContent=IDIOMA.code.split('-')[0].toUpperCase();
   let outros=[]; try{ outros=JSON.parse(localStorage.getItem('mk_idiomas')||'[]'); }catch(e){}

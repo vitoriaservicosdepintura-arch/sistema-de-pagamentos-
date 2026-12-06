@@ -536,6 +536,7 @@ fr.addEventListener('submit',async e=>{
     document.getElementById('reg-campos').hidden=true;
     document.getElementById('reg-ok-txt').textContent=`Plano ${P.nome} (${P.preco}/mês) para ${u}. Tem 14 dias grátis: entre já com o seu email ou utilizador e a senha.`;
     document.getElementById('reg-whats').href=link;
+    document.getElementById('reg-entrar').href='/app/?nova=1&e='+encodeURIComponent(email);
     document.getElementById('reg-ok').classList.add('on');
     fr.senha.value='';
   }catch(x){

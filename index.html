@@ -54,26 +54,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
 .topo nav a{color:#dce8f6;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
 .topo nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .topo nav a.entrar{background:#fff;color:var(--noite)}
-.idioma{position:relative}
-#btn-idioma{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer}
-#btn-idioma b{font-size:12.5px;letter-spacing:.04em}
-.id-menu,.id-menu *{box-sizing:border-box}
-.id-menu[hidden]{display:none !important}
-.id-menu>button,#id-outros button{margin:0;max-width:100%}
-#id-form button{flex:none;width:44px;margin:0}
-.id-menu{position:absolute;right:0;top:calc(100% + 8px);width:260px;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(8,25,50,.3);padding:8px;display:grid;gap:2px;z-index:60}
-.id-menu>button,#id-outros button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:14.5px;color:var(--tinta);cursor:pointer}
-.id-menu>button:hover,#id-outros button:hover{background:var(--ceu)}
-.id-menu button.on{background:var(--ceu);font-weight:700}
-#id-form{border-top:1px solid #e3eaf3;margin-top:4px;padding:10px 6px 4px;display:grid;gap:6px}
-#id-form label{font-size:12.5px;font-weight:700;color:var(--suave)}
-#id-form span{display:flex;gap:6px}
-#id-form input{flex:1 1 0;width:0;min-width:0;padding:9px 10px;border:1px solid #cfdbe9;border-radius:10px;font:inherit;font-size:14px}
-#id-form button{border:0;border-radius:10px;background:var(--planta);color:#fff;font-weight:800;padding:0 14px;cursor:pointer}
-#id-msg{font-size:12px;color:var(--suave);min-height:14px}
-.tr-aviso{position:fixed;right:16px;bottom:96px;z-index:70;background:#0e2a4a;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 @media (max-width:460px){.topo nav a:not(.entrar){display:none}.topo nav{gap:6px}}
-@media (max-width:720px){#btn-idioma{padding:7px 8px}.id-menu{position:fixed;left:12px;right:12px;top:64px;width:auto}}
+.topo:has(.mki-menu:not([hidden])){z-index:1000}
 @media (max-width:720px){.topo nav a.so-largo{display:none}}
 
 /* ---------- hero 3D com scroll ---------- */
@@ -264,18 +246,7 @@ footer a{color:#fff}
     <a class="so-largo" href="#planos">Planos</a>
     <a href="#registo">Registar</a>
     <a class="entrar" href="/app/">Entrar</a>
-    <div class="idioma" data-notr>
-      <button type="button" id="btn-idioma" aria-haspopup="true" aria-expanded="false" aria-label="Idioma · Language"><span aria-hidden="true">🌐</span> <b id="idioma-cod">PT</b></button>
-      <div class="id-menu" id="id-menu" hidden>
-        <button type="button" data-lang="pt" data-nome="Português">🇵🇹 Português (Portugal)</button>
-        <button type="button" data-lang="en" data-nome="English">🇬🇧 English</button>
-        <button type="button" data-lang="es" data-nome="Español">🇪🇸 Español</button>
-        <div id="id-outros"></div>
-        <form id="id-form"><label for="id-txt">🌍 Outro idioma · Other language</label>
-          <span><input id="id-txt" maxlength="40" autocomplete="off" placeholder="Français, Deutsch, हिन्दी…"><button type="submit" aria-label="Traduzir · Translate">→</button></span>
-          <small id="id-msg"></small></form>
-      </div>
-    </div>
+    <div id="idioma-slot"></div>
   </nav>
 </header>
 
@@ -620,110 +591,24 @@ document.getElementById('form-chat').addEventListener('submit',async e=>{
 </script>
 
 
+<script src="/assets/mk-i18n.js"></script>
 <script>
-/* ---------- idiomas: PT-PT, EN, ES e qualquer outro (tradução automática com cache) ---------- */
-const TR_URL='https://wgvxcbfnqzhzjwecoqvg.supabase.co/functions/v1/traduzir-mkonpay';
-window.IDIOMA={code:'pt',nome:'Português'};
-const TR_ORIG=new WeakMap(), TR_FEITO=new WeakMap(), TR_ATR=new WeakMap(), TR_DIC={};
-const TR_ATRS=['placeholder','title','aria-label','alt'];
-const TR_LETRA=/[A-Za-zÀ-ÿ]/;
-let trAplicar=false, trT=null, trAviso=null, trPedido=0;
-function trIgnora(el){
-  for(let e=el;e&&e!==document.body;e=e.parentElement){
-    if(e.nodeType!==1) continue;
-    const t=e.tagName; if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='SVG'||t==='svg'||t==='TEXTAREA'||t==='CODE') return true;
-    if(e.hasAttribute('data-notr')) return true;
-    if(e.classList.contains('msg')&&!e.classList.contains('acao')&&!e.dataset.tr) return true;
+MKI18N.init({
+  ignorar:e=>e.classList.contains('msg')&&!e.classList.contains('acao')&&!e.dataset.tr,
+  // ao escolher um idioma, o assistente abre e dá as boas-vindas nessa língua
+  aoEscolher:async(L,mudou)=>{
+    if(!mudou||typeof abrirChat!=='function') return;
+    const vazio=!msgs.childElementCount; let esc=null;
+    if(!vazio){ abrirChat(); esc=document.createElement('div'); esc.className='escreve'; esc.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(esc); msgs.scrollTop=msgs.scrollHeight; }
+    const pt=L.code==='pt'?'Olá! 😊 Bem-vindo ao MkonPay. Vamos falar em português. Quantas pessoas tem na sua equipa? Ajudo a escolher o plano certo.'
+      :'Olá! 😊 Bem-vindo ao MkonPay. A partir de agora falo consigo neste idioma. Quantas pessoas tem na sua equipa? Ajudo a escolher o plano certo.';
+    const t=await MKI18N.agora(pt,L.code);
+    const txt=t;
+    hist.push({role:'assistant',text:txt}); guardaHist();
+    if(vazio) abrirChat(); else { esc.remove(); bolhaMsg('assistant',txt); }
   }
-  return false;
-}
-function trRecolher(){
-  const textos=[], atrs=[];
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ if(!TR_LETRA.test(n.data)||n.data.trim().length<2) return NodeFilter.FILTER_REJECT; return trIgnora(n.parentElement)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
-  for(let n;(n=w.nextNode());){
-    if(!TR_ORIG.has(n)||n.data!==TR_FEITO.get(n)&&n.data!==TR_ORIG.get(n)) TR_ORIG.set(n,n.data);   // texto novo ou mudado pelo site: é o original
-    textos.push(n);
-  }
-  document.querySelectorAll('['+TR_ATRS.join('],[')+']').forEach(el=>{ if(trIgnora(el)) return;
-    let m=TR_ATR.get(el); if(!m){ m={}; TR_ATR.set(el,m); }
-    TR_ATRS.forEach(a=>{ const v=el.getAttribute(a); if(v==null||!TR_LETRA.test(v)) return;
-      if(!m[a]||(v!==m[a].tr&&v!==m[a].pt)) m[a]={pt:v,tr:null}; atrs.push([el,a]); }); });
-  return {textos,atrs};
-}
-function trAplicarTudo(code){
-  const {textos,atrs}=trRecolher(), D=TR_DIC[code]||{}, falta=new Set();
-  trAplicar=true;
-  textos.forEach(n=>{ const pt=TR_ORIG.get(n), nu=pt.trim();
-    if(code==='pt'){ if(n.data!==pt) n.data=pt; TR_FEITO.delete(n); return; }
-    const t=D[nu]; if(t){ const novo=pt.replace(nu,t); if(n.data!==novo) n.data=novo; TR_FEITO.set(n,novo); } else falta.add(nu); });
-  atrs.forEach(([el,a])=>{ const m=TR_ATR.get(el)[a];
-    if(code==='pt'){ if(el.getAttribute(a)!==m.pt) el.setAttribute(a,m.pt); m.tr=null; return; }
-    const t=D[m.pt.trim()]; if(t){ el.setAttribute(a,t); m.tr=t; } else falta.add(m.pt.trim()); });
-  setTimeout(()=>{ trAplicar=false; },0);
-  return [...falta];
-}
-function trMostrarAviso(on,txt){
-  if(on&&!trAviso){ trAviso=document.createElement('div'); trAviso.className='tr-aviso'; trAviso.setAttribute('data-notr',''); trAviso.setAttribute('role','status'); document.body.appendChild(trAviso); }
-  if(trAviso){ if(on) trAviso.textContent=txt||'🌐 …'; else { trAviso.remove(); trAviso=null; } }
-}
-async function trCarregarDic(code){
-  if(TR_DIC[code]) return;
-  try{ TR_DIC[code]=JSON.parse(localStorage.getItem('mk_tr_'+code)||'{}'); }catch(e){ TR_DIC[code]={}; }
-  try{ const r=await fetch(TR_URL+'?lang='+encodeURIComponent(code)); if(r.ok) Object.assign(TR_DIC[code],await r.json()); }catch(e){}
-}
-function trGuardar(code){ try{ localStorage.setItem('mk_tr_'+code,JSON.stringify(TR_DIC[code])); }catch(e){} }
-async function traduzirPagina(code){
-  const meu=++trPedido;
-  if(code==='pt'){ trAplicarTudo('pt'); trMostrarAviso(false); return; }
-  await trCarregarDic(code); if(meu!==trPedido) return;
-  let falta=trAplicarTudo(code); if(!falta.length){ trMostrarAviso(false); return; }
-  trMostrarAviso(true,'🌐 '+IDIOMA.nome+'…');
-  const lotes=[]; for(let i=0;i<falta.length;i+=120) lotes.push(falta.slice(i,i+120));
-  await Promise.all(lotes.map(async l=>{ try{
-    const r=await fetch(TR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:code,texts:l})}); const d=await r.json();
-    (d.out||[]).forEach((t,i)=>{ if(t) TR_DIC[code][l[i]]=t; }); if(meu===trPedido) trAplicarTudo(code);
-  }catch(e){} }));
-  trGuardar(code); if(meu!==trPedido) return;
-  const resta=trAplicarTudo(code); trMostrarAviso(false);
-  // o serviço gratuito tem limite por minuto: o que faltar volta a ser pedido sozinho
-  if(resta.length&&(trTentativas[code]=(trTentativas[code]||0)+1)<=4) setTimeout(()=>{ if(IDIOMA.code===code) traduzirPagina(code); },8000*trTentativas[code]);
-}
-const trTentativas={};
-function desenharIdiomas(){
-  document.getElementById('idioma-cod').textContent=IDIOMA.code.split('-')[0].toUpperCase();
-  let outros=[]; try{ outros=JSON.parse(localStorage.getItem('mk_idiomas')||'[]'); }catch(e){}
-  document.getElementById('id-outros').innerHTML=outros.map(o=>`<button type="button" data-lang="${o.code}" data-nome="${o.nome.replace(/"/g,'')}">🌍 ${o.nome.replace(/</g,'')}</button>`).join('');
-  document.querySelectorAll('.id-menu [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===IDIOMA.code));
-}
-function escolherIdioma(code,nome,rtl){
-  IDIOMA={code,nome,rtl:!!rtl}; window.IDIOMA=IDIOMA;
-  try{ localStorage.setItem('mk_lang',JSON.stringify(IDIOMA)); }catch(e){}
-  document.documentElement.lang=code==='pt'?'pt-PT':code;
-  desenharIdiomas(); traduzirPagina(code);
-}
-(function(){
-  const btn=document.getElementById('btn-idioma'), menu=document.getElementById('id-menu');
-  const fechar=()=>{ menu.hidden=true; btn.setAttribute('aria-expanded','false'); };
-  btn.addEventListener('click',e=>{ e.stopPropagation(); menu.hidden=!menu.hidden; btn.setAttribute('aria-expanded',String(!menu.hidden)); if(!menu.hidden) desenharIdiomas(); });
-  document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.idioma')) fechar(); });
-  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ fechar(); btn.focus(); } });
-  menu.addEventListener('click',e=>{ const b=e.target.closest('[data-lang]'); if(!b) return; fechar(); escolherIdioma(b.dataset.lang,b.dataset.nome); });
-  document.getElementById('id-form').addEventListener('submit',async e=>{
-    e.preventDefault(); const inp=document.getElementById('id-txt'), msg=document.getElementById('id-msg'), nome=inp.value.trim();
-    if(!nome){ msg.textContent='✍️ Escreva um idioma · Type a language'; inp.focus(); return; }
-    msg.textContent='🌐 …';
-    try{ const r=await fetch(TR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'idioma',nome})}); const d=await r.json();
-      if(!d.ok){ msg.textContent='⚠️ Idioma não reconhecido · Language not recognised'; return; }
-      if(!['pt','en','es'].includes(d.code)){ let o=[]; try{ o=JSON.parse(localStorage.getItem('mk_idiomas')||'[]'); }catch(x){} o=[{code:d.code,nome:d.nome},...o.filter(x=>x.code!==d.code)].slice(0,4); try{ localStorage.setItem('mk_idiomas',JSON.stringify(o)); }catch(x){} }
-      inp.value=''; msg.textContent=''; fechar(); escolherIdioma(d.code,d.nome,d.rtl);
-    }catch(x){ msg.textContent='⚠️ Sem ligação · No connection'; }
-  });
-  new MutationObserver(()=>{ if(trAplicar||IDIOMA.code==='pt') return; clearTimeout(trT); trT=setTimeout(()=>traduzirPagina(IDIOMA.code),180); })
-    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATRS});
-  let g=null; try{ g=JSON.parse(localStorage.getItem('mk_lang')||'null'); }catch(e){}
-  if(!g){ const n=(navigator.language||'pt').toLowerCase(); if(n.startsWith('en')) g={code:'en',nome:'English'}; else if(n.startsWith('es')) g={code:'es',nome:'Español'}; }
-  if(g&&g.code&&g.code!=='pt') escolherIdioma(g.code,g.nome,g.rtl); else desenharIdiomas();
-})();
+});
+MKI18N.montar(document.getElementById('idioma-slot'),'escuro');
 </script>
 
 <!-- ---------- hero 3D (three.js) ---------- -->

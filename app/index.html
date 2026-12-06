@@ -1089,13 +1089,13 @@ main > section.sec-outros.ativa{margin-top:14px}
 .est-cores .rep h2,.est-cores .rep-salvos .card b{color:var(--rc3)}
 .est-cores .rep th{background:var(--rc2)}
 .est-cores .rep tr.final td,.est-cores .rep-salvos tr.final td{background:var(--rc2)}
-.est-cores .rep .bloco,.est-cores .rep-salvos .card{border-color:color-mix(in srgb,var(--rc1) 35%,#fff);border-left:5px solid var(--rc1)}
+.est-cores .rep .bloco,.est-cores .rep-salvos .card{border-color:var(--rc4);border-left:5px solid var(--rc1)}
 .est-cores .rep-salvos .tot-box{border-top-color:var(--rc1)}
-.est-cores .rep .geral{background:linear-gradient(120deg,var(--rc2),#fff);border:1px solid color-mix(in srgb,var(--rc1) 30%,#fff);padding:12px 14px;border-radius:12px;color:var(--rc3)}
+.est-cores .rep .geral{background:linear-gradient(120deg,var(--rc2),#fff);border:1px solid var(--rc4);padding:12px 14px;border-radius:12px;color:var(--rc3)}
 .rep-capa{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:12px 0 16px}
-.rc-w{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff),#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff);page-break-inside:avoid}
+.rc-w{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,var(--cs),#fff);border:1px solid var(--cb);page-break-inside:avoid}
 .rc-tx{flex:1;min-width:0}.rc-tx b{display:block;font-size:14px;color:#222 !important}.rc-tx small{display:block;color:#666;font-size:11px}
-.rc-barra{height:8px;border-radius:9px;background:#eee;margin-top:6px;overflow:hidden}.rc-barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.rc-barra{height:8px;border-radius:9px;background:#eee;margin-top:6px;overflow:hidden}.rc-barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),var(--cl))}
 .rc-val{text-align:right}.rc-val b{display:block;font-size:16px;color:var(--c) !important}.rc-val small{font-size:10.5px;color:#777}
 .rep-res{font-size:12px}
 .rep-res th,.rep-res td{padding:4px 3px !important}
@@ -1234,7 +1234,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v57</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v58</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1772,7 +1772,7 @@ function relatorioSalvos(){
     ${r.lista.map(x=>`<tr><td>${esc(x.w.nome)}</td><td class="r">${x.dias}</td><td class="r">${hh(x.t.horas)}</td><td class="r">${hh(x.t.extras)}</td><td class="r">${eur(x.t.vO+x.descH.v)}</td><td class="r"><b>${eur(x.t.total)}</b></td><td class="r">${eur(x.recebido)}</td></tr>`).join('')}
     ${r.lista.length>1?`<tr class="final"><td>Total</td><td></td><td class="r">${hh(r.lista.reduce((s,x)=>s+x.t.horas,0))}</td><td class="r">${hh(r.lista.reduce((s,x)=>s+x.t.extras,0))}</td><td></td><td class="r">${eur(r.geral)}</td><td class="r">${eur(r.geralRec)}</td></tr>`:''}</tbody></table>`;
   const mx=Math.max(1,...r.lista.map(x=>x.t.total));
-  const capa=simples?'':`<div class="rep-capa">${r.lista.map((x,i)=>`<div class="rc-w" style="--c:${REP_PAL[i%REP_PAL.length]}">${avatar(x.w,58)}<div class="rc-tx"><b>${esc(x.w.nome)}</b><small>${x.w.funcao?esc(x.w.funcao)+' · ':''}${x.dias} dias · ${hh(x.t.horas)} h + ${hh(x.t.extras)} h extra</small>
+  const capa=simples?'':`<div class="rep-capa">${r.lista.map((x,i)=>`<div class="rc-w" style="${corRC(REP_PAL[i%REP_PAL.length])}">${avatar(x.w,58)}<div class="rc-tx"><b>${esc(x.w.nome)}</b><small>${x.w.funcao?esc(x.w.funcao)+' · ':''}${x.dias} dias · ${hh(x.t.horas)} h + ${hh(x.t.extras)} h extra</small>
       <div class="rc-barra"><i style="width:${Math.max(4,x.t.total/mx*100)}%"></i></div></div><div class="rc-val"><b>${eur(x.t.total)}</b>${x.recebido?`<small>lançado ${eur(x.recebido)}</small>`:''}</div></div>`).join('')}</div>`;
   return `<div class="rep rep-salvos">
     ${cabEmpresa()}<h1>${nomeMarca()} — Pagamentos</h1>
@@ -1785,6 +1785,9 @@ function relatorioSalvos(){
   </div>`;
 }
 /* ----- opções do relatório: estilo (colorido/simples) e trabalhadores ----- */
+function misturar(hex,pct,com='#ffffff'){ const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)), a=h(hex), b=h(com);
+  return '#'+a.map((v,i)=>Math.round(v*pct/100+b[i]*(100-pct)/100).toString(16).padStart(2,'0')).join(''); }
+const corRC=c=>`--c:${c};--cs:${misturar(c,14)};--cb:${misturar(c,35)};--cl:${misturar(c,60)}`;
 const REP_PAL=['#2f80ed','#f2994a','#27ae60','#9b51e0','#eb5757','#00a3a3','#d4a017','#e0679a'];
 let REP_EST='cores', REP_W=null, REP_MODO='pag';
 try{ REP_EST=localStorage.getItem('pagamentos_rep_estilo')||'cores'; }catch(e){}
@@ -1793,7 +1796,7 @@ const REP_COR={classico:['#b07a00','#fff3c4','#8a5e00'],dinheiro:['#1f8a4c','#e1
 function estiloDoc(){
   const d=document.getElementById('preview-doc'), c=REP_COR[document.body.dataset.tema]||REP_COR.classico;
   d.classList.toggle('est-cores',REP_EST!=='simples'); d.classList.toggle('est-simples',REP_EST==='simples');
-  d.style.setProperty('--rc1',c[0]); d.style.setProperty('--rc2',c[1]); d.style.setProperty('--rc3',c[2]);
+  d.style.setProperty('--rc1',c[0]); d.style.setProperty('--rc2',c[1]); d.style.setProperty('--rc3',c[2]); d.style.setProperty('--rc4',misturar(c[0],32));
 }
 function renderPvOpc(){
   const el=document.getElementById('pv-opc'); if(!el) return;
@@ -2284,7 +2287,7 @@ function relatorioTotal(){
   }
   const geral=dados.reduce((s,d)=>s+d.t.total,0);
   const mxT=Math.max(1,...dados.map(d=>d.t.total));
-  const capa=REP_EST==='simples'||!dados.length?'':`<div class="rep-capa">${dados.map((d,i)=>`<div class="rc-w" style="--c:${REP_PAL[i%REP_PAL.length]}">${avatar(d.w,58)}<div class="rc-tx"><b>${esc(d.w.nome)}</b><small>${d.t.dias} dias · ${hh(d.t.horas)} h + ${hh(d.t.extras)} h extra</small><div class="rc-barra"><i style="width:${Math.max(4,d.t.total/mxT*100)}%"></i></div></div><div class="rc-val"><b>${eur(d.t.total)}</b></div></div>`).join('')}</div>`;
+  const capa=REP_EST==='simples'||!dados.length?'':`<div class="rep-capa">${dados.map((d,i)=>`<div class="rc-w" style="${corRC(REP_PAL[i%REP_PAL.length])}">${avatar(d.w,58)}<div class="rc-tx"><b>${esc(d.w.nome)}</b><small>${d.t.dias} dias · ${hh(d.t.horas)} h + ${hh(d.t.extras)} h extra</small><div class="rc-barra"><i style="width:${Math.max(4,d.t.total/mxT*100)}%"></i></div></div><div class="rc-val"><b>${eur(d.t.total)}</b></div></div>`).join('')}</div>`;
   return `<div class="rep rep-total">
     ${cabEmpresa()}<h1>${nomeMarca()} — Relatório total</h1>
     <p class="muted">${per} · ${ws.map(w=>esc(w.nome)).join(', ')||'nenhum trabalhador'} · gerado em ${new Date().toLocaleDateString('pt-PT')}</p>${capa}

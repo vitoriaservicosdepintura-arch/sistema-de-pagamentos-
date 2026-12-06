@@ -58,6 +58,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
 #btn-idioma{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer}
 #btn-idioma b{font-size:12.5px;letter-spacing:.04em}
 .id-menu,.id-menu *{box-sizing:border-box}
+.id-menu[hidden]{display:none !important}
 .id-menu>button,#id-outros button{margin:0;max-width:100%}
 #id-form button{flex:none;width:44px;margin:0}
 .id-menu{position:absolute;right:0;top:calc(100% + 8px);width:260px;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(8,25,50,.3);padding:8px;display:grid;gap:2px;z-index:60}
@@ -71,6 +72,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
 #id-form button{border:0;border-radius:10px;background:var(--planta);color:#fff;font-weight:800;padding:0 14px;cursor:pointer}
 #id-msg{font-size:12px;color:var(--suave);min-height:14px}
 .tr-aviso{position:fixed;right:16px;bottom:96px;z-index:70;background:#0e2a4a;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@media (max-width:460px){.topo nav a:not(.entrar){display:none}.topo nav{gap:6px}}
 @media (max-width:720px){#btn-idioma{padding:7px 8px}.id-menu{position:fixed;left:12px;right:12px;top:64px;width:auto}}
 @media (max-width:720px){.topo nav a.so-largo{display:none}}
 

@@ -1111,20 +1111,21 @@ main > section.sec-outros.ativa{margin-top:14px}
 .est-simples .rep-emp img{filter:grayscale(1)}
 @media print{#pv-opc{display:none !important}}
 /* ================= menu lateral: recolher e submenu ================= */
-.tb-sub,.tb-rec,.tb-seta{display:none}
+#tabbar .tb-sub,#tabbar .tb-rec,#tabbar .tb-seta{display:none}
+@media (max-width:600px){#preview-doc .rep th,#preview-doc .rep td{padding:4px 3px;font-size:10.5px}}
 @media (min-width:900px){
   #tabbar{transition:width .3s cubic-bezier(.3,1.2,.5,1);max-height:calc(100vh - 112px);overflow-y:auto}
   header,main{transition:padding .3s,margin .3s}
-  .tb-seta{display:inline;margin-left:auto;font-style:normal;font-size:12px;opacity:.6;transition:transform .25s}
+  #tabbar .tb-seta{display:inline;margin-left:auto;font-style:normal;font-size:12px;opacity:.6;transition:transform .25s}
   #tabbar.mais-aberto .tb-seta{transform:rotate(180deg)}
-  .tb-sub{display:grid;gap:4px;max-height:0;overflow:hidden;transition:max-height .35s ease;margin:-2px 0 0 14px;padding-left:10px;border-left:2px solid var(--line,#eee)}
+  #tabbar .tb-sub{display:grid;gap:4px;max-height:0;overflow:hidden;transition:max-height .35s ease;margin:-2px 0 0 14px;padding-left:10px;border-left:2px solid var(--line,#eee)}
   #tabbar.mais-aberto .tb-sub{max-height:340px}
   #tabbar .tb-si{gap:10px !important;padding:6px 8px !important}
   #tabbar .tb-si b{font-size:13px !important}
   #tabbar .tb-si .ic3d{width:30px;height:30px}
   #tabbar .tb-si.ativo{background:var(--th,#fff3c4)}
   .tb-rec,.tb-si{background:none !important;box-shadow:none !important;color:inherit !important;border:0 !important}
-  .tb-rec{display:flex !important;margin-top:6px;border-top:1px solid var(--line,#eee) !important;border-radius:0 0 12px 12px !important;padding-top:10px !important}
+  #tabbar .tb-rec{display:flex !important;margin-top:6px;border-top:1px solid var(--line,#eee) !important;border-radius:0 0 12px 12px !important;padding-top:10px !important}
   .tb-rec span{width:40px;text-align:center;font-size:20px;font-weight:700}
   body.menu-rec #tabbar{width:76px;padding:10px 8px}
   body.menu-rec #tabbar button{justify-content:center;padding:8px 0}
@@ -1133,6 +1134,30 @@ main > section.sec-outros.ativa{margin-top:14px}
   body.menu-rec main{margin-left:108px !important;max-width:none}
   body.menu-rec header{padding-left:116px}
 }
+
+/* pedidos pagos */
+.pd-sub{font-size:15px;align-self:center}
+.pd-pagos{margin-top:22px;padding:14px;border-radius:20px;background:linear-gradient(160deg,rgba(47,191,113,.12),rgba(255,255,255,.7));border:1px solid rgba(47,191,113,.35)}
+.pd-pagos-cab{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pd-pagos-cab>div{flex:1}.pd-pagos-cab b{display:block;font-size:16px}.pd-pagos-cab small{color:var(--suave,#777);font-size:12.5px}
+.pd-pagos-tot{font-size:20px !important;color:#1f8a4c}
+.pd-rel{width:100%;min-height:42px !important;border-radius:12px !important;background:#1f8a4c !important;color:#fff !important;border:0 !important;margin-bottom:10px;font-weight:700}
+.pd-pago{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-top:6px;border-radius:14px;background:var(--card2,#fff);border:1px solid var(--line)}
+.pd-pago .wa-bt.peq{margin-left:0}
+.pd-pv{color:#1f8a4c;white-space:nowrap}
+.pd-desf{min-height:0 !important;width:32px;height:32px;padding:0 !important;border-radius:10px !important;background:var(--campo,#fff) !important;color:var(--ink) !important;border:1px solid var(--line) !important;box-shadow:none !important}
+.pd-novo{animation:pdNovo 1.4s ease}
+@keyframes pdNovo{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(47,191,113,.7)}40%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(47,191,113,0)}}
+/* painel: pedidos */
+.pp-barras{display:flex;align-items:flex-end;gap:10px;height:120px;padding:8px 6px 0;margin-bottom:8px;background:#fff;border-radius:14px;border:1px solid var(--fxb)}
+.pp-col{flex:1;max-width:64px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.pp-col i{width:70%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffd27a,#f2994a 60%,#c86d1c);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 12px rgba(242,153,74,.35);transform-origin:bottom;animation:ppSobe .9s cubic-bezier(.2,1.3,.4,1) both}
+.pp-col small{font-size:10px;color:var(--fxsub)}.pp-col b{font-size:11px}
+@keyframes ppSobe{from{transform:scaleY(0)}}
+.pp-v{color:#1f8a4c;white-space:nowrap}
+.em-gear{display:inline-block;animation:emGira 6s linear infinite}
+@keyframes emGira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.em-gear,.pp-col i{animation:none !important}}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1234,7 +1259,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v58</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v59</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1356,7 +1381,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </section>
 
   <section data-tab="empresa">
-    <h2><span class="ic3d c-ciano"><span class="emo" style="font-size:22px">🏢</span></span>A minha empresa</h2>
+    <h2><span class="ic3d c-ciano"><span class="emo em-gear" style="font-size:22px">⚙️</span></span>A minha empresa</h2>
     <div id="empresa"></div>
   </section>
 
@@ -1806,7 +1831,7 @@ function renderPvOpc(){
 }
 async function refazerPreview(){
   const doc=document.getElementById('preview-doc');
-  doc.innerHTML=REP_MODO==='total'?relatorioTotal():relatorioSalvos(); estiloDoc(); renderPvOpc();
+  doc.innerHTML=REP_MODO==='total'?relatorioTotal():REP_MODO==='pedidos'?relatorioPedidos():relatorioSalvos(); estiloDoc(); renderPvOpc();
   await Promise.all([...doc.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
 }
 function htmlRelPag(){
@@ -2448,7 +2473,7 @@ const metaIcone=(id,tam,extra)=>{ const m=META_ICONES[id]||META_ICONES.objetivo;
 
 const CAT_MOV={
   saida:[['agua','Água','💧','c-ciano'],['luz','Luz','⚡','c-laranja'],['gas','Gás','🔥','c-laranja'],['renda','Arrendamento','🏠','c-roxo'],['prestacao','Prestação da casa','🏦','c-roxo'],['condominio','Condomínio','🏢','c-azul'],['internet','Internet e TV','🌐','c-azul'],['telemovel','Telemóvel','📱','c-azul'],['colegio','Colégio e escola','🎒','c-ciano'],['supermercado','Supermercado','🛒','c-verde'],['compras','Compras','🛍️','c-roxo'],['gasolina','Gasolina','⛽','c-laranja'],['transporte','Transportes','🚌','c-azul'],['carro','Carro e oficina','🔧','c-azul'],['seguro','Seguros','🛡️','c-ciano'],['saude','Saúde','🩺','c-verde'],['farmacia','Farmácia','💊','c-verde'],['restaurante','Restaurantes','🍽️','c-laranja'],['cafe','Café e lanches','☕','c-laranja'],['lazer','Lazer','🎬','c-roxo'],['viagens','Viagens','✈️','c-ciano'],['roupa','Roupa','👕','c-roxo'],['animais','Animais','🐾','c-laranja'],['impostos','Impostos e taxas','🧾','c-ciano'],['credito','Crédito e cartões','💳','c-roxo'],['ginasio','Ginásio e desporto','🏋️','c-verde'],['assinaturas','Assinaturas','📺','c-azul'],['presentes','Presentes','🎁','c-laranja'],['educacao','Cursos e livros','📚','c-ciano'],['obra','Material de obra','🧱','c-laranja'],['ferramentas','Ferramentas','🛠️','c-azul'],['salarios','Salários da equipa','👷','c-verde'],['auto_desc','Descontos de horas','⏱️','c-laranja'],['outros_s','Outras despesas','📦','c-roxo']],
-  entrada:[['auto_pag','Valor recebido','💶','c-verde'],['salario','Salário','💶','c-verde'],['servicos','Serviços e obras','🤝','c-verde'],['vendas','Vendas','💰','c-laranja'],['reembolso','Reembolsos','↩️','c-ciano'],['rendimentos','Rendimentos e juros','📈','c-verde'],['presente_e','Ofertas','🎁','c-roxo'],['outros_e','Outras entradas','➕','c-azul']]
+  entrada:[['auto_pag','Valor recebido','💶','c-verde'],['pedidos','Pedidos pagos','📋','c-laranja'],['salario','Salário','💶','c-verde'],['servicos','Serviços e obras','🤝','c-verde'],['vendas','Vendas','💰','c-laranja'],['reembolso','Reembolsos','↩️','c-ciano'],['rendimentos','Rendimentos e juros','📈','c-verde'],['presente_e','Ofertas','🎁','c-roxo'],['outros_e','Outras entradas','➕','c-azul']]
 };
 const catDe=id=>[...CAT_MOV.saida,...CAT_MOV.entrada].find(c=>c[0]===id)||CAT_MOV.saida[CAT_MOV.saida.length-1];
 
@@ -2744,8 +2769,8 @@ function renderPedidos(){
   if(!PODE.pedidos){ el.innerHTML=bloqueado('Pedidos e lembretes','Prata'); return; }
   S.pedidos=S.pedidos||[];
   const hoje=isoDe(new Date());
-  const lst=S.pedidos.filter(x=>pedFiltro==='todos'||(pedFiltro==='aberto'?x.estado!=='pago':x.estado==='pago'))
-    .sort((a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999'));
+  const lst=S.pedidos.filter(x=>x.estado!=='pago').sort((a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999'));
+  const pagos=pedidosPagos(), totPago=pagos.reduce((s,x)=>s+(+x.valor||0),0);
   const x=pedForm&&pedForm.id?S.pedidos.find(p=>p.id===pedForm.id):null;
   el.innerHTML=`${pedForm?`<div class="mt-form">
       <h3>${x?'Editar pedido':'Novo pedido'}</h3>
@@ -2760,7 +2785,7 @@ function renderPedidos(){
       <div class="mt-dep-bt"><button type="button" class="sec" data-act="ped-cancelar">Cancelar</button><button type="button" data-act="ped-guardar">💾 Guardar pedido</button></div>
       <p id="pd-erro" class="erro-txt"></p>
     </div>`:`<button type="button" class="ct-criar" data-act="ped-novo">＋ Novo pedido</button>`}
-    <div class="pd-filtros">${[['aberto','Em aberto'],['feitos','Pagos'],['todos','Todos']].map(([k,t])=>`<button type="button" class="nb ${pedFiltro===k?'on':''}" data-act="ped-filtro" data-f="${k}">${t}</button>`).join('')}
+    <div class="pd-filtros"><b class="pd-sub">⏳ Em aberto (${lst.length})</b>
       ${'Notification' in window&&Notification.permission!=='granted'?`<button type="button" class="nb pd-notif" data-act="ped-notif">🔔 Ativar avisos</button>`:''}</div>
     <div class="pd-lista">${lst.map(p=>{ const atras=p.prazo&&p.prazo<hoje&&!['feito','pago'].includes(p.estado), e=EST_PED[p.estado]||EST_PED.novo;
       return `<article class="pd-card est-${p.estado} ${atras?'atras':''}">
@@ -2768,7 +2793,12 @@ function renderPedidos(){
         <div class="pd-meta"><span class="pd-est">${e[0]}</span>${p.prazo?`<span class="${atras?'pd-atras':''}">${atras?'⚠ ':''}📅 ${dmY(p.prazo)}</span>`:''}${p.lembrete?`<span>⏰ ${dmY(p.lembrete.slice(0,10))} ${p.lembrete.slice(11,16)}</span>`:''}${p.valor?`<b>${eur(p.valor)}</b>`:''}</div>
         <div class="mt-acoes">${p.estado==='novo'?`<button type="button" data-act="ped-estado" data-id="${p.id}" data-e="curso">🛠️ Começar</button>`:p.estado==='curso'?`<button type="button" data-act="ped-estado" data-id="${p.id}" data-e="feito">✅ Concluir</button>`:p.estado==='feito'?`<button type="button" data-act="ped-pago" data-id="${p.id}">💶 Marcar como pago</button>`:`<span class="pd-ok">Pago e lançado no Financeiro</span>`}
           <button type="button" class="sec" data-act="ped-editar" data-id="${p.id}" title="Editar">✏️</button><button type="button" class="del" data-act="ped-apagar" data-id="${p.id}" title="Apagar">🗑</button></div>
-      </article>`; }).join('')||`<p class="ct-vazio">${pedFiltro==='aberto'?'Sem pedidos em aberto. Toque em ＋ Novo pedido.':'Nada aqui ainda.'}</p>`}</div>`;
+      </article>`; }).join('')||`<p class="ct-vazio">Sem pedidos em aberto. Toque em ＋ Novo pedido.</p>`}</div>
+    <div class="pd-pagos">
+      <div class="pd-pagos-cab"><div><b>✅ Pedidos pagos</b><small>${pagos.length} ${pagos.length===1?'pedido':'pedidos'} · entram no Financeiro e no Painel</small></div><b class="pd-pagos-tot">${eur(totPago)}</b></div>
+      ${pagos.length?`<button type="button" class="nb pd-rel" data-act="ped-rel">📄 Baixar PDF / PNG dos pedidos</button>`:''}
+      ${pagos.map(p=>`<div class="pd-pago" data-pid="${p.id}">${ic3dEmo('✅','c-verde',34)}<div class="pd-txt"><b>${esc(p.cliente)}</b><small>${p.pagoEm?'Pago em '+dmY(p.pagoEm)+' · ':''}${esc(p.desc||'')}</small></div>${botaoWhats(p.whatsapp,'Olá '+p.cliente.split(' ')[0]+'! ',true)}<b class="pd-pv">+${eur(p.valor)}</b><button type="button" class="nb pd-desf" data-act="ped-desfazer" data-id="${p.id}" title="Desfazer pagamento">↩</button></div>`).join('')||'<p class="ct-vazio">Quando marcar um pedido como pago, ele fica guardado aqui.</p>'}
+    </div>`;
 }
 function guardarPedido(){
   const cliente=document.getElementById('pd-cli').value.trim(), erro=document.getElementById('pd-erro');
@@ -2782,9 +2812,52 @@ function pedidoPago(id){
   const p=S.pedidos.find(x=>x.id===id); if(!p) return;
   const v=p.valor||Number(prompt(`Valor recebido de ${p.cliente} (€):`,''))||0;
   if(!(v>0)){ alert('Escreva o valor recebido.'); return; }
-  p.valor=v; p.estado='pago';
-  S.mov=S.mov||[]; const mv={id:uid(),tipo:'entrada',cat:'servicos',valor:v,data:isoDe(new Date()),desc:'Pedido: '+p.cliente+(p.desc?' — '+p.desc:''),t:Date.now(),pedido:p.id};
+  p.valor=v; p.estado='pago'; p.pagoEm=isoDe(new Date());
+  S.mov=S.mov||[]; const mv={id:uid(),tipo:'entrada',cat:'pedidos',valor:v,data:isoDe(new Date()),desc:'Pedido: '+p.cliente+(p.desc?' — '+p.desc:''),t:Date.now(),pedido:p.id};
   S.mov.push(mv); p.mov=mv.id; save(); renderPedidos(); renderCarteira(); renderFin(); som('linha');
+  setTimeout(()=>{ const c=document.querySelector(`.pd-pagos [data-pid="${p.id}"]`); if(c){ c.scrollIntoView({behavior:'smooth',block:'center'}); c.classList.add('pd-novo'); } },120);
+}
+function desfazerPago(id){
+  const p=S.pedidos.find(x=>x.id===id); if(!p||!confirm(`Voltar a pôr o pedido de ${p.cliente} como não pago? A entrada sai do Financeiro.`)) return;
+  if(p.mov) S.mov=(S.mov||[]).filter(m=>m.id!==p.mov);
+  p.estado='feito'; delete p.mov; delete p.pagoEm; save(); renderPedidos(); renderCarteira(); renderFin();
+}
+const pedidosPagos=pref=>(S.pedidos||[]).filter(x=>x.estado==='pago'&&(!pref||(x.pagoEm||x.criado||'').startsWith(pref))).sort((a,b)=>(b.pagoEm||'').localeCompare(a.pagoEm||''));
+/* Painel: pedidos pagos */
+function painelPedidos(){
+  if(!PODE.pedidos) return '';
+  const ano=String(ui.ano), pg=pedidosPagos(ano), ab=(S.pedidos||[]).filter(x=>x.estado!=='pago');
+  if(!pg.length&&!ab.length) return '';
+  const tot=pg.reduce((s,x)=>s+(+x.valor||0),0), porRec=ab.reduce((s,x)=>s+(+x.valor||0),0);
+  const curto=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const pm=Array.from({length:12},(_,m)=>pg.filter(x=>(x.pagoEm||'').slice(5,7)==pad(m+1)).reduce((s,x)=>s+(+x.valor||0),0));
+  const mx=Math.max(1,...pm), ms=pm.map((v,m)=>({v,m})).filter(x=>x.v);
+  return `<div class="pf pp">
+    <div class="pf-tit"><b>📋 Pedidos de ${ano}</b><button type="button" class="nb pf-ver" data-act="ir-pedidos">Ver pedidos</button></div>
+    <div class="pf-kpis">
+      <div class="pf-k ent"><small>Recebido</small><b data-count="${tot}">0,00 €</b></div>
+      <div class="pf-k"><small>Pagos</small><b>${pg.length}</b></div>
+      <div class="pf-k sai"><small>Por receber</small><b data-count="${porRec}">0,00 €</b></div>
+    </div>
+    ${ms.length?`<div class="pp-barras">${ms.map((x,i)=>`<div class="pp-col"><small>${eur(x.v).replace(',00','')}</small><i style="height:${Math.max(8,x.v/mx*100)}%;animation-delay:${i*.08}s"></i><b>${curto[x.m]}</b></div>`).join('')}</div>`:''}
+    ${pg.slice(0,5).map(x=>`<div class="lb-i pp-i">${ic3dEmo('✅','c-verde',32)}<div><b>${esc(x.cliente)}</b><small>${x.pagoEm?dmY(x.pagoEm)+' · ':''}${esc(x.desc||'')}</small></div><b class="pp-v">+${eur(x.valor)}</b></div>`).join('')}
+  </div>`;
+}
+/* relatório de pedidos (PDF / PNG) */
+function relatorioPedidos(){
+  const pg=pedidosPagos(), ab=(S.pedidos||[]).filter(x=>x.estado!=='pago').sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9'));
+  const tot=pg.reduce((s,x)=>s+(+x.valor||0),0), porRec=ab.reduce((s,x)=>s+(+x.valor||0),0), simples=REP_EST==='simples';
+  const capa=simples?'':`<div class="rep-capa">${[['Recebido',tot,'#27ae60',pg.length+' pedidos pagos'],['Por receber',porRec,'#f2994a',ab.length+' em aberto']].map(([t,v,c,sub])=>`<div class="rc-w" style="${corRC(c)}"><div class="rc-tx"><b>${t}</b><small>${sub}</small></div><div class="rc-val"><b>${eur(v)}</b></div></div>`).join('')}</div>`;
+  return `<div class="rep rep-ped">
+    ${cabEmpresa()}<h1>${nomeMarca()} — Pedidos</h1>
+    <p class="muted">Gerado em ${new Date().toLocaleDateString('pt-PT')}</p>${capa}
+    <div class="bloco"><h2>✅ Pedidos pagos</h2><table><thead><tr><th>Pago em</th><th>Cliente</th><th>Descrição</th><th>Prazo</th><th class="r">Valor</th></tr></thead><tbody>
+      ${pg.map(x=>`<tr><td>${x.pagoEm?dmY(x.pagoEm):'—'}</td><td>${esc(x.cliente)}${x.whatsapp?`<br><small class="muted">${esc(x.whatsapp)}</small>`:''}</td><td>${esc(x.desc||'—')}</td><td>${x.prazo?dmY(x.prazo):'—'}</td><td class="r">${eur(x.valor)}</td></tr>`).join('')||'<tr><td colspan="5">Ainda sem pedidos pagos</td></tr>'}
+      ${pg.length?`<tr class="final"><td colspan="4">Total recebido</td><td class="r">${eur(tot)}</td></tr>`:''}</tbody></table></div>
+    ${ab.length?`<div class="bloco"><h2>⏳ Em aberto</h2><table><thead><tr><th>Cliente</th><th>Descrição</th><th>Estado</th><th>Prazo</th><th class="r">Valor</th></tr></thead><tbody>
+      ${ab.map(x=>`<tr><td>${esc(x.cliente)}</td><td>${esc(x.desc||'—')}</td><td>${(EST_PED[x.estado]||EST_PED.novo)[0]}</td><td>${x.prazo?dmY(x.prazo):'—'}</td><td class="r">${x.valor?eur(x.valor):'—'}</td></tr>`).join('')}
+      <tr class="final"><td colspan="4">Total por receber</td><td class="r">${eur(porRec)}</td></tr></tbody></table></div>`:''}
+  </div>`;
 }
 
 /* ----- empresa ----- */
@@ -2830,8 +2903,9 @@ function aplicarMenu(){
   tb.classList.toggle('mais-aberto',maisAberto);
   const r=tb.querySelector('.tb-rec'); if(r){ r.querySelector('span').textContent=menuRecolhido?'»':'«'; r.querySelector('b').textContent=menuRecolhido?'Abrir':'Recolher'; r.title=menuRecolhido?'Abrir o menu':'Recolher o menu'; }
   const sub=document.getElementById('tb-sub'); if(!sub) return;
-  const it=[['carteira','Metas','🎯','c-roxo',true],['pedidos','Pedidos','📋','c-laranja',PODE.pedidos],['empresa','Empresa','🏢','c-ciano',true],['relat','Relatório total','📑','c-azul',PODE.relatorio]];
+  const it=[['carteira','Metas','🎯','c-roxo',true],['pedidos','Pedidos','📋','c-laranja',PODE.pedidos],['relat','Relatório total','📑','c-azul',PODE.relatorio]];
   if(E_DONO) it.push(['clientes','Clientes','👑','c-laranja',true]);
+  it.push(['empresa','A minha empresa','⚙️','c-ciano',true]);
   const atual=(document.querySelector('main > section.ativa')||{}).dataset; const at=atual?atual.tab:'';
   sub.innerHTML=it.map(([k,n,e,c,ok])=>`<button type="button" class="nb tb-si ${at===k?'ativo':''}" data-act="ir-tab" data-t="${k}" title="${n}">${ic3dEmo(e,c,30)}<b>${n}${ok?'':' 🔒'}</b></button>`).join('');
 }
@@ -2842,9 +2916,9 @@ function renderMais(){
   const pend=(S.pedidos||[]).filter(x=>!['feito','pago'].includes(x.estado)).length;
   const t=[['carteira','Metas','🎯','c-roxo',`${(S.metas||[]).length} ${(S.metas||[]).length===1?'meta':'metas'}`,true],
     ['pedidos','Pedidos e lembretes','📋','c-laranja',PODE.pedidos?`${pend} em aberto`:'Plano Prata',PODE.pedidos],
-    ['empresa','A minha empresa','🏢','c-ciano',EMP().nome?esc(EMP().nome):'Logótipo e dados',true],
     ['relat','Relatório total','📑','c-azul',PODE.relatorio?'PDF e imagem':'Plano Prata',PODE.relatorio]];
   if(E_DONO) t.push(['clientes','Clientes','👑','c-laranja','Contas e pedidos do site',true]);
+  t.push(['empresa','A minha empresa','⚙️','c-ciano',EMP().nome?esc(EMP().nome):'Registar logótipo e dados',true]);
   el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'}" data-act="ir-tab" data-t="${k}">${ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
 }
 
@@ -3010,7 +3084,7 @@ function renderFin(){
       })()}
     </div>
 
-    ${painelFinanceiro()}
+    ${painelFinanceiro()}${painelPedidos()}
     <button type="button" class="fx-btn" data-act="ir-lancar">＋ Lançar valor recebido <small>(em Pagamentos)</small></button>
 
     <div class="fx-hist"><b>Histórico de ${d.ano}</b>
@@ -3581,6 +3655,8 @@ document.addEventListener('click',e=>{
     case 'ped-filtro': pedFiltro=b.dataset.f; renderPedidos(); break;
     case 'ped-estado': { const p=S.pedidos.find(x=>x.id===b.dataset.id); if(p){ p.estado=b.dataset.e; save(); renderPedidos(); renderFin(); } break; }
     case 'ped-pago': pedidoPago(b.dataset.id); break;
+    case 'ped-desfazer': desfazerPago(b.dataset.id); break;
+    case 'ped-rel': REP_MODO='pedidos'; refazerPreview().then(()=>{ document.getElementById('preview').classList.add('open'); window.scrollTo(0,0); }); som('transicao'); break;
     case 'ped-apagar': { const p=S.pedidos.find(x=>x.id===b.dataset.id); if(p&&confirm(`Apagar o pedido de ${p.cliente}?`)){ S.pedidos=S.pedidos.filter(x=>x.id!==p.id); save(); renderPedidos(); renderFin(); } break; }
     case 'ped-notif': try{ Notification.requestPermission().then(()=>renderPedidos()); }catch(e){} break;
     case 'em-guardar': { const e=EMP(); const g=id=>document.getElementById(id).value.trim();

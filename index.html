@@ -92,6 +92,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02
   .hero-texto h1{font-size:clamp(32px,9.4vw,48px)}
   .hero-texto p{margin:12px 0 18px}
   .hero-dica{display:none}
+  .hero.compacto .hero-texto p{display:none}
+  .hero.compacto .hero-texto h1{margin-bottom:18px}
 }
 .sem-3d #cena{display:none}
 .telefone-css{display:none}
@@ -660,7 +662,15 @@ if(renderer){
   }
 
   let W=0,H=0,movel=false;
-  function tamanho(){ W=canvas.clientWidth; H=canvas.clientHeight; movel=W<820; renderer.setSize(W,H,false); cam.aspect=W/H; cam.updateProjectionMatrix(); }
+  // no telemóvel, o telemóvel 3D fica no espaço livre entre o cabeçalho e o texto (nunca por cima do texto)
+  let textoTopo=0;
+  function medirTexto(){ if(heroTexto.style.opacity==='0') return; const r=heroTexto.getBoundingClientRect(), c=canvas.getBoundingClientRect(); textoTopo=r.top-c.top;
+    // ecrã baixo: esconde o parágrafo do topo (repete-se mais abaixo) para o telemóvel 3D caber sem tapar o texto
+    if(movel&&!hero.classList.contains('compacto')&&textoTopo-92<170){ hero.classList.add('compacto'); requestAnimationFrame(medirTexto); }
+    else if(!movel&&hero.classList.contains('compacto')) hero.classList.remove('compacto'); }
+  function tamanho(){ W=canvas.clientWidth; H=canvas.clientHeight; movel=W<820; renderer.setSize(W,H,false); cam.aspect=W/H; cam.updateProjectionMatrix(); medirTexto(); }
+  try{ new ResizeObserver(()=>medirTexto()).observe(heroTexto); }catch(e){}
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(medirTexto);
   addEventListener('resize',tamanho); tamanho();
 
   let rato={x:0,y:0}; addEventListener('pointermove',e=>{ rato.x=e.clientX/innerWidth-.5; rato.y=e.clientY/innerHeight-.5; },{passive:true});
@@ -689,16 +699,23 @@ if(renderer){
     giroExtra+=(giroAlvo-giroExtra)*Math.min(1,dt*4.5);
     // o telemóvel atravessa o ecrã enquanto se desliza
     const lado=movel?0:THREE.MathUtils.lerp(2.3,2.6,p);
-    tel.position.set(lado+(reduzir?0:Math.sin(t*.7)*.06), movel?1.75:(reduzir?0:Math.sin(t*.9)*.12), THREE.MathUtils.lerp(0,.6,Math.sin(p*Math.PI)));
+    const tz=THREE.MathUtils.lerp(0,.6,Math.sin(p*Math.PI));
+    let ty=reduzir?0:Math.sin(t*.9)*.12, ts=.92;
+    if(movel){
+      const vis=(cam.position.z-tz)*2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));   // altura visível em unidades 3D
+      const topo=78, baixo=(textoTopo>topo+80?textoTopo:H*.5)-14, livre=Math.max(110,baixo-topo);
+      ts=Math.min(.5,(livre*.94/H*vis)/6.75); ty=(.5-(topo+livre/2)/H)*vis;
+    }
+    tel.position.set(lado+(reduzir?0:Math.sin(t*.7)*.06), ty, tz);
     tel.rotation.y=THREE.MathUtils.lerp(-.55,.42,p)+giroExtra+rato.x*.25;
     tel.rotation.x=.1-p*.12+rato.y*.15;
     tel.rotation.z=reduzir?0:Math.sin(t*.5)*.03;
-    tel.scale.setScalar(movel?.5:.92);
+    tel.scale.setScalar(ts);
     cam.position.z=THREE.MathUtils.lerp(16,15,p);
     brilho.material.opacity=.04+Math.max(0,Math.sin(tel.rotation.y*2))*.08;
     moedas.forEach((m,i)=>{ const u=m.userData; if(!reduzir) u.a+=dt*u.v*(1+p*.3);
-      const r=u.r*(movel?.75:1)*(1+p*.25);
-      m.position.set(tel.position.x+Math.cos(u.a)*r, tel.position.y+u.y+Math.sin(t*.35+u.fase)*.18, tel.position.z+Math.sin(u.a)*r*(movel?.45:.9));
+      const k=movel?ts/.5:1, r=u.r*(movel?.75:1)*(1+p*.25)*k;
+      m.position.set(tel.position.x+Math.cos(u.a)*r, tel.position.y+(u.y*(movel?.55:1)+Math.sin(t*.35+u.fase)*.18)*k, tel.position.z+Math.sin(u.a)*r*(movel?.45:.9));
       m.rotation.x=Math.PI/2+(reduzir?0:Math.sin(t*u.giro+u.fase)*.55); m.rotation.z=reduzir?0:t*u.giro*.5+u.fase;
       // à frente do telemóvel a moeda fica fosca (vidro leitoso); atrás e ao passar fica nítida
       const frente=THREE.MathUtils.smoothstep(m.position.z-tel.position.z,.2,1.8);

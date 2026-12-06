@@ -5,7 +5,7 @@
   if(window.MKI18N) return;   // já carregado nesta página
   const TR_URL='https://wgvxcbfnqzhzjwecoqvg.supabase.co/functions/v1/traduzir-mkonpay';
   const ATRS=['placeholder','title','aria-label','alt'];
-  const LETRA=/[A-Za-zÀ-ÿ]/;
+  const LETRA=/\p{L}/u;
   const NUM=/\d+(?:[.,:\/]\d+)*/g;
   const ORIG=new WeakMap(), FEITO=new WeakMap(), ATR=new WeakMap(), DIC={}, TENT={}, PEND={};
   const CFG={ignorar:null, dadosUtilizador:null, espera:150};
@@ -31,7 +31,7 @@
     return {m,vals:ordem};
   }
   function repor(t,vals){ let ok=true; const r=t.replace(/\{(\d+)\}/g,(x,i)=>{ if(vals[+i]===undefined){ ok=false; return x; } return vals[+i]; }); return ok&&vals.every((v,i)=>t.includes('{'+i+'}'))?r:null; }
-  function temTexto(m){ return /[A-Za-zÀ-ÿ]{2}/.test(m.replace(/\{\d+\}/g,'')); }
+  function temTexto(m){ return /\p{L}{2}/u.test(m.replace(/\{\d+\}/g,'')); }
 
   /* ---------- recolher e aplicar ---------- */
   function ignora(el){

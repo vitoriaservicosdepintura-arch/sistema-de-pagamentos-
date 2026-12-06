@@ -190,7 +190,7 @@
   function desenhar(){
     let outros=[]; try{ outros=JSON.parse(localStorage.getItem('mk_idiomas')||'[]'); }catch(e){}
     seletores.forEach(el=>{
-      el.querySelector('.mki-bt b').textContent=IDIOMA.code.split('-')[0].toUpperCase();
+      el.querySelector('.mki-bt b').textContent=(IDIOMA.code.split('-')[1]||IDIOMA.code).toUpperCase();
       el.querySelector('.mki-flag').innerHTML=bandeiraImg(IDIOMA.pais||BASE[IDIOMA.code]);
       el.querySelector('.mki-outros').innerHTML=outros.map(o=>{ const c=String(o.code).replace(/[^a-zA-Z0-9-]/g,''), n=String(o.nome).replace(/[<>&"]/g,'');
         return `<div class="mki-linha"><button type="button" class="mki-op" data-lang="${c}" data-nome="${n}" data-pais="${String(o.pais||'').replace(/[^A-Za-z]/g,'')}">${bandeiraImg(o.pais)} ${n}</button><button type="button" class="mki-x" data-rm="${c}" aria-label="Remover ${n} · Remove ${n}" title="Remover · Remove">✕</button></div>`; }).join('');

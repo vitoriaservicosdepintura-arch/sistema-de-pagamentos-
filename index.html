@@ -444,6 +444,7 @@ footer a{color:#fff}
 /* ---------- configuração ---------- */
 const WHATS='351965838589';
 const SB_URL='https://wehpnwotlifxbfpxqtqs.supabase.co', SB_KEY='sb_publishable_qWUX1JhISr66eUYPHxlycg_863RGs4R';
+function chatSessao(){ try{ let x=sessionStorage.getItem('mk_chat'); if(!x){ x=Math.random().toString(36).slice(2,8).toUpperCase(); sessionStorage.setItem('mk_chat',x); } return x; }catch(e){ return ''; } }
 const CHAT_URL='https://wgvxcbfnqzhzjwecoqvg.supabase.co/functions/v1/agente-mkonpay';
 const PLANOS={bronze:{nome:'Bronze',preco:'9,90 €'},prata:{nome:'Prata',preco:'15,90 €'},ouro:{nome:'Ouro',preco:'21,90 €'}};
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -568,7 +569,7 @@ document.getElementById('form-chat').addEventListener('submit',async e=>{
   inp.value=''; hist.push({role:'user',text:t}); guardaHist(); bolhaMsg('user',t);
   const esc=document.createElement('div'); esc.className='escreve'; esc.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(esc); msgs.scrollTop=msgs.scrollHeight;
   try{
-    const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-20),total_user:hist.filter(m=>m.role==='user').length})});
+    const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-20),total_user:hist.filter(m=>m.role==='user').length,sessao:chatSessao()})});
     const d=await r.json(); esc.remove();
     if(!r.ok||!d.reply) throw new Error();
     hist.push({role:'assistant',text:d.reply}); guardaHist(); bolhaMsg('assistant',d.reply);

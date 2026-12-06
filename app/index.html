@@ -1402,6 +1402,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .crm-av .pt{position:absolute;right:-1px;bottom:-1px;border:2px solid #fff}
 .crm-c-n{flex:1;min-width:0}.crm-c-n b{display:block;font-size:16px}.crm-c-n small{display:block;font-size:12.5px;color:#6b7488;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crm-est{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#f1f4f9;white-space:nowrap}
+.crm-c.est-pagante .crm-est{background:#1fa855;color:#fff;letter-spacing:.04em}.crm-c.est-apagar .crm-est{background:#e53935;color:#fff}.crm-c.est-apagar{border-left-color:#e53935}
 .crm-c-info{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin:10px 0}
 .crm-c-info>div,.crm-c-info label{background:#f7f9fd;border-radius:10px;padding:6px 8px;font-size:12px;color:#6b7488}
 .crm-c-info b{display:block;color:#1d2433;font-size:14px}
@@ -1579,7 +1580,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v80</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v81</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -3758,17 +3759,18 @@ async function renderClientes(){
 // enquanto o separador Clientes está aberto, atualiza a lista a cada 30 segundos
 setInterval(()=>{ const sec=document.querySelector('section[data-tab=clientes]'); if(sec&&sec.classList.contains('ativa')&&!document.hidden) renderClientes(); },30000);
 /* ================= CENTRAL DE CLIENTES (página própria do dono) ================= */
-let CRM={contas:[],leads:[],pags:[],avisos:[],cfg:{},t:0}, crmSec='geral', crmFiltro='todos', crmBusca='', crmT=null;
+let CRM={contas:[],leads:[],pags:[],avisos:[],cfg:{},tg:{},t:0}, crmSec='geral', crmFiltro='todos', crmBusca='', crmT=null;
 const crmOnline=c=>c.visto_em&&Date.now()-new Date(c.visto_em).getTime()<150000;
 const crmVisto=c=>{ if(crmOnline(c)) return 'online agora'; if(!c.visto_em) return 'ainda não entrou'; const m=Math.round((Date.now()-new Date(c.visto_em).getTime())/60000); return 'visto há '+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' dias'); };
 const crmDt=d=>d?new Date(d).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—';
 const crmHoje=()=>new Date().toISOString().slice(0,10);
 function crmSituacao(c){
   const agora=Date.now();
+  if(c.estado!=='banido'&&c.estado!=='suspenso'&&(CRM.avisos||[]).some(v=>v.user_id===c.user_id&&v.estado==='pendente')) return ['apagar','🔴 A pagar'];
   if(c.estado==='banido') return ['banido','⛔ Banido'];
   if(c.estado==='suspenso') return ['pausado','⏸ Pausado'];
   if(c.estado==='teste') return Date.parse(c.teste_ate)>agora?['teste','🧪 Em teste'] : ['fimteste','⌛ Teste terminou'];
-  if(c.estado==='ativo') return c.pago_ate&&c.pago_ate<crmHoje()?['atraso','⚠️ Pagamento em atraso']:['pagante','✅ A pagar'];
+  if(c.estado==='ativo') return c.pago_ate&&c.pago_ate<crmHoje()?['atraso','⚠️ Pagamento em atraso']:['pagante','✅ PAGO'];
   return ['pendente','⏳ Pendente'];
 }
 function abrirCRM(){
@@ -3785,9 +3787,9 @@ async function carregarCRM(silencioso){
   const [a,b,c]=await Promise.all([sb.from('contas').select('*').neq('plano','dono').order('criado_em',{ascending:false}),
     sb.from('leads').select('*').order('criado_em',{ascending:false}).limit(200),
     sb.from('cliente_pagamentos').select('*').order('pago_em',{ascending:false}).limit(500)]);
-  const [d,e]=await Promise.all([sb.from('pedidos_pagamento').select('*').order('criado_em',{ascending:false}).limit(100),sb.from('config_pagamento').select('*').maybeSingle()]);
+  const [d,e,f]=await Promise.all([sb.from('pedidos_pagamento').select('*').order('criado_em',{ascending:false}).limit(100),sb.from('config_pagamento').select('*').maybeSingle(),sb.from('telegram_alertas').select('*').maybeSingle()]);
   if(a.error){ corpo.innerHTML='<p class="crm-vazio">Não foi possível ler os clientes: '+esc(a.error.message)+'</p>'; return; }
-  CRM={contas:a.data||[],leads:b.data||[],pags:c.error?null:(c.data||[]),avisos:d.error?[]:(d.data||[]),cfg:e.data||{},t:Date.now()};
+  CRM={contas:a.data||[],leads:b.data||[],pags:c.error?null:(c.data||[]),avisos:d.error?[]:(d.data||[]),cfg:e.data||{},tg:f.data||{},t:Date.now()};
   registarPresencas(CRM.contas,true);
   const on=CRM.contas.filter(crmOnline).length, bd=document.getElementById('crm-badge'); if(bd) bd.textContent=on?on:'';
   document.getElementById('crm-estado').textContent=`${on} ${on===1?'cliente online':'clientes online'} · atualizado às ${new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}`;
@@ -3804,9 +3806,9 @@ function crmKpiClientes(K){
 }
 function crmKPIs(){
   const cs=CRM.contas, sit=c=>crmSituacao(c)[0];
-  const pag=cs.filter(c=>['pagante','atraso'].includes(sit(c))), teste=cs.filter(c=>sit(c)==='teste'), fim=cs.filter(c=>sit(c)==='fimteste');
+  const pag=cs.filter(c=>['pagante','atraso'].includes(sit(c))||(sit(c)==='apagar'&&c.estado==='ativo')), teste=cs.filter(c=>sit(c)==='teste'), fim=cs.filter(c=>sit(c)==='fimteste');
   const mrr=pag.reduce((s,c)=>s+(+c.preco||0),0), conv=pag.length+fim.length?Math.round(pag.length/(pag.length+fim.length)*100):0;
-  return {cs,pag,teste,fim,mrr,conv,on:cs.filter(crmOnline),atraso:cs.filter(c=>sit(c)==='atraso'),leadsNovos:CRM.leads.filter(l=>(l.estado||'novo')==='novo')};
+  return {cs,pag,teste,fim,mrr,conv,apagar:cs.filter(c=>sit(c)==='apagar'),on:cs.filter(crmOnline),atraso:cs.filter(c=>sit(c)==='atraso'),leadsNovos:CRM.leads.filter(l=>(l.estado||'novo')==='novo')};
 }
 function desenharCRM(){
   document.querySelectorAll('.crm-nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===crmSec));
@@ -3831,7 +3833,8 @@ function crmGeralHTML(){
   const atencao=crmAtencao();
   return `<div class="crm-kpis">
       ${crmKpiClientes(K)}
-      ${kpi('✅','A pagar',K.pag.length,`${K.conv}% dos testes convertem`,'ok')}
+      ${kpi('✅','PAGO',K.pag.length,`${K.conv}% dos testes convertem`,'ok')}
+      ${kpi('🔴','A pagar',K.apagar.length,K.apagar.length?'à espera da sua confirmação':'nenhum aviso pendente',K.apagar.length?'mal':'')}
       ${kpi('🧪','Em teste',K.teste.length,`${K.fim.length} terminaram sem pagar`,'teste')}
       ${kpi('💶','Receita mensal',eur(K.mrr),`${eur(K.mrr*12)} por ano`,'din')}
       ${kpi('⚠️','Pagamentos em atraso',K.atraso.length,K.atraso.length?'veja em Clientes':'tudo em dia',K.atraso.length?'mal':'')}
@@ -3854,7 +3857,14 @@ function crmGeralHTML(){
       <label>IBAN<input id="cfg-iban" value="${esc(CRM.cfg.iban||'')}" placeholder="PT50 …"></label>
       <label>Titular<input id="cfg-titular" value="${esc(CRM.cfg.titular||'')}" placeholder="Nome do titular"></label>
       <label>Nota para o cliente<input id="cfg-nota" value="${esc(CRM.cfg.nota||'')}" placeholder="Ex.: indique o seu nome de utilizador"></label></div>
-      <p style="margin:10px 0 0"><button type="button" class="nb a-ok" data-act="crm-cfg-guardar">Guardar dados de pagamento</button></p></div>`;
+      <p style="margin:10px 0 0"><button type="button" class="nb a-ok" data-act="crm-cfg-guardar">Guardar dados de pagamento</button></p></div>
+    <div class="crm-cart"><h3>📲 Bot do Telegram ${CRM.tg.bot_token&&CRM.tg.chat_id&&CRM.tg.ativo?'<span class="crm-pg-chip">ligado</span>':''}</h3>
+      <p class="crm-nota">Recebe no Telegram cada registo novo (com o plano escolhido), cada lead, cada conversa do chat do site e cada aviso “Já paguei”.</p>
+      <div class="crm-cfg"><label>Token do bot (do BotFather)<input id="tg-token" type="password" autocomplete="off" value="${esc(CRM.tg.bot_token||'')}" placeholder="123456789:AA…"></label>
+      <label>Chat ID<input id="tg-chat" inputmode="numeric" value="${esc(CRM.tg.chat_id||'')}" placeholder="toque em Detetar"></label>
+      <label style="align-content:end;grid-auto-flow:column;justify-content:start;gap:8px"><input id="tg-ativo" type="checkbox" style="width:auto" ${CRM.tg.ativo!==false?'checked':''}> Avisos ligados</label></div>
+      <p id="tg-msg" class="crm-nota"></p>
+      <p style="margin:6px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="nb" data-act="tg-detetar">🔎 Detetar o meu Chat ID</button><button type="button" class="nb a-ok" data-act="tg-guardar">Guardar</button><button type="button" class="nb" data-act="tg-teste">📨 Enviar teste</button></p></div>`;
 }
 const METODO={mbway:'MB WAY',transferencia:'transferência',dinheiro:'dinheiro',outro:'outro meio'};
 function crmBtAviso(v){ return `<span class="crm-at-bts">${v.comprovativo?`<button type="button" class="nb" data-act="crm-comp" data-a="${v.id}" title="Ver comprovativo">🧾</button>`:''}<button type="button" class="nb a-ok" data-act="crm-confirmar" data-a="${v.id}">✅ Confirmar</button><button type="button" class="nb a-mal" data-act="crm-recusar" data-a="${v.id}" title="Não recebi">✖</button></span>`; }
@@ -3872,7 +3882,7 @@ function crmAtencao(){
 }
 /* --- clientes --- */
 function crmClientesHTML(){
-  const F=[['todos','Todos'],['online','<em class="pt on"></em> Online'],['pagante','✅ A pagar'],['teste','🧪 Em teste'],['fimteste','⌛ Teste terminou'],['atraso','⚠️ Em atraso'],['pausado','⏸ Pausados'],['banido','⛔ Banidos']];
+  const F=[['todos','Todos'],['online','<em class="pt on"></em> Online'],['apagar','🔴 A pagar'],['pagante','✅ PAGO'],['teste','🧪 Em teste'],['fimteste','⌛ Teste terminou'],['atraso','⚠️ Em atraso'],['pausado','⏸ Pausados'],['banido','⛔ Banidos']];
   const q=crmBusca.toLowerCase();
   const lst=CRM.contas.filter(c=>(crmFiltro==='todos'||(crmFiltro==='online'?crmOnline(c):crmSituacao(c)[0]===crmFiltro))&&(!q||[c.username,c.email,c.telefone].join(' ').toLowerCase().includes(q)));
   const n=k=>k==='todos'?CRM.contas.length:k==='online'?CRM.contas.filter(crmOnline).length:CRM.contas.filter(c=>crmSituacao(c)[0]===k).length;
@@ -3971,6 +3981,26 @@ async function crmRecusar(aid){
   const nota=prompt('Motivo (o cliente vai ver):','Não encontrámos o pagamento'); if(nota===null) return;
   const {error}=await sb.rpc('recusar_pagamento',{p_id:aid,p_nota:nota});
   if(error){ toast('⚠️ '+esc(error.message)); return; } toast('Aviso recusado'); carregarCRM(true);
+}
+async function tgDetetar(){
+  const t=document.getElementById('tg-token').value.trim(), m=document.getElementById('tg-msg');
+  if(!/^\d+:[\w-]{20,}$/.test(t)){ m.textContent='⚠️ Cole primeiro o token que o BotFather lhe deu.'; return; }
+  m.textContent='A procurar…';
+  try{ const r=await fetch('https://api.telegram.org/bot'+t+'/getUpdates'), j=await r.json();
+    if(!j.ok){ m.textContent='⚠️ O Telegram não aceitou este token. Confirme se o copiou inteiro.'; return; }
+    const ult=(j.result||[]).map(u=>u.message||u.channel_post||u.my_chat_member).filter(Boolean).pop();
+    if(!ult){ m.textContent='⚠️ Ainda não há mensagens. Abra o seu bot no Telegram, toque em Iniciar (ou escreva “olá”) e volte a tocar em Detetar.'; return; }
+    const c=ult.chat; document.getElementById('tg-chat').value=c.id; m.textContent=`✅ Encontrado: ${c.title||[c.first_name,c.last_name].filter(Boolean).join(' ')||c.username} (${c.id}). Toque em Guardar.`;
+  }catch(e){ m.textContent='⚠️ Sem ligação ao Telegram. Tente outra vez.'; }
+}
+async function tgGuardar(){
+  const patch={bot_token:document.getElementById('tg-token').value.trim()||null,chat_id:document.getElementById('tg-chat').value.trim()||null,ativo:document.getElementById('tg-ativo').checked,atualizado_em:new Date().toISOString()};
+  const {error}=await sb.from('telegram_alertas').update(patch).eq('id',1);
+  if(error){ toast('⚠️ Não foi possível guardar: '+esc(error.message)); return false; } CRM.tg=patch; toast('📲 Bot do Telegram guardado'); desenharCRM(); return true;
+}
+async function tgTeste(){
+  if(!(await tgGuardar())) return;
+  const {error}=await sb.rpc('testar_telegram'); toast(error?'⚠️ '+esc(error.message):'📨 Mensagem de teste enviada. Veja o Telegram.');
 }
 async function crmGuardarCfg(){
   const g=id=>document.getElementById(id).value.trim().slice(0,120);
@@ -4805,6 +4835,9 @@ document.addEventListener('click',e=>{
     case 'crm-confirmar': crmConfirmar(b.dataset.a); break;
     case 'crm-recusar': crmRecusar(b.dataset.a); break;
     case 'crm-cfg-guardar': crmGuardarCfg(); break;
+    case 'tg-detetar': tgDetetar(); break;
+    case 'tg-guardar': tgGuardar(); break;
+    case 'tg-teste': tgTeste(); break;
     case 'crm-comp': { const v=(CRM.avisos||[]).find(x=>x.id===b.dataset.a); if(v&&v.comprovativo){ document.getElementById('ver-conteudo').innerHTML=`<img src="${v.comprovativo}" alt="Comprovativo">`; const a=document.getElementById('ver-baixar'); a.href=v.comprovativo; a.download='comprovativo.jpg'; document.getElementById('ver-anexo').hidden=false; } break; }
     case 'pg-abrir': e.preventDefault(); abrirPagar(); break;
     case 'pg-abrir-bloq': e.preventDefault(); if(PEND_CONTA) abrirPagar(PEND_CONTA); break;

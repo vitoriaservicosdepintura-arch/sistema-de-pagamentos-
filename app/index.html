@@ -1411,6 +1411,13 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .crm-onl-p b{display:block;font-size:13.5px}.crm-onl-p small{display:block;font-size:11.5px;color:#4a5570}
 .crm-av .pt.on{animation:ptPulsa 1.8s ease-out infinite}
 @media (prefers-reduced-motion:reduce){#crm .pt.on{animation:none}}
+
+/* cópias de segurança */
+.cop-card{margin-top:14px}.cop-card h3{margin:0 0 6px}
+.cop-bts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cop-bt{min-height:0 !important;padding:9px 14px !important;border-radius:12px !important;background:var(--campo,#fff) !important;color:var(--ink) !important;border:1px solid var(--line) !important;box-shadow:none !important;font-weight:700}
+.cop-i{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--campo,#fff);border:1px solid var(--line);margin-top:6px;font-size:14px}
+.cop-i button{min-height:0 !important;padding:6px 12px !important;font-size:13px !important;border-radius:10px !important}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1536,7 +1543,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v75</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v76</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1782,13 +1789,58 @@ function load(){
   }catch(e){}
   return seed();
 }
+/* ---------- gravação segura: cada registo tem a sua hora de alteração e as apagadas ficam marcadas,
+   para juntar o que foi feito no telemóvel e no computador sem que um apague o outro ---------- */
+const COLS=['workers','outros','fin','metas','mov','pedidos'];
+function registos(x){
+  const r={};
+  COLS.forEach(c=>(x[c]||[]).forEach(it=>{ if(it&&it.id!=null) r[c+'|'+it.id]=it; }));
+  Object.entries(x.regs||{}).forEach(([m,ws])=>Object.entries(ws||{}).forEach(([w,ds])=>Object.entries(ds||{}).forEach(([iso,v])=>{ r['reg|'+m+'|'+w+'|'+iso]=v; })));
+  r['empresa|_']=x.empresa||{};
+  return r;
+}
+function fotografia(x){ const f={}, r=registos(x); for(const k in r) f[k]=JSON.stringify(r[k]); return f; }
+let SNAP={};
+function carimbar(){
+  const agora=Date.now(), f=fotografia(S);
+  S._t=S._t||{}; S._del=S._del||{};
+  for(const k in f) if(SNAP[k]!==f[k]){ S._t[k]=agora; delete S._del[k]; }
+  for(const k in SNAP) if(!(k in f)){ S._del[k]=agora; delete S._t[k]; }
+  SNAP=f;
+}
+function fundirEstados(L,R){
+  const a=registos(L), b=registos(R), ta=L._t||{}, tb=R._t||{}, del={};
+  [L._del||{},R._del||{}].forEach(d=>{ for(const k in d) del[k]=Math.max(del[k]||0,d[k]); });
+  const out={}, t={}, novoL=(L.atualizado||0)>=(R.atualizado||0);
+  new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{
+    const inA=k in a, inB=k in b, tA=ta[k]||0, tB=tb[k]||0; let v,tt;
+    if(inA&&inB){ if(tA>tB){ v=a[k]; tt=tA; } else if(tB>tA){ v=b[k]; tt=tB; } else { v=novoL?a[k]:b[k]; tt=tA; } }
+    else if(inA){ v=a[k]; tt=tA; } else { v=b[k]; tt=tB; }
+    if(del[k]!=null&&del[k]>=tt&&k!=='empresa|_') return;   // apagado depois da última alteração
+    out[k]=v; t[k]=tt;
+  });
+  const lim=Date.now()-60*864e5; for(const k in del) if(del[k]<lim||k in out) delete del[k];
+  const res=Object.assign({},novoL?R:L,novoL?L:R);
+  COLS.forEach(c=>{ const ids=[]; [L,R].forEach(x=>(x[c]||[]).forEach(it=>{ if(it&&it.id!=null&&!ids.includes(it.id)) ids.push(it.id); }));
+    res[c]=ids.filter(id=>(c+'|'+id) in out).map(id=>out[c+'|'+id]); });
+  res.regs={};
+  for(const k in out) if(k.startsWith('reg|')){ const [,m,w,iso]=k.split('|'); ((res.regs[m]=res.regs[m]||{})[w]=res.regs[m][w]||{})[iso]=out[k]; }
+  res.empresa=out['empresa|_']||{};
+  res._t=t; res._del=del; res.atualizado=Math.max(L.atualizado||0,R.atualizado||0);
+  return res;
+}
+const PEND_KEY=KEY+'|pendente', VER_KEY=KEY+'|versao';
+const marcarPendente=v=>{ try{ v?localStorage.setItem(PEND_KEY,'1'):localStorage.removeItem(PEND_KEY); }catch(e){} };
+const temPendente=()=>{ try{ return localStorage.getItem(PEND_KEY)==='1'; }catch(e){ return false; } };
 function save(semMarcar){
-  if(!semMarcar) S.atualizado=Date.now();
+  if(!semMarcar){ S.atualizado=Date.now(); carimbar(); marcarPendente(true); }
   try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
   if(!semMarcar) agendarEnvio();
 }
 
 let S=load();
+S._t=S._t||{}; S._del=S._del||{};
+SNAP=fotografia(S);
 
 /* ---------- nuvem (Supabase): os mesmos dados no telemóvel e no computador ---------- */
 const SB_URL='https://wehpnwotlifxbfpxqtqs.supabase.co', SB_KEY='sb_publishable_qWUX1JhISr66eUYPHxlycg_863RGs4R';
@@ -1836,30 +1888,49 @@ async function sincronizar(){
   if(!presT) iniciarPresenca();
   aSincronizar=true; estadoNuvem('☁ a sincronizar…');
   try{
-    const {data,error}=await sb.from('estado').select('dados,atualizado').eq('user_id',nuvemUid).maybeSingle();
-    if(error) throw error;
-    const loc=marcaLocal(), rem=data?Number(data.atualizado):-1;
-    if(data&&rem>loc){
-      // a nuvem tem a versão mais recente: usar essa
-      S=data.dados; S.regs=S.regs||{}; S.outros=S.outros||[]; S.fin=S.fin||[]; S.atualizado=rem;
-      save(true); renderAll();
-    } else if(!data||loc>rem){
-      await enviarAgora();
-    }
+    await juntarComNuvem();
     await subirAnexos();
     estadoNuvem('☁ sincronizado','ok');
   }catch(e){ estadoNuvem('☁ sem ligação','erro'); }
   finally{ aSincronizar=false; }
 }
-async function enviarAgora(){
-  if(!sb||!nuvemUid) return;
-  const {error}=await sb.from('estado').upsert({user_id:nuvemUid,dados:S,atualizado:marcaLocal(),updated_at:new Date().toISOString()});
-  if(error) throw error;
+let versaoBase=(()=>{ try{ return Number(localStorage.getItem(VER_KEY))||0; }catch(e){ return 0; } })(), semRPC=false;
+const guardarVersao=v=>{ versaoBase=v; try{ localStorage.setItem(VER_KEY,String(v)); }catch(e){} };
+function aplicarDados(novo){
+  S=novo; ['regs'].forEach(k=>S[k]=S[k]||{}); ['workers','outros','fin','metas','mov','pedidos'].forEach(k=>S[k]=S[k]||[]); S.empresa=S.empresa||{}; S._t=S._t||{}; S._del=S._del||{};
+  SNAP=fotografia(S); save(true); try{ renderAll(); }catch(e){}
 }
+// lê a nuvem, junta com o que está neste aparelho e grava só se ninguém gravou entretanto
+async function juntarComNuvem(){
+  for(let tentativa=0;tentativa<4;tentativa++){
+    const {data,error}=await sb.from('estado').select('dados,atualizado,versao').eq('user_id',nuvemUid).maybeSingle();
+    if(error) throw error;
+    const remV=data?Number(data.versao||0):0;
+    if(data){
+      const junto=fundirEstados(S,data.dados||{});
+      if(JSON.stringify(registos(S))!==JSON.stringify(registos(junto))) aplicarDados(junto); else { S._t=junto._t; S._del=junto._del; }
+      guardarVersao(remV);
+      if(!temPendente()&&JSON.stringify(registos(data.dados||{}))===JSON.stringify(registos(S))) return;   // nuvem e aparelho iguais
+    }
+    if(await gravarNuvem()) return;   // se outro aparelho gravou entretanto, volta a juntar
+  }
+  throw new Error('conflito');
+}
+async function gravarNuvem(){
+  if(!semRPC){
+    const {data,error}=await sb.rpc('gravar_estado',{p_dados:S,p_atualizado:marcaLocal(),p_base:versaoBase});
+    if(!error){ if(data&&data.ok){ guardarVersao(Number(data.versao)); marcarPendente(false); return true; } return false; }
+    if(!/gravar_estado|PGRST202|function/i.test(error.message||'')) throw error;
+    semRPC=true;   // base de dados antiga: grava como antes
+  }
+  const {error}=await sb.from('estado').upsert({user_id:nuvemUid,dados:S,atualizado:marcaLocal(),updated_at:new Date().toISOString()});
+  if(error) throw error; marcarPendente(false); return true;
+}
+async function enviarAgora(){ if(!sb||!nuvemUid) return; await juntarComNuvem(); }
 function agendarEnvio(){
   if(!sb||!nuvemUid) return;
   clearTimeout(envioT); estadoNuvem('☁ a guardar…');
-  envioT=setTimeout(async()=>{ try{ await enviarAgora(); await subirAnexos(); estadoNuvem('☁ sincronizado','ok'); }catch(e){ estadoNuvem('☁ guardado só aqui (sem ligação)','erro'); } },800);
+  envioT=setTimeout(async()=>{ if(aSincronizar){ agendarEnvio(); return; } aSincronizar=true; try{ await enviarAgora(); await subirAnexos(); estadoNuvem('☁ sincronizado','ok'); }catch(e){ estadoNuvem('☁ guardado só aqui (sem ligação)','erro'); } finally{ aSincronizar=false; } },800);
 }
 const caminhoAnexo=id=>nuvemUid+'/'+id;
 function anexosNaNuvem(){ try{ return new Set(JSON.parse(localStorage.getItem('anexos_na_nuvem')||'[]')); }catch(e){ return new Set(); } }
@@ -1876,6 +1947,7 @@ async function subirAnexos(){
 }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sincronizar(); });
 window.addEventListener('online',()=>sincronizar());
+setInterval(()=>{ if(!document.hidden&&document.body.classList.contains('logado')&&!document.body.classList.contains('crm-on')) sincronizar(); },45000);
 
 const hoje=new Date();
 let ui={ano:hoje.getFullYear(),mes:hoje.getMonth()};   // abre no mês atual
@@ -3402,8 +3474,33 @@ function renderEmpresa(){
     <button type="button" class="ct-criar" style="margin:14px 0 0" data-act="em-guardar">💾 Guardar cadastro</button>
     <p class="muted" style="margin:8px 0 0">${PODE.marcaRelatorio?`A ${tLogo.toLowerCase()} e os dados aparecem no topo da app e nos relatórios em PDF e imagem.`:`A ${tLogo.toLowerCase()} aparece no topo da app. No plano Ouro também aparece nos relatórios em PDF e imagem.`}</p>
     <p id="em-ok" class="muted"></p>
+  </div>
+  <div class="em-card cop-card">
+    <h3>🛟 Cópias de segurança</h3>
+    <p class="muted">Todos os dias é guardada uma cópia dos seus dados na nuvem (as últimas 14). Pode voltar a uma delas se algo correr mal, ou baixar tudo para o seu computador.</p>
+    <div class="cop-bts"><button type="button" class="nb cop-bt" data-act="cop-ver">📂 Ver cópias guardadas</button><button type="button" class="nb cop-bt" data-act="cop-exportar">⬇ Baixar os meus dados</button></div>
+    <div id="cop-lista"></div>
   </div>`;
   document.getElementById('em-file').addEventListener('change',ev=>{ const f=ev.target.files[0]; if(f) carregarLogo(f); });
+}
+async function verCopias(){
+  const el=document.getElementById('cop-lista'); if(!el) return;
+  if(!sb||!nuvemUid){ el.innerHTML='<p class="muted">Entre com ligação à internet para ver as cópias.</p>'; return; }
+  el.innerHTML='<p class="muted">A carregar…</p>';
+  const {data,error}=await sb.from('estado_copias').select('id,criado_em').eq('user_id',nuvemUid).order('criado_em',{ascending:false}).limit(14);
+  if(error){ el.innerHTML='<p class="muted">Não foi possível ler as cópias.</p>'; return; }
+  el.innerHTML=(data||[]).map(c=>`<div class="cop-i"><span>🗂️ ${new Date(c.criado_em).toLocaleString('pt-PT',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span><button type="button" class="nb" data-act="cop-restaurar" data-id="${c.id}">Restaurar</button></div>`).join('')||'<p class="muted">Ainda não há cópias. A primeira é feita hoje.</p>';
+}
+async function restaurarCopia(id){
+  if(!confirm('Voltar aos dados desta cópia?\n\nO que registou depois dela deixa de aparecer. Antes de restaurar, guardamos uma cópia do estado atual.')) return;
+  const {data,error}=await sb.from('estado_copias').select('dados').eq('id',id).maybeSingle();
+  if(error||!data){ alert('Não foi possível ler a cópia.'); return; }
+  try{ baixarFicheiro(new File([JSON.stringify(S)],'MkonPay antes de restaurar '+hojeISO()+'.json',{type:'application/json'})); }catch(e){}
+  const agora=Date.now(), d=data.dados||{}, t={}, del={};
+  Object.keys(registos(d)).forEach(k=>t[k]=agora);
+  Object.keys(registos(S)).forEach(k=>{ if(!(k in t)) del[k]=agora; });
+  d._t=t; d._del=del; d.atualizado=agora;
+  aplicarDados(d); marcarPendente(true); agendarEnvio(); toast('🛟 Cópia restaurada.');
 }
 function carregarLogo(f){
   const img=new Image(), url=URL.createObjectURL(f);
@@ -4484,6 +4581,9 @@ document.addEventListener('click',e=>{
       Object.assign(e,{tipo:e.tipo||'empresa',nome:g('em-nome'),nif:g('em-nif'),telefone:g('em-tel'),whatsapp:g('em-wa'),email:g('em-email'),morada:g('em-morada')});
       if(e.tipo==='pessoal') e.profissao=v('em-prof'); else Object.assign(e,{segmento:v('em-seg'),responsavel:v('em-resp'),site:v('em-site')});
       save(); renderEmpresa(); mostrarMarca(); renderMais(); document.getElementById('em-ok').textContent='✓ Cadastro guardado.'; som('linha'); break; }
+    case 'cop-ver': verCopias(); break;
+    case 'cop-restaurar': restaurarCopia(b.dataset.id); break;
+    case 'cop-exportar': { const f=new File([JSON.stringify(S,null,1)],'MkonPay dados '+hojeISO()+'.json',{type:'application/json'}); baixarFicheiro(f); break; }
     case 'cad-tipo': { const e=EMP(); const nm=document.getElementById('em-nome'); if(nm&&nm.value.trim()) e.nome=nm.value.trim(); e.tipo=b.dataset.t; save(); renderEmpresa(); som('toque'); break; }
     case 'wa-registar': mostrarTab('equipa'); editWorker(b.dataset.id); setTimeout(()=>{ const f=document.querySelector('#form-w [name=whats]'); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); f.focus(); } },150); break;
     case 'em-tirar-logo': if(confirm('Remover o logótipo?')){ delete EMP().logo; save(); renderEmpresa(); mostrarMarca(); } break;

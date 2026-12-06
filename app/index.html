@@ -1211,6 +1211,40 @@ main > section.sec-outros.ativa{margin-top:14px}
   body.menu-rec #tabbar .tb-logo svg{width:50px;height:46px}
   header .mk-logo{display:none}
 }
+
+/* janela do plano */
+.plano-tag[data-p]{position:relative;cursor:pointer;outline:none}
+.pl-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:90;width:min(300px,86vw);display:block;padding:14px;border-radius:18px;font-weight:500;font-size:13px;line-height:1.35;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top left;transition:opacity .2s,transform .2s,visibility .2s;white-space:normal}
+.pl-pop::before{content:"";position:absolute;left:22px;top:-7px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.plano-tag:hover .pl-pop,.plano-tag:focus-within .pl-pop,.plano-tag.aberto .pl-pop{opacity:1;visibility:visible;transform:none}
+.plano-tag[data-p=bronze] .pl-pop{background:linear-gradient(160deg,#f6d3ae,#c07d44 70%,#9c5f2b);color:#fff}
+.plano-tag[data-p=prata] .pl-pop{background:linear-gradient(160deg,#ffffff,#d6dce2 60%,#a9b3bd);color:#26303a}
+.plano-tag[data-p=ouro] .pl-pop{background:linear-gradient(160deg,#fff1b8,#f2c94c 55%,#c99a12);color:#4a3300}
+.pl-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.pl-cab b{font-size:17px;font-weight:800}.pl-cab i{font-style:normal;font-weight:700;font-size:13px;opacity:.9}
+.pl-uso{display:grid;gap:6px;margin-bottom:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.22)}
+.pl-u{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:2px 6px}
+.pl-u em{font-style:normal}.pl-u b{font-weight:800}
+.pl-u.cheio b{color:#b3261e;background:#fff;border-radius:6px;padding:0 5px}
+.pl-bar{grid-column:2/4;height:5px;border-radius:5px;background:rgba(0,0,0,.15);overflow:hidden;display:block}
+.pl-bar i{display:block;height:100%;background:currentColor;border-radius:5px}
+.pl-lista{display:grid;gap:3px}
+.pl-nao{opacity:.72}
+.pl-up{display:block;margin-top:12px;text-align:center;padding:9px;border-radius:11px;background:#1fa855;color:#fff !important;font-weight:800;text-decoration:none}
+@media (max-width:600px){.pl-pop{position:fixed;left:12px;right:12px;top:58px;width:auto;max-height:calc(100vh - 150px);overflow:auto;transform-origin:top center}.pl-pop::before{display:none}}
+.pm-svg{max-height:150px}
+@media (min-width:900px){.pm{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pm>.pf-tit{grid-column:1/-1}}
+
+/* recuperar senha e logótipo do login */
+#login .lg-card[hidden]{display:none !important}
+.lg-mk svg{width:96px;height:89px;filter:drop-shadow(0 8px 10px rgba(16,26,60,.25));animation:lgMk 4s ease-in-out infinite}
+@keyframes lgMk{50%{transform:translateY(-5px)}}
+.lg-esq{margin:-4px 0 6px;text-align:right;font-size:13px}
+.lg-esq a,#lg-erro a{color:#b07a00;font-weight:700}
+.lg-msg{min-height:1em;margin:10px 0 0;font-size:13.5px;color:#c62828;line-height:1.4}
+.lg-msg.ok{color:#1f6b3a;background:#e8f7ee;border-radius:12px;padding:10px 12px}
+.lg-msg a{color:#b07a00;font-weight:700}
+@media (prefers-reduced-motion:reduce){.lg-mk svg{animation:none}}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1297,22 +1331,46 @@ main > section.sec-outros.ativa{margin-top:14px}
 <div id="login">
   <div class="lg-moedas" aria-hidden="true"><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span></div>
   <form id="form-login" class="lg-card" novalidate>
-    <div class="lg-logo"><div class="lg-coin">€</div></div>
+    <div class="lg-logo"><div class="lg-mk"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="lgnnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="lgnb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="lgng" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="lgno" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="lgnf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#lgnf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#lgnnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#lgnb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#lgng)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#lgno)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></div></div>
     <h1>MkonPay</h1>
-    <p class="lg-sub">Horas, extras e pagamentos da equipa</p>
+    <p class="lg-sub">Gestão da equipa e do dinheiro</p>
     <label>Email ou nome de utilizador<input type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label>Senha
       <span class="lg-pass"><input type="password" name="senha" autocomplete="current-password" required><button type="button" id="ver-senha" aria-label="Mostrar senha">👁</button></span>
     </label>
+    <p class="lg-esq"><a href="#" data-lg="recuperar">Esqueceu a sua senha?</a></p>
     <label class="lg-check"><input type="checkbox" name="manter" checked> Manter sessão iniciada</label>
     <button type="submit" id="btn-entrar">Entrar</button>
     <p id="lg-erro" role="alert"></p>
     <div id="lg-pend" class="lg-pend" hidden></div>
     <p class="lg-novo">Ainda não tem conta? <a href="/#planos">Escolha um plano</a></p>
   </form>
+  <form id="form-recuperar" class="lg-card" novalidate hidden>
+    <div class="lg-logo"><div class="lg-mk"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="lgrnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="lgrb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="lgrg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="lgro" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="lgrf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#lgrf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#lgrnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#lgrb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#lgrg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#lgro)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></div></div>
+    <h1>Recuperar senha</h1>
+    <p class="lg-sub">Escolha a nova senha. Enviamos um email para a ativar.</p>
+    <label>Email<input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+    <label>Nova senha<span class="lg-pass"><input type="password" name="nova" autocomplete="new-password" minlength="6" required><button type="button" class="lg-ver" aria-label="Mostrar senha">👁</button></span></label>
+    <label>Repetir senha<span class="lg-pass"><input type="password" name="repetir" autocomplete="new-password" minlength="6" required><button type="button" class="lg-ver" aria-label="Mostrar senha">👁</button></span></label>
+    <button type="submit" id="btn-recuperar">Enviar email de ativação</button>
+    <p class="lg-msg" role="alert"></p>
+    <p class="lg-novo"><a href="#" data-lg="login">← Voltar ao login</a></p>
+  </form>
+  <form id="form-ativar" class="lg-card" novalidate hidden>
+    <div class="lg-logo"><div class="lg-mk"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="lganv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="lgab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="lgag" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="lgao" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="lgaf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#lgaf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#lganv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#lgab)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#lgag)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#lgao)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></div></div>
+    <h1>Ativar nova senha</h1>
+    <p class="lg-sub" id="at-sub">A confirmar o link do email…</p>
+    <div id="at-campos" hidden>
+      <label>Nova senha<span class="lg-pass"><input type="password" name="nova" autocomplete="new-password" minlength="6"><button type="button" class="lg-ver" aria-label="Mostrar senha">👁</button></span></label>
+      <label>Repetir senha<span class="lg-pass"><input type="password" name="repetir" autocomplete="new-password" minlength="6"><button type="button" class="lg-ver" aria-label="Mostrar senha">👁</button></span></label>
+      <button type="submit">Ativar nova senha</button>
+    </div>
+    <p class="lg-msg" role="alert"></p>
+    <p class="lg-novo"><a href="#" data-lg="login">← Ir para o login</a></p>
+  </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v65</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v66</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1506,6 +1564,8 @@ const KEY='sistema_pagamentos_android_v1'+(E_DONO?'':':'+CONTA.uid);
 const WHATS='351965838589';
 const LIMITE_TRAB={bronze:3,prata:10,ouro:Infinity,dono:Infinity};
 const NOME_PLANO={bronze:'Bronze',prata:'Prata',ouro:'Ouro',dono:'Dono'};
+const LIMITE_DIAS={bronze:2,prata:Infinity,ouro:Infinity,dono:Infinity};   // dias com horas por trabalhador em cada mês
+const LIMITE_METAS={bronze:1,prata:Infinity,ouro:Infinity,dono:Infinity};
 const ANOS=[2026,2027,2028];
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DIAS_C=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -1656,14 +1716,27 @@ const fmt=iso=>iso.slice(8)+'/'+iso.slice(5,7);
 const isoDay=d=>mk()+'-'+pad(d);
 // sem pré-registo: só vale o que foi introduzido
 const regOf=(wid,iso)=>S.regs?.[iso.slice(0,7)]?.[wid]?.[iso]||{h:0,e:0};
+function diasUsados(wid,m){ return Object.entries((S.regs[m]||{})[wid]||{}).filter(([,x])=>x.h>0||x.e>0).length; }
+function podeDia(wid,iso){ const r=regOf(wid,iso); return r.h>0||r.e>0||diasUsados(wid,iso.slice(0,7))<LIMITE_DIAS[PLANO]; }
 function setReg(wid,iso,k,v){
+  if(v>0&&!podeDia(wid,iso)) return false;
   const m=iso.slice(0,7);
   S.regs[m]=S.regs[m]||{};
   S.regs[m][wid]=S.regs[m][wid]||{};
   const atual=regOf(wid,iso);
   S.regs[m][wid][iso]=S.regs[m][wid][iso]||{h:atual.h,e:atual.e};
   S.regs[m][wid][iso][k]=v;
-  save();
+  save(); return true;
+}
+function avisoLimiteDias(wid){
+  if(LIMITE_DIAS[PLANO]===Infinity) return '';
+  const u=diasUsados(wid,mk()), L=LIMITE_DIAS[PLANO];
+  return `<div class="lim-av ${u>=L?'cheio':''}">🔒 Plano ${NOME_PLANO[PLANO]}: ${L} dias com horas por trabalhador em cada mês · usados <b>${u}/${L}</b> em ${MESES[ui.mes]}${u>=L?` · <a target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para registar mais dias de horas.')}">Mudar de plano</a>`:''}</div>`;
+}
+function atualizarLimiteReg(){
+  const sel=trabSel(); if(!sel||LIMITE_DIAS[PLANO]===Infinity) return;
+  document.querySelectorAll('#registro input[data-k]').forEach(i=>{ i.disabled=!podeDia(sel.id,i.dataset.iso); i.title=i.disabled?'Limite do plano atingido':''; });
+  const a=document.querySelector('#registro .lim-av'); if(a) a.outerHTML=avisoLimiteDias(sel.id);
 }
 const outrosMes=()=>S.outros.filter(o=>o.data.startsWith(mk()));
 const sinal=o=>o.tipo==='desconto'?-1:1;
@@ -1738,7 +1811,8 @@ function renderRegistro(){
       <td class="r"><input class="num" type="number" inputmode="decimal" min="0" step="any" value="${r.h||''}" data-wid="${sel.id}" data-iso="${iso}" data-k="h"></td>
       <td class="r"><input class="num" type="number" inputmode="decimal" min="0" step="any" value="${r.e||''}" title="Horas extra" data-wid="${sel.id}" data-iso="${iso}" data-k="e"></td></tr>`;
   });
-  el.innerHTML=h+'</tbody></table><button type="button" class="btn-salvar-reg" data-act="reg-salvar">💾 Salvar registo</button>';
+  el.innerHTML=avisoLimiteDias(sel.id)+h+'</tbody></table><button type="button" class="btn-salvar-reg" data-act="reg-salvar">💾 Salvar registo</button>';
+  atualizarLimiteReg();
 }
 function mesesComDados(w){
   const set=new Set([mk()]);
@@ -2428,8 +2502,10 @@ async function impressao(email,senha){
   return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 function sessaoAtiva(){ try{ const v=localStorage.getItem(SESS)||sessionStorage.getItem(SESS); if(E_DONO) return v===ACESSO||v===ACESSO_ANT; return !!v&&v==='c:'+CONTA.uid; }catch(e){ return false; } }
-if(sessaoAtiva()) document.body.classList.add('logado');
+const RECUP=/type=recovery/.test(location.hash)||/[?&]recuperar=1/.test(location.search);
+if(sessaoAtiva()&&!RECUP) document.body.classList.add('logado');
 (async()=>{
+  if(RECUP) return;   // link de recuperação de senha: tratado em baixo
   if(!sb) { estadoNuvem('☁ sem ligação','erro'); return; }
   const {data}=await sb.auth.getSession();
   if(data&&data.session&&E_DONO&&(data.session.user.email||'').toLowerCase()!=='vitoriaservicosdepintura@gmail.com'){ await sb.auth.signOut().catch(()=>{}); document.body.classList.remove('logado'); return; }   // sessão de outra conta neste aparelho
@@ -2457,7 +2533,7 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
   if(falha==='SEM_REDE'){
     if(!donoOk){ erro.textContent='Sem ligação à internet. Tente outra vez.'; return; }
     conta={dono:true};                         // o dono pode entrar sem internet
-  } else if(falha){ erro.innerHTML=`Email/utilizador ou senha incorretos. <a href="${linkWhats('Olá! Esqueci-me da senha do MkonPay. O meu email/utilizador é: '+email)}" target="_blank" rel="noopener">Esqueceu-se da senha?</a>`; treme(); return; }
+  } else if(falha){ erro.innerHTML=`Email/utilizador ou senha incorretos. <a href="#" data-lg="recuperar">Esqueceu-se da senha?</a>`; treme(); return; }
   else {
     const c=await lerConta();
     if(donoOk||(c&&c.plano==='dono')) conta={dono:true};
@@ -2479,6 +2555,69 @@ document.getElementById('form-login').addEventListener('submit',async e=>{
   setTimeout(()=>{ try{ avisarLembretes(); }catch(e){} },6500);
   mostrarIntro(document.body.dataset.tema);
 });
+/* ----- esqueceu a senha ----- */
+const EMAIL_DONO='vitoriaservicosdepintura@gmail.com', REC_KEY='mkonpay_nova_senha';
+function mostrarCartao(id){ ['form-login','form-recuperar','form-ativar'].forEach(x=>{ const e=document.getElementById(x); if(e) e.hidden=x!==id; }); }
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-lg]');
+  if(a){ e.preventDefault(); const destino=a.dataset.lg;
+    if(destino==='recuperar'){ const em=document.querySelector('#form-login [name=email]').value.trim(); const r=document.getElementById('form-recuperar'); if(em.includes('@')) r.elements.email.value=em; r.querySelector('.lg-msg').textContent=''; mostrarCartao('form-recuperar'); setTimeout(()=>(r.elements.email.value?r.elements.nova:r.elements.email).focus(),50); }
+    else { mostrarCartao('form-login'); if(RECUP) history.replaceState(null,'',location.pathname); }
+    return; }
+  const v=e.target.closest('.lg-ver'); if(v){ const i=v.parentElement.querySelector('input'); i.type=i.type==='password'?'text':'password'; }
+});
+function validarNova(n1,n2){ if(n1.length<6) return 'A senha tem de ter pelo menos 6 caracteres.'; if(n1!==n2) return 'As duas senhas não são iguais.'; return ''; }
+document.getElementById('form-recuperar').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target.elements, msg=e.target.querySelector('.lg-msg'), btn=document.getElementById('btn-recuperar');
+  const email=f.email.value.trim().toLowerCase(), n1=f.nova.value, n2=f.repetir.value;
+  msg.className='lg-msg';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent='Escreva o email da sua conta.'; return; }
+  const inv=validarNova(n1,n2); if(inv){ msg.textContent=inv; return; }
+  if(email===EMAIL_DONO){ msg.textContent='A senha da conta de administrador não se muda por aqui.'; return; }
+  if(!sb){ msg.textContent='Sem ligação ao servidor. Tente outra vez com internet.'; return; }
+  btn.disabled=true; btn.textContent='A enviar…';
+  try{ localStorage.setItem(REC_KEY,JSON.stringify({e:email,s:n1,t:Date.now()})); }catch(x){}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/app/?recuperar=1'});
+  btn.disabled=false; btn.textContent='Enviar email de ativação';
+  if(error){ try{ localStorage.removeItem(REC_KEY); }catch(x){}
+    msg.textContent=/rate|seconds|limit/i.test(error.message)?'Já pedimos um email há pouco. Aguarde uns minutos e tente outra vez.':'Não foi possível enviar o email: '+error.message; return; }
+  f.nova.value=''; f.repetir.value='';
+  msg.className='lg-msg ok';
+  msg.innerHTML=`📧 Enviámos um email para <b>${esc(email)}</b>.<br>Abra-o <b>neste aparelho</b> e toque no link para ativar a nova senha. Veja também a pasta de spam.`;
+});
+async function ativarNova(senha){
+  const form=document.getElementById('form-ativar'), msg=form.querySelector('.lg-msg'), sub=document.getElementById('at-sub');
+  sub.textContent='A ativar a nova senha…';
+  const {data:u,error}=await sb.auth.updateUser({password:senha});
+  if(error){ msg.className='lg-msg'; msg.textContent=/different/i.test(error.message)?'A nova senha tem de ser diferente da anterior.':'Não foi possível ativar: '+error.message; document.getElementById('at-campos').hidden=false; sub.textContent='Escolha a nova senha.'; return; }
+  try{ localStorage.removeItem(REC_KEY); }catch(x){}
+  const email=(u&&u.user&&u.user.email)||'';
+  await sb.auth.signOut().catch(()=>{});
+  history.replaceState(null,'',location.pathname);
+  document.getElementById('at-campos').hidden=true;
+  sub.textContent='Pronto!'; msg.className='lg-msg ok'; msg.innerHTML='✅ Nova senha ativada. Já pode entrar com ela.';
+  const lg=document.querySelector('#form-login [name=email]'); if(lg&&email) lg.value=email;
+  setTimeout(()=>{ mostrarCartao('form-login'); const s=document.querySelector('#form-login [name=senha]'); if(s) s.focus(); },1800);
+}
+document.getElementById('form-ativar').addEventListener('submit',e=>{
+  e.preventDefault(); const f=e.target.elements, msg=e.target.querySelector('.lg-msg');
+  const inv=validarNova(f.nova.value,f.repetir.value); if(inv){ msg.className='lg-msg'; msg.textContent=inv; return; }
+  ativarNova(f.nova.value);
+});
+if(RECUP){
+  document.body.classList.remove('logado'); mostrarCartao('form-ativar');
+  (async()=>{
+    const sub=document.getElementById('at-sub'), msg=document.querySelector('#form-ativar .lg-msg');
+    if(!sb){ sub.textContent='Sem ligação ao servidor.'; return; }
+    const {data}=await sb.auth.getSession();
+    if(!data||!data.session){ sub.textContent='Este link já expirou ou já foi usado.'; msg.innerHTML='<a href="#" data-lg="recuperar">Pedir um novo email</a>'; return; }
+    const em=(data.session.user.email||'').toLowerCase(); let pend=null;
+    try{ pend=JSON.parse(localStorage.getItem(REC_KEY)||'null'); }catch(x){}
+    if(pend&&pend.e===em&&Date.now()-pend.t<3*3600e3) ativarNova(pend.s);
+    else { sub.textContent='Escolha a nova senha para '+em+'.'; document.getElementById('at-campos').hidden=false; }
+  })();
+}
 function mostrarPendente(c){
   const el=document.getElementById('lg-pend'); if(!el) return;
   const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso';
@@ -2547,7 +2686,8 @@ function renderCarteira(){
 /* ----- metas ----- */
 function htmlMetas(){
   const lst=S.metas;
-  const form=metaForm?formMetaHTML():`<button type="button" class="ct-criar" data-act="meta-nova">＋ Criar meta</button>`;
+  const cheio=lst.length>=LIMITE_METAS[PLANO];
+  const form=metaForm?formMetaHTML():`<button type="button" class="ct-criar ${cheio?'trancado':''}" data-act="meta-nova">${cheio?'🔒 ':'＋ '}Criar meta${LIMITE_METAS[PLANO]!==Infinity?` <small>(${lst.length}/${LIMITE_METAS[PLANO]} no plano ${NOME_PLANO[PLANO]})</small>`:''}</button>`;
   return `${form}
   <div class="mt-lista">${lst.map(m=>{
     const g=(m.dep||[]).reduce((s,d)=>s+(Number(d.valor)||0),0), pct=m.alvo>0?Math.min(100,g/m.alvo*100):0, ok=pct>=100;
@@ -3035,6 +3175,28 @@ function aplicarMenu(){
   const atual=(document.querySelector('main > section.ativa')||{}).dataset; const at=atual?atual.tab:'';
   sub.innerHTML=it.map(([k,n,e,c,ok])=>`<button type="button" class="nb tb-si ${at===k?'ativo':''}" data-act="ir-tab" data-t="${k}" title="${n}">${ic3dEmo(e,c,30)}<b>${n}${ok?'':' 🔒'}</b></button>`).join('');
 }
+/* ----- janela com os detalhes do plano (ao passar o rato / tocar no selo) ----- */
+const PLANO_INFO={
+  bronze:{preco:'9,90 €/mês',inc:['Até 3 funcionários','2 dias de horas por funcionário em cada mês','Valores recebidos e Financeiro automático','Painel com gráficos 3D','1 meta com lembrete','Cadastro com foto ou logótipo','WhatsApp da equipa e aniversários','Relatórios em PDF e imagem'],nao:['Pedidos e lembretes','Pagamentos adicionais e descontos','Repetir semana','Relatório total']},
+  prata:{preco:'15,90 €/mês',inc:['Até 10 funcionários','Horas sem limite de dias','Tudo o que o Bronze tem','Metas ilimitadas','Pedidos de clientes com lembretes','Pagamentos adicionais e descontos','Repetir semana','Relatório total','Ajuda no WhatsApp em dias úteis'],nao:['Logótipo nos relatórios']},
+  ouro:{preco:'21,90 €/mês',inc:['Funcionários ilimitados','Tudo o que o Prata tem','Logótipo e dados nos relatórios','Configuração feita por nós','Formação de 30 minutos','Ajuda prioritária no WhatsApp'],nao:[]}
+};
+function desenharPlanoTag(){
+  const t=document.getElementById('plano-tag'); if(!t||E_DONO) return;
+  const I=PLANO_INFO[PLANO]||PLANO_INFO.bronze, lim=x=>x===Infinity?'∞':x;
+  const maxDias=Math.max(0,...S.workers.map(w=>diasUsados(w.id,mk())));
+  const uso=[['👷','Funcionários',S.workers.length,LIMITE_TRAB[PLANO]],['📅','Dias de horas (mês)',maxDias,LIMITE_DIAS[PLANO]],['🎯','Metas',(S.metas||[]).length,LIMITE_METAS[PLANO]]];
+  t.innerHTML=`Plano ${NOME_PLANO[PLANO]}<span class="pl-pop" role="dialog" aria-label="Detalhes do plano ${NOME_PLANO[PLANO]}">
+    <span class="pl-cab"><b>Plano ${NOME_PLANO[PLANO]}</b><i>${I.preco}</i></span>
+    <span class="pl-uso">${uso.map(([e,n,u,L])=>`<span class="pl-u ${L!==Infinity&&u>=L?'cheio':''}"><em>${e}</em><span>${n}</span><b>${u} / ${lim(L)}</b>${L!==Infinity?`<i class="pl-bar"><i style="width:${Math.min(100,u/L*100)}%"></i></i>`:''}</span>`).join('')}</span>
+    <span class="pl-lista">${I.inc.map(x=>`<span class="pl-ok">✓ ${x}</span>`).join('')}${I.nao.map(x=>`<span class="pl-nao">🔒 ${x}</span>`).join('')}</span>
+    ${PLANO!=='ouro'?`<a class="pl-up" target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para um plano superior.')}">⬆ Mudar de plano</a>`:''}
+  </span>`;
+}
+document.addEventListener('click',e=>{ const t=document.getElementById('plano-tag'); if(!t) return;
+  if(e.target.closest('#plano-tag')&&!e.target.closest('.pl-pop')){ t.classList.toggle('aberto'); desenharPlanoTag(); return; }
+  if(!e.target.closest('#plano-tag')) t.classList.remove('aberto'); });
+document.getElementById('plano-tag')?.addEventListener('mouseenter',()=>{ try{ desenharPlanoTag(); }catch(e){} });
 /* ----- menu Mais ----- */
 function bloqueado(nome,plano){ return `<div class="bloq-box">${ic3dEmo('🔒','c-azul',56,'mt-flut')}<b>${nome}</b><p>Disponível a partir do plano ${plano}.</p><a class="btn-wa" target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay ('+NOME_PLANO[PLANO]+') para '+plano+'.')}">Mudar de plano no WhatsApp</a></div>`; }
 function renderMais(){
@@ -3052,7 +3214,7 @@ setTimeout(()=>{ try{ if(document.body.classList.contains('logado')) avisarLembr
 try{ document.body.classList.toggle('menu-rec',menuRecolhido); }catch(e){}
 /* ---------- planos e clientes ---------- */
 (()=>{
-  const t=document.getElementById('plano-tag'); if(t&&!E_DONO){ t.textContent='Plano '+NOME_PLANO[PLANO]; t.dataset.p=PLANO; }
+  const t=document.getElementById('plano-tag'); if(t&&!E_DONO){ t.dataset.p=PLANO; t.tabIndex=0; t.setAttribute('role','button'); t.setAttribute('aria-haspopup','dialog'); desenharPlanoTag(); }
   if(!E_DONO) document.querySelectorAll('.so-dono').forEach(x=>x.remove());
   if(PLANO==='bronze'){
     // Bronze: sem Relatório total, sem Pagamentos adicionais e sem Repetir semana
@@ -3755,7 +3917,8 @@ function aoAlterar(e){
   if(!t.dataset.k) return;
   if(e.type==='change') return;   // já foi guardado pelo evento 'input'; evita redesenhar e perder o toque seguinte
   const v=Math.max(0,Number(t.value)||0);
-  setReg(t.dataset.wid,t.dataset.iso,t.dataset.k,v);
+  if(setReg(t.dataset.wid,t.dataset.iso,t.dataset.k,v)===false){ t.value=''; atualizarLimiteReg(); document.getElementById('msg-reg').textContent='🔒 O plano '+NOME_PLANO[PLANO]+' permite '+LIMITE_DIAS[PLANO]+' dias com horas por trabalhador em cada mês.'; return; }
+  atualizarLimiteReg();
   renderSalvos(); renderResumo();
   document.getElementById('msg-reg').textContent='✔ Salvo automaticamente às '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
 }
@@ -3794,7 +3957,8 @@ document.addEventListener('click',e=>{
     case 'wa-registar': mostrarTab('equipa'); editWorker(b.dataset.id); setTimeout(()=>{ const f=document.querySelector('#form-w [name=whats]'); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); f.focus(); } },150); break;
     case 'em-tirar-logo': if(confirm('Remover o logótipo?')){ delete EMP().logo; save(); renderEmpresa(); mostrarMarca(); } break;
     case 'ct-modo': ctModo=b.dataset.m; metaForm=null; movForm=null; metaDep=null; renderCarteira(); break;
-    case 'meta-nova': metaForm={icone:'objetivo'}; metaDep=null; renderCarteira(); break;
+    case 'meta-nova': if((S.metas||[]).length>=LIMITE_METAS[PLANO]){ som('toque'); const c=document.getElementById('carteira'); if(c&&!c.querySelector('.bloq-box')) c.insertAdjacentHTML('afterbegin',bloqueado('Mais metas','Prata').replace('Disponível a partir do plano Prata.','O plano '+NOME_PLANO[PLANO]+' permite '+LIMITE_METAS[PLANO]+' meta. A partir do Prata são ilimitadas.')); break; }
+      metaForm={icone:'objetivo'}; metaDep=null; renderCarteira(); break;
     case 'meta-editar': { const m=S.metas.find(x=>x.id===b.dataset.id); metaForm={id:m.id,icone:m.icone,manual:false}; metaDep=null; renderCarteira(); window.scrollTo({top:0,behavior:'smooth'}); break; }
     case 'meta-cancelar': metaForm=null; renderCarteira(); break;
     case 'meta-guardar': guardarMeta(); break;

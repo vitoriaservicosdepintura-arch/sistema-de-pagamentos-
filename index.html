@@ -9,6 +9,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
+  // link de recuperação de senha que caiu na página inicial: passa para a app
+  if (/type=recovery/.test(location.hash)) location.replace('/app/?recuperar=1' + location.hash);
   // a app instalada no ecrã principal abre diretamente a app
   if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone) && !/[?&]saiu=1/.test(location.search)) location.replace('/app/');
 </script>
@@ -234,19 +236,19 @@ footer a{color:#fff}
   <div class="hero-palco">
     <div class="hero-grade" aria-hidden="true"></div>
     <canvas id="cena" aria-hidden="true"></canvas>
-    <div class="telefone-css" aria-hidden="true"><img src="assets/02_fin.jpg" alt=""></div>
+    <div class="telefone-css" aria-hidden="true"><img src="assets/v2_02_painel.jpg" alt=""></div>
     <div class="hero-texto" id="hero-texto">
-      <h1>As horas da sua equipa, pagas certas.</h1>
-      <p>Para qualquer negócio: registe as horas da equipa, os valores recebidos e as despesas, os pedidos dos clientes e os aniversários dos funcionários. O MkonPay faz as contas e mostra tudo em gráficos — no telemóvel e no computador.</p>
+      <h1>A sua equipa e o seu dinheiro, sob controlo.</h1>
+      <p>Para qualquer negócio, pequeno ou grande: horas da equipa, valores recebidos, despesas, metas de poupança e pedidos dos clientes. O MkonPay faz as contas, mostra tudo em gráficos 3D e põe o WhatsApp da equipa a um toque — no telemóvel e no computador.</p>
       <div class="acoes">
         <a class="btn btn-moeda" href="#planos">Ver planos</a>
         <a class="btn btn-vidro" href="#como">Ver como funciona</a>
       </div>
     </div>
     <div class="legendas" aria-hidden="true">
-      <div class="leg" data-i="1"><span class="num">1</span><h2>Marque as horas do dia.</h2><p>Horas normais numa coluna, extra na outra. Guarda sozinho, mesmo sem internet.</p></div>
-      <div class="leg" data-i="2"><span class="num">2</span><h2>Cada trabalhador, o seu valor.</h2><p>Valor por hora, extras, despesas e adiantamentos somados ao cêntimo.</p></div>
-      <div class="leg" data-i="3"><span class="num">3</span><h2>O relatório num toque.</h2><p>PDF ou imagem pronto a enviar, com os recibos em fotografia.</p></div>
+      <div class="leg" data-i="1"><span class="num">1</span><h2>Horas e valores recebidos.</h2><p>Marque as horas do dia e lance o que recebeu: entra sozinho no Financeiro.</p></div>
+      <div class="leg" data-i="2"><span class="num">2</span><h2>Metas e Financeiro em 3D.</h2><p>Veja o percurso até cada objetivo e receba o lembrete para juntar dinheiro.</p></div>
+      <div class="leg" data-i="3"><span class="num">3</span><h2>A equipa a um toque.</h2><p>WhatsApp de cada funcionário, aniversários, pedidos e relatórios prontos a enviar.</p></div>
     </div>
     <div class="hero-dica" id="hero-dica" aria-hidden="true"><i></i>Deslize para ver</div>
   </div>
@@ -255,32 +257,41 @@ footer a{color:#fff}
 <section class="seccao" id="como">
   <div class="largura">
     <h2 class="titulo">Veja a app a funcionar em menos de um minuto.</h2>
-    <p class="intro">Um passeio pelos ecrãs reais do MkonPay: entrar, registar a equipa, marcar as horas, juntar recibos e tirar o relatório.</p>
+    <p class="intro">Um passeio pelos ecrãs reais do MkonPay: Painel com lembretes, percurso das metas, Financeiro em 3D, WhatsApp da equipa, horas, valores recebidos, pedidos, cadastro e relatórios.</p>
     <div class="video-moldura">
       <div class="video-caixa" id="video-caixa">
-        <video id="video" src="assets/mkonpay-tutorial.mp4" poster="assets/tutorial-poster.jpg" controls playsinline preload="metadata" muted></video>
+        <video id="video" src="assets/mkonpay-tutorial-v2.mp4" poster="assets/tutorial-poster-v2.jpg" controls playsinline preload="metadata" muted></video>
       </div>
     </div>
     <div class="capitulos" id="capitulos" aria-label="Capítulos do vídeo">
-      <button type="button" data-t="2.9"><b>1</b>Entrar</button>
-      <button type="button" data-t="6.9"><b>2</b>Painel</button>
-      <button type="button" data-t="14.9"><b>3</b>Equipa</button>
-      <button type="button" data-t="22.9"><b>4</b>Horas</button>
-      <button type="button" data-t="30.9"><b>5</b>Pagamentos adicionais</button>
-      <button type="button" data-t="34.9"><b>6</b>Resumo</button>
-      <button type="button" data-t="38.9"><b>7</b>Relatório</button>
+      <button type="button" data-t="3.5"><b>1</b>Entrar</button>
+      <button type="button" data-t="6.6"><b>2</b>Painel</button>
+      <button type="button" data-t="9.7"><b>3</b>Metas</button>
+      <button type="button" data-t="12.8"><b>4</b>Financeiro 3D</button>
+      <button type="button" data-t="15.9"><b>5</b>WhatsApp da equipa</button>
+      <button type="button" data-t="19.0"><b>6</b>Horas</button>
+      <button type="button" data-t="22.1"><b>7</b>Valor recebido</button>
+      <button type="button" data-t="25.2"><b>8</b>Financeiro</button>
+      <button type="button" data-t="28.3"><b>9</b>Metas e lembretes</button>
+      <button type="button" data-t="31.4"><b>10</b>Pedidos</button>
+      <button type="button" data-t="34.5"><b>11</b>Cadastro</button>
+      <button type="button" data-t="37.6"><b>12</b>Relatórios</button>
     </div>
   </div>
 </section>
 
 <section class="seccao faz" aria-labelledby="faz-t">
   <div class="largura">
-    <h2 class="titulo" id="faz-t">Tudo o que precisa para pagar a equipa sem folhas de papel.</h2>
+    <h2 class="titulo" id="faz-t">Tudo o que precisa para gerir a equipa e o dinheiro, sem papel.</h2>
     <div class="telefones">
-      <div class="tel"><figure><img src="assets/07_registo_tab.jpg" alt="Tabela de registo de horas com horas normais e extra por dia" loading="lazy"></figure><h3>Horas e extras</h3><p>Dia a dia, por trabalhador. Repita a semana com um toque.</p></div>
-      <div class="tel"><figure><img src="assets/08_outros.jpg" alt="Formulário de pagamento adicional com descrição, valor e recibo" loading="lazy"></figure><h3>Despesas e adiantamentos</h3><p>Acréscimos e descontos com a fotografia do recibo.</p></div>
-      <div class="tel"><figure><img src="assets/03_fin_graf.jpg" alt="Gráfico do Painel com o valor lançado por dia para cada trabalhador" loading="lazy"></figure><h3>Painel</h3><p>O que já pagou, por dia ou por mês, a cada pessoa.</p></div>
-      <div class="tel"><figure><img src="assets/12_preview.jpg" alt="Pré-visualização do relatório total em PDF" loading="lazy"></figure><h3>Relatórios</h3><p>Escolha as categorias e baixe em PDF ou imagem.</p></div>
+      <div class="tel"><figure><img src="assets/v2_07_lancar.jpg" alt="Horas e valores recebidos" loading="lazy"></figure><h3>Horas e valores recebidos</h3><p>Horas e extras dia a dia. O valor recebido entra sozinho no Financeiro.</p></div>
+      <div class="tel"><figure><img src="assets/v2_04_financeiro_3d.jpg" alt="Financeiro em 3D" loading="lazy"></figure><h3>Financeiro em 3D</h3><p>Entradas, saídas e descontos de horas em gráficos, mês a mês.</p></div>
+      <div class="tel"><figure><img src="assets/v2_03_metas_percurso.jpg" alt="Metas com percurso" loading="lazy"></figure><h3>Metas com percurso</h3><p>O caminho até cada objetivo, com lembrete para juntar dinheiro.</p></div>
+      <div class="tel"><figure><img src="assets/v2_05_equipa_whats.jpg" alt="Equipa e WhatsApp" loading="lazy"></figure><h3>Equipa e WhatsApp</h3><p>Toque no ícone e fale com o funcionário. Lembrete de aniversários.</p></div>
+      <div class="tel"><figure><img src="assets/v2_10_pedidos.jpg" alt="Pedidos e lembretes" loading="lazy"></figure><h3>Pedidos e lembretes</h3><p>Prazos e avisos. Os pedidos pagos ficam guardados e entram no Financeiro.</p></div>
+      <div class="tel"><figure><img src="assets/v2_11_cadastro.jpg" alt="Cadastro" loading="lazy"></figure><h3>Cadastro</h3><p>Pessoal ou empresarial, com foto ou logótipo.</p></div>
+      <div class="tel"><figure><img src="assets/v2_02_painel.jpg" alt="Painel com lembretes" loading="lazy"></figure><h3>Painel com lembretes</h3><p>Metas, aniversários e pedidos do dia logo ao abrir.</p></div>
+      <div class="tel"><figure><img src="assets/v2_12_relatorio.jpg" alt="Relatórios" loading="lazy"></figure><h3>Relatórios</h3><p>Colorido ou simples, em PDF ou imagem, por funcionário.</p></div>
     </div>
   </div>
 </section>
@@ -288,19 +299,19 @@ footer a{color:#fff}
 <section class="seccao planos-sec" id="planos" aria-labelledby="planos-t">
   <div class="largura">
     <h2 class="titulo" id="planos-t">Escolha o plano do tamanho da sua equipa.</h2>
-    <p class="intro">Preço por mês para a empresa inteira, não por trabalhador. Todos os planos funcionam no telemóvel e no computador, com os mesmos dados nos dois.</p>
+    <p class="intro">Preço por mês para a empresa inteira, não por funcionário. Todos os planos funcionam no telemóvel e no computador, com os mesmos dados nos dois. Na app, passe o rato ou toque no selo do plano para ver o que inclui.</p>
     <div class="planos">
       <article class="plano bronze" data-plano="bronze">
         <h3>Bronze</h3><p class="para">Para quem trabalha com 1 a 3 pessoas</p>
         <div class="preco">9,90 €<small> / mês</small></div>
-        <ul><li>Até 3 funcionários</li><li>Registo de horas, horas extra e valores recebidos</li><li>Financeiro automático: entradas e saídas com gráficos 3D</li><li>Empresa com logótipo, ficha de funcionários e WhatsApp num toque</li><li>Lembretes de aniversários e metas de poupança</li><li>Relatórios em PDF e imagem, no telemóvel e no computador</li></ul>
+        <ul><li>Até 3 funcionários</li><li>2 dias de horas por funcionário em cada mês</li><li>Valores recebidos e Financeiro automático com gráficos 3D</li><li>1 meta com percurso e lembrete</li><li>Cadastro com foto ou logótipo, WhatsApp da equipa e aniversários</li><li>Relatórios em PDF e imagem, colorido ou simples</li></ul>
         <button type="button" class="btn" data-escolher="bronze">Escolher Bronze</button>
       </article>
       <article class="plano prata" data-plano="prata">
         <span class="selo">Mais escolhido</span>
         <h3>Prata</h3><p class="para">Para equipas até 10 pessoas</p>
         <div class="preco">15,90 €<small> / mês</small></div>
-        <ul><li>Até 10 funcionários</li><li>Tudo o que o Bronze tem</li><li>Pedidos de clientes com prazos e lembretes</li><li>Pagamentos adicionais: despesas, adiantamentos e descontos, com recibos em fotografia</li><li>Repetir semana com um toque</li><li>Relatório total com categorias à escolha</li><li>Ajuda no WhatsApp em dias úteis</li></ul>
+        <ul><li>Até 10 funcionários</li><li>Horas sem limite de dias</li><li>Metas ilimitadas</li><li>Pedidos de clientes com prazos e lembretes</li><li>Pagamentos adicionais: despesas, adiantamentos e descontos, com recibos em fotografia</li><li>Repetir semana com um toque</li><li>Relatório total com categorias à escolha</li><li>Ajuda no WhatsApp em dias úteis</li></ul>
         <button type="button" class="btn" data-escolher="prata">Escolher Prata</button>
       </article>
       <article class="plano ouro" data-plano="ouro">
@@ -371,6 +382,9 @@ footer a{color:#fff}
       <details><summary>Quando fica a conta ativa?</summary><p>Assim que confirmarmos o pagamento combinado no WhatsApp. Até lá, ao entrar na app aparece o aviso de conta a aguardar ativação.</p></details>
       <details><summary>Posso mudar de plano depois?</summary><p>Pode. Fale connosco no WhatsApp e mudamos o plano da sua conta, sem perder os registos.</p></details>
       <details><summary>Posso usar no computador?</summary><p>Pode. Abra <a href="/app/">mkonpay.vercel.app/app</a> no computador e entre com o mesmo email (ou nome de utilizador) e senha do telemóvel: aparecem os mesmos dados nos dois. No Chrome ou no Edge pode clicar em “⬇ Instalar”, no topo da app, para a ter como programa no computador, com ícone próprio.</p></details>
+      <details><summary>Esqueci-me da senha. E agora?</summary><p>No ecrã de entrada toque em “Esqueceu a sua senha?”, escreva o email e a nova senha duas vezes. Recebe um email: toque no link e a nova senha fica ativa.</p></details>
+      <details><summary>Posso falar com a minha equipa pela app?</summary><p>Pode. Registe o WhatsApp de cada funcionário e toque no ícone verde junto ao nome: abre a conversa com ele. No dia de anos aparece o lembrete com a mensagem de parabéns pronta.</p></details>
+      <details><summary>Serve para qualquer tipo de negócio?</summary><p>Sim. Obras, pintura, limpezas, restauração, comércio, beleza, serviços… Faça o cadastro pessoal ou empresarial, com foto ou logótipo, e use as metas, o Financeiro e os pedidos para gerir o dinheiro.</p></details>
       <details><summary>Funciona sem internet?</summary><p>Sim, para registar horas no dia a dia. Quando a ligação volta, os dados sincronizam com a nuvem.</p></details>
     </div>
   </div>
@@ -379,7 +393,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="largura">
-    <div><b style="color:#fff;font-family:var(--display);font-size:20px">MkonPay</b><br>Horas, extras e pagamentos da sua equipa.</div>
+    <div><b style="color:#fff;font-family:var(--display);font-size:20px">MkonPay</b><br>Gestão da equipa e do dinheiro.</div>
     <div>WhatsApp <a href="https://wa.me/351965838589" target="_blank" rel="noopener">+351 965 838 589</a><br><a href="/app/">Entrar na app</a></div>
   </div>
 </footer>
@@ -569,7 +583,7 @@ if(renderer){
   const luz2=new THREE.PointLight(0x5aa0ff,30,30); luz2.position.set(-5,-2,4); cena.add(luz2);
 
   // ecrãs (prints reais da app) com cantos arredondados
-  const ECRAS=['assets/07_registo_tab.jpg','assets/02_fin.jpg','assets/12_preview.jpg'];
+  const ECRAS=['assets/v2_07_lancar.jpg','assets/v2_03_metas_percurso.jpg','assets/v2_05_equipa_whats.jpg'];
   const carregar=src=>new Promise(ok=>{ const im=new Image(); im.onload=()=>{
     const c=document.createElement('canvas'); c.width=780; c.height=1688; const g=c.getContext('2d'), r=90;
     g.beginPath(); g.roundRect(0,0,780,1688,r); g.clip(); g.drawImage(im,0,0,780,1688);

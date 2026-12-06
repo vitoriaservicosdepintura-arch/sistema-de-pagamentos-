@@ -846,6 +846,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 .plano-tag[data-p=ouro]{background:linear-gradient(135deg,#ffe58a,#d4a017);color:#5b3e00}
 #tabbar.cinco{grid-template-columns:repeat(6,minmax(0,1fr))}
 #tabbar.quatro{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tabbar.seis{grid-template-columns:repeat(6,minmax(0,1fr))}
 .plano-oculto{display:none !important}
 .plano-bloq{margin:0 0 8px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px}
 .cl-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -967,6 +968,8 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 .mv-cat.on .ic3d{animation:mtFlut 2s ease-in-out infinite}
 #tabbar button b{font-size:9px}
 @media (prefers-reduced-motion:reduce){.mt-flut,.mt-flut .emo,.mt-novo,.mt-barra i,.dp-barra i,.festa i,#mf-ic.a-pensar .ic3d{animation:none !important}}
+
+main > section.sec-outros.ativa{margin-top:14px}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1043,6 +1046,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   <symbol id="i-registo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><rect x="6.5" y="2.5" width="2.4" height="4.5" rx="1.2"/><rect x="15.1" y="2.5" width="2.4" height="4.5" rx="1.2"/><path fill="#000" opacity=".22" d="M3 9h18v1.6H3z"/><circle cx="16.5" cy="15.5" r="4.2" fill="#000" opacity=".18"/><path fill="#000" opacity=".35" d="M16 13h1v2.6l1.8 1.1-.5.8-2.3-1.4z"/></symbol>
   <symbol id="i-moedas" viewBox="0 0 24 24"><ellipse cx="10" cy="17" rx="7" ry="3"/><ellipse cx="10" cy="13.5" rx="7" ry="3" opacity=".9"/><ellipse cx="10" cy="10" rx="7" ry="3"/><circle cx="17.5" cy="7" r="4.5" opacity=".95"/><path fill="#000" opacity=".3" d="M16.9 4.6h1.2v1.8h1.8v1.2h-1.8v1.8h-1.2V7.6h-1.8V6.4h1.8z"/></symbol>
   <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H18a1 1 0 0 1 1 1v2H6.5a.5.5 0 0 0 0 1H20a1 1 0 0 1 1 1v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A2.5 2.5 0 0 1 4 17.5z"/><rect x="14.5" y="11.5" width="7" height="4.5" rx="2.2" fill="#000" opacity=".25"/><circle cx="17" cy="13.75" r="1.1" fill="#fff"/></symbol>
+  <symbol id="i-despesas" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.3-1.6-2.4 1.6-2.3-1.6-2.3 1.6-2.4-1.6L5 21.5z"/><rect x="8" y="7" width="8" height="1.8" rx=".9" fill="#000" opacity=".25"/><rect x="8" y="10.6" width="5.5" height="1.8" rx=".9" fill="#000" opacity=".25"/><path d="M12 13.5v5M9.8 16.4l2.2 2.2 2.2-2.2" stroke="#000" stroke-opacity=".28" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-meta" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="11" cy="13" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="11" cy="13" r="1.6"/><path d="M11 13l8-8M16.5 3.5l3 .2.2 3-2.4.2z" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="#fff"/></symbol>
   <symbol id="i-relatorio" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path fill="#000" opacity=".22" d="M14.5 2.5v5h5z"/><rect x="7.5" y="10.5" width="9" height="1.5" rx=".75" fill="#fff" opacity=".85"/><rect x="7.5" y="13.5" width="9" height="1.5" rx=".75" fill="#fff" opacity=".85"/><rect x="7.5" y="16.5" width="6" height="1.5" rx=".75" fill="#fff" opacity=".85"/></symbol>
   <symbol id="i-grafico" viewBox="0 0 24 24"><rect x="3" y="12" width="4.2" height="9" rx="1.4"/><rect x="9.9" y="7" width="4.2" height="14" rx="1.4"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.4"/></symbol>
@@ -1065,7 +1069,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v52</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v53</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1119,7 +1123,7 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
     <div id="salvos"></div>
   </section>
 
-  <section data-tab="outros">
+  <section data-tab="registo" class="sec-outros">
     <h2><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span>Pagamentos adicionais</h2>
     <p class="muted" style="margin-top:-6px">Acréscimos e descontos</p>
     <button type="button" data-act="toggle-o" class="sec" style="width:100%">➕ Adicionar pagamento adicional ▾</button>
@@ -1171,9 +1175,13 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 </div>
   </section>
 
+  <section data-tab="despesas">
+    <h2><span class="ic3d c-laranja"><svg><use href="#i-despesas"/></svg></span>Despesas</h2>
+    <div id="despesas"></div>
+  </section>
+
   <section data-tab="carteira">
-    <h2><span class="ic3d c-roxo"><svg><use href="#i-meta"/></svg></span>Metas e despesas</h2>
-    <div class="ct-seg" role="tablist"><button type="button" class="nb" data-act="ct-modo" data-m="metas">🎯 Metas</button><button type="button" class="nb" data-act="ct-modo" data-m="desp">💸 Despesas</button></div>
+    <h2><span class="ic3d c-roxo"><svg><use href="#i-meta"/></svg></span>Metas</h2>
     <div id="carteira"></div>
   </section>
 
@@ -1194,11 +1202,11 @@ main > section.ativa{animation:secEntra .45s cubic-bezier(.2,1.1,.4,1) both}
 </main>
 <nav id="tabbar">
   <button type="button" data-tab-btn="fin"><span class="ic3d c-ciano"><svg><use href="#i-carteira"/></svg></span><b>Financeiro</b></button>
+  <button type="button" data-tab-btn="despesas"><span class="ic3d c-laranja"><svg><use href="#i-despesas"/></svg></span><b>Despesas</b></button>
   <button type="button" data-tab-btn="equipa"><span class="ic3d c-azul"><svg><use href="#i-equipa"/></svg></span><b>Equipa</b></button>
   <button type="button" data-tab-btn="registo"><span class="ic3d c-verde"><svg><use href="#i-registo"/></svg></span><b>Pagamentos</b></button>
-  <button type="button" data-tab-btn="outros"><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span><b>Pagamentos adicionais</b></button>
   <button type="button" data-tab-btn="resumo"><span class="ic3d c-roxo"><svg><use href="#i-grafico"/></svg></span><b>Resumo</b></button>
-  <button type="button" data-tab-btn="carteira"><span class="ic3d c-roxo"><svg><use href="#i-meta"/></svg></span><b>Metas e despesas</b></button>
+  <button type="button" data-tab-btn="carteira"><span class="ic3d c-roxo"><svg><use href="#i-meta"/></svg></span><b>Metas</b></button>
   <button type="button" data-tab-btn="relat"><span class="ic3d c-ciano"><svg><use href="#i-relatorio"/></svg></span><b>Relatório total</b></button>
 </nav>
 
@@ -2211,11 +2219,9 @@ let ctModo='metas', metaForm=null, metaDep=null, movForm=null;
 const hojeISO=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
 const dmY=iso=>iso?iso.split('-').reverse().join('.'):'';
 function renderCarteira(){
-  const el=document.getElementById('carteira'); if(!el) return;
   S.metas=S.metas||[]; S.mov=S.mov||[];
-  document.querySelectorAll('[data-act=ct-modo]').forEach(b=>b.classList.toggle('on',b.dataset.m===ctModo));
-  el.innerHTML=ctModo==='metas'?htmlMetas():htmlDespesas();
-  if(ctModo==='metas'&&metaForm) ligarFormMeta();
+  const m=document.getElementById('carteira'); if(m){ m.innerHTML=htmlMetas(); if(metaForm) ligarFormMeta(); }
+  const d=document.getElementById('despesas'); if(d) d.innerHTML=htmlDespesas();
 }
 
 /* ----- metas ----- */
@@ -2364,8 +2370,8 @@ function guardarMov(){
   if(PLANO==='bronze'){
     // Bronze: sem Relatório total, sem Pagamentos adicionais e sem Repetir semana
     ['scan-box','ver-anexo'].forEach(id=>{ const el=document.getElementById(id); if(el) document.body.appendChild(el); });
-    document.querySelectorAll('[data-tab-btn=relat],section[data-tab=relat],[data-tab-btn=outros],section[data-tab=outros]').forEach(x=>x.classList.add('plano-oculto'));
-    document.getElementById('tabbar').classList.add('quatro');
+    document.querySelectorAll('[data-tab-btn=relat],section[data-tab=relat],section.sec-outros').forEach(x=>x.classList.add('plano-oculto'));
+    document.getElementById('tabbar').classList.add('seis');
     const rep=document.querySelector('[data-act=repetir]');
     if(rep){ const n=document.createElement('p'); n.className='muted plano-bloq';
       n.innerHTML=`🔒 <b>Repetir semana</b> e <b>Pagamentos adicionais</b> estão nos planos Prata e Ouro. <a target="_blank" rel="noopener" href="${linkWhats('Olá! Quero mudar o meu plano MkonPay de Bronze para Prata.')}">Mudar de plano</a>`;
@@ -2833,13 +2839,13 @@ document.body.appendChild(document.getElementById('tema-menu'));
 
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){
-  if(document.querySelector(`section[data-tab=${t}].plano-oculto`)) t='fin';
+  if(document.querySelector(`section[data-tab=${t}]`)&&!document.querySelector(`section[data-tab=${t}]:not(.plano-oculto)`)) t='fin';
   document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('ativa',s.dataset.tab===t));
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('ativo',b.dataset.tabBtn===t));
   try{ localStorage.setItem('pagamentos_tab',t); }catch(e){}
   window.scrollTo({top:0});
   if(t==='relat') renderRelTotal();
-  if(t==='carteira') renderCarteira();
+  if(t==='carteira'||t==='despesas') renderCarteira();
   if(t==='fin') renderFin();   // redesenha para a animação correr sempre que entra
 }
 document.getElementById('tabbar').addEventListener('click',e=>{

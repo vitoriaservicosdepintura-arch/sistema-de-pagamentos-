@@ -1069,7 +1069,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v53</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><span id="logo-emoji">💶</span> MkonPay <small style="font-size:11px;font-weight:500;color:#9c8340">v54</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1079,7 +1079,7 @@ main > section.sec-outros.ativa{margin-top:14px}
 
 <main>
   <section data-tab="fin">
-    <h2><span class="ic3d c-ciano"><svg><use href="#i-carteira"/></svg></span>Financeiro</h2>
+    <h2><span class="ic3d c-ciano"><svg><use href="#i-carteira"/></svg></span>Painel</h2>
     <div id="fin"></div>
   </section>
 
@@ -1176,7 +1176,7 @@ main > section.sec-outros.ativa{margin-top:14px}
   </section>
 
   <section data-tab="despesas">
-    <h2><span class="ic3d c-laranja"><svg><use href="#i-despesas"/></svg></span>Despesas</h2>
+    <h2><span class="ic3d c-laranja"><svg><use href="#i-despesas"/></svg></span>Financeiro</h2>
     <div id="despesas"></div>
   </section>
 
@@ -1201,8 +1201,8 @@ main > section.sec-outros.ativa{margin-top:14px}
   </section>
 </main>
 <nav id="tabbar">
-  <button type="button" data-tab-btn="fin"><span class="ic3d c-ciano"><svg><use href="#i-carteira"/></svg></span><b>Financeiro</b></button>
-  <button type="button" data-tab-btn="despesas"><span class="ic3d c-laranja"><svg><use href="#i-despesas"/></svg></span><b>Despesas</b></button>
+  <button type="button" data-tab-btn="fin"><span class="ic3d c-ciano"><svg><use href="#i-carteira"/></svg></span><b>Painel</b></button>
+  <button type="button" data-tab-btn="despesas"><span class="ic3d c-laranja"><svg><use href="#i-despesas"/></svg></span><b>Financeiro</b></button>
   <button type="button" data-tab-btn="equipa"><span class="ic3d c-azul"><svg><use href="#i-equipa"/></svg></span><b>Equipa</b></button>
   <button type="button" data-tab-btn="registo"><span class="ic3d c-verde"><svg><use href="#i-registo"/></svg></span><b>Pagamentos</b></button>
   <button type="button" data-tab-btn="resumo"><span class="ic3d c-roxo"><svg><use href="#i-grafico"/></svg></span><b>Resumo</b></button>
@@ -1515,7 +1515,7 @@ function salvosHTML(app){
     const fins=(S.fin||[]).filter(f=>f.wid===w.id).sort((a,b)=>a.data.localeCompare(b.data));
     const recebido=fins.reduce((s,f)=>s+(Number(f.valor)||0),0), saldo=t.total-recebido;
     geralRec+=recebido;
-    const finHTML=`<div class="fin-box"><div class="fin-tit">💶 Financeiro</div>
+    const finHTML=`<div class="fin-box"><div class="fin-tit">💶 Painel: valores lançados</div>
       ${fins.length?`<table style="font-size:13px"><tbody>${fins.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.forma||'')}${f.nota?` · ${esc(f.nota)}`:''}</td><td class="r">${eur(f.valor)}</td>${app?`<td class="acoes"><button type="button" class="del" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="muted" style="margin:4px 0">Nenhum valor lançado.</p>'}
       ${fins.length?`<table class="tot-box" style="font-size:13px"><tbody>
         <tr class="final"><td><b>Total lançado</b></td><td class="r big">${eur(recebido)}</td></tr>
@@ -1936,7 +1936,7 @@ const RT_CATS=[
   ['adicionais','Pagamentos adicionais','acréscimos e descontos',true],
   ['horasdesc','Horas descontadas','descontos em horas',true],
   ['comprov','Comprovativos','imagens dos recibos',true],
-  ['fin','Valores lançados','registos do Financeiro',false],
+  ['fin','Valores lançados','pagamentos lançados no Painel',false],
   ['trab','Dados dos trabalhadores','taxa, MBWAY, banco, IBAN',false]
 ];
 let RT={periodo:'tudo',cats:RT_CATS.filter(c=>c[3]).map(c=>c[0]),wids:null};
@@ -2326,7 +2326,7 @@ function htmlDespesas(){
     <div class="dp-k saldo ${saldo<0?'neg':''}">${ic3dEmo(saldo<0?'⚠️':'💰','c-ciano',38)}<div><small>Saldo</small><b>${eur(saldo)}</b></div></div>
   </div>
   ${movForm?formMovHTML():`<div class="dp-bts"><button type="button" class="nb dp-bt ent" data-act="mov-novo" data-t="entrada">＋ Entrada</button><button type="button" class="nb dp-bt sai" data-act="mov-novo" data-t="saida">－ Saída</button></div>`}
-  ${equipa?`<p class="dp-info">👷 Pagou ${eur(equipa)} à equipa em ${MESES[ui.mes]} (Financeiro).</p>`:''}
+  ${equipa?`<p class="dp-info">👷 Pagou ${eur(equipa)} à equipa em ${MESES[ui.mes]} (lançado no Painel).</p>`:''}
   ${cats.length?`<div class="dp-cats"><h3>Para onde foi o dinheiro</h3>${cats.map(([k,v])=>{ const c=catDe(k), pc=sai?v/sai*100:0;
     return `<div class="dp-cat">${ic3dEmo(c[2],c[3],36,'mt-flut')}<div class="dp-cat-txt"><span>${c[1]}</span><div class="dp-barra ${c[3]}"><i style="--p:${pc.toFixed(1)}%"></i></div></div><b>${eur(v)}<small>${Math.round(pc)}%</small></b></div>`; }).join('')}</div>`:''}
   <div class="dp-lista"><h3>Movimentos de ${MESES[ui.mes]}</h3>
@@ -3127,7 +3127,7 @@ document.addEventListener('click',e=>{
       if(!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
       S.fin=S.fin||[]; S.fin.push({id:uid(),wid:b.dataset.wid,data,valor:v,forma:document.getElementById('svf-forma').value,nota:document.getElementById('svf-nota').value.trim()});
       save(); svForm=null; renderSalvos(); break; }
-    case 'fin-novo': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores no Financeiro.'; break; } finForm=!finForm; renderFin(); break;
+    case 'fin-novo': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores no Painel.'; break; } finForm=!finForm; renderFin(); break;
     case 'ir-equipa': mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent=''; break;
     case 'ir-registo': mostrarTab('registo'); break;
     case 'fin-lancar': {

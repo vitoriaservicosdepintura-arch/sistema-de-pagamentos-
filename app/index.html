@@ -1443,6 +1443,69 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .crm-entrar i:empty{display:none}
 @media (max-width:600px){.crm-entrar span{display:none}.crm-nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.crm-nav button{white-space:nowrap}.crm-c-info{grid-template-columns:1fr 1fr}.crm-c-info label{grid-column:1/-1}#crm-corpo{padding:12px}}
 @media (prefers-reduced-motion:reduce){.crm-k,.crm-c,.crm-donut,.crm-bc>i{animation:none !important}}
+/* ===== gráficos 3D premium da Central de clientes ===== */
+.g3-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
+.g3-top h2{margin:0;font-size:16px;color:#1d2433}
+.g3-anim{display:inline-flex;align-items:center;gap:8px;border:1px solid #d6deeb;background:#fff;border-radius:999px;padding:6px 12px 6px 8px;font:inherit;font-size:13px;font-weight:700;color:#1d2433;cursor:pointer}
+.g3-anim i{position:relative;width:34px;height:20px;border-radius:99px;background:#c9d2e0;transition:background .2s}
+.g3-anim i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.g3-anim[aria-pressed=true] i{background:#1fa855}.g3-anim[aria-pressed=true] i::after{transform:translateX(14px)}
+.crm-graf.g3 .crm-cart{position:relative;overflow:hidden;color:#e8edf8;border:1px solid #2a3a6e;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(245,184,46,.16),transparent 55%),linear-gradient(160deg,#1b2a5c,#101a3c 70%);box-shadow:0 14px 30px rgba(16,26,60,.28)}
+.crm-graf.g3 .crm-cart h3{color:#fff !important;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.crm-graf.g3 .crm-cart h3 small{font-size:12px;font-weight:600;color:#9fb0d6}
+.g3-resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.g3-resumo div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}
+.g3-resumo small{display:block;font-size:11px;color:#9fb0d6}.g3-resumo b{font-size:15px;color:#fff;white-space:nowrap}
+.g3-resumo b.up{color:#4ade80}.g3-resumo b.down{color:#ff8a80}
+/* donut */
+.g3-donut-box{display:flex;align-items:center;gap:14px}
+.g3-palco{position:relative;flex:none;width:150px;height:130px;perspective:700px}
+.g3-donut{position:absolute;left:5px;top:-5px;width:140px;height:140px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-20deg)}
+.g3-camada{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--f));
+  -webkit-mask:radial-gradient(circle,transparent 46%,#000 47%);mask:radial-gradient(circle,transparent 46%,#000 47%)}
+.g3-camada.sombra{filter:brightness(.55)}
+.g3-chao{position:absolute;left:12px;right:12px;bottom:4px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.g3-centro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;transform:translateY(-6px)}
+.g3-centro b{font-size:28px;color:#fff;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.5)}.g3-centro small{font-size:10px;color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;letter-spacing:.06em;text-transform:uppercase}
+.g3-leg{flex:1;display:grid;gap:7px}
+.g3-leg>div{display:grid;grid-template-columns:12px 1fr auto;gap:1px 8px;align-items:center;font-size:13.5px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04)}
+.g3-leg i{width:12px;height:12px;border-radius:4px;box-shadow:0 0 10px var(--c)}
+.g3-leg b{color:#fff}.g3-leg small{grid-column:2/4;color:#9fb0d6;font-size:11.5px}
+.g3-leg .g3-pbar{grid-column:2/4;height:4px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.g3-leg .g3-pbar em{display:block;height:100%;border-radius:9px;background:var(--c)}
+/* barras 3D */
+.g3-barras{position:relative;display:flex;align-items:flex-end;gap:4px;height:168px;padding:22px 10px 0 2px;
+  background:repeating-linear-gradient(to top,rgba(255,255,255,.07) 0 1px,transparent 1px 36px);border-bottom:1px solid rgba(255,255,255,.18)}
+.g3-col{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.g3-col>b{font-size:11px;color:#fff;min-height:14px;margin-bottom:9px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.g3-col>small{position:absolute;bottom:-18px;font-size:10px;color:#9fb0d6}
+.g3-cubo{--d:6px;position:relative;width:min(16px,70%);transform-origin:bottom;background:var(--frente);min-height:2px;
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.35)}
+.g3-cubo::before{content:"";position:absolute;left:0;top:calc(var(--d)*-1);width:100%;height:var(--d);background:var(--topo);transform:skewX(-45deg);transform-origin:bottom left}
+.g3-cubo::after{content:"";position:absolute;right:calc(var(--d)*-1);top:0;width:var(--d);height:100%;background:var(--lado);transform:skewY(-45deg);transform-origin:top left}
+.g3-din .g3-cubo{--d:10px;width:min(34px,60%)}
+.g3-dica{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;background:#fff;color:#1d2433;font-size:11.5px;padding:6px 9px;border-radius:9px;box-shadow:0 8px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.15s;z-index:3}
+.g3-col:hover .g3-dica,.g3-col:focus .g3-dica{opacity:1;transform:translateX(-50%)}
+.g3-col:hover .g3-cubo{filter:brightness(1.15)}
+.g3-linha{position:absolute;inset:22px 10px 0 2px;pointer-events:none;overflow:visible}
+.g3-linha path{fill:none;stroke:#fff6d6;stroke-width:2;stroke-dasharray:4 4;opacity:.75}
+.g3-linha circle{fill:#F5B82E;stroke:#fff;stroke-width:1.5}
+.g3-leg-b{display:flex;gap:14px;font-size:12px;color:#9fb0d6;margin-top:24px}
+.g3-leg-b i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* animações (só com o botão ligado) */
+.crm-graf.g3.anim .g3-donut{animation:g3Gira var(--giro,26s) linear infinite}
+@keyframes g3Gira{from{transform:rotateX(58deg) rotateZ(0deg)}to{transform:rotateX(58deg) rotateZ(360deg)}}
+.crm-graf.g3.anim.entra .g3-cubo{animation:g3Sobe .9s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes g3Sobe{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.crm-graf.g3.anim.entra .g3-palco{animation:g3Surge .9s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes g3Surge{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
+.crm-graf.g3.anim.entra .g3-linha path{stroke-dasharray:600;stroke-dashoffset:600;animation:g3Traco 1.4s .5s ease forwards}
+@keyframes g3Traco{to{stroke-dashoffset:0;stroke-dasharray:600}}
+.crm-graf.g3.anim .crm-cart::after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:rotate(18deg);animation:g3Brilho 6s ease-in-out infinite}
+@keyframes g3Brilho{0%,60%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.crm-graf.g3 .g3-donut,.crm-graf.g3 .g3-cubo,.crm-graf.g3 .g3-palco,.crm-graf.g3 .crm-cart::after{animation:none !important}}
+
 
 /* online na central */
 #crm .pt{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b8c0cc;vertical-align:middle}
@@ -1597,7 +1660,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v83</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v84</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -3793,7 +3856,7 @@ function crmSituacao(c){
 }
 function abrirCRM(){
   if(!E_DONO) return;
-  document.body.classList.add('crm-on'); document.getElementById('crm').hidden=false;
+  document.body.classList.add('crm-on'); document.getElementById('crm').hidden=false; crmGrafEntrou=false;
   if(location.hash!=='#clientes') history.replaceState(null,'',location.pathname+'#clientes');
   window.scrollTo(0,0); carregarCRM();
   clearInterval(crmT); crmT=setInterval(()=>{ if(!document.hidden&&document.body.classList.contains('crm-on')) carregarCRM(true); },30000);
@@ -3837,17 +3900,6 @@ function desenharCRM(){
 function crmGeralHTML(){
   const K=crmKPIs();
   const kpi=(e,t,v,sub,cls='')=>`<div class="crm-k ${cls}"><span class="crm-ke">${e}</span><small>${t}</small><b>${v}</b>${sub?`<i>${sub}</i>`:''}</div>`;
-  const porPlano=['bronze','prata','ouro'].map(p=>({p,n:K.pag.filter(c=>c.plano===p).length,v:K.pag.filter(c=>c.plano===p).reduce((s,c)=>s+(+c.preco||0),0)}));
-  const CP={bronze:'#c07d44',prata:'#9aa4ae',ouro:'#e0a91a'}, totP=porPlano.reduce((s,x)=>s+x.n,0);
-  let ac=0; const fatias=totP?porPlano.filter(x=>x.n).map(x=>{ const a=ac/totP*360,b=(ac+x.n)/totP*360; ac+=x.n; return `${CP[x.p]} ${a}deg ${b}deg`; }).join(','):'#e3e8f0 0deg 360deg';
-  // registos dos últimos 14 dias
-  const dias=Array.from({length:14},(_,i)=>{ const d=new Date(Date.now()-(13-i)*864e5).toISOString().slice(0,10); const doDia=K.cs.filter(c=>(c.criado_em||'').slice(0,10)===d);
-    return {d,n:doDia.length,pagos:doDia.filter(c=>c.estado==='ativo').length}; });
-  const mxD=Math.max(1,...dias.map(x=>x.n));
-  // receita dos últimos 6 meses
-  const meses=Array.from({length:6},(_,i)=>{ const dt=new Date(); dt.setDate(1); dt.setMonth(dt.getMonth()-(5-i)); const k=dt.toISOString().slice(0,7);
-    return {k,rot:dt.toLocaleDateString('pt-PT',{month:'short'}),v:(CRM.pags||[]).filter(p=>(p.pago_em||'').startsWith(k)).reduce((s,p)=>s+(+p.valor||0),0)}; });
-  const mxM=Math.max(1,...meses.map(x=>x.v));
   const atencao=crmAtencao();
   return `<div class="crm-kpis">
       ${crmKpiClientes(K)}
@@ -3858,16 +3910,7 @@ function crmGeralHTML(){
       ${kpi('⚠️','Pagamentos em atraso',K.atraso.length,K.atraso.length?'veja em Clientes':'tudo em dia',K.atraso.length?'mal':'')}
       ${kpi('🎯','Leads novos',K.leadsNovos.length,`${CRM.leads.length} no total`)}
     </div>
-    <div class="crm-graf">
-      <div class="crm-cart"><h3>Planos de quem paga</h3>
-        <div class="crm-donut-box"><div class="crm-donut" style="--f:${fatias}"><div><b>${totP}</b><small>a pagar</small></div></div>
-        <div class="crm-leg">${porPlano.map(x=>`<div><i style="background:${CP[x.p]}"></i><span>${NOME_PLANO[x.p]}</span><b>${x.n}</b><small>${eur(x.v)}/mês</small></div>`).join('')}</div></div></div>
-      <div class="crm-cart"><h3>Novos registos · 14 dias</h3>
-        <div class="crm-barras">${dias.map((x,i)=>`<div class="crm-bc" title="${crmDt(x.d)}: ${x.n} registos, ${x.pagos} já a pagar"><b>${x.n||''}</b><i style="height:${x.n/mxD*100}%;animation-delay:${i*40}ms"><em style="height:${x.n?x.pagos/x.n*100:0}%"></em></i><small>${x.d.slice(8)}</small></div>`).join('')}</div>
-        <p class="crm-nota"><i class="q t"></i> registos <i class="q p"></i> já a pagar</p></div>
-      <div class="crm-cart"><h3>Receita recebida · 6 meses</h3>
-        ${CRM.pags===null?'<p class="crm-vazio">Falta ativar o registo de pagamentos na base de dados.</p>':`<div class="crm-barras din">${meses.map((x,i)=>`<div class="crm-bc" title="${x.k}: ${eur(x.v)}"><b>${x.v?Math.round(x.v)+'€':''}</b><i style="height:${x.v/mxM*100}%;animation-delay:${i*60}ms"></i><small>${x.rot}</small></div>`).join('')}</div>`}</div>
-    </div>
+${crmGraficos3D(K)}
     <div class="crm-cart"><h3>Precisa da sua atenção</h3>${atencao.length?atencao.map(a=>`<div class="crm-at ${a.cls}"><span>${a.e}</span><div><b>${esc(a.c.username)}</b><small>${a.txt}</small></div>${a.aviso?crmBtAviso(a.aviso):crmBtWa(a.c,a.m)}</div>`).join(''):'<p class="crm-vazio">Tudo em ordem 👌</p>'}</div>
     <div class="crm-cart"><h3>💳 Dados de pagamento que os clientes veem</h3>
       <p class="crm-nota">Aparecem no botão “Pagar” da app. O cliente paga, toca em “Já paguei” e o aviso chega aqui para confirmar com um toque.</p>
@@ -3886,6 +3929,49 @@ function crmGeralHTML(){
 }
 const METODO={mbway:'MB WAY',transferencia:'transferência',dinheiro:'dinheiro',outro:'outro meio'};
 function crmBtAviso(v){ return `<span class="crm-at-bts">${v.comprovativo?`<button type="button" class="nb" data-act="crm-comp" data-a="${v.id}" title="Ver comprovativo">🧾</button>`:''}<button type="button" class="nb a-ok" data-act="crm-confirmar" data-a="${v.id}">✅ Confirmar</button><button type="button" class="nb a-mal" data-act="crm-recusar" data-a="${v.id}" title="Não recebi">✖</button></span>`; }
+let CRM_ANIM=(()=>{ try{ return localStorage.getItem('mk_crm_anim')!=='0'; }catch(e){ return true; } })(), crmGrafEntrou=false;
+function crmGraficos3D(K){
+  const CP={bronze:['#e0a46a','#c07d44','#7a4a22'],prata:['#e9eef3','#a9b3bd','#5d6873'],ouro:['#ffe08a','#e0a91a','#8a6200']};
+  const porPlano=['bronze','prata','ouro'].map(p=>({p,n:K.pag.filter(c=>c.plano===p).length,v:K.pag.filter(c=>c.plano===p).reduce((s,c)=>s+(+c.preco||0),0)}));
+  const totP=porPlano.reduce((s,x)=>s+x.n,0), mrr=porPlano.reduce((s,x)=>s+x.v,0);
+  let ac=0; const fatias=totP?porPlano.filter(x=>x.n).map(x=>{ const a=ac/totP*360,b=(ac+x.n)/totP*360; ac+=x.n; return `${CP[x.p][1]} ${a}deg ${b}deg`; }).join(','):'#3a4a7a 0deg 360deg';
+  const camadas=Array.from({length:9},(_,i)=>`<div class="g3-camada ${i<8?'sombra':''}" style="transform:translateZ(${i*2}px)"></div>`).join('');
+  // registos dos últimos 14 dias
+  const dias=Array.from({length:14},(_,i)=>{ const d=new Date(Date.now()-(13-i)*864e5).toISOString().slice(0,10); const doDia=K.cs.filter(c=>(c.criado_em||'').slice(0,10)===d);
+    return {d,n:doDia.length,pagos:doDia.filter(c=>c.estado==='ativo').length}; });
+  const mxD=Math.max(1,...dias.map(x=>x.n)), totR=dias.reduce((s,x)=>s+x.n,0), totPg=dias.reduce((s,x)=>s+x.pagos,0), melhor=dias.reduce((a,x)=>x.n>a.n?x:a,dias[0]);
+  // receita dos últimos 6 meses
+  const meses=Array.from({length:6},(_,i)=>{ const dt=new Date(); dt.setDate(1); dt.setMonth(dt.getMonth()-(5-i)); const k=dt.toISOString().slice(0,7);
+    return {k,rot:dt.toLocaleDateString('pt-PT',{month:'short'}).replace('.',''),v:(CRM.pags||[]).filter(p=>(p.pago_em||'').startsWith(k)).reduce((s,p)=>s+(+p.valor||0),0)}; });
+  const mxM=Math.max(1,...meses.map(x=>x.v)), tot6=meses.reduce((s,x)=>s+x.v,0), comR=meses.filter(x=>x.v).length;
+  const este=meses[5].v, ant=meses[4].v, varr=ant?Math.round((este-ant)/ant*100):(este?100:0);
+  const cubo=(h,frente,topo,lado,atraso)=>`<div class="g3-cubo" style="height:${h}%;--frente:${frente};--topo:${topo};--lado:${lado};animation-delay:${atraso}ms"></div>`;
+  const giro=-(Date.now()%26000);
+  const entra=!crmGrafEntrou; crmGrafEntrou=true;
+  return `<div class="g3-top"><h2>📊 Desempenho</h2><button type="button" class="g3-anim" data-act="crm-anim" aria-pressed="${CRM_ANIM}"><i></i>Animação 3D ${CRM_ANIM?'ligada':'desligada'}</button></div>
+    <div class="crm-graf g3 ${CRM_ANIM?'anim':''} ${entra?'entra':''}">
+      <div class="crm-cart"><h3>Planos de quem paga <small>${eur(mrr)}/mês</small></h3>
+        <div class="g3-donut-box">
+          <div class="g3-palco"><div class="g3-chao"></div><div class="g3-donut" style="--f:${fatias};animation-delay:${giro}ms">${camadas}</div>
+            <div class="g3-centro"><b>${totP}</b><small>${totP===1?'cliente paga':'clientes pagam'}</small></div></div>
+          <div class="g3-leg">${porPlano.map(x=>`<div style="--c:${CP[x.p][1]}"><i style="background:${CP[x.p][1]}"></i><span>${NOME_PLANO[x.p]}</span><b>${x.n}</b>
+            <span class="g3-pbar"><em style="width:${totP?x.n/totP*100:0}%"></em></span><small>${totP?Math.round(x.n/totP*100):0}% · ${eur(x.v)}/mês</small></div>`).join('')}</div>
+        </div>
+        <div class="g3-resumo"><div><small>Receita mensal</small><b>${eur(mrr)}</b></div><div><small>Por ano</small><b>${eur(mrr*12)}</b></div><div><small>Média por cliente</small><b>${eur(totP?mrr/totP:0)}</b></div></div></div>
+      <div class="crm-cart"><h3>Novos registos <small>últimos 14 dias</small></h3>
+        <div class="g3-barras">${dias.map((x,i)=>{ const h=x.n/mxD*100, pg=x.n?x.pagos/x.n*100:0;
+          const frente=x.n?`linear-gradient(to top,#22c55e 0 ${pg}%,#5b8def ${pg}% 100%)`:'#3a4a7a';
+          const lado=x.n?`linear-gradient(to top,#15803d 0 ${pg}%,#2c56b8 ${pg}% 100%)`:'#2a3866';
+          const topo=x.n?(pg>=100?'#86efac':'#a9c4ff'):'#4a5a8a';
+          return `<div class="g3-col" tabindex="0"><span class="g3-dica"><b>${crmDt(x.d)}</b> · ${x.n} ${x.n===1?'registo':'registos'} · ${x.pagos} já ${x.pagos===1?'paga':'pagam'}</span><b>${x.n||''}</b>${cubo(h,frente,topo,lado,i*45)}<small>${x.d.slice(8)}</small></div>`; }).join('')}</div>
+        <div class="g3-leg-b"><span><i style="background:#5b8def"></i>registos</span><span><i style="background:#22c55e"></i>já pagam</span></div>
+        <div class="g3-resumo"><div><small>Registos</small><b>${totR}</b></div><div><small>Já pagam</small><b>${totPg} · ${totR?Math.round(totPg/totR*100):0}%</b></div><div><small>Melhor dia</small><b>${melhor.n?crmDt(melhor.d).slice(0,5)+' ('+melhor.n+')':'—'}</b></div></div></div>
+      <div class="crm-cart"><h3>Receita recebida <small>últimos 6 meses</small></h3>
+        ${CRM.pags===null?'<p class="crm-vazio">Falta ativar o registo de pagamentos na base de dados.</p>':`<div class="g3-barras g3-din">${meses.map((x,i)=>`<div class="g3-col" tabindex="0"><span class="g3-dica"><b>${x.rot} ${x.k.slice(0,4)}</b> · ${eur(x.v)}</span><b>${x.v?Math.round(x.v)+' €':''}</b>${x.v?cubo(x.v/mxM*100,'linear-gradient(to top,#c98a00,#ffd25e)','#fff0b3','#8a6200',i*80):cubo(0,'#3a4a7a','#4a5a8a','#2a3866',0)}<small>${x.rot}</small></div>`).join('')}</div>
+        <div class="g3-leg-b"><span><i style="background:#F5B82E"></i>recebido em cada mês</span>${comR?`<span>média ${eur(tot6/comR)}</span>`:''}</div>`}
+        <div class="g3-resumo"><div><small>Total 6 meses</small><b>${eur(tot6)}</b></div><div><small>Média mensal</small><b>${eur(comR?tot6/comR:0)}</b></div><div><small>Este mês</small><b class="${varr>=0?'up':'down'}">${varr>=0?'▲':'▼'} ${Math.abs(varr)}%</b></div></div></div>
+    </div>`;
+}
 function crmAtencao(){
   const r=[], agora=Date.now();
   (CRM.avisos||[]).filter(v=>v.estado==='pendente').forEach(v=>{ const c=CRM.contas.find(x=>x.user_id===v.user_id); if(c) r.push({c,e:'💳',cls:'pag',aviso:v,
@@ -4849,7 +4935,8 @@ document.addEventListener('click',e=>{
     case 'instalar': if(pedidoInstalar){ pedidoInstalar.prompt(); pedidoInstalar.userChoice.finally(()=>{ pedidoInstalar=null; document.getElementById('btn-instalar').hidden=true; }); } break;
     case 'clientes': abrirCRM(); break;
     case 'crm-fechar': fecharCRM(); break;
-    case 'crm-sec': crmSec=b.dataset.s; desenharCRM(); window.scrollTo(0,0); break;
+    case 'crm-sec': crmSec=b.dataset.s; crmGrafEntrou=false; desenharCRM(); window.scrollTo(0,0); break;
+    case 'crm-anim': CRM_ANIM=!CRM_ANIM; try{ localStorage.setItem('mk_crm_anim',CRM_ANIM?'1':'0'); }catch(x){} crmGrafEntrou=false; desenharCRM(); break;
     case 'crm-atualizar': carregarCRM(); break;
     case 'crm-filtro': crmFiltro=b.dataset.f; desenharCRM(); break;
     case 'crm-filtro-on': crmSec='clientes'; crmFiltro='online'; if(!document.body.classList.contains('crm-on')) abrirCRM(); else desenharCRM(); b.classList.contains('toast-on')&&b.remove(); break;

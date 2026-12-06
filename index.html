@@ -594,19 +594,7 @@ document.getElementById('form-chat').addEventListener('submit',async e=>{
 <script src="/assets/mk-i18n.js"></script>
 <script>
 MKI18N.init({
-  ignorar:e=>e.classList.contains('msg')&&!e.classList.contains('acao')&&!e.dataset.tr,
-  // ao escolher um idioma, o assistente abre e dá as boas-vindas nessa língua
-  aoEscolher:async(L,mudou)=>{
-    if(!mudou||typeof abrirChat!=='function') return;
-    const vazio=!msgs.childElementCount; let esc=null;
-    if(!vazio){ abrirChat(); esc=document.createElement('div'); esc.className='escreve'; esc.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(esc); msgs.scrollTop=msgs.scrollHeight; }
-    const pt=L.code==='pt'?'Olá! 😊 Bem-vindo ao MkonPay. Vamos falar em português. Quantas pessoas tem na sua equipa? Ajudo a escolher o plano certo.'
-      :'Olá! 😊 Bem-vindo ao MkonPay. A partir de agora falo consigo neste idioma. Quantas pessoas tem na sua equipa? Ajudo a escolher o plano certo.';
-    const t=await MKI18N.agora(pt,L.code);
-    const txt=t;
-    hist.push({role:'assistant',text:txt}); guardaHist();
-    if(vazio) abrirChat(); else { esc.remove(); bolhaMsg('assistant',txt); }
-  }
+  ignorar:e=>e.classList.contains('msg')&&!e.classList.contains('acao')&&!e.dataset.tr
 });
 MKI18N.montar(document.getElementById('idioma-slot'),'escuro');
 </script>

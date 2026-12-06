@@ -2,6 +2,7 @@
    PT-PT por defeito; EN e ES já traduzidos; qualquer outro idioma é reconhecido e traduzido com IA e fica guardado.
    Os dados das pessoas (nomes, notas, empresa…) e os números nunca vão para o tradutor: são trocados por {0}, {1}… e repostos depois. */
 (function(){
+  if(window.MKI18N) return;   // já carregado nesta página
   const TR_URL='https://wgvxcbfnqzhzjwecoqvg.supabase.co/functions/v1/traduzir-mkonpay';
   const ATRS=['placeholder','title','aria-label','alt'];
   const LETRA=/[A-Za-zÀ-ÿ]/;
@@ -81,7 +82,7 @@
   function guardar(code){ try{ localStorage.setItem('mk_tr_'+code,JSON.stringify(DIC[code])); }catch(e){} }
   async function traduzirPagina(code){
     const meu=++pedido;
-    if(code==='pt'){ aplicarTudo('pt'); mostrarAviso(false); return; }
+    if(code==='pt'){ aplicarTudo('pt'); mostrarAviso(false); clearTimeout(T); setTimeout(()=>{ if(IDIOMA.code==='pt') aplicarTudo('pt'); },400); return; }
     await carregarDic(code); if(meu!==pedido) return;
     const falta=aplicarTudo(code); if(!falta.length){ mostrarAviso(false); return; }
     mostrarAviso(true,'🌐 '+IDIOMA.nome+'…');
@@ -124,6 +125,9 @@
 .mki-menu[hidden]{display:none !important}
 .mki-menu button.mki-op{display:block;width:100%;max-width:100%;margin:0;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:14.5px;font-weight:500;color:#13253b;cursor:pointer;min-height:0;box-shadow:none}
 .mki-menu button.mki-op:hover,.mki-menu button.mki-op.on{background:#e8f1fc}.mki-menu button.mki-op.on{font-weight:700}
+.mki-linha{display:flex;align-items:center;gap:4px}.mki-linha .mki-op{flex:1;min-width:0}
+.mki-menu button.mki-x{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:none;color:#8a97a8;font-size:14px;cursor:pointer;margin:0;padding:0;min-height:0}
+.mki-menu button.mki-x:hover{background:#fdecec;color:#c62828}
 .mki-form{border-top:1px solid #e3eaf3;margin:4px 0 0;padding:10px 6px 4px;display:grid;gap:6px}
 .mki-form label{font-size:13px;font-weight:800;color:#13253b;line-height:1.3}.mki-form label em,.mki-dica em{font-style:normal;font-weight:600;color:#5a6f88}
 .mki-dica{margin:0;font-size:12px;line-height:1.4;color:#33475e}
@@ -158,7 +162,12 @@
     bt.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); menu.hidden=!menu.hidden; bt.setAttribute('aria-expanded',String(!menu.hidden)); desenhar(); });
     document.addEventListener('click',e=>{ if(!menu.hidden&&!el.contains(e.target)) fechar(); });
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ fechar(); bt.focus(); } });
-    menu.addEventListener('click',e=>{ const b=e.target.closest('[data-lang]'); if(!b) return; e.preventDefault(); e.stopPropagation(); fechar(); escolher(b.dataset.lang,b.dataset.nome,false,b.dataset.pais,true); });
+    menu.addEventListener('click',e=>{
+      const x=e.target.closest('[data-rm]');
+      if(x){ e.preventDefault(); e.stopPropagation(); const c=x.dataset.rm; let o=[]; try{ o=JSON.parse(localStorage.getItem('mk_idiomas')||'[]'); }catch(y){}
+        try{ localStorage.setItem('mk_idiomas',JSON.stringify(o.filter(z=>z.code!==c))); localStorage.removeItem('mk_tr_'+c); }catch(y){} delete DIC[c];
+        if(IDIOMA.code===c) escolher('pt','Português',false,'PT'); else desenhar(); return; }
+      const b=e.target.closest('[data-lang]'); if(!b) return; e.preventDefault(); e.stopPropagation(); fechar(); escolher(b.dataset.lang,b.dataset.nome,false,b.dataset.pais,true); });
     menu.querySelector('form').addEventListener('submit',async e=>{
       e.preventDefault(); e.stopPropagation(); const inp=menu.querySelector('input'), msg=menu.querySelector('.mki-msg'), nome=inp.value.trim();
       if(!nome){ msg.textContent='✍️ Escreva um idioma · Type a language'; inp.focus(); return; }
@@ -176,7 +185,8 @@
     seletores.forEach(el=>{
       el.querySelector('.mki-bt b').textContent=IDIOMA.code.split('-')[0].toUpperCase();
       el.querySelector('.mki-flag').innerHTML=bandeiraImg(IDIOMA.pais||BASE[IDIOMA.code]);
-      el.querySelector('.mki-outros').innerHTML=outros.map(o=>`<button type="button" class="mki-op" data-lang="${String(o.code).replace(/[^a-zA-Z0-9-]/g,'')}" data-nome="${String(o.nome).replace(/["<>&]/g,'')}" data-pais="${String(o.pais||'').replace(/[^A-Za-z]/g,'')}">${bandeiraImg(o.pais)} ${String(o.nome).replace(/[<>&]/g,'')}</button>`).join('');
+      el.querySelector('.mki-outros').innerHTML=outros.map(o=>{ const c=String(o.code).replace(/[^a-zA-Z0-9-]/g,''), n=String(o.nome).replace(/[<>&"]/g,'');
+        return `<div class="mki-linha"><button type="button" class="mki-op" data-lang="${c}" data-nome="${n}" data-pais="${String(o.pais||'').replace(/[^A-Za-z]/g,'')}">${bandeiraImg(o.pais)} ${n}</button><button type="button" class="mki-x" data-rm="${c}" aria-label="Remover ${n} · Remove ${n}" title="Remover · Remove">✕</button></div>`; }).join('');
       el.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===IDIOMA.code));
     });
   }

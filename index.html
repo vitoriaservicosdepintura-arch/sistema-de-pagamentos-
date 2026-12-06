@@ -354,6 +354,7 @@ footer a{color:#fff}
       <form class="cartao" id="form-registo" novalidate>
         <div id="reg-campos">
           <label class="campo">Nome de utilizador<input name="username" autocomplete="nickname" autocapitalize="none" spellcheck="false" required maxlength="40" placeholder="ex: Silva &amp; Filhos"><small id="u-ajuda">Pode usar o nome da empresa.</small><small class="erro-campo" id="u-erro"></small></label>
+          <label class="campo">WhatsApp <small style="font-weight:500">(opcional — para o ajudarmos no teste)</small><input type="tel" name="telefone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="ex: 912 345 678"></label>
           <label class="campo">Email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" required placeholder="nome@empresa.pt"><small class="erro-campo" id="e-erro"></small></label>
           <label class="campo">Senha
             <span class="senha-linha"><input type="password" name="senha" autocomplete="new-password" required minlength="8" placeholder="mínimo 8 caracteres"><button type="button" id="ver-senha" aria-label="Mostrar senha">Mostrar</button></span>
@@ -504,7 +505,8 @@ fr.addEventListener('submit',async e=>{
     const {data:livre,error:e1}=await sb.rpc('nome_disponivel',{u});
     if(e1) throw e1;
     if(!livre){ erroCampo('u-erro',fr.username,`O nome "${u}" já está a ser usado. Escolha outro.`); return; }
-    const {data:reg,error}=await sb.auth.signUp({email,password:senha,options:{data:{username:u,plano}}});
+    const telefone=(fr.telefone?fr.telefone.value:'').replace(/[^0-9+]/g,'').slice(0,20);
+    const {data:reg,error}=await sb.auth.signUp({email,password:senha,options:{data:{username:u,plano,telefone}}});
     // o Supabase não devolve erro quando o email já existe: devolve um utilizador sem identidades
     if(!error&&reg&&reg.user&&Array.isArray(reg.user.identities)&&reg.user.identities.length===0){
       erroCampo('e-erro',fr.email,'Este email já tem conta. Entre na app com a senha que escolheu no primeiro registo, ou fale connosco no WhatsApp.'); return;

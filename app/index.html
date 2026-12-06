@@ -1282,6 +1282,110 @@ header #faixa-teste{width:100%;padding:6px 8px;font-size:12.5px;gap:6px}
   #tabbar .tb-logo svg{width:56px !important;height:52px !important}
   #tabbar .tb-logo{padding:2px 0 6px !important}
 }
+
+/* resumo das metas no Painel */
+.pm-res{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--fxb);border-radius:16px;padding:12px;margin-top:8px}
+.pm-cofre{position:relative;text-align:center}
+.pm-cofre svg{width:120px;height:120px;display:block;margin:auto}
+.pm-nivel{transform:translateY(var(--y));animation:pmEnche 2.2s cubic-bezier(.2,1,.3,1) both}
+@keyframes pmEnche{from{transform:translateY(110px)}}
+.pm-onda{animation:pmOnda 2.8s linear infinite}
+@keyframes pmOnda{to{transform:translateX(30px)}}
+.pm-cai{animation:pmCai 3.3s ease-in infinite;opacity:0}
+@keyframes pmCai{0%{transform:translateY(-10px);opacity:0}10%{opacity:1}55%{transform:translateY(70px);opacity:1}62%{opacity:0}100%{opacity:0;transform:translateY(70px)}}
+.pm-cofre-pct{position:absolute;left:0;right:0;top:46px;font-size:22px;color:#1d2b53;text-shadow:0 1px 0 #fff,0 0 6px #fff}
+.pm-dados>b{display:block;font-size:15px;margin-bottom:6px}
+.pm-linha{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px dashed var(--fxb)}
+.pm-linha span{color:var(--fxsub)}
+.pm-prox{margin-top:8px;font-size:12.5px;font-weight:700;color:#c06a00}
+.pm-dica{margin:8px 0 0;font-size:12.5px;color:var(--fxsub);line-height:1.4}
+@media (max-width:420px){.pm-res{grid-template-columns:1fr}}
+@media (min-width:900px){.pm-res{margin-top:8px}.pm-res.largo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.pm-nivel,.pm-onda,.pm-cai{animation:none !important}.pm-cai{display:none}}
+
+/* ================= central de clientes ================= */
+body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-teste,body.crm-on #fundo-tema{display:none !important}
+#crm .crm-cart h3{color:#1d2433}
+#crm{min-height:100vh;background:#f3f5fa;color:#1d2433;font-family:inherit}
+#crm[hidden]{display:none}
+.crm-topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#1D2B53,#2E4278);color:#fff;box-shadow:0 8px 24px rgba(16,26,60,.25)}
+.crm-marca{display:flex;align-items:center;gap:10px}.crm-marca svg{width:44px;height:41px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.crm-marca b{display:block;font-size:19px}.crm-marca small{display:block;font-size:12px;color:#b9c4e0}
+.crm-nav{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:center}
+.crm-nav button,.crm-bts button{min-height:0 !important;padding:8px 14px !important;border-radius:12px !important;background:rgba(255,255,255,.1) !important;color:#fff !important;border:1px solid rgba(255,255,255,.18) !important;box-shadow:none !important;font-size:14px !important;font-weight:700}
+.crm-nav button.on{background:#F5B82E !important;color:#2a1d00 !important;border-color:#F5B82E !important}
+.crm-bts{display:flex;gap:6px}
+#crm-corpo{max-width:1240px;margin:0 auto;padding:18px}
+.crm-vazio{color:#6b7488;text-align:center;padding:14px}
+.crm-intro{margin:0 0 12px;color:#4a5570}
+.crm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.crm-k{position:relative;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 8px 20px rgba(16,26,60,.07);border:1px solid #e3e8f2;animation:crmSobe .5s ease both}
+.crm-k small{display:block;color:#6b7488;font-size:12.5px}.crm-k b{display:block;font-size:26px;margin-top:2px}.crm-k i{display:block;font-style:normal;font-size:12px;color:#6b7488;margin-top:2px}
+.crm-ke{position:absolute;right:12px;top:10px;font-size:22px;opacity:.85}
+.crm-k.ok b{color:#1f8a4c}.crm-k.din b{color:#b07a00}.crm-k.teste b{color:#a87800}.crm-k.mal b{color:#c62828}
+.crm-kpis.mini .crm-k b{font-size:22px}
+@keyframes crmSobe{from{opacity:0;transform:translateY(10px)}}
+.crm-graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}
+.crm-cart{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(16,26,60,.07);border:1px solid #e3e8f2;margin-bottom:12px}
+.crm-cart h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.crm-cart h3 span{margin-left:auto;background:#1D2B53;color:#fff;border-radius:999px;padding:1px 9px;font-size:13px}
+.crm-donut-box{display:flex;align-items:center;gap:16px}
+.crm-donut{flex:none;width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--f));display:grid;place-items:center;transform:perspective(500px) rotateX(35deg);box-shadow:0 3px 0 rgba(0,0,0,.12),0 6px 0 rgba(0,0,0,.08),0 16px 24px rgba(0,0,0,.15);animation:crmGira 1.2s cubic-bezier(.2,1,.3,1) both}
+@keyframes crmGira{from{transform:perspective(500px) rotateX(35deg) rotate(-180deg) scale(.5);opacity:0}}
+.crm-donut>div{width:64%;height:64%;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.crm-donut b{font-size:24px}.crm-donut small{font-size:11px;color:#6b7488}
+.crm-leg{display:grid;gap:8px;flex:1}.crm-leg>div{display:grid;grid-template-columns:12px 1fr auto;gap:2px 8px;align-items:center;font-size:14px}
+.crm-leg i{width:12px;height:12px;border-radius:4px}.crm-leg small{grid-column:2/4;color:#6b7488;font-size:12px}
+.crm-barras{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:16px}
+.crm-bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:11px}
+.crm-bc>b{font-size:11px;min-height:13px}.crm-bc small{color:#6b7488}
+.crm-bc>i{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#8fb3ff,#2F80ED);position:relative;overflow:hidden;transform-origin:bottom;animation:crmBarra .8s cubic-bezier(.2,1.3,.4,1) both;min-height:2px}
+.crm-bc>i em{position:absolute;left:0;right:0;bottom:0;background:#1fa855}
+.crm-barras.din .crm-bc>i{background:linear-gradient(180deg,#ffe08a,#e0a21a);max-width:40px}
+@keyframes crmBarra{from{transform:scaleY(0)}}
+.crm-nota{font-size:12.5px;color:#6b7488;margin:6px 0 10px}
+.crm-nota .q{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}.q.t{background:#2F80ED}.q.p{background:#1fa855}
+.crm-at{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#f7f9fd;margin-top:6px;border-left:4px solid #9fb0cf}
+.crm-at>div{flex:1;min-width:0}.crm-at b{display:block}.crm-at small{display:block;color:#6b7488;font-size:12.5px}
+.crm-at.teste{border-left-color:#F5B82E}.crm-at.fim{border-left-color:#e07a1f}.crm-at.mal{border-left-color:#e0533a}
+.crm-filtros{display:grid;gap:10px;margin-bottom:12px}
+#crm-busca{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #d6deeb;font-size:15px;background:#fff}
+.crm-chips{display:flex;gap:6px;flex-wrap:wrap}
+.crm-chips button{min-height:0 !important;padding:7px 12px !important;border-radius:999px !important;background:#fff !important;color:#1d2433 !important;border:1px solid #d6deeb !important;box-shadow:none !important;font-size:13px !important}
+.crm-chips button.on{background:#1D2B53 !important;color:#fff !important;border-color:#1D2B53 !important}
+.crm-chips small{opacity:.7}
+.crm-lista{display:grid;gap:12px}
+@media (min-width:900px){.crm-lista{grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}}
+.crm-c{background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(16,26,60,.06);border:1px solid #e3e8f2;border-left:6px solid #9fb0cf;animation:crmSobe .4s ease both}
+.crm-c.est-pagante{border-left-color:#1fa855}.crm-c.est-teste{border-left-color:#F5B82E}.crm-c.est-fimteste{border-left-color:#e07a1f}.crm-c.est-atraso{border-left-color:#e0533a}.crm-c.est-pausado{border-left-color:#8a94a6;opacity:.9}.crm-c.est-banido{border-left-color:#1d1d1d;opacity:.75}
+.crm-c-top{display:flex;align-items:center;gap:10px}
+.crm-av{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(160deg,#2E4278,#16224D)}
+.crm-av.lead{background:linear-gradient(160deg,#ffb35c,#e07a1f)}
+.crm-av .pt{position:absolute;right:-1px;bottom:-1px;border:2px solid #fff}
+.crm-c-n{flex:1;min-width:0}.crm-c-n b{display:block;font-size:16px}.crm-c-n small{display:block;font-size:12.5px;color:#6b7488;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crm-est{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#f1f4f9;white-space:nowrap}
+.crm-c-info{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin:10px 0}
+.crm-c-info>div,.crm-c-info label{background:#f7f9fd;border-radius:10px;padding:6px 8px;font-size:12px;color:#6b7488}
+.crm-c-info b{display:block;color:#1d2433;font-size:14px}
+.crm-c-info select{width:100%;padding:4px;font-size:13px;margin-top:2px}
+.crm-c-acoes{display:flex;flex-wrap:wrap;gap:6px}
+.crm-c-acoes .nb,.crm-at .nb,.crm-c-acoes a.nb{min-height:0 !important;padding:7px 11px !important;border-radius:10px !important;font-size:13px !important;background:#eef2f8 !important;color:#1d2433 !important;border:1px solid #d6deeb !important;box-shadow:none !important;text-decoration:none;display:inline-flex;align-items:center}
+.crm-c-acoes .a-ok{background:#1fa855 !important;color:#fff !important;border-color:#1fa855 !important}
+.crm-c-acoes .a-mal{color:#c62828 !important}
+.nb.crm-wa,.crm-wa-a{background:#e5f8ec !important;color:#137a40 !important;border-color:#b7e6c8 !important}
+.crm-nota-in{width:100%;margin-top:8px;border:1px dashed #d6deeb;border-radius:10px;padding:7px 10px;font-size:13px;resize:vertical;background:#fffef6;font-family:inherit}
+.crm-nota-in.gravado{border-color:#1fa855;background:#f0fbf4}.crm-nota-in.erro{border-color:#e0533a}
+.crm-form{display:grid;gap:8px}.crm-form input{padding:10px;border-radius:10px;border:1px solid #d6deeb}
+.crm-copia{background:#f7f9fd;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin-bottom:8px}
+.crm-c select[data-lead-estado]{width:auto;padding:6px;font-size:13px}
+.crm-fid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.crm-grupo.vazio{opacity:.75}
+.crm-msg summary{cursor:pointer;font-size:12.5px;color:#2F80ED;margin-top:8px}.crm-msg p{font-size:13px;background:#f7f9fd;border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.crm-entrar{min-height:0 !important;padding:6px 12px !important;font-size:13px !important;font-weight:800;background:linear-gradient(135deg,#ffe58a,#e0a91a) !important;color:#4a3300 !important;border:0 !important;box-shadow:0 3px 0 #b07a00 !important;position:relative;white-space:nowrap}
+.crm-entrar i{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;border-radius:9px;background:#1fa855;color:#fff;font-style:normal;font-size:11px;line-height:18px;padding:0 4px;box-shadow:0 0 0 2px #fff}
+.crm-entrar i:empty{display:none}
+@media (max-width:600px){.crm-entrar span{display:none}.crm-nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.crm-nav button{white-space:nowrap}.crm-c-info{grid-template-columns:1fr 1fr}.crm-c-info label{grid-column:1/-1}#crm-corpo{padding:12px}}
+@media (prefers-reduced-motion:reduce){.crm-k,.crm-c,.crm-donut,.crm-bc>i{animation:none !important}}
 @media (prefers-reduced-motion:reduce){#fundo-tema,#fundo-tema *{animation:none !important}}
 
 /* ==== versão para computador (ecrãs largos) ==== */
@@ -1407,7 +1511,7 @@ header #faixa-teste{width:100%;padding:6px 8px;font-size:12.5px;gap:6px}
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v71</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono" data-act="clientes" style="min-height:0;padding:6px 10px;font-size:13px" title="Clientes" aria-label="Clientes">👑</button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v72</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px"><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1558,6 +1662,19 @@ header #faixa-teste{width:100%;padding:6px 8px;font-size:12.5px;gap:6px}
     <div id="resumo"></div>
   </section>
 </main>
+<div id="crm" hidden>
+  <div class="crm-topo">
+    <div class="crm-marca"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="crmnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE4F5"/></linearGradient><radialGradient id="crmb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B5D8FF"/><stop offset="1" stop-color="#4D9BFF"/></radialGradient><radialGradient id="crmg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="crmo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="crmf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#crmf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#9DAED6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#crmnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#2468C9"/><circle cx="20" cy="27.5" r="11" fill="url(#crmb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#crmg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#crmo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg><div><b>Central de clientes</b><small id="crm-estado">MkonPay · administração</small></div></div>
+    <nav class="crm-nav" aria-label="Secções da central">
+      <button type="button" class="nb on" data-act="crm-sec" data-s="geral">📊 Visão geral</button>
+      <button type="button" class="nb" data-act="crm-sec" data-s="clientes">👥 Clientes</button>
+      <button type="button" class="nb" data-act="crm-sec" data-s="leads">🎯 Leads</button>
+      <button type="button" class="nb" data-act="crm-sec" data-s="fidel">💛 Fidelização</button>
+    </nav>
+    <div class="crm-bts"><button type="button" class="nb crm-atual" data-act="crm-atualizar" title="Atualizar">⟳</button><button type="button" class="nb crm-sair" data-act="crm-fechar">← Voltar à app</button></div>
+  </div>
+  <div id="crm-corpo"><p class="crm-vazio">A carregar…</p></div>
+</div>
 <nav id="tabbar">
   <div class="tb-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="tbnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="tbb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="tbg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="tbo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="tbf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#tbf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#tbnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#tbb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#tbg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#tbo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></div>
   <button type="button" data-tab-btn="fin"><span class="ic3d c-ciano"><svg><use href="#i-carteira"/></svg></span><b>Painel</b></button>
@@ -2674,8 +2791,8 @@ if(RECUP){
 }
 function mostrarPendente(c){
   const el=document.getElementById('lg-pend'); if(!el) return;
-  const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso', fimTeste=c.estado==='teste';
-  el.innerHTML=`<b>${suspensa?'⛔ Conta suspensa':fimTeste?'🧪 O seu teste grátis terminou':'⏳ Conta a aguardar ativação'}</b>
+  const plano=NOME_PLANO[c.plano]||c.plano, suspensa=c.estado==='suspenso'||c.estado==='banido', fimTeste=c.estado==='teste';
+  el.innerHTML=`<b>${c.estado==='banido'?'⛔ Conta bloqueada':suspensa?'⏸ Conta pausada':fimTeste?'🧪 O seu teste grátis terminou':'⏳ Conta a aguardar ativação'}</b>
     <p>Olá <b>${esc(c.username)}</b>! ${suspensa?'O acesso a esta conta está suspenso.':fimTeste?`Os 3 dias grátis do plano <b>${plano}</b> acabaram. Os seus dados ficam guardados: confirme o pagamento${c.preco?` (${eur(c.preco)}/mês)`:''} e continua exatamente onde parou.`:`O seu plano <b>${plano}</b>${c.preco?` (${eur(c.preco)}/mês)`:''} fica ativo assim que o pagamento for confirmado.`}</p>
     <a class="lg-whats" target="_blank" rel="noopener" href="${linkWhats(`Olá! Sou ${c.username} (${c.email}). ${suspensa?'A minha conta MkonPay está suspensa, podem ajudar?':`${fimTeste?'Terminei o teste grátis e quero':'Quero'} ativar o meu plano ${plano} do MkonPay.`}`)}">💬 Falar no WhatsApp</a>`;
   el.hidden=false;
@@ -3041,6 +3158,51 @@ function painelMetas(){
         </svg>
         ${l?`<div class="pm-lemb ${l.devido?'devido':''}">🔔 ${l.devido?`Hoje é dia de juntar <b>${eur(l.valor)}</b>`:`${FREQ_TXT[m.freq]}: junte ${eur(l.valor)} · próximo ${dmY(l.proxima)}`}${l.devido?`<button type="button" class="nb" data-act="meta-ir-juntar" data-id="${m.id}">＋ Juntar</button>`:''}</div>`:''}
       </div>`; }).join('')}
+    ${resumoMetas(lst,Math.min(4,lst.length)%2===0)}
+  </div>`;
+}
+function resumoMetas(lst,largo){
+  const alvo=lst.reduce((s,m)=>s+(+m.alvo||0),0), g=lst.reduce((s,m)=>s+Math.max(0,metaGuardado(m)),0), pct=alvo>0?Math.min(100,g/alvo*100):0;
+  const feitas=lst.filter(m=>metaGuardado(m)>=m.alvo).length;
+  // ritmo: média por dia desde o primeiro depósito
+  const deps=lst.flatMap(m=>m.dep||[]).filter(d=>d.valor>0).sort((a,b)=>a.data.localeCompare(b.data));
+  const dias=deps.length?Math.max(1,(Date.now()-new Date(deps[0].data))/864e5):0, ritmo=dias?g/dias:0;
+  const falta=Math.max(0,alvo-g), prev=ritmo>0?new Date(Date.now()+falta/ritmo*864e5):null;
+  const prox=lst.filter(m=>m.freq&&metaGuardado(m)<m.alvo).map(m=>({m,l:lembMeta(m)})).sort((a,b)=>(a.l.devido?'0':a.l.proxima).localeCompare(b.l.devido?'0':b.l.proxima))[0];
+  const DICAS=['Junte logo quando recebe, antes de gastar: chega à meta mais depressa.','Pequenos valores todos os dias contam mais do que parece.','Dê um nome concreto à meta: é mais fácil não desistir.','Quando atingir 50%, festeje: já fez a parte mais difícil.','Ative o lembrete diário e deixe a app lembrar-se por si.'];
+  const dica=DICAS[new Date().getDate()%DICAS.length];
+  const nivel=(84-pct*0.7).toFixed(1);
+  return `<div class="pm-res${largo?' largo':''}">
+    <div class="pm-cofre">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><clipPath id="pmJar"><path d="M30 26h60v8c8 4 12 12 12 22v40c0 8-6 14-14 14H32c-8 0-14-6-14-14V56c0-10 4-18 12-22z"/></clipPath>
+          <linearGradient id="pmAg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a21a"/></linearGradient></defs>
+        <ellipse cx="60" cy="113" rx="40" ry="5" fill="rgba(0,0,0,.12)"/>
+        <g clip-path="url(#pmJar)">
+          <rect x="0" y="0" width="120" height="120" fill="#eef3fb"/>
+          <g class="pm-nivel" style="--y:${nivel}px">
+            <path class="pm-onda" d="M-40 0q15-6 30 0t30 0 30 0 30 0 30 0 30 0V140H-40z" fill="url(#pmAg)"/>
+            ${[18,34,50,66,82,98].map((x,i)=>`<circle cx="${x}" cy="${12+(i%3)*9}" r="6" fill="#f5b82e" stroke="#c48a0c" stroke-width="1.4"/>`).join('')}
+          </g>
+        </g>
+        <path d="M30 26h60v8c8 4 12 12 12 22v40c0 8-6 14-14 14H32c-8 0-14-6-14-14V56c0-10 4-18 12-22z" fill="none" stroke="#9fb0cf" stroke-width="3"/>
+        <rect x="26" y="18" width="68" height="10" rx="4" fill="#c9d4e8" stroke="#9fb0cf" stroke-width="2"/>
+        <path d="M36 44v46" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        ${[0,1,2].map(i=>`<g class="pm-cai" style="animation-delay:${i*1.1}s"><circle cx="${50+i*10}" cy="0" r="6" fill="#f5b82e" stroke="#c48a0c" stroke-width="1.4"/><text x="${50+i*10}" y="3" font-size="7" text-anchor="middle" fill="#7a5200" font-weight="700">€</text></g>`).join('')}
+      </svg>
+      <b class="pm-cofre-pct" data-count-pct="${pct.toFixed(0)}">${Math.round(pct)}%</b>
+    </div>
+    <div class="pm-dados">
+      <b>Todas as metas</b>
+      <div class="pm-linha"><span>Guardado</span><b>${eur(g)}</b></div>
+      <div class="pm-linha"><span>Objetivo total</span><b>${eur(alvo)}</b></div>
+      <div class="pm-linha"><span>Falta</span><b>${eur(falta)}</b></div>
+      <div class="pm-linha"><span>Ritmo</span><b>${ritmo?eur(ritmo*7)+'/semana':'—'}</b></div>
+      <div class="pm-linha"><span>Previsão</span><b>${prev?prev.toLocaleDateString('pt-PT',{month:'short',year:'numeric'}):'junte o 1.º valor'}</b></div>
+      <div class="pm-linha"><span>Metas atingidas</span><b>${feitas} de ${lst.length}</b></div>
+      ${prox?`<div class="pm-prox">🔔 ${prox.l.devido?'Hoje':'Próximo: '+dmY(prox.l.proxima)} · ${esc(prox.m.desc)} · ${eur(prox.l.valor)}</div>`:''}
+      <p class="pm-dica">💡 ${dica}</p>
+    </div>
   </div>`;
 }
 /* ----- lembretes: aniversários e pedidos ----- */
@@ -3284,7 +3446,7 @@ function renderMais(){
   const t=[['carteira','Metas','🎯','c-roxo',`${(S.metas||[]).length} ${(S.metas||[]).length===1?'meta':'metas'}`,true],
     ['pedidos','Pedidos e lembretes','📋','c-laranja',PODE.pedidos?`${pend} em aberto${LIMITE_PED[PLANO]!==Infinity?` · ${pedidosNoMes()}/${LIMITE_PED[PLANO]}`:''}`:'Plano Prata',PODE.pedidos],
     ['relat','Relatório total','📑','c-azul',PODE.relatorio?'PDF e imagem':TESTE?'Depois de ativar':'Plano Ouro',PODE.relatorio]];
-  if(E_DONO) t.push(['clientes','Clientes','👑','c-laranja','Contas e pedidos do site',true]);
+  if(E_DONO) t.unshift(['clientes','Central de clientes','👑','c-laranja','Clientes, leads e fidelização',true]);
   t.push(['empresa','Cadastro','⚙️','c-ciano',EMP().nome?esc(EMP().nome):'Pessoal ou empresarial',true]);
   el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'}" data-act="ir-tab" data-t="${k}">${ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
 }
@@ -3338,11 +3500,243 @@ async function renderClientes(){
 }
 // enquanto o separador Clientes está aberto, atualiza a lista a cada 30 segundos
 setInterval(()=>{ const sec=document.querySelector('section[data-tab=clientes]'); if(sec&&sec.classList.contains('ativa')&&!document.hidden) renderClientes(); },30000);
+/* ================= CENTRAL DE CLIENTES (página própria do dono) ================= */
+let CRM={contas:[],leads:[],pags:[],t:0}, crmSec='geral', crmFiltro='todos', crmBusca='', crmT=null;
+const crmOnline=c=>c.visto_em&&Date.now()-new Date(c.visto_em).getTime()<150000;
+const crmVisto=c=>{ if(crmOnline(c)) return 'online agora'; if(!c.visto_em) return 'ainda não entrou'; const m=Math.round((Date.now()-new Date(c.visto_em).getTime())/60000); return 'visto há '+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' dias'); };
+const crmDt=d=>d?new Date(d).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—';
+const crmHoje=()=>new Date().toISOString().slice(0,10);
+function crmSituacao(c){
+  const agora=Date.now();
+  if(c.estado==='banido') return ['banido','⛔ Banido'];
+  if(c.estado==='suspenso') return ['pausado','⏸ Pausado'];
+  if(c.estado==='teste') return Date.parse(c.teste_ate)>agora?['teste','🧪 Em teste'] : ['fimteste','⌛ Teste terminou'];
+  if(c.estado==='ativo') return c.pago_ate&&c.pago_ate<crmHoje()?['atraso','⚠️ Pagamento em atraso']:['pagante','✅ A pagar'];
+  return ['pendente','⏳ Pendente'];
+}
+function abrirCRM(){
+  if(!E_DONO) return;
+  document.body.classList.add('crm-on'); document.getElementById('crm').hidden=false;
+  if(location.hash!=='#clientes') history.replaceState(null,'',location.pathname+'#clientes');
+  window.scrollTo(0,0); carregarCRM();
+  clearInterval(crmT); crmT=setInterval(()=>{ if(!document.hidden&&document.body.classList.contains('crm-on')) carregarCRM(true); },30000);
+}
+function fecharCRM(){ document.body.classList.remove('crm-on'); document.getElementById('crm').hidden=true; clearInterval(crmT); history.replaceState(null,'',location.pathname); }
+async function carregarCRM(silencioso){
+  const corpo=document.getElementById('crm-corpo');
+  if(!sb||!nuvemUid){ corpo.innerHTML='<p class="crm-vazio">Entre com ligação à internet para ver os clientes.</p>'; return; }
+  const [a,b,c]=await Promise.all([sb.from('contas').select('*').neq('plano','dono').order('criado_em',{ascending:false}),
+    sb.from('leads').select('*').order('criado_em',{ascending:false}).limit(200),
+    sb.from('cliente_pagamentos').select('*').order('pago_em',{ascending:false}).limit(500)]);
+  if(a.error){ corpo.innerHTML='<p class="crm-vazio">Não foi possível ler os clientes: '+esc(a.error.message)+'</p>'; return; }
+  CRM={contas:a.data||[],leads:b.data||[],pags:c.error?null:(c.data||[]),t:Date.now()};
+  const on=CRM.contas.filter(crmOnline).length, bd=document.getElementById('crm-badge'); if(bd) bd.textContent=on?on:'';
+  document.getElementById('crm-estado').textContent=`${on} ${on===1?'cliente online':'clientes online'} · atualizado às ${new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}`;
+  const foco=document.activeElement; if(silencioso&&foco&&foco.closest&&foco.closest('#crm-corpo')&&/INPUT|TEXTAREA|SELECT/.test(foco.tagName)) return;   // não interrompe quem está a escrever
+  desenharCRM();
+}
+function crmKPIs(){
+  const cs=CRM.contas, sit=c=>crmSituacao(c)[0];
+  const pag=cs.filter(c=>['pagante','atraso'].includes(sit(c))), teste=cs.filter(c=>sit(c)==='teste'), fim=cs.filter(c=>sit(c)==='fimteste');
+  const mrr=pag.reduce((s,c)=>s+(+c.preco||0),0), conv=pag.length+fim.length?Math.round(pag.length/(pag.length+fim.length)*100):0;
+  return {cs,pag,teste,fim,mrr,conv,on:cs.filter(crmOnline),atraso:cs.filter(c=>sit(c)==='atraso'),leadsNovos:CRM.leads.filter(l=>(l.estado||'novo')==='novo')};
+}
+function desenharCRM(){
+  document.querySelectorAll('.crm-nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===crmSec));
+  const el=document.getElementById('crm-corpo');
+  el.innerHTML=crmSec==='clientes'?crmClientesHTML():crmSec==='leads'?crmLeadsHTML():crmSec==='fidel'?crmFidelHTML():crmGeralHTML();
+}
+/* --- visão geral --- */
+function crmGeralHTML(){
+  const K=crmKPIs();
+  const kpi=(e,t,v,sub,cls='')=>`<div class="crm-k ${cls}"><span class="crm-ke">${e}</span><small>${t}</small><b>${v}</b>${sub?`<i>${sub}</i>`:''}</div>`;
+  const porPlano=['bronze','prata','ouro'].map(p=>({p,n:K.pag.filter(c=>c.plano===p).length,v:K.pag.filter(c=>c.plano===p).reduce((s,c)=>s+(+c.preco||0),0)}));
+  const CP={bronze:'#c07d44',prata:'#9aa4ae',ouro:'#e0a91a'}, totP=porPlano.reduce((s,x)=>s+x.n,0);
+  let ac=0; const fatias=totP?porPlano.filter(x=>x.n).map(x=>{ const a=ac/totP*360,b=(ac+x.n)/totP*360; ac+=x.n; return `${CP[x.p]} ${a}deg ${b}deg`; }).join(','):'#e3e8f0 0deg 360deg';
+  // registos dos últimos 14 dias
+  const dias=Array.from({length:14},(_,i)=>{ const d=new Date(Date.now()-(13-i)*864e5).toISOString().slice(0,10); const doDia=K.cs.filter(c=>(c.criado_em||'').slice(0,10)===d);
+    return {d,n:doDia.length,pagos:doDia.filter(c=>c.estado==='ativo').length}; });
+  const mxD=Math.max(1,...dias.map(x=>x.n));
+  // receita dos últimos 6 meses
+  const meses=Array.from({length:6},(_,i)=>{ const dt=new Date(); dt.setDate(1); dt.setMonth(dt.getMonth()-(5-i)); const k=dt.toISOString().slice(0,7);
+    return {k,rot:dt.toLocaleDateString('pt-PT',{month:'short'}),v:(CRM.pags||[]).filter(p=>(p.pago_em||'').startsWith(k)).reduce((s,p)=>s+(+p.valor||0),0)}; });
+  const mxM=Math.max(1,...meses.map(x=>x.v));
+  const atencao=crmAtencao();
+  return `<div class="crm-kpis">
+      ${kpi('👥','Clientes',K.cs.length,`${K.on.length} online agora`)}
+      ${kpi('✅','A pagar',K.pag.length,`${K.conv}% dos testes convertem`,'ok')}
+      ${kpi('🧪','Em teste',K.teste.length,`${K.fim.length} terminaram sem pagar`,'teste')}
+      ${kpi('💶','Receita mensal',eur(K.mrr),`${eur(K.mrr*12)} por ano`,'din')}
+      ${kpi('⚠️','Pagamentos em atraso',K.atraso.length,K.atraso.length?'veja em Clientes':'tudo em dia',K.atraso.length?'mal':'')}
+      ${kpi('🎯','Leads novos',K.leadsNovos.length,`${CRM.leads.length} no total`)}
+    </div>
+    <div class="crm-graf">
+      <div class="crm-cart"><h3>Planos de quem paga</h3>
+        <div class="crm-donut-box"><div class="crm-donut" style="--f:${fatias}"><div><b>${totP}</b><small>a pagar</small></div></div>
+        <div class="crm-leg">${porPlano.map(x=>`<div><i style="background:${CP[x.p]}"></i><span>${NOME_PLANO[x.p]}</span><b>${x.n}</b><small>${eur(x.v)}/mês</small></div>`).join('')}</div></div></div>
+      <div class="crm-cart"><h3>Novos registos · 14 dias</h3>
+        <div class="crm-barras">${dias.map((x,i)=>`<div class="crm-bc" title="${crmDt(x.d)}: ${x.n} registos, ${x.pagos} já a pagar"><b>${x.n||''}</b><i style="height:${x.n/mxD*100}%;animation-delay:${i*40}ms"><em style="height:${x.n?x.pagos/x.n*100:0}%"></em></i><small>${x.d.slice(8)}</small></div>`).join('')}</div>
+        <p class="crm-nota"><i class="q t"></i> registos <i class="q p"></i> já a pagar</p></div>
+      <div class="crm-cart"><h3>Receita recebida · 6 meses</h3>
+        ${CRM.pags===null?'<p class="crm-vazio">Falta ativar o registo de pagamentos na base de dados.</p>':`<div class="crm-barras din">${meses.map((x,i)=>`<div class="crm-bc" title="${x.k}: ${eur(x.v)}"><b>${x.v?Math.round(x.v)+'€':''}</b><i style="height:${x.v/mxM*100}%;animation-delay:${i*60}ms"></i><small>${x.rot}</small></div>`).join('')}</div>`}</div>
+    </div>
+    <div class="crm-cart"><h3>Precisa da sua atenção</h3>${atencao.length?atencao.map(a=>`<div class="crm-at ${a.cls}"><span>${a.e}</span><div><b>${esc(a.c.username)}</b><small>${a.txt}</small></div>${crmBtWa(a.c,a.m)}</div>`).join(''):'<p class="crm-vazio">Tudo em ordem 👌</p>'}</div>`;
+}
+function crmAtencao(){
+  const r=[], agora=Date.now();
+  CRM.contas.forEach(c=>{ const [k]=crmSituacao(c);
+    if(k==='teste'&&Date.parse(c.teste_ate)-agora<864e5) r.push({c,e:'⏳',cls:'teste',txt:'o teste acaba em menos de 24 h',m:'teste_fim'});
+    if(k==='fimteste') r.push({c,e:'⌛',cls:'fim',txt:'teste terminou e ainda não pagou',m:'recuperar'});
+    if(k==='atraso') r.push({c,e:'⚠️',cls:'mal',txt:'pagamento em atraso desde '+crmDt(c.pago_ate),m:'atraso'});
+    if(k==='pagante'&&c.pago_ate&&(new Date(c.pago_ate)-agora)<3*864e5) r.push({c,e:'📅',cls:'',txt:'pagamento vence a '+crmDt(c.pago_ate),m:'renovar'});
+  });
+  return r.slice(0,12);
+}
+/* --- clientes --- */
+function crmClientesHTML(){
+  const F=[['todos','Todos'],['online','🟢 Online'],['pagante','✅ A pagar'],['teste','🧪 Em teste'],['fimteste','⌛ Teste terminou'],['atraso','⚠️ Em atraso'],['pausado','⏸ Pausados'],['banido','⛔ Banidos']];
+  const q=crmBusca.toLowerCase();
+  const lst=CRM.contas.filter(c=>(crmFiltro==='todos'||(crmFiltro==='online'?crmOnline(c):crmSituacao(c)[0]===crmFiltro))&&(!q||[c.username,c.email,c.telefone].join(' ').toLowerCase().includes(q)));
+  const n=k=>k==='todos'?CRM.contas.length:k==='online'?CRM.contas.filter(crmOnline).length:CRM.contas.filter(c=>crmSituacao(c)[0]===k).length;
+  return `<div class="crm-filtros"><input id="crm-busca" type="search" placeholder="Procurar nome, email ou telefone" value="${esc(crmBusca)}">
+    <div class="crm-chips">${F.map(([k,t])=>`<button type="button" class="nb ${crmFiltro===k?'on':''}" data-act="crm-filtro" data-f="${k}">${t} <small>${n(k)}</small></button>`).join('')}</div></div>
+    <div class="crm-lista">${lst.map(crmCartao).join('')||'<p class="crm-vazio">Nenhum cliente neste filtro.</p>'}</div>`;
+}
+function crmCartao(c){
+  const [k,txt]=crmSituacao(c), ini=(c.username||'?').charAt(0).toUpperCase();
+  return `<article class="crm-c est-${k}">
+    <div class="crm-c-top"><span class="crm-av">${esc(ini)}<i class="pt ${crmOnline(c)?'on':''}"></i></span>
+      <div class="crm-c-n"><b>${esc(c.username)}</b><small>${esc(c.email)}${c.telefone?' · '+esc(c.telefone):''}</small><small>${crmVisto(c)} · registo ${crmDt(c.criado_em)}</small></div>
+      <span class="crm-est">${txt}</span></div>
+    <div class="crm-c-info">
+      <label>Plano<select data-crm-plano="${c.user_id}">${['bronze','prata','ouro'].map(p=>`<option value="${p}" ${c.plano===p?'selected':''}>${NOME_PLANO[p]} · ${eur({bronze:9.9,prata:15.9,ouro:21.9}[p])}</option>`).join('')}</select></label>
+      <div><small>${k==='teste'||k==='fimteste'?'Teste até':'Pago até'}</small><b>${k==='teste'||k==='fimteste'?crmDt(c.teste_ate):crmDt(c.pago_ate)}</b></div>
+      <div><small>Ativo desde</small><b>${crmDt(c.ativado_em)}</b></div>
+    </div>
+    <div class="crm-c-acoes">
+      <button type="button" class="nb a-ok" data-act="crm-ativar" data-id="${c.user_id}">💶 ${k==='pagante'||k==='atraso'?'Renovar +1 mês':'Ativar (pagou)'}</button>
+      ${k==='teste'||k==='fimteste'||k==='pendente'?`<button type="button" class="nb" data-act="crm-teste" data-id="${c.user_id}" data-d="3">🧪 +3 dias</button><button type="button" class="nb" data-act="crm-teste" data-id="${c.user_id}" data-d="7">🧪 +7 dias</button>`:''}
+      ${k==='pausado'?`<button type="button" class="nb" data-act="crm-estado" data-id="${c.user_id}" data-e="ativo">▶ Retomar</button>`:k!=='banido'?`<button type="button" class="nb" data-act="crm-estado" data-id="${c.user_id}" data-e="suspenso">⏸ Pausar</button>`:''}
+      ${k==='banido'?`<button type="button" class="nb" data-act="crm-estado" data-id="${c.user_id}" data-e="suspenso">↩ Desbanir</button>`:`<button type="button" class="nb a-mal" data-act="crm-estado" data-id="${c.user_id}" data-e="banido">⛔ Banir</button>`}
+      ${crmBtWa(c,'ajuda','💬 Ajuda')}
+      <button type="button" class="nb" data-act="crm-mail" data-id="${c.user_id}">✉️ Email</button>
+      <button type="button" class="nb" data-act="cl-senha" data-id="${c.user_id}" data-n="${esc(c.username)}" title="Definir nova senha">🔑</button>
+      <button type="button" class="nb a-mal" data-act="cl-remover" data-id="${c.user_id}" data-n="${esc(c.username)}" title="Remover cliente">🗑</button>
+    </div>
+    <textarea class="crm-nota-in" data-crm-nota="${c.user_id}" rows="1" placeholder="📝 Nota interna (só você vê): ex. pediu ajuda com relatórios">${esc(c.nota||'')}</textarea>
+  </article>`;
+}
+const CRM_MSG={
+  boasvindas:c=>`Olá ${c.username}! 👋 Bem-vindo ao MkonPay. Estou aqui para ajudar a configurar a sua equipa. Precisa de alguma coisa?`,
+  ajuda:c=>`Olá ${c.username}! Aqui é a equipa MkonPay. Em que o podemos ajudar?`,
+  teste_fim:c=>`Olá ${c.username}! O seu teste grátis do MkonPay (plano ${NOME_PLANO[c.plano]}) termina em breve. Quer ativar o plano por ${eur(c.preco)}/mês e continuar com todos os seus dados?`,
+  recuperar:c=>`Olá ${c.username}! O seu teste do MkonPay terminou, mas os seus dados continuam guardados. Ative hoje o plano ${NOME_PLANO[c.plano]} e continue exatamente onde parou. Posso ajudar?`,
+  atraso:c=>`Olá ${c.username}! O pagamento do seu plano MkonPay ${NOME_PLANO[c.plano]} (${eur(c.preco)}) está em atraso. Pode confirmar o pagamento para não perder o acesso?`,
+  renovar:c=>`Olá ${c.username}! O seu plano MkonPay ${NOME_PLANO[c.plano]} renova a ${crmDt(c.pago_ate)} (${eur(c.preco)}). Obrigado por continuar connosco! 🙌`,
+  ativo:c=>`Olá ${c.username}! ✅ A sua conta MkonPay (plano ${NOME_PLANO[c.plano]}) está ativa. Entre em https://mkonpay.vercel.app/app com o seu email ou nome de utilizador e a sua senha.`,
+  volta:c=>`Olá ${c.username}! Sentimos a sua falta no MkonPay 😊 Já registou as horas desta semana? Se precisar de ajuda, estamos aqui.`,
+  indicar:c=>`Olá ${c.username}! Obrigado por usar o MkonPay 🙏 Indique um amigo ou colega: quando ele ativar um plano, oferecemos-lhe 1 mês grátis. Basta partilhar https://mkonpay.vercel.app`,
+  subir:c=>`Olá ${c.username}! Vimos que está a usar bem o MkonPay 💪 O plano ${c.plano==='bronze'?'Prata':'Ouro'} dá-lhe ${c.plano==='bronze'?'horas sem limite, 5 metas e pedidos de clientes':'Relatório total, avisos no telemóvel e logótipo nos relatórios'}. Quer experimentar?`
+};
+function crmBtWa(c,m,rot){ return `<button type="button" class="nb crm-wa" data-act="crm-wa" data-id="${c.user_id}" data-m="${m}" title="Enviar mensagem no WhatsApp">${rot||'💬'}</button>`; }
+function crmWhats(id,m,leadId){
+  let tel='', txt='';
+  if(leadId){ const l=CRM.leads.find(x=>x.id===leadId); if(!l) return; tel=numWhats(l.contacto); txt=`Olá ${l.nome}! Aqui é a equipa MkonPay. Vi que se interessou pela app: posso ajudar a começar o teste grátis de 3 dias?`;
+    if(sb) sb.from('leads').update({estado:(l.estado&&l.estado!=='novo')?l.estado:'contactado',contactado_em:new Date().toISOString()}).eq('id',l.id).then(()=>{}); }
+  else { const c=CRM.contas.find(x=>x.user_id===id); if(!c) return; tel=numWhats(c.telefone); txt=(CRM_MSG[m]||CRM_MSG.ajuda)(c); }
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`,'_blank','noopener');
+}
+function crmEmail(id){ const c=CRM.contas.find(x=>x.user_id===id); if(!c) return;
+  location.href=`mailto:${c.email}?subject=${encodeURIComponent('A sua conta MkonPay')}&body=${encodeURIComponent((CRM_MSG.ajuda)(c))}`; }
+async function crmAtualizar(id,patch,msg){
+  const {error}=await sb.from('contas').update(patch).eq('user_id',id);
+  if(error){ alert('Não foi possível alterar: '+error.message); return false; }
+  const c=CRM.contas.find(x=>x.user_id===id); if(c) Object.assign(c,patch);
+  if(msg) toast(msg); desenharCRM(); return true;
+}
+async function crmPagamento(id){
+  const c=CRM.contas.find(x=>x.user_id===id); if(!c) return;
+  const v=prompt(`Valor recebido de ${c.username} (€):`,String(c.preco||'').replace('.',','));
+  if(v===null) return; const valor=Number(String(v).replace(',','.'))||0;
+  const base=c.pago_ate&&c.pago_ate>crmHoje()?new Date(c.pago_ate):new Date(); base.setMonth(base.getMonth()+1);
+  const patch={estado:'ativo',pago_ate:base.toISOString().slice(0,10)}; if(!c.ativado_em) patch.ativado_em=new Date().toISOString();
+  const ok=await crmAtualizar(id,patch,`✅ ${esc(c.username)} ativo até ${crmDt(patch.pago_ate)}`);
+  if(ok&&valor>0){ const {error}=await sb.from('cliente_pagamentos').insert({user_id:id,valor,plano:c.plano}); if(!error) carregarCRM(true); }
+  if(ok&&confirm('Enviar ao cliente a mensagem de conta ativa no WhatsApp?')) crmWhats(id,'ativo');
+}
+function crmEstado(id,e){
+  const c=CRM.contas.find(x=>x.user_id===id); if(!c) return;
+  const txt={banido:`Banir ${c.username}? Deixa de conseguir entrar e de sincronizar.`,suspenso:`Pausar a conta de ${c.username}? Pode retomar quando quiser.`,ativo:`Retomar a conta de ${c.username}?`}[e];
+  if(!confirm(txt)) return;
+  crmAtualizar(id,{estado:e},{banido:'⛔ Conta banida',suspenso:'⏸ Conta pausada',ativo:'▶ Conta retomada'}[e]);
+}
+function crmTeste(id,d){
+  const c=CRM.contas.find(x=>x.user_id===id); if(!c) return;
+  const base=Math.max(Date.now(),Date.parse(c.teste_ate)||0);
+  crmAtualizar(id,{estado:'teste',teste_ate:new Date(base+d*864e5).toISOString()},`🧪 Teste de ${esc(c.username)} estendido +${d} dias`);
+}
+document.addEventListener('change',async e=>{
+  const t=e.target; if(!t.closest||!t.closest('#crm')) return;
+  if(t.dataset.crmPlano){ const p=t.value, preco={bronze:9.9,prata:15.9,ouro:21.9}[p]; crmAtualizar(t.dataset.crmPlano,{plano:p,preco},'Plano alterado para '+NOME_PLANO[p]); }
+  if(t.dataset.crmNota!==undefined){ const {error}=await sb.from('contas').update({nota:t.value}).eq('user_id',t.dataset.crmNota); const c=CRM.contas.find(x=>x.user_id===t.dataset.crmNota); if(c) c.nota=t.value; t.classList.toggle('erro',!!error); if(!error) t.classList.add('gravado'); setTimeout(()=>t.classList.remove('gravado'),1200); }
+  if(t.dataset.leadEstado){ await sb.from('leads').update({estado:t.value}).eq('id',t.dataset.leadEstado); const l=CRM.leads.find(x=>x.id===t.dataset.leadEstado); if(l) l.estado=t.value; }
+  if(t.dataset.leadNota!==undefined){ await sb.from('leads').update({nota:t.value}).eq('id',t.dataset.leadNota); }
+});
+document.addEventListener('input',e=>{ if(e.target.id==='crm-busca'){ crmBusca=e.target.value; const pos=e.target.selectionStart; desenharCRM(); const i=document.getElementById('crm-busca'); i.focus(); i.setSelectionRange(pos,pos); } });
+/* --- leads --- */
+function crmLeadsHTML(){
+  const EST=[['novo','🆕 Novo'],['contactado','💬 Contactado'],['convertido','✅ Convertido'],['perdido','✖ Perdido']];
+  const K={}; EST.forEach(([k])=>K[k]=CRM.leads.filter(l=>(l.estado||'novo')===k).length);
+  const site='https://mkonpay.vercel.app', divul=`Já conhece o MkonPay? 📲 Registe as horas da equipa, os pagamentos e o dinheiro da empresa num só lugar, no telemóvel e no computador. Experimente 3 dias grátis: ${site}`;
+  return `<div class="crm-kpis mini">${EST.map(([k,t])=>`<div class="crm-k"><small>${t}</small><b>${K[k]}</b></div>`).join('')}</div>
+    <div class="crm-graf">
+      <div class="crm-cart"><h3>＋ Adicionar lead</h3><p class="crm-nota">Alguém que conheceu numa obra, numa feira, por telefone…</p>
+        <div class="crm-form"><input id="ld-nome" placeholder="Nome ou empresa"><input id="ld-cont" placeholder="WhatsApp ou email"><input id="ld-int" placeholder="Interesse (ex: 6 funcionários, restauração)"><button type="button" class="nb a-ok" data-act="crm-lead-novo">Guardar lead</button></div></div>
+      <div class="crm-cart"><h3>📣 Ganhar mais leads</h3>
+        <p class="crm-nota">Partilhe esta mensagem nos grupos de WhatsApp, Facebook e Instagram. Quem se interessar fala com o assistente do site e fica aqui como lead.</p>
+        <div class="crm-copia">${esc(divul)}</div>
+        <div class="crm-c-acoes"><button type="button" class="nb" data-act="crm-copiar" data-t="${esc(divul)}">📋 Copiar mensagem</button><a class="nb crm-wa-a" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(divul)}">💬 Partilhar no WhatsApp</a><button type="button" class="nb" data-act="crm-copiar" data-t="${site}">🔗 Copiar link do site</button></div></div>
+    </div>
+    <div class="crm-lista">${CRM.leads.map(l=>`<article class="crm-c est-lead-${l.estado||'novo'}">
+      <div class="crm-c-top"><span class="crm-av lead">${esc((l.nome||'?').charAt(0).toUpperCase())}</span>
+        <div class="crm-c-n"><b>${esc(l.nome)}</b><small>${esc(l.contacto)} · ${l.origem==='chat'?'veio do assistente do site':esc(l.origem||'manual')} · ${crmDt(l.criado_em)}</small>${l.interesse?`<small>“${esc(l.interesse)}”</small>`:''}</div>
+        <select data-lead-estado="${l.id}">${EST.map(([k,t])=>`<option value="${k}" ${(l.estado||'novo')===k?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="crm-c-acoes">${numWhats(l.contacto)?`<button type="button" class="nb crm-wa" data-act="crm-wa" data-lead="${l.id}">💬 WhatsApp</button>`:''}${/@/.test(l.contacto||'')?`<a class="nb" href="mailto:${esc(l.contacto)}?subject=${encodeURIComponent('MkonPay')}">✉️ Email</a>`:''}<button type="button" class="nb a-mal" data-act="lead-remover" data-id="${l.id}">🗑</button></div>
+      <textarea class="crm-nota-in" data-lead-nota="${l.id}" rows="1" placeholder="📝 Nota">${esc(l.nota||'')}</textarea>
+    </article>`).join('')||'<p class="crm-vazio">Ainda não há leads. Partilhe a mensagem acima para começar.</p>'}</div>`;
+}
+async function crmNovoLead(){
+  const nome=document.getElementById('ld-nome').value.trim(), contacto=document.getElementById('ld-cont').value.trim(), interesse=document.getElementById('ld-int').value.trim();
+  if(!nome||!contacto){ alert('Escreva o nome e o contacto.'); return; }
+  const {error}=await sb.from('leads').insert({nome,contacto,interesse,origem:'manual'});
+  if(error){ alert('Não foi possível guardar: '+error.message); return; }
+  toast('🎯 Lead guardado'); carregarCRM();
+}
+/* --- fidelização --- */
+function crmFidelHTML(){
+  const agora=Date.now(), sit=c=>crmSituacao(c)[0], dias=d=>d?(agora-new Date(d).getTime())/864e5:Infinity;
+  const G=[
+    ['⏳','Teste a acabar (menos de 24 h)','Ofereça ajuda para ativar antes de perderem o ritmo.','teste_fim',CRM.contas.filter(c=>sit(c)==='teste'&&Date.parse(c.teste_ate)-agora<864e5)],
+    ['⌛','Teste terminou sem pagar','Os dados continuam guardados: lembre-os disso.','recuperar',CRM.contas.filter(c=>sit(c)==='fimteste')],
+    ['😴','Não entram há mais de 7 dias','Uma mensagem simpática traz o cliente de volta.','volta',CRM.contas.filter(c=>['pagante','teste'].includes(sit(c))&&dias(c.visto_em)>7)],
+    ['📅','Pagamento a vencer (3 dias)','Lembre a renovação antes do prazo.','renovar',CRM.contas.filter(c=>sit(c)==='pagante'&&c.pago_ate&&new Date(c.pago_ate)-agora<3*864e5)],
+    ['⬆️','Prontos para subir de plano','Clientes Bronze e Prata com mais de 15 dias.','subir',CRM.contas.filter(c=>sit(c)==='pagante'&&c.plano!=='ouro'&&dias(c.ativado_em)>15)],
+    ['🤝','Clientes fiéis: peça indicações','Ativos há mais de 30 dias: ofereça 1 mês por cada amigo.','indicar',CRM.contas.filter(c=>sit(c)==='pagante'&&dias(c.ativado_em)>30)],
+    ['👋','Boas-vindas (registos de hoje)','Uma mensagem no 1.º dia aumenta a ativação.','boasvindas',CRM.contas.filter(c=>dias(c.criado_em)<1)]
+  ];
+  return `<p class="crm-intro">Grupos automáticos de clientes, cada um com a mensagem certa pronta a enviar no WhatsApp.</p>
+    <div class="crm-fid">${G.map(([e,t,d,m,l])=>`<div class="crm-cart crm-grupo ${l.length?'':'vazio'}"><h3>${e} ${t} <span>${l.length}</span></h3><p class="crm-nota">${d}</p>
+      ${l.length?l.map(c=>`<div class="crm-at"><span class="crm-av">${esc((c.username||'?').charAt(0).toUpperCase())}<i class="pt ${crmOnline(c)?'on':''}"></i></span><div><b>${esc(c.username)}</b><small>${NOME_PLANO[c.plano]} · ${crmVisto(c)}</small></div>${crmBtWa(c,m,'💬 Enviar')}</div>`).join(''):'<p class="crm-vazio">Ninguém neste grupo agora.</p>'}
+      <details class="crm-msg"><summary>Ver mensagem</summary><p>${esc(CRM_MSG[m]({username:'(nome)',plano:'prata',preco:15.9,pago_ate:crmHoje()}))}</p></details></div>`).join('')}</div>`;
+}
+if(E_DONO&&location.hash==='#clientes') setTimeout(()=>{ if(document.body.classList.contains('logado')) abrirCRM(); },800);
+setTimeout(()=>{ if(E_DONO&&sb&&nuvemUid) sb.from('contas').select('visto_em').neq('plano','dono').then(({data})=>{ const n=(data||[]).filter(crmOnline).length, b=document.getElementById('crm-badge'); if(b) b.textContent=n?n:''; }); },4000);
+
 async function removerCliente(id,nome){
   if(!confirm(`Remover o cliente "${nome}"?\n\nA conta e todos os dados deste cliente são apagados e não podem ser recuperados.`)) return;
   const {error}=await sb.rpc('remover_cliente',{alvo:id});
   if(error) alert('Não foi possível remover: '+error.message);
-  renderClientes();
+  carregarCRM();
 }
 async function novaSenhaCliente(id,nome){
   const nova=prompt(`Nova senha para "${nome}" (mínimo 8 caracteres).\nDepois envie-a ao cliente.`);
@@ -3355,7 +3749,7 @@ async function removerLead(id){
   if(!confirm('Remover este contacto?')) return;
   const {error}=await sb.from('leads').delete().eq('id',id);
   if(error) alert('Não foi possível remover: '+error.message);
-  renderClientes();
+  carregarCRM();
 }
 async function mudarEstadoCliente(id,estado){
   const patch={estado}; if(estado==='ativo') patch.ativado_em=new Date().toISOString();
@@ -4015,7 +4409,7 @@ document.addEventListener('click',e=>{
       renderRelPag(); renderRelTotal(); if(document.getElementById('preview').classList.contains('open')) refazerPreview(); som('toque'); break;
     case 'menu-recolher': menuRecolhido=!menuRecolhido; try{ localStorage.setItem('pagamentos_menu_rec',menuRecolhido?'1':''); }catch(e){} aplicarMenu(); som('toque'); break;
     case 'menu-mais': maisAberto=!maisAberto; aplicarMenu(); if(window.innerWidth<900||!maisAberto) mostrarTab('mais'); som('toque'); break;
-    case 'ir-tab': if(b.dataset.t==='relat'&&!PODE.relatorio){ const m=document.getElementById('mais'); if(!m.querySelector('.bloq-box')) m.insertAdjacentHTML('beforeend','<div style="margin-top:14px">'+bloqueado('Relatório total','Ouro')+'</div>'); som('toque'); break; } mostrarTab(b.dataset.t); break;
+    case 'ir-tab': if(b.dataset.t==='clientes'){ abrirCRM(); break; } if(b.dataset.t==='relat'&&!PODE.relatorio){ const m=document.getElementById('mais'); if(!m.querySelector('.bloq-box')) m.insertAdjacentHTML('beforeend','<div style="margin-top:14px">'+bloqueado('Relatório total','Ouro')+'</div>'); som('toque'); break; } mostrarTab(b.dataset.t); break;
     case 'ir-fin': mostrarTab('despesas'); break;
     case 'ir-pedidos': mostrarTab('pedidos'); break;
     case 'ped-novo': if(pedidosNoMes()>=LIMITE_PED[PLANO]){ som('toque'); const pe=document.getElementById('pedidos'); if(pe&&!pe.querySelector('.bloq-box')) pe.insertAdjacentHTML('afterbegin',bloqueado('Mais pedidos','Ouro').replace('Disponível a partir do plano Ouro.',TESTE?`No teste grátis pode criar ${LIMITE_PED[PLANO]} pedidos. Ative o plano para continuar.`:`O plano ${NOME_PLANO[PLANO]} permite ${LIMITE_PED[PLANO]} pedidos novos por mês. No Ouro são ilimitados.`)); break; }
@@ -4068,7 +4462,18 @@ document.addEventListener('click',e=>{
     case 'rt-nenhuma': RT.cats=[]; rtGuardar(); renderRelTotal(); break;
     case 'sair': sairParaSite(); break;
     case 'instalar': if(pedidoInstalar){ pedidoInstalar.prompt(); pedidoInstalar.userChoice.finally(()=>{ pedidoInstalar=null; document.getElementById('btn-instalar').hidden=true; }); } break;
-    case 'clientes': mostrarTab('clientes'); renderClientes(); break;
+    case 'clientes': abrirCRM(); break;
+    case 'crm-fechar': fecharCRM(); break;
+    case 'crm-sec': crmSec=b.dataset.s; desenharCRM(); window.scrollTo(0,0); break;
+    case 'crm-atualizar': carregarCRM(); break;
+    case 'crm-filtro': crmFiltro=b.dataset.f; desenharCRM(); break;
+    case 'crm-ativar': crmPagamento(b.dataset.id); break;
+    case 'crm-estado': crmEstado(b.dataset.id,b.dataset.e); break;
+    case 'crm-teste': crmTeste(b.dataset.id,+b.dataset.d||3); break;
+    case 'crm-wa': crmWhats(b.dataset.id,b.dataset.m,b.dataset.lead); break;
+    case 'crm-mail': crmEmail(b.dataset.id); break;
+    case 'crm-lead-novo': crmNovoLead(); break;
+    case 'crm-copiar': try{ navigator.clipboard.writeText(b.dataset.t); b.textContent='✓ Copiado'; }catch(e){} break;
     case 'cl-estado': mudarEstadoCliente(b.dataset.id,b.dataset.e); break;
     case 'cl-remover': removerCliente(b.dataset.id,b.dataset.n); break;
     case 'cl-senha': novaSenhaCliente(b.dataset.id,b.dataset.n); break;

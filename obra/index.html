@@ -75,6 +75,12 @@ h2 .n{margin-left:auto;font-size:12px;font-weight:700;background:var(--laranja);
 .dia::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px #fff1e6}
 .dia time{font-size:13px;font-weight:700;color:var(--laranja2)}
 .dia p{margin:4px 0 8px;white-space:pre-wrap}
+.evo{border:2px solid #f08a00;background:linear-gradient(135deg,#fff7e8,#fff)}.evo-p{margin:-4px 0 10px;font-size:14px;color:var(--tinta2)}
+.n.novo{background:#e53935 !important;color:#fff !important}
+.evo-d{padding:10px 0;border-top:1px solid #f3d3a6}.evo-c{display:flex;align-items:center;gap:10px;margin-bottom:8px}.evo-c time{font-weight:700;font-size:14px;min-width:84px}.evo-c .barra{flex:1}.evo-c b{color:#e8590c}
+.m-foto-bt{display:inline-flex;align-items:center;min-height:42px;font-size:14px}
+.m-fotos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.m-foto-bt{cursor:pointer}.m-prev{display:flex;flex-wrap:wrap;gap:6px}
+.m-prev span{position:relative}.m-prev img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}.m-prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#c62828;color:#fff;font-size:11px;cursor:pointer}
 .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
 .fotos button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#eee;aspect-ratio:1}
 .fotos img{width:100%;height:100%;object-fit:cover}
@@ -131,7 +137,11 @@ const eur=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'E
 const dmy=iso=>iso?iso.slice(0,10).split('-').reverse().join('/'):'';
 const urlOk=u=>/^https:\/\/wehpnwotlifxbfpxqtqs\.supabase\.co\/storage\/v1\/object\/public\/portal\//.test(u||'');
 const logoOk=u=>/^data:image\/(png|jpeg|webp);base64,/.test(u||'')||urlOk(u);
-let D=null;
+let D=null, MFOTOS=[];
+function reduzir(file){ return new Promise((ok,er)=>{ const img=new Image(), u=URL.createObjectURL(file); img.onload=()=>{ const m=1600, k=Math.min(1,m/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?ok(b):er(new Error('img')),'image/jpeg',.82); }; img.onerror=er; img.src=u; }); }
+async function enviarFoto(blob){ const nome=`cli/${T}/${Date.now().toString(36)}${Math.random().toString(36).slice(2,10)}.jpg`;
+  const r=await fetch(`${SB}/storage/v1/object/portal/${nome}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob}); if(!r.ok) throw new Error('upload');
+  return `${SB}/storage/v1/object/public/portal/${nome}`; }
 async function rpc(fn,args){
   const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
   const j=await r.json().catch(()=>null); if(!r.ok) throw new Error((j&&j.message)||'erro'); return j;
@@ -155,6 +165,10 @@ function desenhar(){
     ${(o.inicio||o.fim||D.orcamento)?`<div class="datas">${o.inicio?`<span>📅 Início ${dmy(o.inicio)}</span>`:''}${o.fim?`<span>🏁 Fim previsto ${dmy(o.fim)}</span>`:''}${D.mostrarValores&&D.orcamento?`<span>💶 Valor da obra ${eur(D.orcamento+(D.extras||[]).filter(x=>x.estado==='aprovado').reduce((s,x)=>s+(Number(x.valor)||0),0))}</span>`:''}</div>`:''}</div>
     <div class="anel" role="img" aria-label="Obra ${pct}% feita"><svg viewBox="0 0 104 104"><circle class="fundo" cx="52" cy="52" r="44"/><circle class="val" cx="52" cy="52" r="44" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-alvo="${C*(1-pct/100)}"/></svg><b>${pct}%</b><small>feito</small></div></section>`);
   if(D.recado) h.push(`<section class="cartao recado"><b>📣 Recado da ${esc(e.nome||'empresa')}</b><p>${esc(D.recado)}</p></section>`);
+  const EV=(D.evolucao||[]).map(d=>({...d,fotos:(d.fotos||[]).filter(urlOk)})).filter(d=>d.fotos.length);
+  if(EV.length) h.push(`<section class="cartao evo" aria-labelledby="t-ev"><h2 id="t-ev">📈 Evolução da obra <span class="n novo">NOVO</span></h2><p class="evo-p">Fotos de cada dia e a percentagem da obra nessa data.</p>
+    ${EV.map(d=>`<article class="evo-d"><div class="evo-c"><time>${dmy(d.data)}</time><div class="barra"><i data-w="${Math.max(0,Math.min(100,Number(d.pct)||0))}%"></i></div><b>${Number(d.pct)||0}%</b></div>
+      <div class="fotos">${d.fotos.map(u=>`<button type="button" data-foto="${esc(u)}" aria-label="Ver fotografia maior"><img src="${esc(u)}" alt="Fotografia da obra em ${dmy(d.data)}" loading="lazy"></button>`).join('')}</div></article>`).join('')}</section>`);
   if(pend.length||(D.extras||[]).length) h.push(`<section class="cartao" aria-labelledby="t-ex"><h2 id="t-ex">➕ Trabalhos a mais${pend.length?`<span class="n">${pend.length} para decidir</span>`:''}</h2>
     ${(D.extras||[]).slice().sort((a,b)=>(a.estado==='pendente'?0:1)-(b.estado==='pendente'?0:1)).map(x=>`<div class="extra ${x.estado!=='pendente'?'decidido':''}"><div class="extra-t"><b>${esc(x.desc)}</b><strong>${eur(x.valor)}</strong></div>
       ${x.estado==='pendente'?`<p style="margin:6px 0 0;font-size:13px;color:var(--tinta2)">Este trabalho não estava no orçamento. Se aprovar, a empresa avança e o valor é somado à obra.</p><div class="bts"><button class="bt sim" data-acao="aprovado" data-id="${esc(x.id)}">✓ Aprovar</button><button class="bt nao" data-acao="recusado" data-id="${esc(x.id)}">Recusar</button></div>`
@@ -183,6 +197,7 @@ function desenhar(){
   if(docs.length) h.push(`<section class="cartao" aria-labelledby="t-do"><h2 id="t-do">📄 Documentos</h2>${docs.map(d=>`<a class="doc" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${d.tipo==='application/pdf'?'📄':'🖼'}</span><b>${esc(d.nome)}</b><i>Abrir</i></a>`).join('')}</section>`);
   h.push(`<section class="cartao falar" aria-labelledby="t-fa2"><h2 id="t-fa2">💬 Falar com a empresa</h2><label for="m-txt" style="font-size:14px;color:var(--tinta2)">Tem uma dúvida ou um pedido? Escreva aqui: a empresa recebe na app.</label>
     <textarea id="m-txt" maxlength="1000" placeholder="ex: Podem passar amanhã de manhã? Vou estar em casa."></textarea>
+    <div class="m-fotos"><label class="bt sec m-foto-bt">📷 Juntar fotografias<input type="file" id="m-file" accept="image/*" multiple hidden></label><div id="m-prev" class="m-prev">${MFOTOS.map((f,i)=>`<span><img src="${f.url}" alt=""><button type="button" data-mrem="${i}" aria-label="Tirar esta fotografia">✕</button></span>`).join('')}</div></div>
     <div class="bts"><button class="bt prim" id="m-env">Enviar mensagem</button>${e.whats?`<a class="wa" href="https://wa.me/${esc(e.whats)}?text=${encodeURIComponent('Olá! Sobre a obra '+(o.nome||'')+': ')}" target="_blank" rel="noopener">WhatsApp</a>`:e.tel?`<a class="wa" href="tel:${esc(e.tel)}">Ligar</a>`:''}</div><p class="msg" id="m-msg" role="status"></p></section>`);
   if(PREVIA) h.push(`<p class="priv">👁 Pré-visualização com as alterações ainda por publicar.</p>`);
   h.push(`<p class="priv">🔒 Link privado desta obra. Atualizado em ${D.atualizado?new Date(D.atualizado).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):''}.</p>`);
@@ -203,13 +218,17 @@ document.addEventListener('click',async ev=>{
     try{ D=await rpc('portal_acao',{p_token:T,p_tipo:tipo,p_ref:a.dataset.id,p_texto:null}); desenhar(); }
     catch(e){ a.disabled=false; alert('Não foi possível enviar. Tente outra vez.'); }
     return; }
+  const mr=ev.target.closest('[data-mrem]'); if(mr){ const t=$('#m-txt').value; MFOTOS.splice(+mr.dataset.mrem,1); desenhar(); $('#m-txt').value=t; return; }
   if(ev.target.id==='m-env'){
-    const t=$('#m-txt').value.trim(), m=$('#m-msg'); if(!t){ m.className='msg erro'; m.textContent='Escreva a mensagem.'; return; }
+    const t=$('#m-txt').value.trim(), m=$('#m-msg'); if(!t&&!MFOTOS.length){ m.className='msg erro'; m.textContent='Escreva a mensagem ou junte uma fotografia.'; return; }
     ev.target.disabled=true;
-    try{ await rpc('portal_acao',{p_token:T,p_tipo:'mensagem',p_ref:null,p_texto:t}); $('#m-txt').value=''; m.className='msg ok'; m.textContent='✓ Mensagem enviada. A empresa responde assim que puder.'; }
-    catch(e){ m.className='msg erro'; m.textContent='Não foi possível enviar. Tente outra vez.'; }
-    ev.target.disabled=false; }
+    try{ let urls=[]; for(let i=0;i<MFOTOS.length;i++){ m.className='msg'; m.textContent=`A enviar fotografia ${i+1} de ${MFOTOS.length}…`; urls.push(await enviarFoto(MFOTOS[i].blob)); }
+      await rpc('portal_acao',{p_token:T,p_tipo:'mensagem',p_ref:urls.join(' ')||null,p_texto:t||null}); MFOTOS=[]; desenhar(); const m2=$('#m-msg'); m2.className='msg ok'; m2.textContent='✓ Mensagem enviada. A empresa responde assim que puder.'; }
+    catch(e){ m.className='msg erro'; m.textContent='Não foi possível enviar. Tente outra vez.'; ev.target.disabled=false; } }
 });
+document.addEventListener('change',async ev=>{ if(ev.target.id!=='m-file') return; if(PREVIA){ alert('Isto é a pré-visualização: só o cliente pode enviar fotografias.'); ev.target.value=''; return; }
+  const t=$('#m-txt').value; for(const f of [...ev.target.files].slice(0,6-MFOTOS.length)){ try{ const b=await reduzir(f); MFOTOS.push({blob:b,url:URL.createObjectURL(b)}); }catch(e){} }
+  desenhar(); $('#m-txt').value=t; const s=$('.falar'); if(s) s.scrollIntoView({block:'center'}); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#ver').classList.remove('on'); });
 carregar();
 </script>

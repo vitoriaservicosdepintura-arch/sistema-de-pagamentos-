@@ -1829,6 +1829,25 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 .ob-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;z-index:2;background:var(--card)}
 .ob-tabs button{flex:0 0 auto;min-height:40px;padding:6px 13px;border-radius:20px;font-size:13.5px;font-weight:700;background:var(--campo,#fff) !important;color:var(--ink) !important;border:1px solid var(--line) !important;box-shadow:none !important}
 .ob-tabs button.on{background:#e8590c !important;color:#fff !important;border-color:#e8590c !important}
+.ob-tabs button.ob-tab-portal{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;background:linear-gradient(135deg,#2fbf71,#138a4a) !important;color:#fff !important;border:0 !important;box-shadow:0 4px 0 #0c6234,0 8px 16px rgba(19,138,74,.3) !important;transform:translateY(-1px);position:relative}
+.ob-tabs button.ob-tab-portal .ic3d{width:32px;height:32px;border-radius:11px}
+.ob-tabs button.ob-tab-portal.on{background:linear-gradient(135deg,#ff8a2b,#e8590c) !important;box-shadow:0 4px 0 #a33c05,0 8px 16px rgba(232,89,12,.3) !important}
+.ob-tabs button.ob-tab-portal:active{transform:translateY(3px);box-shadow:0 1px 0 #0c6234 !important}
+.ob-tabs{padding-top:6px}
+.ob-tab-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e53935;color:#fff;font-style:normal;font-size:11px;font-weight:800;margin-left:2px}
+.pt-sw3d{position:relative;align-items:center !important;padding:14px 16px !important;border:0 !important;border-radius:18px !important;background:linear-gradient(180deg,#f3f4f6,#dfe3e8) !important;box-shadow:0 5px 0 #b9bfc7,0 10px 20px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.8);transition:transform .12s,box-shadow .12s}
+.pt-sw3d.on{background:linear-gradient(180deg,#45d48a,#17a258) !important;box-shadow:0 5px 0 #0e7a40,0 10px 20px rgba(23,162,88,.35),inset 0 2px 0 rgba(255,255,255,.45);color:#fff}
+.pt-sw3d.on b,.pt-sw3d.on small{color:#fff !important}
+.pt-sw3d:active{transform:translateY(4px);box-shadow:0 1px 0 #0e7a40,inset 0 2px 0 rgba(255,255,255,.4)}
+.pt-sw3d input{position:absolute;opacity:0;pointer-events:none}
+.pt-luz{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#9aa3ad;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.pt-sw3d.on .pt-luz{background:#eaffef;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 0 14px #b8ffd0}
+.pt-msgs{margin:0 0 14px;padding:12px;border-radius:16px;border:1.5px solid #2f80ed;background:#eef5ff}.pt-msgs.vazio{border-style:dashed;background:transparent;display:grid;gap:2px}.pt-msgs.vazio small{color:var(--suave)}
+.pt-msgs-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pt-msgs-cab .nb{min-height:34px;font-size:12.5px}
+.pt-msg{padding:9px 11px;margin-top:6px;border-radius:12px 12px 12px 4px;background:#fff;border:1px solid #d6e4fb}.pt-msg p{margin:0;white-space:pre-wrap;font-size:14px}.pt-msg small{color:var(--suave);font-size:11px}
+.pt-msg.nova{border-color:#2f80ed;box-shadow:0 0 0 2px rgba(47,128,237,.18)}
+.pt-msgs .pt-wa{margin-top:8px;display:inline-flex}
+.toast-lb span{display:block;margin:3px 0 6px;font-size:13px}.toast-lb .nb{min-height:32px;font-size:12.5px}
 .ob-corpo{display:flex;flex-direction:column;gap:10px}
 .ob-h4{margin:8px 0 0;font-size:14.5px;color:var(--acc)}
 .m3{padding:14px;border-radius:18px;background:linear-gradient(180deg,#1c2434,#2b3550);color:#fff}
@@ -1995,7 +2014,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v116</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v117</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2685,7 +2704,7 @@ function meta3D(o,c){
 function painelObra(o){
   preparaObra(o);
   const c=contasObra(o), t=tipoObra(o.tipo), e=ESTADOS_OBRA[o.estado]||ESTADOS_OBRA.curso, dmy=iso=>iso?iso.split('-').reverse().join('/'):'';
-  const tabs=[['resumo','📊','Resumo'],['trabalhos','🧰','Trabalhos'],['fotos','📸','Fotos'],['produtos','🎨','Produtos'],['custos','💶','Custos'],['cliente','🤝','Cliente'+(naoLidos(o)?' ●':'')]];
+  const tabs=[['cliente','🌐','Portal do cliente'],['trabalhos','🧰','Trabalhos'],['fotos','📸','Fotos'],['produtos','🎨','Produtos'],['custos','💶','Custos'],['resumo','📊','Resumo']];
   let corpo='';
   if(OBRA_SEC==='resumo') corpo=`${meta3D(o,c)}
     <div class="ob-nums">
@@ -2742,7 +2761,8 @@ function painelObra(o){
     <div class="dp-bts" style="margin-top:12px"><button type="button" class="nb dp-bt ent" data-act="obra-mov" data-t="entrada">＋ Recebido</button><button type="button" class="nb dp-bt sai" data-act="obra-mov" data-t="saida">－ Despesa</button></div>`;
   if(OBRA_SEC==='cliente'){ const p=portalDe(o);
     corpo=`<div class="ob-cli">${o.cliente?`<b>👤 ${esc(o.cliente)}</b>`:'<b>Cliente sem nome</b>'}<small>${[o.tel&&'📱 '+esc(o.tel),o.email&&'✉️ '+esc(o.email),o.nif&&'NIF '+esc(o.nif)].filter(Boolean).join(' · ')||'Sem contactos: edite a obra para os juntar.'}</small>${o.tel?botaoWhats(o.tel,'Olá '+(o.cliente||'').split(' ')[0]+'! ',false):''}</div>
-    <label class="pt-sw"><input type="checkbox" id="pt-ativo" ${p.ativo?'checked':''}><span><b>Portal do cliente ${p.ativo?'ligado':'desligado'}</b><small>${p.ativo?'O cliente acompanha a obra num link privado.':'Ligue para criar o link privado desta obra.'}</small></span></label>
+    ${mensagensCliente(o)}
+    <label class="pt-sw pt-sw3d ${p.ativo?'on':''}"><input type="checkbox" id="pt-ativo" ${p.ativo?'checked':''}><i class="pt-luz" aria-hidden="true"></i><span><b>Portal do cliente ${p.ativo?'ligado':'desligado'}</b><small>${p.ativo?'O cliente acompanha a obra num link privado.':'Ligue para criar o link privado desta obra.'}</small></span></label>
     ${p.ativo&&p.token?`<div class="pt-link"><input readonly value="${linkPortal(o)}" id="pt-url" aria-label="Link do portal"><button type="button" class="nb" data-act="pt-copiar">Copiar</button></div>
       <div class="pt-bts">${o.tel?`<a class="nb pt-wa" href="https://wa.me/${numWhats(o.tel)}?text=${encodeURIComponent(msgWhatsPortal(o))}" target="_blank" rel="noopener">💬 Enviar ao cliente no WhatsApp</a>`:''}<button type="button" class="nb pt-ver" data-act="obra-portal" data-id="${o.id}">✏️ Diário, pagamentos, trabalhos a mais e documentos${naoLidos(o)?` · ${naoLidos(o)} novidades`:''}</button></div>
       <p class="muted pt-visto">${p.visto?'👀 O cliente abriu o portal pela última vez em '+new Date(p.visto).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):'O cliente ainda não abriu o portal.'}</p>`:''}
@@ -2760,7 +2780,7 @@ function painelObra(o){
   <div class="ob-acoes"><button type="button" class="sec" data-act="obra-editar" data-id="${o.id}">✏️ Editar</button><button type="button" class="sec" data-act="obra-estado" data-id="${o.id}">${o.estado==='concluida'?'↩ Reabrir':'✅ Concluir'}</button><button type="button" class="del" data-act="obra-apagar" data-id="${o.id}" title="Apagar obra">🗑</button></div>
   <button type="button" class="nb ob-relbt" data-act="obra-rel" data-id="${o.id}">📄 Relatório para o cliente · ver, baixar PDF ou enviar no WhatsApp</button>
   ${obraForm?formObraHTML():''}
-  <nav class="ob-tabs">${tabs.map(([k,em,n])=>`<button type="button" class="nb ${OBRA_SEC===k?'on':''}" data-act="obra-sec" data-s="${k}">${em} ${n}</button>`).join('')}</nav>
+  <nav class="ob-tabs">${tabs.map(([k,em,n])=>k==='cliente'?`<button type="button" class="nb ob-tab-portal ${OBRA_SEC===k?'on':''} ${portalDe(o).ativo?'lig':''}" data-act="obra-sec" data-s="${k}"><span class="ic3d c-verde"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="#000" opacity=".28" d="M3.5 10h17v1.6h-17zM3.5 13.4h17V15h-17z"/><path fill="#000" opacity=".28" d="M11.2 3.2h1.6c2.2 2.4 3.3 5.3 3.3 8.8s-1.1 6.4-3.3 8.8h-1.6c2.2-2.4 3.3-5.3 3.3-8.8s-1.1-6.4-3.3-8.8zM11.2 3.2h1.6C10.6 5.6 9.5 8.5 9.5 12s1.1 6.4 3.3 8.8h-1.6C9 18.4 7.9 15.5 7.9 12S9 5.6 11.2 3.2z"/></svg></span><b>${n}</b>${naoLidos(o)?`<i class="ob-tab-n">${naoLidos(o)}</i>`:''}</button>`:`<button type="button" class="nb ${OBRA_SEC===k?'on':''}" data-act="obra-sec" data-s="${k}">${em} ${n}</button>`).join('')}</nav>
   <div class="ob-corpo">${corpo}</div>`;
 }
 function atualizarPrevia(){
@@ -2900,6 +2920,32 @@ const portalDe=o=>{ o.portal=o.portal||{}; const p=o.portal;
   if(p.mostrarValores==null) p.mostrarValores=true; return p; };
 
 const extrasAprovados=o=>((o.portal||{}).extras||[]).filter(x=>x.estado==='aprovado').reduce((s,x)=>s+(Number(x.valor)||0),0);
+function mensagensCliente(o){
+  const ms=PORTAL_EV.filter(e=>e.obra_id===o.id&&e.tipo==='mensagem'&&e.texto);
+  const novas=ms.filter(e=>!e.lido).length;
+  if(!ms.length) return `<div class="pt-msgs vazio"><b>💬 Mensagens do cliente</b><small>Quando o cliente escrever no portal, a mensagem aparece aqui e recebe um aviso.</small></div>`;
+  return `<div class="pt-msgs"><div class="pt-msgs-cab"><b>💬 Mensagens do cliente${novas?` <i class="ob-tab-n">${novas} ${novas===1?'nova':'novas'}</i>`:''}</b>${novas?`<button type="button" class="nb" data-act="ptm-lidas" data-id="${o.id}">✔ Marcar como lidas</button>`:''}</div>
+    ${ms.slice(0,20).map(e=>`<div class="pt-msg ${e.lido?'':'nova'}"><p>${esc(e.texto)}</p><small>${new Date(e.criado_em).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</small></div>`).join('')}
+    ${o.tel?`<a class="nb pt-wa" href="https://wa.me/${numWhats(o.tel)}?text=${encodeURIComponent('Olá'+(o.cliente?' '+o.cliente.split(' ')[0]:'')+'! ')}" target="_blank" rel="noopener">💬 Responder no WhatsApp</a>`:''}</div>`;
+}
+function marcarLidas(oid,soMsg){ const lid=PORTAL_EV.filter(e=>e.obra_id===oid&&!e.lido&&(!soMsg||e.tipo==='mensagem')).map(e=>e.id); if(!lid.length) return;
+  PORTAL_EV.forEach(e=>{ if(lid.includes(e.id)) e.lido=true; }); renderObras();
+  if(sb) sb.from('portal_eventos').update({lido:true}).in('id',lid).then(()=>{},()=>{}); }
+// aviso quando o cliente manda mensagem (verifica de minuto a minuto com a app aberta)
+let ptAvisados=null;
+function avisarMensagens(){
+  if(!ptAvisados){ try{ ptAvisados=new Set(JSON.parse(localStorage.getItem('pt_avisados')||'[]')); }catch(e){ ptAvisados=new Set(); } }
+  const novas=PORTAL_EV.filter(e=>e.tipo==='mensagem'&&!e.lido&&e.texto&&!ptAvisados.has(e.id));
+  novas.slice(0,3).forEach(e=>{ const o=(S.obras||[]).find(x=>x.id===e.obra_id); const nm=o?o.nome:'obra';
+    toast(`<b>💬 Mensagem do cliente · ${esc(nm)}</b><span>${esc(e.texto.slice(0,140))}</span><button type="button" class="nb" data-act="ver-msg" data-id="${e.obra_id}">Ver mensagem</button>`);
+    try{ if('Notification' in window&&Notification.permission==='granted') new Notification('Mensagem do cliente · '+nm,{body:e.texto.slice(0,160),icon:'icon-192.png',tag:'pt'+e.id}); }catch(x){} });
+  novas.forEach(e=>ptAvisados.add(e.id));
+  try{ localStorage.setItem('pt_avisados',JSON.stringify([...ptAvisados].slice(-300))); }catch(e){}
+  const n=PORTAL_EV.filter(e=>e.tipo==='mensagem'&&!e.lido).length;
+  document.querySelectorAll('[data-tab-btn=mais] b').forEach(b=>b.dataset.n=n||'');
+}
+setInterval(()=>{ if(!document.hidden&&document.body.classList.contains('logado')&&(S.obras||[]).some(o=>o.portal&&o.portal.ativo)) puxarPortal().then(ok=>{ if(ok){ avisarMensagens(); if(document.querySelector('section[data-tab=obras].ativa')) renderObras(); } }).catch(()=>{}); },60000);
+setTimeout(()=>{ if(document.body.classList.contains('logado')&&(S.obras||[]).some(o=>o.portal&&o.portal.ativo)) puxarPortal().then(ok=>{ if(ok) avisarMensagens(); }).catch(()=>{}); },4000);
 const naoLidos=o=>PORTAL_EV.filter(e=>e.obra_id===o.id&&!e.lido&&e.tipo!=='visto').length;
 
 function snapshotPortal(o){
@@ -6066,6 +6112,8 @@ document.addEventListener('click',e=>{
     case 'obra-abrir': OBRA_AB=id; OBRA_SEC='resumo'; obraForm=null; renderObras(); window.scrollTo({top:0}); puxarPortal().then(ok=>{ if(ok&&OBRA_AB===id) renderObras(); }).catch(()=>{}); break;
     case 'obra-fechar': OBRA_AB=null; obraForm=null; renderObras(); window.scrollTo({top:0}); break;
     case 'obra-sec': OBRA_SEC=b.dataset.s; renderObras(); break;
+    case 'ptm-lidas': marcarLidas(b.dataset.id,true); break;
+    case 'ver-msg': { document.querySelectorAll('.toast-lb').forEach(x=>x.remove()); mostrarTab('obras'); OBRA_AB=b.dataset.id; OBRA_SEC='cliente'; renderObras(); window.scrollTo({top:0}); break; }
     case 'trab-add': { const o=S.obras.find(x=>x.id===OBRA_AB); if(!o) break; preparaObra(o).trabalhos.push({id:uid(),cat:b.dataset.c,nome:nomeCat(b.dataset.c),pct:0}); save(); som('linha'); renderObras(); if(o.portal&&o.portal.ativo) agendarPortal(o); break; }
     case 'trab-del': { const o=S.obras.find(x=>x.id===OBRA_AB); if(!o||!confirm('Apagar este trabalho da obra?')) break; o.trabalhos=o.trabalhos.filter(x=>x.id!==id); save(); renderObras(); if(o.portal&&o.portal.ativo) agendarPortal(o); break; }
     case 'foto-del': { const o=S.obras.find(x=>x.id===OBRA_AB); if(!o||!confirm('Apagar esta fotografia?')) break; const f=o.fotos.find(x=>x.id===id);

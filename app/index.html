@@ -1712,6 +1712,52 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .mv-obra{grid-column:1/-1}
 @media (max-width:640px){.ob-kpis{grid-template-columns:1fr 1fr}.ob-lista{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ob-barra i{animation:none}}
+/* ---------- Portal do cliente (editor na app) ---------- */
+.pt-modal{z-index:95;align-items:stretch}
+.pt-card{max-width:720px !important;padding:0 !important;gap:0 !important;background:var(--card2,#fff);color:var(--ink)}
+.pt-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card2,#fff);z-index:2}
+.pt-topo>div{display:flex;align-items:center;gap:10px;min-width:0}.pt-topo b{display:block;font-size:17px}.pt-topo small{display:block;font-size:12.5px;color:var(--suave)}
+.pt-topo>button{min-height:40px;width:40px;padding:0}
+.pt-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:72px;background:var(--card2,#fff);z-index:1}
+.pt-tabs button{flex:0 0 auto;min-height:38px;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;background:var(--campo,#fff) !important;color:var(--ink) !important;border:1px solid var(--line) !important;box-shadow:none !important}
+.pt-tabs button.on{background:#e8590c !important;color:#fff !important;border-color:#e8590c !important}
+.pt-tabs button:disabled{opacity:.45}
+.pt-corpo{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pt-sw{flex-direction:row !important;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);cursor:pointer}
+.pt-sw input{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;accent-color:#e8590c}.pt-sw b{display:block;font-size:15px;color:var(--ink)}.pt-sw small{display:block;font-size:12.5px;color:var(--suave);margin-top:2px}
+.pt-link{display:flex;gap:6px}.pt-link input{flex:1;font-size:13px}.pt-link button{min-height:42px}
+.pt-bts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pt-wa,.pt-ver{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;text-decoration:none;font-size:14px;padding:0 10px;text-align:center}
+.pt-wa{background:#1fa855;color:#fff}.pt-ver{background:var(--campo,#fff);color:var(--ink);border:1px solid var(--line)}
+.pt-visto{margin:0;font-size:12.5px}
+.pt-campo{font-size:12.5px}.pt-campo textarea{width:100%;padding:9px;border:1px solid #d9c27a;border-radius:10px;font:inherit;font-size:14px;background:var(--campo,#fff);color:var(--ink);resize:vertical}
+.pt-priv{margin:0;font-size:12.5px;padding:10px 12px;border-radius:12px;background:#eef6ff;color:#1f4f9e}
+.pt-prog{display:flex;align-items:baseline;gap:10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#fff3e6,#ffe1c4)}.pt-prog b{font-size:30px;color:#c2410c}.pt-prog span{font-size:13px;color:#7c2d12}
+.pt-fase{display:grid;grid-template-columns:1fr 1fr 48px 40px;gap:8px;align-items:center}
+.pt-fase input[type=range]{accent-color:#e8590c;padding:0}.pt-fase b{text-align:right;font-size:14px}.pt-fase button{min-height:36px;padding:0}
+.pt-add{min-height:42px}
+.pt-novo{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1.5px dashed #f0a56b;background:#fff8f1}
+.pt-novo>button{min-height:44px;font-weight:700;background:linear-gradient(135deg,#f97316,#c2410c)}
+.pt-linha{flex-direction:row;flex-wrap:wrap}.pt-linha input{flex:1 1 160px}.pt-linha button{flex:0 0 auto;min-height:40px}
+.pt-foto{flex-direction:row !important;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid #f0a56b;background:#fff;color:#c2410c;font-weight:700;font-size:14px;cursor:pointer;padding:0 14px}
+.pt-prev,.pt-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}.pt-prev img,.pt-fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.pt-dia{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff)}.pt-dia-cab{display:flex;justify-content:space-between;align-items:center}.pt-dia-cab button{min-height:34px;width:38px;padding:0}.pt-dia p{margin:6px 0;font-size:14px;white-space:pre-wrap}
+.pt-pag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff)}
+.pt-pag>div{flex:1 1 180px;min-width:0}.pt-pag b{display:block;font-size:14px}.pt-pag small{font-size:12.5px;color:var(--suave)}
+.pt-chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;background:#fff4d6;color:#8a5a00;white-space:nowrap}
+.est-pago .pt-chip,.est-aprovado .pt-chip{background:#e1f5e8;color:#156b39}.est-recusado .pt-chip{background:#fde8e6;color:#b3261e}.est-avisado .pt-chip{background:#e3edfc;color:#1f4f9e}
+.pt-acoes{display:flex;gap:6px;align-items:center}.pt-acoes button,.pt-acoes a{min-height:36px}.pt-acoes .del{width:40px;padding:0}
+.pt-ok{background:#1f9d55 !important;color:#fff !important}
+.pt-h4{margin:8px 0 0;font-size:14px;color:var(--acc)}
+.pt-tot{margin:0;font-size:13.5px}
+.pt-ev{display:flex;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff)}.pt-ev.novo{border-color:#f97316;background:#fff8f1}
+.pt-ev>span{font-size:22px}.pt-ev b{display:block;font-size:14px}.pt-ev small{display:block;font-size:12px;color:var(--suave)}.pt-ev p{margin:4px 0;font-size:14px;font-style:italic}
+.pt-estado{margin:0;padding:8px 16px 14px;font-size:12.5px;color:var(--suave);min-height:20px}
+.ob-portal{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;background:linear-gradient(135deg,#f97316,#c2410c) !important;color:#fff !important;font-weight:700;font-size:14.5px;text-align:left;position:relative;overflow:hidden}
+.ob-portal small{display:block;font-weight:500;font-size:12px;opacity:.92}.ob-portal span{flex:1}.ob-portal i{font-style:normal;background:#fff;color:#c2410c;border-radius:20px;padding:2px 8px;font-size:12px;font-weight:800}
+.ob-portal::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 66%);transform:translateX(-120%);animation:btBrilho 4s ease-in-out infinite}
+@media (max-width:640px){.pt-modal{padding:0}.pt-card{border-radius:0 !important;max-height:100% !important;height:100%}.pt-bts{grid-template-columns:1fr}.pt-fase{grid-template-columns:1fr 70px 44px 38px}}
+@media (prefers-reduced-motion:reduce){.ob-portal::after{animation:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
@@ -1786,7 +1832,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v95</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v96</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -1978,6 +2024,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   </div>
     <img id="img-out" style="width:100%;background:#fff;border-radius:8px" alt="Pagamentos">
 </div>
+<div id="portal-ed" class="modal pt-modal" hidden role="dialog" aria-label="Portal do cliente"><div class="modal-card pt-card" id="portal-card"></div></div>
 <div id="pagar" class="modal pagar-modal" hidden role="dialog" aria-label="Pagar o plano"><div class="modal-card pg-card" id="pagar-card"></div></div>
 <div id="preview">
   <div class="pv-bar">
@@ -2352,7 +2399,7 @@ function contasObra(o){
   const movs=(S.mov||[]).filter(m=>m.obra===o.id);
   const desp=movs.filter(m=>m.tipo==='saida').reduce((s,m)=>s+(Number(m.valor)||0),0);
   const rec=movs.filter(m=>m.tipo==='entrada').reduce((s,m)=>s+(Number(m.valor)||0),0);
-  const orc=Number(o.orcamento)||0, gasto=mao+desp;
+  const orc=(Number(o.orcamento)||0)+extrasAprovados(o), gasto=mao+desp;
   return {horas,mao,desp,rec,orc,gasto,margem:orc-gasto,falta:Math.max(0,orc-rec),ws:[...ws].map(id=>S.workers.find(w=>w.id===id)).filter(Boolean),movs};
 }
 function renderObras(){
@@ -2386,6 +2433,7 @@ function cartaoObra(o){
     </div>
     ${c.ws.length?`<div class="ob-eq">${c.ws.map(w=>`<span title="${esc(w.nome)}">${avatar(w,28)}<small>${esc(w.nome.split(' ')[0])}</small></span>`).join('')}</div>`:''}
     ${o.nota?`<p class="ob-nota">📝 ${esc(o.nota)}</p>`:''}
+    <button type="button" class="nb ob-portal" data-act="obra-portal" data-id="${o.id}">🔗<span>Portal do cliente<small>${o.portal&&o.portal.ativo?`Ligado · obra a ${progressoObra(portalDe(o))}% · ${(o.portal.extras||[]).filter(x=>(x.estado||'pendente')==='pendente').length} à espera de aprovação`:'Fotos, andamento, pagamentos e aprovações num link para o cliente'}</small></span>${naoLidos(o)?`<i>${naoLidos(o)} ${naoLidos(o)===1?'novidade':'novidades'}</i>`:'<b aria-hidden="true">›</b>'}</button>
     <div class="ob-bts">
       ${o.tel?botaoWhats(o.tel,'Olá'+(o.cliente?' '+o.cliente.split(' ')[0]:'')+'! Sobre a obra '+o.nome+': ',false):''}
       <button type="button" class="sec" data-act="obra-editar" data-id="${o.id}">✏️ Editar</button>
@@ -2422,7 +2470,189 @@ function guardarObra(){
   S.obras=S.obras||[];
   if(obraForm.id) Object.assign(S.obras.find(x=>x.id===obraForm.id),dados); else { const id=uid(); S.obras.push({id,...dados,t:Date.now()}); if(!OBRA_REG){ OBRA_REG=id; try{ localStorage.setItem('mk_obra_reg',id); }catch(e){} } }
   obraForm=null; save(); som('linha'); renderObras(); renderRegistro(); renderMais();
+  (S.obras||[]).forEach(o=>{ if(o.portal&&o.portal.ativo) publicarPortal(o); });
 }
+
+/* ================= PORTAL DA OBRA: o cliente acompanha a obra num link privado ================= */
+const PORTAL_URL=location.origin+'/obra/?t=';
+const FASES_BASE={
+  pintura:['Proteção e preparação','Reparação de fissuras','Primário','Pintura','Limpeza e entrega'],
+  eletricidade:['Levantamento','Roços e tubagem','Cablagem','Quadro e aparelhagem','Testes e certificação'],
+  canalizacao:['Levantamento','Abertura de roços','Tubagens','Loiças e torneiras','Testes e entrega'],
+  telhado:['Estaleiro e andaime','Remoção do telhado antigo','Estrutura','Isolamento e telha','Rufos, caleiras e limpeza'],
+  _:['Preparação e estaleiro','Demolições','Alvenarias e estrutura','Canalização e eletricidade','Rebocos e estuques','Pavimentos e revestimentos','Pintura','Limpeza e entrega']
+};
+let PORTAL_ED=null, PORTAL_EV=[], portalT=null, portalEstado='';
+const portalDe=o=>{ o.portal=o.portal||{}; const p=o.portal;
+  p.fases=p.fases||(FASES_BASE[o.tipo]||FASES_BASE._).map(n=>({id:uid(),nome:n,pct:0}));
+  p.diario=p.diario||[]; p.pagamentos=p.pagamentos||[]; p.extras=p.extras||[]; p.docs=p.docs||[]; p.pagar=p.pagar||{};
+  if(p.mostrarValores==null) p.mostrarValores=true; return p; };
+const progressoObra=p=>p.fases.length?Math.round(p.fases.reduce((s,f)=>s+(Number(f.pct)||0),0)/p.fases.length):0;
+const extrasAprovados=o=>((o.portal||{}).extras||[]).filter(x=>x.estado==='aprovado').reduce((s,x)=>s+(Number(x.valor)||0),0);
+const naoLidos=o=>PORTAL_EV.filter(e=>e.obra_id===o.id&&!e.lido&&e.tipo!=='visto').length;
+
+function snapshotPortal(o){
+  const p=portalDe(o), e=EMP(), t=tipoObra(o.tipo), est=ESTADOS_OBRA[o.estado]||ESTADOS_OBRA.curso;
+  return {v:1,atualizado:new Date().toISOString(),
+    obra:{nome:o.nome,tipo:t[1],icone:t[2],morada:o.morada||'',cliente:o.cliente||'',inicio:o.inicio||'',fim:o.fim||'',estado:o.estado||'curso',estadoNome:est[1]},
+    empresa:{nome:e.nome||nomeMarca(),logo:e.logo&&e.logo.length<250000?e.logo:'',whats:numWhats(e.whatsapp)||'',tel:e.telefone||'',email:e.email||''},
+    mostrarValores:!!p.mostrarValores, orcamento:p.mostrarValores?(Number(o.orcamento)||0):null,
+    recado:p.recado||'', progresso:progressoObra(p),
+    fases:p.fases.map(f=>({id:f.id,nome:f.nome,pct:Number(f.pct)||0})),
+    diario:p.diario.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(d=>({id:d.id,data:d.data,texto:d.texto||'',fotos:d.fotos||[]})),
+    pagamentos:p.pagamentos.map(x=>({id:x.id,desc:x.desc,valor:p.mostrarValores?Number(x.valor)||0:null,data:x.data||'',estado:x.estado||'por_pagar'})),
+    pagar:{mbway:p.pagar.mbway||'',iban:p.pagar.iban||'',titular:p.pagar.titular||''},
+    extras:p.extras.map(x=>({id:x.id,desc:x.desc,valor:Number(x.valor)||0,estado:x.estado||'pendente',decidido:x.decidido||null})),
+    docs:p.docs.map(d=>({id:d.id,nome:d.nome,url:d.url,tipo:d.tipo}))};
+}
+// traz as decisões do cliente (aprovações e pagamentos avisados) para os dados da app
+async function puxarPortal(){
+  if(!sb||!nuvemUid) return false;
+  const [{data:ps},{data:ev}]=await Promise.all([
+    sb.from('portal_obras').select('token,obra_id,dados,visto_em').eq('user_id',nuvemUid),
+    sb.from('portal_eventos').select('id,obra_id,tipo,ref,texto,lido,criado_em').eq('user_id',nuvemUid).order('criado_em',{ascending:false}).limit(200)]);
+  PORTAL_EV=ev||[]; let mudou=false;
+  (ps||[]).forEach(r=>{ const o=(S.obras||[]).find(x=>x.id===r.obra_id); if(!o||!o.portal) return; const p=o.portal; p.visto=r.visto_em;
+    (r.dados.extras||[]).forEach(x=>{ const l=(p.extras||[]).find(y=>y.id===x.id); if(l&&(l.estado||'pendente')==='pendente'&&x.estado!=='pendente'){ l.estado=x.estado; l.decidido=x.decidido; mudou=true; } });
+    (r.dados.pagamentos||[]).forEach(x=>{ const l=(p.pagamentos||[]).find(y=>y.id===x.id); if(l&&(l.estado||'por_pagar')==='por_pagar'&&x.estado==='avisado'){ l.estado='avisado'; mudou=true; } }); });
+  if(mudou) save();
+  return true;
+}
+async function publicarPortal(o){
+  const p=portalDe(o); if(!p.token||!sb||!nuvemUid) return;
+  portalEstado='a publicar…'; pintarEstadoPortal();
+  try{
+    await puxarPortal();
+    const {error}=await sb.from('portal_obras').upsert({token:p.token,user_id:nuvemUid,obra_id:o.id,dados:snapshotPortal(o),ativo:!!p.ativo,atualizado_em:new Date().toISOString()},{onConflict:'token'});
+    portalEstado=error?'⚠️ Não foi possível publicar. Tente outra vez.':'✔ Publicado às '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){ portalEstado='⚠️ Sem ligação: publica quando a internet voltar.'; }
+  pintarEstadoPortal();
+}
+function agendarPortal(o){ clearTimeout(portalT); portalEstado='alterações por publicar…'; pintarEstadoPortal(); portalT=setTimeout(()=>publicarPortal(o),1200); }
+function pintarEstadoPortal(){ const el=document.getElementById('pt-estado'); if(el) el.textContent=portalEstado; }
+
+async function abrirPortal(id){
+  const o=(S.obras||[]).find(x=>x.id===id); if(!o) return;
+  if(!sb||!nuvemUid){ alert('O portal do cliente precisa de internet e de ter a sessão iniciada na nuvem.'); return; }
+  portalDe(o); PORTAL_ED={id,sec:'ligar'}; portalEstado=''; desenharPortal();
+  document.getElementById('portal-ed').hidden=false; document.body.classList.add('modal-aberto');
+  await puxarPortal(); desenharPortal();
+  const lid=PORTAL_EV.filter(e=>e.obra_id===id&&!e.lido).map(e=>e.id);
+  if(lid.length){ sb.from('portal_eventos').update({lido:true}).in('id',lid).then(()=>{ PORTAL_EV.forEach(e=>{ if(lid.includes(e.id)) e.lido=true; }); renderObras(); }); }
+}
+function fecharPortal(){ document.getElementById('portal-ed').hidden=true; document.body.classList.remove('modal-aberto'); const o=PORTAL_ED&&S.obras.find(x=>x.id===PORTAL_ED.id); if(o&&portalT){ clearTimeout(portalT); publicarPortal(o); } PORTAL_ED=null; renderObras(); }
+function linkPortal(o){ return PORTAL_URL+o.portal.token; }
+function msgWhatsPortal(o){ return `Olá${o.cliente?' '+o.cliente.split(' ')[0]:''}! 👷 Pode acompanhar a sua obra "${o.nome}" neste link: fotos, andamento, pagamentos e trabalhos a mais para aprovar.\n${linkPortal(o)}\n\n${EMP().nome||nomeMarca()}`; }
+
+function desenharPortal(){
+  const box=document.getElementById('portal-card'); if(!box||!PORTAL_ED) return;
+  const o=S.obras.find(x=>x.id===PORTAL_ED.id); if(!o){ fecharPortal(); return; }
+  const p=portalDe(o), sec=PORTAL_ED.sec, dmy=iso=>iso?iso.split('-').reverse().join('/'):'';
+  const evs=PORTAL_EV.filter(e=>e.obra_id===o.id);
+  const tabs=[['ligar','🔗','Link'],['andamento','📊','Andamento'],['diario','📸','Diário'],['pagamentos','💶','Pagamentos'],['extras','➕','Trabalhos a mais'],['docs','📄','Documentos'],['novidades','🔔','Novidades'+(evs.filter(e=>e.tipo!=='visto'&&!e.lido).length?' ●':'')]];
+  let corpo='';
+  if(sec==='ligar') corpo=`
+    <label class="pt-sw"><input type="checkbox" id="pt-ativo" ${p.ativo?'checked':''}><span><b>Portal ${p.ativo?'ligado':'desligado'}</b><small>${p.ativo?'O cliente vê a obra no link abaixo.':'Ligue para criar o link privado desta obra.'}</small></span></label>
+    ${p.token&&p.ativo?`<div class="pt-link"><input readonly value="${linkPortal(o)}" id="pt-url" aria-label="Link do portal"><button type="button" class="nb" data-act="pt-copiar">Copiar</button></div>
+      <div class="pt-bts">${o.tel?`<a class="nb pt-wa" href="https://wa.me/${numWhats(o.tel)}?text=${encodeURIComponent(msgWhatsPortal(o))}" target="_blank" rel="noopener">💬 Enviar ao cliente no WhatsApp</a>`:`<p class="muted">Escreva o telemóvel do cliente na obra para enviar o link pelo WhatsApp.</p>`}
+      <a class="nb pt-ver" href="${linkPortal(o)}" target="_blank" rel="noopener">👁 Ver como o cliente vê</a></div>
+      <p class="muted pt-visto">${p.visto?'👀 O cliente abriu o portal pela última vez em '+new Date(p.visto).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):'O cliente ainda não abriu o portal.'}</p>`:''}
+    <label class="pt-sw"><input type="checkbox" id="pt-valores" ${p.mostrarValores?'checked':''}><span><b>Mostrar valores ao cliente</b><small>Orçamento e valor de cada prestação. Os trabalhos a mais mostram sempre o valor, para o cliente aprovar.</small></span></label>
+    <label class="pt-campo">Recado para o cliente (aparece no topo do portal)<textarea id="pt-recado" maxlength="400" rows="3" placeholder="ex: Esta semana acabamos o reboco da cozinha. Na próxima começamos o pavimento.">${esc(p.recado||'')}</textarea></label>
+    <p class="pt-priv">🔒 O cliente nunca vê salários, horas da equipa, despesas nem a margem. Só o que está neste portal.</p>`;
+  if(sec==='andamento') corpo=`<div class="pt-prog"><b>${progressoObra(p)}%</b><span>andamento geral (média das fases)</span></div>
+    ${p.fases.map(f=>`<div class="pt-fase"><input class="pt-fnome" data-f="${f.id}" value="${esc(f.nome)}" maxlength="50" aria-label="Nome da fase"><input type="range" min="0" max="100" step="5" value="${f.pct||0}" data-fp="${f.id}" aria-label="Percentagem de ${esc(f.nome)}"><b id="fp-${f.id}">${f.pct||0}%</b><button type="button" class="del" data-act="pt-fase-del" data-id="${f.id}" title="Apagar fase">🗑</button></div>`).join('')}
+    <button type="button" class="sec pt-add" data-act="pt-fase-add">＋ Adicionar fase</button>`;
+  if(sec==='diario') corpo=`<div class="pt-novo"><label class="pt-campo">Data<input type="date" id="pt-d-data" value="${hojeISO()}"></label>
+      <label class="pt-campo">O que foi feito<textarea id="pt-d-txt" rows="3" maxlength="600" placeholder="ex: Terminámos o reboco da cozinha e assentámos a base do duche."></textarea></label>
+      <label class="pt-foto">📷 Juntar fotografias<input type="file" id="pt-d-fotos" accept="image/*" multiple hidden></label><div id="pt-d-prev" class="pt-prev"></div>
+      <button type="button" data-act="pt-diario-add">📸 Publicar no diário</button><p id="pt-erro" class="erro-txt"></p></div>
+    ${p.diario.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(d=>`<div class="pt-dia"><div class="pt-dia-cab"><b>${dmy(d.data)}</b><button type="button" class="del" data-act="pt-diario-del" data-id="${d.id}" title="Apagar">🗑</button></div>${d.texto?`<p>${esc(d.texto)}</p>`:''}${(d.fotos||[]).length?`<div class="pt-fotos">${d.fotos.map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}</div>`:''}</div>`).join('')||'<p class="ct-vazio">Ainda sem entradas. Publique fotos da obra para o cliente acompanhar.</p>'}`;
+  if(sec==='pagamentos') corpo=`<p class="muted">Prestações combinadas com o cliente. Quando ele avisa que pagou, aparece aqui para confirmar.</p>
+    ${p.pagamentos.map(x=>`<div class="pt-pag est-${x.estado||'por_pagar'}"><div><b>${esc(x.desc)}</b><small>${eur(x.valor)}${x.data?' · até '+dmy(x.data):''}</small></div>
+      <span class="pt-chip">${{pago:'✅ Pago',avisado:'🔔 Cliente diz que pagou',por_pagar:'⏳ Por pagar'}[x.estado||'por_pagar']}</span>
+      <span class="pt-acoes">${x.estado!=='pago'?`<button type="button" class="nb pt-ok" data-act="pt-pag-pago" data-id="${x.id}">Confirmar pago</button>`:`<button type="button" class="sec" data-act="pt-pag-desfazer" data-id="${x.id}">Desfazer</button>`}<button type="button" class="del" data-act="pt-pag-del" data-id="${x.id}" title="Apagar">🗑</button></span></div>`).join('')||'<p class="ct-vazio">Sem prestações.</p>'}
+    <div class="pt-novo pt-linha"><input id="pt-p-desc" maxlength="60" placeholder="ex: 2.ª prestação · fim das alvenarias"><input id="pt-p-valor" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor €"><input id="pt-p-data" type="date" aria-label="Data prevista"><button type="button" data-act="pt-pag-add">＋ Adicionar</button></div>
+    <h4 class="pt-h4">Como o cliente lhe paga</h4>
+    <div class="mt-form-grid"><label>MB WAY<input id="pt-mbway" type="tel" value="${esc(p.pagar.mbway||'')}" placeholder="ex: 912 345 678"></label><label>Titular<input id="pt-titular" value="${esc(p.pagar.titular||EMP().nome||'')}"></label><label style="grid-column:1/-1">IBAN<input id="pt-iban" value="${esc(p.pagar.iban||'')}" placeholder="PT50 …"></label></div>`;
+  if(sec==='extras') corpo=`<p class="muted">Peça ao cliente para aprovar trabalhos que não estavam no orçamento. Ele aprova ou recusa no portal e fica registado.</p>
+    ${p.extras.map(x=>`<div class="pt-pag est-${x.estado||'pendente'}"><div><b>${esc(x.desc)}</b><small>${eur(x.valor)}${x.decidido?' · '+new Date(x.decidido).toLocaleDateString('pt-PT'):''}</small></div>
+      <span class="pt-chip">${{aprovado:'✅ Aprovado',recusado:'❌ Recusado',pendente:'⏳ À espera do cliente'}[x.estado||'pendente']}</span>
+      <span class="pt-acoes">${(x.estado||'pendente')==='pendente'?`<button type="button" class="del" data-act="pt-extra-del" data-id="${x.id}" title="Retirar">🗑</button>`:''}</span></div>`).join('')||'<p class="ct-vazio">Sem trabalhos a mais.</p>'}
+    <div class="pt-novo pt-linha"><input id="pt-x-desc" maxlength="80" placeholder="ex: Trocar o azulejo da casa de banho por cerâmica 60×60"><input id="pt-x-valor" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor €"><button type="button" data-act="pt-extra-add">＋ Pedir aprovação</button></div>
+    ${extrasAprovados(o)?`<p class="pt-tot">Aprovados: <b>${eur(extrasAprovados(o))}</b>${o.orcamento?` · orçamento atualizado <b>${eur((Number(o.orcamento)||0)+extrasAprovados(o))}</b>`:''}</p>`:''}`;
+  if(sec==='docs') corpo=`<p class="muted">Orçamento, faturas, plantas ou licenças (PDF ou imagem, até 8 MB).</p>
+    <div class="pt-novo pt-linha"><input id="pt-doc-nome" maxlength="60" placeholder="ex: Orçamento assinado"><label class="pt-foto">📎 Escolher ficheiro<input type="file" id="pt-doc-file" accept="application/pdf,image/*" hidden></label></div><p id="pt-erro" class="erro-txt"></p>
+    ${p.docs.map(d=>`<div class="pt-pag"><div><b>${d.tipo==='application/pdf'?'📄':'🖼'} ${esc(d.nome)}</b></div><span class="pt-acoes"><a class="nb sec" href="${d.url}" target="_blank" rel="noopener">Abrir</a><button type="button" class="del" data-act="pt-doc-del" data-id="${d.id}" title="Apagar">🗑</button></span></div>`).join('')||'<p class="ct-vazio">Sem documentos.</p>'}`;
+  if(sec==='novidades') corpo=evs.length?evs.map(e=>`<div class="pt-ev ${e.lido?'':'novo'}"><span>${{visto:'👀',aprovado:'✅',recusado:'❌',mensagem:'💬',pago:'💶'}[e.tipo]}</span><div><b>${{visto:'O cliente abriu o portal',aprovado:'Aprovou um trabalho a mais',recusado:'Recusou um trabalho a mais',mensagem:'Mensagem do cliente',pago:'Avisa que pagou uma prestação'}[e.tipo]}</b>${e.ref&&(e.tipo==='aprovado'||e.tipo==='recusado')?`<small>${esc((p.extras.find(x=>x.id===e.ref)||{}).desc||'')}</small>`:''}${e.ref&&e.tipo==='pago'?`<small>${esc((p.pagamentos.find(x=>x.id===e.ref)||{}).desc||'')}</small>`:''}${e.texto?`<p>“${esc(e.texto)}”</p>`:''}<small>${new Date(e.criado_em).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</small></div></div>`).join('')
+    +(o.tel?`<a class="nb pt-wa" style="margin-top:10px" href="https://wa.me/${numWhats(o.tel)}" target="_blank" rel="noopener">💬 Responder ao cliente no WhatsApp</a>`:''):'<p class="ct-vazio">Ainda sem novidades. Quando o cliente abrir o portal, aprovar trabalhos, avisar pagamentos ou deixar mensagens, aparece aqui.</p>';
+  box.innerHTML=`<div class="pt-topo"><div>${ic3dEmo('🏗️','c-laranja',44)}<div><b>Portal do cliente</b><small>${esc(o.nome)}${o.cliente?' · '+esc(o.cliente):''}</small></div></div><button type="button" class="sec" data-act="pt-fechar" aria-label="Fechar">✕</button></div>
+    <nav class="pt-tabs">${tabs.map(([k,e,n])=>`<button type="button" class="nb ${sec===k?'on':''}" data-act="pt-sec" data-s="${k}" ${!p.ativo&&k!=='ligar'?'disabled':''}>${e} ${n}</button>`).join('')}</nav>
+    <div class="pt-corpo">${corpo}</div><p id="pt-estado" class="pt-estado">${portalEstado}</p>`;
+}
+async function enviarPortal(o,blob,ext){
+  const nome=`${nuvemUid}/${o.portal.token}/${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(2)).join('').slice(0,12)}.${ext}`;
+  const {error}=await sb.storage.from('portal').upload(nome,blob,{contentType:blob.type,upsert:false});
+  if(error) throw error;
+  return {url:sb.storage.from('portal').getPublicUrl(nome).data.publicUrl,path:nome};
+}
+const dataParaBlob=u=>fetch(u).then(r=>r.blob());
+let PT_FOTOS=[];
+async function acaoPortal(act,b){
+  const o=PORTAL_ED&&S.obras.find(x=>x.id===PORTAL_ED.id); if(!o) return; const p=portalDe(o), id=b&&b.dataset.id;
+  const err=t=>{ const e=document.getElementById('pt-erro'); if(e) e.textContent=t; };
+  const mudou=()=>{ save(); desenharPortal(); agendarPortal(o); };
+  switch(act){
+    case 'pt-fechar': fecharPortal(); return;
+    case 'pt-sec': PORTAL_ED.sec=b.dataset.s; PT_FOTOS=[]; desenharPortal(); return;
+    case 'pt-copiar': { const i=document.getElementById('pt-url'); try{ await navigator.clipboard.writeText(i.value); }catch(e){ i.select(); document.execCommand('copy'); } b.textContent='✔ Copiado'; return; }
+    case 'pt-fase-add': p.fases.push({id:uid(),nome:'Nova fase',pct:0}); mudou(); return;
+    case 'pt-fase-del': if(!confirm('Apagar esta fase?')) return; p.fases=p.fases.filter(f=>f.id!==id); mudou(); return;
+    case 'pt-diario-add': {
+      const txt=document.getElementById('pt-d-txt').value.trim(), data=document.getElementById('pt-d-data').value;
+      if(!txt&&!PT_FOTOS.length){ err('Escreva o que foi feito ou junte fotografias.'); return; }
+      b.disabled=true; b.textContent='A enviar fotografias…';
+      try{ const fotos=[]; for(const u of PT_FOTOS){ const r=await enviarPortal(o,await dataParaBlob(u),'jpg'); fotos.push(r.url); }
+        p.diario.push({id:uid(),data:data||hojeISO(),texto:txt,fotos}); PT_FOTOS=[]; som('linha'); mudou();
+      }catch(e){ b.disabled=false; b.textContent='📸 Publicar no diário'; err('Não foi possível enviar as fotografias. Verifique a internet e tente outra vez.'); }
+      return; }
+    case 'pt-diario-del': if(!confirm('Apagar esta entrada do diário?')) return; p.diario=p.diario.filter(d=>d.id!==id); mudou(); return;
+    case 'pt-pag-add': { const d=document.getElementById('pt-p-desc').value.trim(), v=Number(document.getElementById('pt-p-valor').value), dt=document.getElementById('pt-p-data').value;
+      if(!d||!(v>0)){ alert('Escreva a descrição e o valor da prestação.'); return; } p.pagamentos.push({id:uid(),desc:d,valor:v,data:dt,estado:'por_pagar'}); mudou(); return; }
+    case 'pt-pag-pago': { const x=p.pagamentos.find(y=>y.id===id); if(!x) return; x.estado='pago';
+      if(confirm(`Lançar ${eur(x.valor)} no Financeiro como "Pagamento de obra" de ${o.nome}?`)){ S.mov=S.mov||[]; S.mov.push({id:uid(),tipo:'entrada',cat:'obra_pag',valor:Number(x.valor)||0,data:hojeISO(),desc:x.desc,obra:o.id,t:Date.now()}); renderCarteira(); renderFin(); }
+      som('linha'); mudou(); return; }
+    case 'pt-pag-desfazer': { const x=p.pagamentos.find(y=>y.id===id); if(x){ x.estado='por_pagar'; mudou(); } return; }
+    case 'pt-pag-del': if(!confirm('Apagar esta prestação?')) return; p.pagamentos=p.pagamentos.filter(x=>x.id!==id); mudou(); return;
+    case 'pt-extra-add': { const d=document.getElementById('pt-x-desc').value.trim(), v=Number(document.getElementById('pt-x-valor').value);
+      if(!d||!(v>0)){ alert('Escreva o trabalho e o valor.'); return; } p.extras.push({id:uid(),desc:d,valor:v,estado:'pendente',criado:Date.now()}); mudou(); return; }
+    case 'pt-extra-del': if(!confirm('Retirar este pedido de aprovação?')) return; p.extras=p.extras.filter(x=>x.id!==id); mudou(); return;
+    case 'pt-doc-del': if(!confirm('Apagar este documento do portal?')) return; p.docs=p.docs.filter(d=>d.id!==id); mudou(); return;
+  }
+}
+async function alterarPortal(e){
+  const t=e.target; if(!PORTAL_ED||!t.closest||!t.closest('#portal-ed')) return;
+  const o=S.obras.find(x=>x.id===PORTAL_ED.id); if(!o) return; const p=portalDe(o);
+  if(t.dataset.fp){ const f=p.fases.find(x=>x.id===t.dataset.fp); if(f){ f.pct=Number(t.value); const l=document.getElementById('fp-'+f.id); if(l) l.textContent=f.pct+'%'; const g=document.querySelector('.pt-prog b'); if(g) g.textContent=progressoObra(p)+'%'; } if(e.type==='change'){ save(); agendarPortal(o); } return; }
+  if(e.type!=='change') return;
+  if(t.classList.contains('pt-fnome')){ const f=p.fases.find(x=>x.id===t.dataset.f); if(f){ f.nome=t.value.trim()||f.nome; save(); agendarPortal(o); } return; }
+  if(t.id==='pt-ativo'){ p.ativo=t.checked; if(p.ativo&&!p.token) p.token=crypto.randomUUID(); save(); desenharPortal(); publicarPortal(o); renderObras(); return; }
+  if(t.id==='pt-valores'){ p.mostrarValores=t.checked; save(); agendarPortal(o); return; }
+  if(t.id==='pt-recado'){ p.recado=t.value.trim(); save(); agendarPortal(o); return; }
+  if(['pt-mbway','pt-iban','pt-titular'].includes(t.id)){ p.pagar[t.id.slice(3)]=t.value.trim(); save(); agendarPortal(o); return; }
+  if(t.id==='pt-d-fotos'){ const fs=[...(t.files||[])].slice(0,8), prev=document.getElementById('pt-d-prev'); prev.textContent='A preparar…';
+    for(const f of fs){ try{ PT_FOTOS.push(await reduzirFoto(f)); }catch(x){} }
+    PT_FOTOS=PT_FOTOS.slice(0,8); prev.innerHTML=PT_FOTOS.map(u=>`<img src="${u}" alt="">`).join(''); t.value=''; return; }
+  if(t.id==='pt-doc-file'){ const f=t.files&&t.files[0]; if(!f) return; const nm=document.getElementById('pt-doc-nome').value.trim()||f.name.replace(/\.[^.]+$/,'');
+    const er=document.getElementById('pt-erro'); if(f.size>8*1024*1024){ er.textContent='O ficheiro tem mais de 8 MB.'; return; }
+    if(!/^(application\/pdf|image\/(jpeg|png|webp))$/.test(f.type)){ er.textContent='Use um PDF ou uma imagem (JPG, PNG).'; return; }
+    er.textContent='A enviar…';
+    try{ const r=await enviarPortal(o,f,f.type==='application/pdf'?'pdf':f.type.split('/')[1].replace('jpeg','jpg')); p.docs.push({id:uid(),nome:nm,url:r.url,tipo:f.type}); save(); desenharPortal(); agendarPortal(o); }
+    catch(x){ er.textContent='Não foi possível enviar. Verifique a internet e tente outra vez.'; }
+    return; }
+}
+document.addEventListener('input',alterarPortal);
+document.addEventListener('change',alterarPortal);
 
 /* ---------- semanas: escolher uma semana, somas separadas e dias à parte ---------- */
 let SEM=null;   // segunda-feira da semana escolhida (AAAA-MM-DD) ou null = todas as semanas
@@ -3995,7 +4225,7 @@ function relatorioPedidos(){
 }
 
 /* ----- empresa ----- */
-const SEGMENTOS=['Construção e obras','Pintura','Limpezas','Restauração e cafés','Comércio e loja','Beleza e estética','Transportes e entregas','Saúde e clínicas','Educação e formação','Tecnologia e serviços','Agricultura','Eventos','Outro'];
+const SEGMENTOS=['Construção civil','Remodelações','Pintura da construção civil','Eletricidade','Canalização','Pladur e tetos falsos','Telhados e coberturas','Pavimentos e revestimentos','Serralharia','Carpintaria','Isolamentos e capoto','Movimentação de terras','Subempreitadas','Construção e obras','Outro'];
 function renderEmpresa(){
   const el=document.getElementById('empresa'); if(!el) return; const e=EMP(), pes=e.tipo==='pessoal';
   const tLogo=pes?'Foto':'Logótipo';
@@ -5048,7 +5278,7 @@ function mostrarTab(t){
   if(t==='relat') renderRelTotal();
   if(t==='carteira'||t==='despesas') renderCarteira();
   if(t==='mais') renderMais();
-  if(t==='obras') renderObras();
+  if(t==='obras'){ renderObras(); puxarPortal().then(ok=>{ if(ok) renderObras(); }).catch(()=>{}); }
   if(t==='pedidos') renderPedidos();
   if(t==='empresa') renderEmpresa();
   if(t==='clientes') renderClientes();
@@ -5293,8 +5523,10 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b) return;
   if(!['tema','som-toggle','pdf','fechar-pdf'].includes(b.dataset.act)) som('toque');
   const id=b.dataset.id;
+  if(b.dataset.act.startsWith('pt-')){ acaoPortal(b.dataset.act,b); return; }
   switch(b.dataset.act){
     case 'pdf': som('transicao'); openPreview(); break;
+    case 'obra-portal': abrirPortal(id); break;
     case 'rep-est': if(b.dataset.e==='cores'&&!PODE.colorido){ som('toque'); alert('O relatório colorido completo está nos planos Prata e Ouro. No Bronze o relatório é simples.'); break; }
       REP_EST=b.dataset.e; try{ localStorage.setItem('pagamentos_rep_estilo',REP_EST); }catch(e){}
       renderRelPag(); renderRelTotal(); if(document.getElementById('preview').classList.contains('open')) refazerPreview(); som('toque'); break;
@@ -5460,8 +5692,9 @@ document.addEventListener('click',e=>{
     case 'obra-guardar': guardarObra(); break;
     case 'obra-tipo': obraForm.tipo=b.dataset.t; b.parentElement.querySelectorAll('.mv-cat').forEach(x=>x.classList.toggle('on',x===b)); break;
     case 'obra-filtro': obraFiltro=b.dataset.f; renderObras(); break;
-    case 'obra-estado': { const o=S.obras.find(x=>x.id===id); if(!o) break; o.estado=o.estado==='concluida'?'curso':'concluida'; save(); som('linha'); renderObras(); renderRegistro(); renderMais(); break; }
+    case 'obra-estado': { const o=S.obras.find(x=>x.id===id); if(!o) break; o.estado=o.estado==='concluida'?'curso':'concluida'; save(); som('linha'); if(o.portal&&o.portal.ativo) publicarPortal(o); renderObras(); renderRegistro(); renderMais(); break; }
     case 'obra-apagar': { const o=S.obras.find(x=>x.id===id); if(!o||!confirm(`Apagar a obra "${o.nome}"? As horas e despesas continuam guardadas, só deixam de estar ligadas a esta obra.`)) break;
+      if(o.portal&&o.portal.token&&sb&&nuvemUid) sb.from('portal_obras').delete().eq('token',o.portal.token).then(()=>{});
       S.obras=S.obras.filter(x=>x.id!==id); if(OBRA_REG===id){ OBRA_REG=''; try{ localStorage.removeItem('mk_obra_reg'); }catch(e){} } save(); renderObras(); renderRegistro(); renderMais(); break; }
     case 'rp-fechar': document.getElementById('rep-painel').hidden=true; renderBtnRep(); break;
     case 'rp-copiar': copiarSemana(); break;

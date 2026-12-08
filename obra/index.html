@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c2434">
+<title>A sua obra</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--tinta:#1c2434;--tinta2:#4a5468;--papel:#f6f3ee;--cartao:#fff;--linha:#e6e0d6;--laranja:#e8590c;--laranja2:#c2410c;--verde:#15803d;--vermelho:#b91c1c;--azul:#1d4ed8;--raio:18px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--papel);color:var(--tinta);font-size:16px;line-height:1.5}
+img{max-width:100%;display:block}
+button,textarea,input{font:inherit}
+.faixa{height:8px;background:repeating-linear-gradient(-45deg,#f5b82e 0 14px,#1c2434 14px 28px)}
+header{background:var(--tinta);color:#fff;padding:18px 18px 64px}
+.emp{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+.emp .logo{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 52px}
+.emp .logo img{width:100%;height:100%;object-fit:contain}
+.emp .logo span{font-size:26px}
+.emp b{display:block;font-size:17px}.emp small{display:block;font-size:13px;color:#c6cddb}
+main{max-width:760px;margin:-46px auto 0;padding:0 14px 40px;display:flex;flex-direction:column;gap:14px}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;box-shadow:0 6px 20px rgba(28,36,52,.06)}
+.obra{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.obra h1{margin:0 0 4px;font-size:22px;line-height:1.25}
+.obra p{margin:0;color:var(--tinta2);font-size:14px}
+.chip{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:20px;background:#fff1e6;color:var(--laranja2)}
+.chip.concluida{background:#e6f6ec;color:var(--verde)}.chip.pausa{background:#eef0f4;color:#4b5563}.chip.orcamento{background:#e8efff;color:var(--azul)}
+.anel{position:relative;width:104px;height:104px}
+.anel svg{width:104px;height:104px;transform:rotate(-90deg)}
+.anel circle{fill:none;stroke-width:10}
+.anel .fundo{stroke:#f1ebe2}.anel .val{stroke:var(--laranja);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
+.anel small{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--tinta2)}
+.datas{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.datas span{font-size:13px;padding:6px 10px;border-radius:10px;background:var(--papel)}
+.recado{border-left:5px solid var(--laranja);background:#fffaf5}
+.recado b{display:block;font-size:13px;color:var(--laranja2);margin-bottom:4px}
+.recado p{margin:0;white-space:pre-wrap}
+h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+h2 .n{margin-left:auto;font-size:12px;font-weight:700;background:var(--laranja);color:#fff;border-radius:20px;padding:2px 9px}
+.fase{margin-bottom:12px}.fase:last-child{margin-bottom:0}
+.fase-t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.fase-t b{font-weight:600}.fase-t span{font-weight:700;color:var(--tinta2)}
+.barra{height:10px;border-radius:10px;background:#f1ebe2;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#fb923c,var(--laranja));width:0;transition:width 1s ease-out}
+.barra.cheia i{background:linear-gradient(90deg,#22c55e,var(--verde))}
+.extra{border:2px solid #fed7aa;background:#fffaf5;border-radius:16px;padding:14px;margin-bottom:10px}
+.extra.decidido{border-color:var(--linha);background:var(--cartao)}
+.extra-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.extra-t b{font-size:15px}.extra-t strong{font-size:17px;white-space:nowrap}
+.extra .bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bt{min-height:48px;border:0;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;padding:0 14px}
+.bt:focus-visible,textarea:focus-visible{outline:3px solid #fdba74;outline-offset:2px}
+.bt.sim{background:var(--verde);color:#fff}.bt.nao{background:#fff;color:var(--vermelho);border:1.5px solid #fecaca}
+.bt.prim{background:var(--laranja);color:#fff}.bt.sec{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
+.bt:disabled{opacity:.6}
+.estado{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:8px}
+.estado.aprovado,.estado.pago{background:#e6f6ec;color:var(--verde)}.estado.recusado{background:#fde8e8;color:var(--vermelho)}.estado.avisado{background:#e8efff;color:var(--azul)}.estado.por_pagar{background:#fff4d6;color:#8a5a00}
+.pag{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.pag:last-of-type{border-bottom:0}
+.pag b{display:block;font-size:15px}.pag small{font-size:13px;color:var(--tinta2)}
+.pag .dir{text-align:right}.pag .dir strong{display:block;font-size:16px}
+.pag .bt{min-height:40px;font-size:14px;margin-top:6px}
+.comopagar{margin-top:12px;padding:12px;border-radius:14px;background:var(--papel);font-size:14px}
+.comopagar div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.comopagar code{font-family:inherit;font-weight:700;word-break:break-all}
+.comopagar button{min-height:34px;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:0 10px;cursor:pointer;font-size:13px;flex:0 0 auto}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:10px;margin-top:4px;border-top:2px solid var(--linha)}
+.dia{position:relative;padding:0 0 18px 22px;border-left:2px solid #f1ebe2;margin-left:6px}
+.dia:last-child{padding-bottom:0}
+.dia::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px #fff1e6}
+.dia time{font-size:13px;font-weight:700;color:var(--laranja2)}
+.dia p{margin:4px 0 8px;white-space:pre-wrap}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.fotos button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#eee;aspect-ratio:1}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.doc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--linha);text-decoration:none;color:var(--tinta);margin-bottom:8px}
+.doc span{font-size:24px}.doc b{flex:1;font-size:15px}.doc i{font-style:normal;color:var(--laranja2);font-weight:700;font-size:14px}
+textarea{width:100%;min-height:96px;padding:12px;border:1.5px solid var(--linha);border-radius:14px;resize:vertical;background:#fff;color:var(--tinta);font-size:16px}
+.falar .bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa855;color:#fff;text-decoration:none;border-radius:14px;min-height:48px;font-weight:700}
+.msg{font-size:14px;margin:8px 0 0;min-height:1em}.msg.ok{color:var(--verde)}.msg.erro{color:var(--vermelho)}
+.priv{font-size:12.5px;color:var(--tinta2);text-align:center;margin:6px 0 0}
+footer{text-align:center;font-size:12.5px;color:var(--tinta2);padding:10px 14px 30px}
+footer a{color:var(--tinta2)}
+.vazio{text-align:center;padding:50px 20px}
+.vazio b{display:block;font-size:20px;margin-bottom:6px}
+#ver{position:fixed;inset:0;background:rgba(10,14,22,.94);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#ver.on{display:flex}#ver img{max-height:90vh;border-radius:10px}
+#ver button{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+.carregar{padding:60px 20px;text-align:center;color:var(--tinta2)}
+@media (max-width:520px){.obra{grid-template-columns:1fr}.anel{justify-self:start}.obra h1{font-size:20px}.falar .bts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.anel .val,.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div class="faixa" aria-hidden="true"></div>
+<header><div class="emp" id="emp"><div class="logo"><span>🏗️</span></div><div><b>A sua obra</b><small>Portal do cliente</small></div></div></header>
+<main id="conteudo"><div class="cartao carregar">A abrir a sua obra…</div></main>
+<footer>Portal feito com <a href="https://mkonpay.vercel.app" target="_blank" rel="noopener">MkonPay</a> · gestão de obras para a construção civil</footer>
+<div id="ver" role="dialog" aria-label="Fotografia"><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
+<script>
+const SB='https://wehpnwotlifxbfpxqtqs.supabase.co', KEY='sb_publishable_qWUX1JhISr66eUYPHxlycg_863RGs4R';
+const T=(new URLSearchParams(location.search).get('t')||'').trim();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+const dmy=iso=>iso?iso.slice(0,10).split('-').reverse().join('/'):'';
+const urlOk=u=>/^https:\/\/wehpnwotlifxbfpxqtqs\.supabase\.co\/storage\/v1\/object\/public\/portal\//.test(u||'');
+const logoOk=u=>/^data:image\/(png|jpeg|webp);base64,/.test(u||'')||urlOk(u);
+let D=null;
+async function rpc(fn,args){
+  const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const j=await r.json().catch(()=>null); if(!r.ok) throw new Error((j&&j.message)||'erro'); return j;
+}
+function semPortal(t){ $('#conteudo').innerHTML=`<div class="cartao vazio"><b>${t}</b><p>Peça à empresa um link novo para acompanhar a sua obra.</p></div>`; }
+async function carregar(){
+  if(!/^[0-9a-f-]{36}$/i.test(T)){ semPortal('Este link não está completo.'); return; }
+  try{ D=await rpc('portal_ver',{p_token:T}); }catch(e){ $('#conteudo').innerHTML='<div class="cartao vazio"><b>Sem ligação</b><p>Verifique a internet e tente outra vez.</p><button class="bt prim" onclick="location.reload()">Tentar outra vez</button></div>'; return; }
+  if(!D){ semPortal('Este portal já não está disponível.'); return; }
+  desenhar();
+}
+function desenhar(){
+  const o=D.obra||{}, e=D.empresa||{}, pct=Math.max(0,Math.min(100,Number(D.progresso)||0));
+  document.title=(o.nome||'A sua obra')+' · '+(e.nome||'Portal da obra');
+  $('#emp').innerHTML=`<div class="logo">${logoOk(e.logo)?`<img src="${e.logo}" alt="">`:'<span>🏗️</span>'}</div><div><b>${esc(e.nome||'A sua obra')}</b><small>Portal da obra${o.cliente?' · '+esc(o.cliente):''}</small></div>`;
+  const C=2*Math.PI*44;
+  const pend=(D.extras||[]).filter(x=>x.estado==='pendente');
+  const h=[];
+  h.push(`<section class="cartao obra" aria-label="Resumo da obra"><div><h1>${esc(o.icone||'🏗️')} ${esc(o.nome||'Obra')}</h1><p>${esc(o.tipo||'')}${o.morada?' · 📍 '+esc(o.morada):''}</p><span class="chip ${esc(o.estado)}">${esc(o.estadoNome||'Em curso')}</span>
+    ${(o.inicio||o.fim||D.orcamento)?`<div class="datas">${o.inicio?`<span>📅 Início ${dmy(o.inicio)}</span>`:''}${o.fim?`<span>🏁 Fim previsto ${dmy(o.fim)}</span>`:''}${D.mostrarValores&&D.orcamento?`<span>💶 Valor da obra ${eur(D.orcamento+(D.extras||[]).filter(x=>x.estado==='aprovado').reduce((s,x)=>s+(Number(x.valor)||0),0))}</span>`:''}</div>`:''}</div>
+    <div class="anel" role="img" aria-label="Obra ${pct}% feita"><svg viewBox="0 0 104 104"><circle class="fundo" cx="52" cy="52" r="44"/><circle class="val" cx="52" cy="52" r="44" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-alvo="${C*(1-pct/100)}"/></svg><b>${pct}%</b><small>feito</small></div></section>`);
+  if(D.recado) h.push(`<section class="cartao recado"><b>📣 Recado da ${esc(e.nome||'empresa')}</b><p>${esc(D.recado)}</p></section>`);
+  if(pend.length||(D.extras||[]).length) h.push(`<section class="cartao" aria-labelledby="t-ex"><h2 id="t-ex">➕ Trabalhos a mais${pend.length?`<span class="n">${pend.length} para decidir</span>`:''}</h2>
+    ${(D.extras||[]).slice().sort((a,b)=>(a.estado==='pendente'?0:1)-(b.estado==='pendente'?0:1)).map(x=>`<div class="extra ${x.estado!=='pendente'?'decidido':''}"><div class="extra-t"><b>${esc(x.desc)}</b><strong>${eur(x.valor)}</strong></div>
+      ${x.estado==='pendente'?`<p style="margin:6px 0 0;font-size:13px;color:var(--tinta2)">Este trabalho não estava no orçamento. Se aprovar, a empresa avança e o valor é somado à obra.</p><div class="bts"><button class="bt sim" data-acao="aprovado" data-id="${esc(x.id)}">✓ Aprovar</button><button class="bt nao" data-acao="recusado" data-id="${esc(x.id)}">Recusar</button></div>`
+        :`<span class="estado ${esc(x.estado)}">${x.estado==='aprovado'?'✓ Aprovado':'✕ Recusado'}${x.decidido?' em '+dmy(x.decidido):''}</span>`}</div>`).join('')}</section>`);
+  if((D.fases||[]).length) h.push(`<section class="cartao" aria-labelledby="t-fa"><h2 id="t-fa">📊 Andamento da obra</h2>${D.fases.map(f=>`<div class="fase"><div class="fase-t"><b>${esc(f.nome)}</b><span>${Number(f.pct)||0}%</span></div><div class="barra ${Number(f.pct)>=100?'cheia':''}"><i data-w="${Math.max(0,Math.min(100,Number(f.pct)||0))}%"></i></div></div>`).join('')}</section>`);
+  if((D.diario||[]).length) h.push(`<section class="cartao" aria-labelledby="t-di"><h2 id="t-di">📸 Diário da obra</h2>${D.diario.map(d=>`<article class="dia"><time>${dmy(d.data)}</time>${d.texto?`<p>${esc(d.texto)}</p>`:''}${(d.fotos||[]).filter(urlOk).length?`<div class="fotos">${d.fotos.filter(urlOk).map(u=>`<button type="button" data-foto="${esc(u)}" aria-label="Ver fotografia maior"><img src="${esc(u)}" alt="Fotografia da obra" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</section>`);
+  if((D.pagamentos||[]).length){ const p=D.pagar||{}, temPagar=p.mbway||p.iban;
+    const vm=D.mostrarValores, por=D.pagamentos.filter(x=>x.estado!=='pago');
+    h.push(`<section class="cartao" aria-labelledby="t-pa"><h2 id="t-pa">💶 Pagamentos</h2>${D.pagamentos.map(x=>`<div class="pag"><div><b>${esc(x.desc)}</b>${x.data?`<small>até ${dmy(x.data)}</small>`:''}<br><span class="estado ${esc(x.estado)}">${{pago:'✓ Pago',avisado:'Avisou que pagou · a empresa vai confirmar',por_pagar:'Por pagar'}[x.estado]||''}</span></div>
+      <div class="dir">${vm&&x.valor!=null?`<strong>${eur(x.valor)}</strong>`:''}${x.estado==='por_pagar'?`<button class="bt sec" data-acao="pago" data-id="${esc(x.id)}">Já paguei</button>`:''}</div></div>`).join('')}
+      ${vm?`<div class="tot"><span>Já pago</span><span>${eur(D.pagamentos.filter(x=>x.estado==='pago').reduce((s,x)=>s+(Number(x.valor)||0),0))}</span></div>`:''}
+      ${temPagar&&por.length?`<div class="comopagar"><b>Como pagar</b>${p.mbway?`<div><span>MB WAY <code>${esc(p.mbway)}</code></span><button data-copiar="${esc(p.mbway)}">Copiar</button></div>`:''}${p.iban?`<div><span>IBAN <code>${esc(p.iban)}</code>${p.titular?`<br><small>${esc(p.titular)}</small>`:''}</span><button data-copiar="${esc(p.iban.replace(/\s/g,''))}">Copiar</button></div>`:''}</div>`:''}</section>`); }
+  const docs=(D.docs||[]).filter(d=>urlOk(d.url));
+  if(docs.length) h.push(`<section class="cartao" aria-labelledby="t-do"><h2 id="t-do">📄 Documentos</h2>${docs.map(d=>`<a class="doc" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${d.tipo==='application/pdf'?'📄':'🖼'}</span><b>${esc(d.nome)}</b><i>Abrir</i></a>`).join('')}</section>`);
+  h.push(`<section class="cartao falar" aria-labelledby="t-fa2"><h2 id="t-fa2">💬 Falar com a empresa</h2><label for="m-txt" style="font-size:14px;color:var(--tinta2)">Tem uma dúvida ou um pedido? Escreva aqui: a empresa recebe na app.</label>
+    <textarea id="m-txt" maxlength="1000" placeholder="ex: Podem passar amanhã de manhã? Vou estar em casa."></textarea>
+    <div class="bts"><button class="bt prim" id="m-env">Enviar mensagem</button>${e.whats?`<a class="wa" href="https://wa.me/${esc(e.whats)}?text=${encodeURIComponent('Olá! Sobre a obra '+(o.nome||'')+': ')}" target="_blank" rel="noopener">WhatsApp</a>`:e.tel?`<a class="wa" href="tel:${esc(e.tel)}">Ligar</a>`:''}</div><p class="msg" id="m-msg" role="status"></p></section>`);
+  h.push(`<p class="priv">🔒 Link privado desta obra. Atualizado em ${D.atualizado?new Date(D.atualizado).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):''}.</p>`);
+  $('#conteudo').innerHTML=h.join('');
+  requestAnimationFrame(()=>setTimeout(()=>{ const v=$('.anel .val'); if(v) v.style.strokeDashoffset=v.dataset.alvo; document.querySelectorAll('.barra i').forEach(i=>i.style.width=i.dataset.w); },60));
+}
+document.addEventListener('click',async ev=>{
+  const f=ev.target.closest('[data-foto]'); if(f){ const v=$('#ver'); v.querySelector('img').src=f.dataset.foto; v.classList.add('on'); v.querySelector('button').focus(); return; }
+  if(ev.target.closest('#ver')){ $('#ver').classList.remove('on'); return; }
+  const c=ev.target.closest('[data-copiar]'); if(c){ try{ await navigator.clipboard.writeText(c.dataset.copiar); c.textContent='✓ Copiado'; }catch(e){} return; }
+  const a=ev.target.closest('[data-acao]'); if(a){
+    const tipo=a.dataset.acao, item=tipo==='pago'?(D.pagamentos||[]).find(x=>x.id===a.dataset.id):(D.extras||[]).find(x=>x.id===a.dataset.id);
+    const txt={aprovado:`Aprovar "${item&&item.desc}" por ${eur(item&&item.valor)}?`,recusado:`Recusar "${item&&item.desc}"?`,pago:`Avisar a empresa que pagou "${item&&item.desc}"?`}[tipo];
+    if(!confirm(txt)) return;
+    a.disabled=true;
+    try{ D=await rpc('portal_acao',{p_token:T,p_tipo:tipo,p_ref:a.dataset.id,p_texto:null}); desenhar(); }
+    catch(e){ a.disabled=false; alert('Não foi possível enviar. Tente outra vez.'); }
+    return; }
+  if(ev.target.id==='m-env'){
+    const t=$('#m-txt').value.trim(), m=$('#m-msg'); if(!t){ m.className='msg erro'; m.textContent='Escreva a mensagem.'; return; }
+    ev.target.disabled=true;
+    try{ await rpc('portal_acao',{p_token:T,p_tipo:'mensagem',p_ref:null,p_texto:t}); $('#m-txt').value=''; m.className='msg ok'; m.textContent='✓ Mensagem enviada. A empresa responde assim que puder.'; }
+    catch(e){ m.className='msg erro'; m.textContent='Não foi possível enviar. Tente outra vez.'; }
+    ev.target.disabled=false; }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#ver').classList.remove('on'); });
+carregar();
+</script>
+</body>
+</html>

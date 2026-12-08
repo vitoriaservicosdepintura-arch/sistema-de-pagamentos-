@@ -95,7 +95,24 @@ footer a{color:var(--tinta2)}
 .carregar{padding:60px 20px;text-align:center;color:var(--tinta2)}
 @media (max-width:520px){.obra{grid-template-columns:1fr}.anel{justify-self:start}.obra h1{font-size:20px}.falar .bts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.anel .val,.barra i{transition:none}}
+.obi{display:inline-block;width:var(--t);height:var(--t);flex:0 0 var(--t);line-height:0}.obi svg{width:100%;height:100%}
+.fase{display:flex;gap:12px;align-items:center}.fase .fc{flex:1;min-width:0}
+.prazo{display:grid;gap:10px}.prazo .linha{display:grid;grid-template-columns:96px 1fr 48px;gap:10px;align-items:center;font-size:14px}.prazo .linha b{text-align:right}
+.barra.tempo i{background:linear-gradient(90deg,#60a5fa,var(--azul))}
+.prazo p{margin:4px 0 0;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--papel)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--papel);margin-bottom:12px}
+.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;font-size:14px;color:var(--tinta2);cursor:pointer}
+.seg button.on{background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.seg button small{font-weight:500;margin-left:3px}
+.fotos figure{margin:0;position:relative}.fotos figcaption{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#fff;padding:12px 6px 4px;background:linear-gradient(transparent,rgba(0,0,0,.65));border-radius:0 0 12px 12px}
+.prod-g{margin-bottom:12px}.prod-g h3{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 6px}
+.prod{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:14px}.prod:last-child{border-bottom:0}
+.prod div{flex:1;min-width:0}.prod small{display:block;color:var(--tinta2);font-size:12.5px}.prod strong{white-space:nowrap}
+.cor{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--linha);flex:0 0 22px}
+.previa{position:sticky;top:0;z-index:5;background:#fbbf24;color:#1c2434;text-align:center;font-size:13px;font-weight:700;padding:6px}
+.obra .ico{margin-bottom:8px}
 </style>
+<script src="/assets/obra-icones.js?v=97"></script>
 </head>
 <body>
 <div class="faixa" aria-hidden="true"></div>
@@ -105,7 +122,9 @@ footer a{color:var(--tinta2)}
 <div id="ver" role="dialog" aria-label="Fotografia"><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
 <script>
 const SB='https://wehpnwotlifxbfpxqtqs.supabase.co', KEY='sb_publishable_qWUX1JhISr66eUYPHxlycg_863RGs4R';
-const T=(new URLSearchParams(location.search).get('t')||'').trim();
+const Q=new URLSearchParams(location.search), T=(Q.get('t')||'').trim(), PREVIA=Q.get('previa')==='1';
+const ico=(k,t)=>window.icoObra?icoObra(k,t):'';
+let FOTO_SEL=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
@@ -119,6 +138,7 @@ async function rpc(fn,args){
 }
 function semPortal(t){ $('#conteudo').innerHTML=`<div class="cartao vazio"><b>${t}</b><p>Peça à empresa um link novo para acompanhar a sua obra.</p></div>`; }
 async function carregar(){
+  if(PREVIA){ document.body.insertAdjacentHTML('afterbegin','<div class="previa">👁 Pré-visualização · é isto que o cliente vê</div>'); window.addEventListener('message',e=>{ if(e.origin===location.origin&&e.data&&e.data.mkPrevia){ D=e.data.mkPrevia; desenhar(); } }); try{ parent.postMessage({mkPreviaPronta:1},location.origin); }catch(e){} return; }
   if(!/^[0-9a-f-]{36}$/i.test(T)){ semPortal('Este link não está completo.'); return; }
   try{ D=await rpc('portal_ver',{p_token:T}); }catch(e){ $('#conteudo').innerHTML='<div class="cartao vazio"><b>Sem ligação</b><p>Verifique a internet e tente outra vez.</p><button class="bt prim" onclick="location.reload()">Tentar outra vez</button></div>'; return; }
   if(!D){ semPortal('Este portal já não está disponível.'); return; }
@@ -131,7 +151,7 @@ function desenhar(){
   const C=2*Math.PI*44;
   const pend=(D.extras||[]).filter(x=>x.estado==='pendente');
   const h=[];
-  h.push(`<section class="cartao obra" aria-label="Resumo da obra"><div><h1>${esc(o.icone||'🏗️')} ${esc(o.nome||'Obra')}</h1><p>${esc(o.tipo||'')}${o.morada?' · 📍 '+esc(o.morada):''}</p><span class="chip ${esc(o.estado)}">${esc(o.estadoNome||'Em curso')}</span>
+  h.push(`<section class="cartao obra" aria-label="Resumo da obra"><div><div class="ico">${ico(o.icone,52)}</div><h1>${esc(o.nome||'Obra')}</h1><p>${esc(o.tipo||'')}${o.morada?' · 📍 '+esc(o.morada):''}</p><span class="chip ${esc(o.estado)}">${esc(o.estadoNome||'Em curso')}</span>
     ${(o.inicio||o.fim||D.orcamento)?`<div class="datas">${o.inicio?`<span>📅 Início ${dmy(o.inicio)}</span>`:''}${o.fim?`<span>🏁 Fim previsto ${dmy(o.fim)}</span>`:''}${D.mostrarValores&&D.orcamento?`<span>💶 Valor da obra ${eur(D.orcamento+(D.extras||[]).filter(x=>x.estado==='aprovado').reduce((s,x)=>s+(Number(x.valor)||0),0))}</span>`:''}</div>`:''}</div>
     <div class="anel" role="img" aria-label="Obra ${pct}% feita"><svg viewBox="0 0 104 104"><circle class="fundo" cx="52" cy="52" r="44"/><circle class="val" cx="52" cy="52" r="44" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-alvo="${C*(1-pct/100)}"/></svg><b>${pct}%</b><small>feito</small></div></section>`);
   if(D.recado) h.push(`<section class="cartao recado"><b>📣 Recado da ${esc(e.nome||'empresa')}</b><p>${esc(D.recado)}</p></section>`);
@@ -139,7 +159,19 @@ function desenhar(){
     ${(D.extras||[]).slice().sort((a,b)=>(a.estado==='pendente'?0:1)-(b.estado==='pendente'?0:1)).map(x=>`<div class="extra ${x.estado!=='pendente'?'decidido':''}"><div class="extra-t"><b>${esc(x.desc)}</b><strong>${eur(x.valor)}</strong></div>
       ${x.estado==='pendente'?`<p style="margin:6px 0 0;font-size:13px;color:var(--tinta2)">Este trabalho não estava no orçamento. Se aprovar, a empresa avança e o valor é somado à obra.</p><div class="bts"><button class="bt sim" data-acao="aprovado" data-id="${esc(x.id)}">✓ Aprovar</button><button class="bt nao" data-acao="recusado" data-id="${esc(x.id)}">Recusar</button></div>`
         :`<span class="estado ${esc(x.estado)}">${x.estado==='aprovado'?'✓ Aprovado':'✕ Recusado'}${x.decidido?' em '+dmy(x.decidido):''}</span>`}</div>`).join('')}</section>`);
-  if((D.fases||[]).length) h.push(`<section class="cartao" aria-labelledby="t-fa"><h2 id="t-fa">📊 Andamento da obra</h2>${D.fases.map(f=>`<div class="fase"><div class="fase-t"><b>${esc(f.nome)}</b><span>${Number(f.pct)||0}%</span></div><div class="barra ${Number(f.pct)>=100?'cheia':''}"><i data-w="${Math.max(0,Math.min(100,Number(f.pct)||0))}%"></i></div></div>`).join('')}</section>`);
+  if((D.fases||[]).length) h.push(`<section class="cartao" aria-labelledby="t-fa"><h2 id="t-fa">🧰 Trabalhos da obra</h2>${D.fases.map(f=>`<div class="fase">${f.cat?ico(f.cat,40):''}<div class="fc"><div class="fase-t"><b>${esc(f.nome)}</b><span>${Number(f.pct)||0}%</span></div><div class="barra ${Number(f.pct)>=100?'cheia':''}"><i data-w="${Math.max(0,Math.min(100,Number(f.pct)||0))}%"></i></div></div></div>`).join('')}</section>`);
+  if(D.tempo){ const t=D.tempo, d=pct-t.pct;
+    h.push(`<section class="cartao" aria-labelledby="t-pz"><h2 id="t-pz">⏱ Prazo da obra</h2><div class="prazo">
+      <div class="linha"><span>Obra feita</span><div class="barra"><i data-w="${pct}%"></i></div><b>${pct}%</b></div>
+      <div class="linha"><span>Tempo passado</span><div class="barra tempo"><i data-w="${Math.min(100,t.pct)}%"></i></div><b>${t.pct}%</b></div>
+      <p>${pct>=100?'🏁 Todos os trabalhos estão concluídos.':t.falta<0?`O prazo previsto terminou há ${-t.falta} ${t.falta===-1?'dia':'dias'}. A empresa vai dar-lhe notícias.`:d>=0?`✅ A obra está dentro do prazo. Faltam ${t.falta} ${t.falta===1?'dia':'dias'} para a data prevista.`:`⏳ Faltam ${t.falta} ${t.falta===1?'dia':'dias'} para a data prevista.`}</p></div></section>`); }
+  const F=D.fotos||null, tem=F&&['antes','durante','depois'].some(k=>(F[k]||[]).length);
+  if(tem){ if(!FOTO_SEL||!(F[FOTO_SEL]||[]).length) FOTO_SEL=['depois','durante','antes'].find(k=>(F[k]||[]).length);
+    const lst=(F[FOTO_SEL]||[]).filter(x=>urlOk(x.url));
+    h.push(`<section class="cartao" aria-labelledby="t-fo"><h2 id="t-fo">📸 Fotografias da obra</h2><div class="seg" role="tablist">${[['antes','Antes'],['durante','Durante'],['depois','Depois']].map(([k,n])=>`<button type="button" role="tab" class="${FOTO_SEL===k?'on':''}" data-fsel="${k}" aria-selected="${FOTO_SEL===k}">${n}<small>${(F[k]||[]).length}</small></button>`).join('')}</div>
+      ${lst.length?`<div class="fotos">${lst.map(x=>`<figure><button type="button" data-foto="${esc(x.url)}" aria-label="Ver fotografia maior"><img src="${esc(x.url)}" alt="Fotografia ${FOTO_SEL} da obra" loading="lazy"></button>${x.leg||x.data?`<figcaption>${esc(x.leg||dmy(x.data))}</figcaption>`:''}</figure>`).join('')}</div>`:'<p style="margin:0;color:var(--tinta2);font-size:14px">Ainda sem fotografias nesta fase.</p>'}</section>`); }
+  if((D.produtos||[]).length){ const g={}; D.produtos.forEach(x=>(g[x.cat]=g[x.cat]||[]).push(x)); const corOk=c=>/^#?[0-9a-f]{6}$/i.test(c||'');
+    h.push(`<section class="cartao" aria-labelledby="t-pr"><h2 id="t-pr">🎨 Materiais da sua obra</h2>${Object.keys(g).map(k=>`<div class="prod-g"><h3>${ico(k,28)}${esc(g[k][0].catNome||'')}</h3>${g[k].map(x=>`<div class="prod">${corOk(x.cor)?`<i class="cor" style="background:${x.cor.startsWith('#')?x.cor:'#'+x.cor}"></i>`:''}<div><b>${esc(x.nome)}</b>${x.cor||x.forn?`<small>${[x.cor,x.forn].filter(Boolean).map(esc).join(' · ')}</small>`:''}</div><strong>${(Number(x.qtd)||0).toLocaleString('pt-PT')} ${esc(x.un)}${x.preco!=null?`<small style="text-align:right">${eur(x.preco*x.qtd)}</small>`:''}</strong></div>`).join('')}</div>`).join('')}</section>`); }
   if((D.diario||[]).length) h.push(`<section class="cartao" aria-labelledby="t-di"><h2 id="t-di">📸 Diário da obra</h2>${D.diario.map(d=>`<article class="dia"><time>${dmy(d.data)}</time>${d.texto?`<p>${esc(d.texto)}</p>`:''}${(d.fotos||[]).filter(urlOk).length?`<div class="fotos">${d.fotos.filter(urlOk).map(u=>`<button type="button" data-foto="${esc(u)}" aria-label="Ver fotografia maior"><img src="${esc(u)}" alt="Fotografia da obra" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</section>`);
   if((D.pagamentos||[]).length){ const p=D.pagar||{}, temPagar=p.mbway||p.iban;
     const vm=D.mostrarValores, por=D.pagamentos.filter(x=>x.estado!=='pago');
@@ -152,6 +184,7 @@ function desenhar(){
   h.push(`<section class="cartao falar" aria-labelledby="t-fa2"><h2 id="t-fa2">💬 Falar com a empresa</h2><label for="m-txt" style="font-size:14px;color:var(--tinta2)">Tem uma dúvida ou um pedido? Escreva aqui: a empresa recebe na app.</label>
     <textarea id="m-txt" maxlength="1000" placeholder="ex: Podem passar amanhã de manhã? Vou estar em casa."></textarea>
     <div class="bts"><button class="bt prim" id="m-env">Enviar mensagem</button>${e.whats?`<a class="wa" href="https://wa.me/${esc(e.whats)}?text=${encodeURIComponent('Olá! Sobre a obra '+(o.nome||'')+': ')}" target="_blank" rel="noopener">WhatsApp</a>`:e.tel?`<a class="wa" href="tel:${esc(e.tel)}">Ligar</a>`:''}</div><p class="msg" id="m-msg" role="status"></p></section>`);
+  if(PREVIA) h.push(`<p class="priv">👁 Pré-visualização com as alterações ainda por publicar.</p>`);
   h.push(`<p class="priv">🔒 Link privado desta obra. Atualizado em ${D.atualizado?new Date(D.atualizado).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):''}.</p>`);
   $('#conteudo').innerHTML=h.join('');
   requestAnimationFrame(()=>setTimeout(()=>{ const v=$('.anel .val'); if(v) v.style.strokeDashoffset=v.dataset.alvo; document.querySelectorAll('.barra i').forEach(i=>i.style.width=i.dataset.w); },60));
@@ -160,6 +193,8 @@ document.addEventListener('click',async ev=>{
   const f=ev.target.closest('[data-foto]'); if(f){ const v=$('#ver'); v.querySelector('img').src=f.dataset.foto; v.classList.add('on'); v.querySelector('button').focus(); return; }
   if(ev.target.closest('#ver')){ $('#ver').classList.remove('on'); return; }
   const c=ev.target.closest('[data-copiar]'); if(c){ try{ await navigator.clipboard.writeText(c.dataset.copiar); c.textContent='✓ Copiado'; }catch(e){} return; }
+  const fs=ev.target.closest('[data-fsel]'); if(fs){ FOTO_SEL=fs.dataset.fsel; desenhar(); return; }
+  if(PREVIA&&(ev.target.closest('[data-acao]')||ev.target.id==='m-env')){ alert('Isto é a pré-visualização: só o cliente pode aprovar, avisar pagamentos ou enviar mensagens.'); return; }
   const a=ev.target.closest('[data-acao]'); if(a){
     const tipo=a.dataset.acao, item=tipo==='pago'?(D.pagamentos||[]).find(x=>x.id===a.dataset.id):(D.extras||[]).find(x=>x.id===a.dataset.id);
     const txt={aprovado:`Aprovar "${item&&item.desc}" por ${eur(item&&item.valor)}?`,recusado:`Recusar "${item&&item.desc}"?`,pago:`Avisar a empresa que pagou "${item&&item.desc}"?`}[tipo];

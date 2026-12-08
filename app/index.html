@@ -1671,6 +1671,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .sv-eq{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-bottom:12px;border-radius:14px;border:1px dashed var(--acc);background:var(--card2)}
 .sv-eq span{font-weight:800;font-size:13.5px}.sv-eq div{display:flex;gap:6px;flex-wrap:wrap}.sv-eq button{min-height:38px;font-size:13px}
 .sv-acoes .del{font-size:13px}
+.em-seg-info{display:block;margin-top:4px;font-size:11.5px;color:var(--suave);font-weight:400}
 .ob-msub{margin:10px 0 6px;font-size:13px;color:var(--suave)}
 .ob-mcat{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:var(--card)}
 .ob-mcat-cab{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--th)}.ob-mcat-cab b{flex:1}
@@ -1972,6 +1973,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="/assets/obra-icones.js?v=97"></script>
+<script src="/assets/setores.js?v=122"></script>
 </head>
 <body>
 <div id="fundo-tema" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -2044,7 +2046,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v121</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v122</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2170,7 +2172,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </section>
 
   <section data-tab="obras">
-    <h2><span class="ic3d c-laranja"><span class="emo" style="font-size:22px">🏗️</span></span>Obras</h2>
+    <h2><span class="ic3d c-laranja"><span class="emo" style="font-size:22px" data-setor-emo>🏗️</span></span><span data-termo="1">Obras</span></h2>
     <div id="obras"></div>
   </section>
 
@@ -2589,7 +2591,7 @@ function trabSel(){
   if(!S.workers.find(w=>w.id===wsel)) wsel=S.workers[0]?.id||null;
   return S.workers.find(w=>w.id===wsel)||null;
 }
-const FUNC_ICO=[['eletric','⚡'],['canaliz','🚿'],['pint','🎨'],['carpint','🪚'],['cofrag','🪵'],['serralh','🔩'],['sold','🔥'],['ladrilh','🧱'],['azulej','🧱'],['pedrei','🧱'],['estuc','🪣'],['pladur','📐'],['telh','🏠'],['calcet','🪨'],['vidr','🪟'],['avac','❄️'],['manobr','🚜'],['motor','🚚'],['engenh','📐'],['arquit','📐'],['orçament','🧮'],['encarreg','🦺'],['servent','👷']];
+const FUNC_ICO=[['eletric','⚡'],['canaliz','🚿'],['pint','🎨'],['carpint','🪚'],['cofrag','🪵'],['serralh','🔩'],['sold','🔥'],['ladrilh','🧱'],['azulej','🧱'],['pedrei','🧱'],['estuc','🪣'],['pladur','📐'],['telh','🏠'],['calcet','🪨'],['vidr','🪟'],['avac','❄️'],['manobr','🚜'],['motor','🚚'],['engenh','📐'],['arquit','📐'],['orçament','🧮'],['encarreg','🦺'],['servent','👷'],['limp','🧹'],['marcen','🪚'],['montad','🔧'],['aplicad','🧊'],['assentad','🧱']];
 const icoFuncao=f=>{ const n=String(f||'').toLowerCase(); const x=FUNC_ICO.find(([k])=>n.includes(k)); return x?x[1]:'👷'; };
 function renderWorkers(){
   document.getElementById('lista-trab').innerHTML=S.workers.length?S.workers.map(w=>`
@@ -2609,17 +2611,42 @@ let MOV_OBRA=null, OBRA_REG=''; try{ OBRA_REG=localStorage.getItem('mk_obra_reg'
 const obrasAtivas=()=>(S.obras||[]).filter(o=>o.estado!=='concluida');
 const nomeObra=id=>((S.obras||[]).find(o=>o.id===id)||{}).nome||'';
 /* ================= OBRAS (construção civil): painel completo de cada obra ================= */
-const CAT_TRAB=[['pedreiro','Pedreiro e alvenaria'],['pintura','Pintura'],['pladur','Pladur e tetos falsos'],['canalizacao','Canalização'],['eletricidade','Eletricidade'],['carpintaria','Carpintaria'],['serralharia','Serralharia e ferragens'],['pavimentos','Pavimentos e azulejos'],['telhado','Telhados e coberturas'],['capoto','Isolamento e capoto'],['vidros','Vidros e caixilharia'],['avac','Climatização (AVAC)'],['demolicao','Demolição'],['limpeza','Limpeza final'],['outro','Outro trabalho']];
-const TIPOS_OBRA=[['nova','Construção nova','construcao'],['remodelacao','Remodelação','remodelacao'],['reabilitacao','Reabilitação','reabilitacao'],...CAT_TRAB.filter(c=>!['demolicao','limpeza','outro'].includes(c[0])).map(c=>[c[0],c[1],c[0]]),['outro','Outro trabalho','outro']];
+let CAT_TRAB=[['pedreiro','Pedreiro e alvenaria'],['pintura','Pintura'],['pladur','Pladur e tetos falsos'],['canalizacao','Canalização'],['eletricidade','Eletricidade'],['carpintaria','Carpintaria'],['serralharia','Serralharia e ferragens'],['pavimentos','Pavimentos e azulejos'],['telhado','Telhados e coberturas'],['capoto','Isolamento e capoto'],['vidros','Vidros e caixilharia'],['avac','Climatização (AVAC)'],['demolicao','Demolição'],['limpeza','Limpeza final'],['outro','Outro trabalho']];
+let TIPOS_OBRA=[['nova','Construção nova','construcao'],['remodelacao','Remodelação','remodelacao'],['reabilitacao','Reabilitação','reabilitacao'],...CAT_TRAB.filter(c=>!['demolicao','limpeza','outro'].includes(c[0])).map(c=>[c[0],c[1],c[0]]),['outro','Outro trabalho','outro']];
 const ESTADOS_OBRA={orcamento:['📝','Em orçamento'],curso:['🚧','Em curso'],pausa:['⏸','Parada'],concluida:['✅','Concluída']};
-const tipoObra=id=>TIPOS_OBRA.find(t=>t[0]===id)||TIPOS_OBRA[1];
-const nomeCat=k=>(CAT_TRAB.find(c=>c[0]===k)||CAT_TRAB[CAT_TRAB.length-1])[1];
+const tipoObra=id=>TIPOS_OBRA.find(t=>t[0]===id)||TIPOS_BASE.find(t=>t[0]===id)||TODOS_TIPOS().find(t=>t[0]===id)||TIPOS_OBRA[0];
+/* ----- setor da empresa: muda categorias, tipos, ícones, produtos, funções e despesas ----- */
+const CAT_TRAB_BASE=CAT_TRAB.slice(), TIPOS_BASE=TIPOS_OBRA.slice();
+let SETOR='construcao', TERMO=['Obra','Obras','Nova obra','obra'];
+const TODAS_CATS=()=>{ const out=[]; Object.values(window.SETORES||{}).forEach(st=>st.cats.forEach(c=>{ if(!out.some(x=>x[0]===c[0])) out.push(c); })); return out; };
+const TODOS_TIPOS=()=>TODAS_CATS().map(c=>[c[0],c[1],c[0]]);
+const catInfo=k=>TODAS_CATS().find(c=>c[0]===k);
+function setorAtual(){ const e=(typeof EMP==='function'?EMP():{})||{}; return window.SETOR_DE?SETOR_DE(e.tipo==='pessoal'?(e.segmento||''):(e.segmento||'')):'construcao'; }
+function aplicarSetor(k){
+  const st=(window.SETORES||{})[k]; if(!st) return; SETOR=k; TERMO=st.termo;
+  CAT_TRAB=st.cats.map(c=>[c[0],c[1]]);
+  TIPOS_OBRA=k==='construcao'?TIPOS_BASE.slice():[...st.cats.filter(c=>c[0]!=='outro').map(c=>[c[0],c[1],c[0]]),['outro','Outro trabalho','outro']];
+  const base=(window.SETORES.construcao||{}).prod||{}, pr=Object.assign({},base);
+  st.cats.forEach(c=>{ pr[c[0]]=(st.prod&&(st.prod[c[0]]||st.prod._))||base[c[0]]||base.outro||[]; });
+  Object.keys(PROD_SUG).forEach(x=>delete PROD_SUG[x]); Object.assign(PROD_SUG,pr);
+  const dl=document.getElementById('funcoes-obra'); if(dl) dl.innerHTML=(st.funcoes||[]).map(f=>`<option>${f}</option>`).join('');
+  if(typeof CAT_MOV!=='undefined'){ CAT_MOV.saida=CAT_MOV.saida.filter(c=>!c.setor); (st.desp||[]).slice().reverse().forEach(d=>{ if(!CAT_MOV.saida.some(c=>c[0]===d[0])){ const x=d.slice(); x.setor=1; CAT_MOV.saida.unshift(x); } }); }
+  document.body.dataset.setor=k;
+  document.querySelectorAll('[data-termo]').forEach(el=>{ el.textContent=TERMO[+el.dataset.termo]; });
+  document.querySelectorAll('[data-setor-emo]').forEach(el=>{ el.textContent=st.emo; });
+}
+function verSetor(){ const k=setorAtual(); if(k!==SETOR||!document.body.dataset.setor) aplicarSetor(k); }
+const nomeCat=k=>(CAT_TRAB.find(c=>c[0]===k)||catInfo(k)||CAT_TRAB[CAT_TRAB.length-1])[1];
 // 'obra' = a própria obra (usa o tipo dela)
 const nomeCatO=(k,o)=>k==='obra'&&o?`Obra ${o.nome} · ${tipoObra(o.tipo)[1]}`:nomeCat(k);
 const icoCatO=(k,o,t)=>ico(k==='obra'&&o?tipoObra(o.tipo)[2]:k,t);
 const sugObra=(k,o)=>k==='obra'&&o?[...new Set([...(PROD_SUG[o.tipo]||[]),...o.trabalhos.flatMap(x=>PROD_SUG[x.cat]||[]),...(PROD_SUG[o.tipo]?[]:Object.values(PROD_SUG).flat())])]:(PROD_SUG[k]||[]);
-const ico=(k,t)=>typeof icoObra==='function'?icoObra(k,t):`<span class="obi" style="--t:${t||44}px"></span>`;
-const PROD_SUG={pintura:['Tinta plástica','Tinta de esmalte','Primário','Massa fina','Massa de reparação','Fita de pintor','Rolos e trinchas','Lixa'],pladur:['Placas de pladur','Perfis montantes','Perfis canais','Parafusos','Fita de juntas','Massa de juntas','Lã de rocha'],pedreiro:['Cimento','Areia','Tijolo','Bloco de cimento','Cal','Ferro','Rede'],canalizacao:['Tubo multicamada','Tubo PVC','Acessórios','Torneiras','Sifões','Válvulas'],eletricidade:['Cabo elétrico','Tubo VD','Caixas de derivação','Tomadas','Interruptores','Disjuntores','Quadro elétrico'],pavimentos:['Azulejo','Mosaico','Cola de azulejo','Betume de juntas','Cruzetas','Rodapé'],carpintaria:['Madeira','Portas','Rodapés','Dobradiças','Verniz'],serralharia:['Perfis de ferro','Chapa','Dobradiças','Fechaduras','Parafusos'],telhado:['Telha','Painel sandwich','Rufos','Caleiras','Tela impermeável'],capoto:['Placas EPS','Cola e argamassa','Rede de fibra','Buchas','Acabamento'],outro:['Material']};
+// ícone: desenho próprio quando existe; senão o emoji do setor em 3D
+const ico=(k,t)=>{ const temSvg=window.OBRA_ICO&&OBRA_ICO[k]; if(temSvg||typeof icoObra!=='function'){ return typeof icoObra==='function'?icoObra(k,t):`<span class="obi" style="--t:${t||44}px"></span>`; }
+  const c=catInfo(k); return c?ic3dEmo(c[2],(window.SETORES[SETOR]||{}).cor||'c-laranja',t||44,'obi-emo'):icoObra(k,t); };
+// para o portal do cliente: chave do desenho ou "emo:<emoji>"
+const icoPortal=k=>window.OBRA_ICO&&OBRA_ICO[k]?k:(catInfo(k)?'emo:'+catInfo(k)[2]:'outro');
+let PROD_SUG={pintura:['Tinta plástica','Tinta de esmalte','Primário','Massa fina','Massa de reparação','Fita de pintor','Rolos e trinchas','Lixa'],pladur:['Placas de pladur','Perfis montantes','Perfis canais','Parafusos','Fita de juntas','Massa de juntas','Lã de rocha'],pedreiro:['Cimento','Areia','Tijolo','Bloco de cimento','Cal','Ferro','Rede'],canalizacao:['Tubo multicamada','Tubo PVC','Acessórios','Torneiras','Sifões','Válvulas'],eletricidade:['Cabo elétrico','Tubo VD','Caixas de derivação','Tomadas','Interruptores','Disjuntores','Quadro elétrico'],pavimentos:['Azulejo','Mosaico','Cola de azulejo','Betume de juntas','Cruzetas','Rodapé'],carpintaria:['Madeira','Portas','Rodapés','Dobradiças','Verniz'],serralharia:['Perfis de ferro','Chapa','Dobradiças','Fechaduras','Parafusos'],telhado:['Telha','Painel sandwich','Rufos','Caleiras','Tela impermeável'],capoto:['Placas EPS','Cola e argamassa','Rede de fibra','Buchas','Acabamento'],outro:['Material']};
 const UNIDADES=['un','L','kg','m²','m','m³','sacos','placas','latas','caixas','rolos'];
 const FOTO_FASES=[['antes','Antes','📷'],['durante','Durante','🚧'],['depois','Depois','✨']];
 let obraForm=null, obraFiltro='ativas', OBRA_AB=null, OBRA_SEC='resumo', PRODF={cat:''};
@@ -2688,7 +2715,7 @@ function renderObras(){
     <div class="dp-k">${ico('pintura',38)}<div><small>Materiais e despesas</small><b>${eur(soma('desp')+soma('prod'))}</b></div></div>
     <div class="dp-k">${ico('remodelacao',38)}<div><small>Recebido dos clientes</small><b>${eur(soma('rec'))}</b></div></div>
   </div>
-  ${obraForm?formObraHTML():`<button type="button" class="ct-criar" data-act="obra-nova">＋ Nova obra</button>`}
+  ${obraForm?formObraHTML():`<button type="button" class="ct-criar" data-act="obra-nova">＋ ${TERMO[2]}</button>`}
   <div class="ob-filtro" role="tablist">${[['ativas','Ativas'],['concluidas','Concluídas'],['todas','Todas']].map(([k,n])=>`<button type="button" class="nb ${obraFiltro===k?'on':''}" data-act="obra-filtro" data-f="${k}">${n}</button>`).join('')}</div>
   <div class="ob-lista">${lst.map(cartaoObra).join('')||`<p class="ct-vazio">${S.obras.length?'Nenhuma obra neste filtro.':'Ainda não tem obras. Crie a primeira com ＋ Nova obra: depois escolha a obra quando registar as horas e as despesas, e o MkonPay faz as contas de cada obra sozinho.'}</p>`}</div>`;
 }
@@ -2708,10 +2735,10 @@ function cartaoObra(o){
 function formObraHTML(){
   const o=obraForm.id?S.obras.find(x=>x.id===obraForm.id)||{}:{};
   return `<div class="mv-form ob-form">
-    <p class="mv-lbl">Tipo de obra</p>
+    <p class="mv-lbl">Tipo de ${TERMO[3]}</p>
     <div class="mv-cats">${TIPOS_OBRA.map(t=>`<button type="button" class="nb mv-cat ${(obraForm.tipo||o.tipo||'remodelacao')===t[0]?'on':''}" data-act="obra-tipo" data-t="${t[0]}">${ico(t[2],40)}<span>${t[1]}</span></button>`).join('')}</div>
     <div class="mt-form-grid">
-      <label style="grid-column:1/-1">Nome da obra<input id="ob-nome" maxlength="60" value="${esc(o.nome||'')}" placeholder="ex: Moradia T3 · Rua do Sol, Braga"></label>
+      <label style="grid-column:1/-1">${TERMO[3]==='obra'?'Nome da obra':'Nome do '+TERMO[3]}<input id="ob-nome" maxlength="60" value="${esc(o.nome||'')}" placeholder="${SETOR==='limpeza'?'ex: Limpeza pós-obra · Rua do Sol, Braga':'ex: Moradia T3 · Rua do Sol, Braga'}"></label>
       <label>Cliente<input id="ob-cliente" maxlength="60" value="${esc(o.cliente||'')}" placeholder="ex: Ana Ferreira"></label>
       <label>Telemóvel do cliente<input id="ob-tel" type="tel" inputmode="tel" value="${esc(o.tel||'')}" placeholder="ex: 912 345 678"></label>
       <label>Email do cliente<input id="ob-email" type="email" value="${esc(o.email||'')}" placeholder="opcional"></label>
@@ -2723,7 +2750,7 @@ function formObraHTML(){
       <label>Estado<select id="ob-estado">${Object.entries(ESTADOS_OBRA).map(([k,v])=>`<option value="${k}" ${(o.estado||'curso')===k?'selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select></label>
       <label style="grid-column:1/-1">Notas (opcional)<input id="ob-nota" maxlength="140" value="${esc(o.nota||'')}" placeholder="ex: chave com o vizinho do 1.º esq."></label>
     </div>
-    <div class="mt-dep-bt"><button type="button" class="sec" data-act="obra-cancelar">Cancelar</button><button type="button" data-act="obra-guardar">💾 Guardar obra</button></div>
+    <div class="mt-dep-bt"><button type="button" class="sec" data-act="obra-cancelar">Cancelar</button><button type="button" data-act="obra-guardar">💾 Guardar ${TERMO[3]}</button></div>
     <p id="ob-erro" class="erro-txt"></p>
   </div>`;
 }
@@ -3000,14 +3027,14 @@ const naoLidos=o=>PORTAL_EV.filter(e=>e.obra_id===o.id&&!e.lido&&e.tipo!=='visto
 function snapshotPortal(o){
   const p=portalDe(o), e=EMP(), t=tipoObra(o.tipo), est=ESTADOS_OBRA[o.estado]||ESTADOS_OBRA.curso;
   return {v:1,atualizado:new Date().toISOString(),
-    obra:{nome:o.nome,tipo:t[1],icone:t[2],morada:o.morada||'',cliente:o.cliente||'',inicio:o.inicio||'',fim:o.fim||'',estado:o.estado||'curso',estadoNome:est[1]},
+    obra:{nome:o.nome,tipo:t[1],icone:icoPortal(t[2]),morada:o.morada||'',cliente:o.cliente||'',inicio:o.inicio||'',fim:o.fim||'',estado:o.estado||'curso',estadoNome:est[1]},
     empresa:{nome:e.nome||nomeMarca(),logo:e.logo&&e.logo.length<250000?e.logo:'',whats:numWhats(e.whatsapp)||'',tel:e.telefone||'',email:e.email||''},
     mostrarValores:!!p.mostrarValores, orcamento:p.mostrarValores?(Number(o.orcamento)||0):null,
     recado:p.recado||'', progresso:andamento(o), tempo:tempoObra(o),
-    fases:preparaObra(o).trabalhos.map(f=>({id:f.id,nome:f.nome,pct:Number(f.pct)||0,cat:f.cat,resp:respsDe(f).join(', ')})),
+    fases:preparaObra(o).trabalhos.map(f=>({id:f.id,nome:f.nome,pct:Number(f.pct)||0,cat:icoPortal(f.cat),resp:respsDe(f).join(', ')})),
     evolucao:p.mostrarFotos===false?[]:evolucaoObra(o).map(d=>({data:d.data,pct:d.pct,fotos:d.fotos.map(f=>f.url)})),
     fotos:p.mostrarFotos===false?null:Object.fromEntries(FOTO_FASES.map(([k])=>[k,o.fotos.filter(f=>f.fase===k).map(f=>({url:f.url,leg:f.leg||'',data:f.data||''}))])),
-    produtos:p.mostrarProdutos===false?null:o.produtos.map(x=>({nome:x.nome,cat:x.cat==='obra'?tipoObra(o.tipo)[2]:(x.cat||'outro'),catNome:nomeCatO(x.cat||'outro',o),cor:x.cor||'',forn:x.forn||'',qtd:Number(x.qtd)||0,un:x.un||'',preco:null})),
+    produtos:p.mostrarProdutos===false?null:o.produtos.map(x=>({nome:x.nome,cat:icoPortal(x.cat==='obra'?tipoObra(o.tipo)[2]:(x.cat||'outro')),catNome:nomeCatO(x.cat||'outro',o),cor:x.cor||'',forn:x.forn||'',qtd:Number(x.qtd)||0,un:x.un||'',preco:null})),
     diario:p.diario.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(d=>({id:d.id,data:d.data,texto:d.texto||'',fotos:d.fotos||[]})),
     pagamentos:p.pagamentos.map(x=>({id:x.id,desc:x.desc,valor:p.mostrarValores?Number(x.valor)||0:null,data:x.data||'',estado:x.estado||'por_pagar'})),
     pagar:{mbway:p.pagar.mbway||'',iban:p.pagar.iban||'',titular:p.pagar.titular||''},
@@ -3678,6 +3705,7 @@ function renderResumo(){
     </div>`;
 }
 function renderAll(){
+  try{ verSetor(); }catch(e){}
   if(SEM&&!semanasDoMes().includes(SEM)) SEM=null;
   renderFin();
   renderControls(); renderWorkers(); renderSemEsc(); renderRegistro(); renderSalvos(); try{ renderBtnRep(); renderRepPainel(); }catch(e){} renderOutros(); renderResumo(); try{ renderRelTotal(); }catch(e){} try{ renderCarteira(); }catch(e){} try{ renderLancar(); renderRelPag(); renderObras(); renderPedidos(); renderEmpresa(); renderMais(); mostrarMarca(); }catch(e){}
@@ -4322,7 +4350,7 @@ const CAT_MOV={
 };
 // categorias antigas: já não aparecem para escolher, mas os movimentos antigos continuam com o nome certo
 const CAT_LEGADO=[['gas','Gás','🔥','c-laranja'],['renda','Arrendamento','🏠','c-roxo'],['prestacao','Prestação da casa','🏦','c-roxo'],['condominio','Condomínio','🏢','c-azul'],['internet','Internet e TV','🌐','c-azul'],['colegio','Colégio e escola','🎒','c-ciano'],['supermercado','Supermercado','🛒','c-verde'],['compras','Compras','🛍️','c-roxo'],['saude','Saúde','🩺','c-verde'],['farmacia','Farmácia','💊','c-verde'],['cafe','Café e lanches','☕','c-laranja'],['lazer','Lazer','🎬','c-roxo'],['viagens','Viagens','✈️','c-ciano'],['roupa','Roupa','👕','c-roxo'],['animais','Animais','🐾','c-laranja'],['ginasio','Ginásio e desporto','🏋️','c-verde'],['assinaturas','Assinaturas','📺','c-azul'],['presentes','Presentes','🎁','c-laranja'],['educacao','Cursos e livros','📚','c-ciano'],['salario','Salário','💶','c-verde'],['rendimentos','Rendimentos e juros','📈','c-verde'],['presente_e','Ofertas','🎁','c-roxo']];
-const catDe=id=>[...CAT_MOV.saida,...CAT_MOV.entrada,...CAT_LEGADO].find(c=>c[0]===id)||CAT_MOV.saida[CAT_MOV.saida.length-1];
+const catDe=id=>[...CAT_MOV.saida,...CAT_MOV.entrada,...CAT_LEGADO,...Object.values(window.SETORES||{}).flatMap(s=>s.desp||[])].find(c=>c[0]===id)||CAT_MOV.saida[CAT_MOV.saida.length-1];
 
 let ctModo='metas', metaForm=null, metaDep=null, movForm=null;
 const hojeISO=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
@@ -4847,7 +4875,7 @@ function relatorioPedidos(){
 }
 
 /* ----- empresa ----- */
-const SEGMENTOS=['Construção civil','Remodelações','Pintura da construção civil','Eletricidade','Canalização','Pladur e tetos falsos','Telhados e coberturas','Pavimentos e revestimentos','Serralharia','Carpintaria','Isolamentos e capoto','Movimentação de terras','Subempreitadas','Construção e obras','Outro'];
+const SEGMENTOS=['Construção civil','Remodelações','Pintura da construção civil','Limpeza','Eletricidade','Canalização','Pladur e tetos falsos','Telhados e coberturas','Pavimentos e revestimentos','Serralharia','Carpintaria','Isolamentos e capoto','Movimentação de terras','Subempreitadas','Construção e obras','Outro'];
 function renderEmpresa(){
   const el=document.getElementById('empresa'); if(!el) return; const e=EMP(), pes=e.tipo==='pessoal';
   const tLogo=pes?'Foto':'Logótipo';
@@ -4857,12 +4885,12 @@ function renderEmpresa(){
       <button type="button" class="nb ${pes?'':'on'}" data-act="cad-tipo" data-t="empresa" role="radio" aria-checked="${!pes}">${ic3dEmo('🏢','c-ciano',40)}<b>Empresarial</b><small>empresa ou negócio</small></button>
     </div>
     <div class="em-logo-box"><label class="em-logo" title="Carregar ${tLogo.toLowerCase()}">${e.logo?`<img src="${e.logo}" alt="${tLogo}">`:`<span>📷<small>${tLogo}</small></span>`}<input type="file" id="em-file" accept="image/*" hidden></label>
-      <div><b class="em-nome">${esc(e.nome||(pes?'O seu nome':'O nome da sua empresa'))}</b><small>${pes?'Cadastro pessoal':esc(e.segmento||'Escolha o setor')}</small>${botaoWhats(e.whatsapp,'')}</div></div>
+      <div><b class="em-nome">${esc(e.nome||(pes?'O seu nome':'O nome da sua empresa'))}</b><small>${pes?'Cadastro pessoal':(e.segmento?`${(SETORES[SETOR_DE(e.segmento)]||{}).emo||''} ${esc(e.segmento)}`:'Escolha o setor')}</small>${botaoWhats(e.whatsapp,'')}</div></div>
     ${e.logo?`<button type="button" class="sec em-tirar" data-act="em-tirar-logo">Remover ${tLogo.toLowerCase()}</button>`:''}
     <div class="mt-form-grid em-grid">
       <label style="grid-column:1/-1">${pes?'Nome completo':'Nome da empresa'}<input id="em-nome" maxlength="80" value="${esc(e.nome||'')}" autocomplete="${pes?'name':'organization'}"></label>
       ${pes?`<label style="grid-column:1/-1">Profissão ou atividade<input id="em-prof" maxlength="80" value="${esc(e.profissao||'')}" placeholder="${exemplo('prof')}"></label>`
-        :`<label style="grid-column:1/-1">Setor<select id="em-seg"><option value="">— escolha —</option>${SEGMENTOS.map(x=>`<option ${x===e.segmento?'selected':''}>${x}</option>`).join('')}</select></label>
+        :`<label style="grid-column:1/-1">Setor<select id="em-seg"><option value="">— escolha —</option>${SEGMENTOS.map(x=>`<option value="${x}" ${x===e.segmento?'selected':''}>${(SETORES[SETOR_DE(x)]||{}).emo||''} ${x}</option>`).join('')}</select><small class="em-seg-info">O sistema adapta-se ao setor (categorias, ícones, produtos, funções e despesas) quando carregar em <b>Guardar cadastro</b>.</small></label>
       <label style="grid-column:1/-1">Responsável<input id="em-resp" maxlength="80" value="${esc(e.responsavel||'')}" placeholder="nome do gerente ou dono"></label>`}
       <label>${pes?'NIF pessoal':'NIF / NIPC'}<input id="em-nif" inputmode="numeric" maxlength="12" value="${esc(e.nif||'')}"></label>
       <label>Telefone<input id="em-tel" type="tel" value="${esc(e.telefone||'')}"></label>
@@ -4976,7 +5004,7 @@ function renderMais(){
     ['relat','Relatório total','📑','c-azul',PODE.relatorio?'PDF e imagem':TESTE?'Depois de ativar':'Plano Ouro',PODE.relatorio]];
   if(E_DONO) t.unshift(['clientes','Central de clientes','👑','c-laranja','Clientes, leads e fidelização',true]);
   const nAt=(S.obras||[]).filter(o=>o.estado!=='concluida').length;
-  t.unshift(['obras','Obras','🏗️','c-laranja',`${nAt} ${nAt===1?'obra ativa':'obras ativas'} · custos e margem`,true]);
+  t.unshift(['obras',TERMO[1],(window.SETORES&&SETORES[SETOR]||{}).emo||'🏗️','c-laranja',`${nAt} ${nAt===1?'obra ativa':'obras ativas'} · custos e margem`,true]);
   t.push(['empresa','Cadastro','⚙️','c-ciano',EMP().nome?esc(EMP().nome):'Pessoal ou empresarial',true]);
   el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'}" data-act="ir-tab" data-t="${k}">${ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
 }
@@ -6203,8 +6231,11 @@ document.addEventListener('click',e=>{
     case 'em-guardar': { const e=EMP(); const g=id=>document.getElementById(id).value.trim();
       const v=id=>{ const x=document.getElementById(id); return x?x.value.trim():undefined; };
       Object.assign(e,{tipo:e.tipo||'empresa',nome:g('em-nome'),nif:g('em-nif'),telefone:g('em-tel'),whatsapp:g('em-wa'),email:g('em-email'),morada:g('em-morada')});
+      const segAntes=e.segmento||'';
       if(e.tipo==='pessoal') e.profissao=v('em-prof'); else Object.assign(e,{segmento:v('em-seg'),responsavel:v('em-resp'),site:v('em-site')});
-      save(); renderEmpresa(); mostrarMarca(); renderMais(); document.getElementById('em-ok').textContent='✓ Cadastro guardado.'; som('linha'); break; }
+      if(e.tipo!=='pessoal'&&(e.segmento||'')!==segAntes&&SETOR_DE(e.segmento||'')!==SETOR){ const st=SETORES[SETOR_DE(e.segmento||'')];
+        if(!confirm(`Mudar o sistema para o setor ${st.emo} ${st.nome}?\n\nAs categorias de trabalho, os ícones, os tipos de ${st.termo[3]}, os produtos sugeridos, as funções da equipa e as despesas passam a ser deste setor.\n\nOs seus dados não se perdem.`)){ e.segmento=segAntes; renderEmpresa(); break; } }
+      save(); aplicarSetor(setorAtual()); renderAll(); try{ renderObras(); }catch(x){} renderEmpresa(); mostrarMarca(); renderMais(); document.getElementById('em-ok').textContent=`✓ Cadastro guardado. Setor: ${SETORES[SETOR].emo} ${SETORES[SETOR].nome}.`; som('linha'); break; }
     case 'cop-ver': verCopias(); break;
     case 'cop-restaurar': restaurarCopia(b.dataset.id); break;
     case 'cop-exportar': { const f=new File([JSON.stringify(S,null,1)],'MkonPay dados '+hojeISO()+'.json',{type:'application/json'}); baixarFicheiro(f); break; }

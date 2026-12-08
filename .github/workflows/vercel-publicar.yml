@@ -1,0 +1,17 @@
+# A cada envio para a main, pede ao Vercel para publicar o MkonPay.
+# Precisa do segredo VERCEL_DEPLOY_HOOK (Vercel › Settings › Git › Deploy Hooks).
+name: Publicar no Vercel
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Avisar o Vercel
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Falta o segredo VERCEL_DEPLOY_HOOK"; exit 1; fi
+          curl -fsS -X POST "$HOOK"

@@ -81,6 +81,7 @@ h2 .n{margin-left:auto;font-size:12px;font-weight:700;background:var(--laranja);
 .m-foto-bt{display:inline-flex;align-items:center;min-height:42px;font-size:14px}
 .m-fotos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.m-foto-bt{cursor:pointer}.m-prev{display:flex;flex-wrap:wrap;gap:6px}
 .m-prev span{position:relative}.m-prev img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}.m-prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#c62828;color:#fff;font-size:11px;cursor:pointer}
+.fase-r{display:block;font-size:12.5px;color:var(--tinta2);margin:-2px 0 4px}
 .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
 .fotos button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#eee;aspect-ratio:1}
 .fotos img{width:100%;height:100%;object-fit:cover}
@@ -173,7 +174,7 @@ function desenhar(){
     ${(D.extras||[]).slice().sort((a,b)=>(a.estado==='pendente'?0:1)-(b.estado==='pendente'?0:1)).map(x=>`<div class="extra ${x.estado!=='pendente'?'decidido':''}"><div class="extra-t"><b>${esc(x.desc)}</b><strong>${eur(x.valor)}</strong></div>
       ${x.estado==='pendente'?`<p style="margin:6px 0 0;font-size:13px;color:var(--tinta2)">Este trabalho não estava no orçamento. Se aprovar, a empresa avança e o valor é somado à obra.</p><div class="bts"><button class="bt sim" data-acao="aprovado" data-id="${esc(x.id)}">✓ Aprovar</button><button class="bt nao" data-acao="recusado" data-id="${esc(x.id)}">Recusar</button></div>`
         :`<span class="estado ${esc(x.estado)}">${x.estado==='aprovado'?'✓ Aprovado':'✕ Recusado'}${x.decidido?' em '+dmy(x.decidido):''}</span>`}</div>`).join('')}</section>`);
-  if((D.fases||[]).length) h.push(`<section class="cartao" aria-labelledby="t-fa"><h2 id="t-fa">🧰 Trabalhos da obra</h2>${D.fases.map(f=>`<div class="fase">${f.cat?ico(f.cat,40):''}<div class="fc"><div class="fase-t"><b>${esc(f.nome)}</b><span>${Number(f.pct)||0}%</span></div><div class="barra ${Number(f.pct)>=100?'cheia':''}"><i data-w="${Math.max(0,Math.min(100,Number(f.pct)||0))}%"></i></div></div></div>`).join('')}</section>`);
+  if((D.fases||[]).length) h.push(`<section class="cartao" aria-labelledby="t-fa"><h2 id="t-fa">🧰 Trabalhos da obra</h2>${D.fases.map(f=>`<div class="fase">${f.cat?ico(f.cat,40):''}<div class="fc"><div class="fase-t"><b>${esc(f.nome)}</b><span>${Number(f.pct)||0}%</span></div>${f.resp?`<small class="fase-r">👷 ${esc(f.resp)}</small>`:''}<div class="barra ${Number(f.pct)>=100?'cheia':''}"><i data-w="${Math.max(0,Math.min(100,Number(f.pct)||0))}%"></i></div></div></div>`).join('')}</section>`);
   if(D.tempo){ const t=D.tempo, d=pct-t.pct;
     h.push(`<section class="cartao" aria-labelledby="t-pz"><h2 id="t-pz">⏱ Prazo da obra</h2><div class="prazo">
       <div class="linha"><span>Obra feita</span><div class="barra"><i data-w="${pct}%"></i></div><b>${pct}%</b></div>

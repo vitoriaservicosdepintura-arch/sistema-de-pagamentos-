@@ -1678,6 +1678,18 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .sa-grid{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:end}.sa-grid label{display:grid;gap:3px;font-size:12px}.sa-grid button{min-height:44px}
 @media (max-width:640px){.sa-grid{grid-template-columns:1fr 1fr}.sa-grid button{grid-column:1/-1}}
 body.na-pag header button[data-act="pdf"]{display:none}
+section.sec-outros{display:none !important}
+body.outros-aberto section.sec-outros{display:block !important;position:fixed;inset:0;z-index:400;background:#fffaf0;margin:0;border-radius:0;overflow:auto;padding:16px 16px 120px;max-width:none}
+body.outros-aberto section.sec-outros > *{max-width:760px;margin-left:auto;margin-right:auto}
+.o-fechar{float:right;min-height:40px}
+.oc-lista{margin:10px 0 4px;padding:8px 10px;border-radius:12px;background:var(--th);font-size:13px}.oc-lista>b{display:block;margin-bottom:4px}
+.oc-it{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}.oc-it span{flex:1}.oc-it small{display:block;color:var(--suave);font-size:11.5px}.sec-outros [data-act=toggle-o]{display:none}
+.oc-it button.oc-del{flex:0 0 auto;width:34px;height:34px;min-height:0;padding:0;font-size:14px;line-height:1;border-radius:9px}
+.sv-acoes{display:flex;flex-wrap:wrap;gap:8px}.sv-acoes>button{flex:1 1 180px}
+.lc-bt2{background:linear-gradient(135deg,#e7a62b,#c47b10);color:#fff;border:0;font-weight:700}
+.lc-card{margin-top:10px;border:1.5px solid #e7a62b;border-radius:14px;padding:12px}.lc-tit{flex:1 1 100%}.lc-bts{display:flex;gap:8px;flex:1 1 100%}.lc-bts button{flex:1}
+.pv-per-tx{display:grid;font-weight:700;font-size:13.5px}.pv-per-tx small{font-weight:400;color:var(--suave);font-size:11.5px}
+.rp-quem{margin:6px 0;font-size:13.5px}
 .reg-tab tr.vindo td{background:#eef4ff}.reg-tab tr.foi td{opacity:.55}
 .obs-pg{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:8px;background:#fff1dc;color:#9a5200;font-weight:600;font-size:11.5px}
 .tag-pg{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:#e7f0ff;color:#1b4fa8;font-size:10.5px;font-weight:700;vertical-align:middle}
@@ -1977,7 +1989,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v112</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v113</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2040,6 +2052,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </section>
 
   <section data-tab="registo" class="sec-outros">
+    <button type="button" class="sec o-fechar" data-act="o-fechar">✕ Fechar</button>
     <h2><span class="ic3d c-laranja"><svg><use href="#i-moedas"/></svg></span>Pagamentos adicionais</h2>
     <p class="muted" style="margin-top:-6px">Acréscimos e descontos</p>
     <button type="button" data-act="toggle-o" class="sec" style="width:100%">➕ Adicionar pagamento adicional ▾</button>
@@ -3069,7 +3082,7 @@ function renderBtnReg(){
   let dias=0,h=0; if(w) diasReg().forEach(iso=>{ let tem=false; (todos?S.workers:[w]).forEach(x=>{ const r=regOf(x.id,iso); if(r.h>0||r.e>0){ tem=true; h+=(r.h||0)+(r.e||0); } }); if(tem) dias++; });
   const per=SEM?`Semana ${nomeSem(SEM)}`:`${MESES[ui.mes]} de ${ui.ano}`;
   b.classList.toggle('aberto',aberto); b.setAttribute('aria-expanded',aberto);
-  b.innerHTML=`<span class="ic3d c-verde bv-ic3" aria-hidden="true"><svg><use href="#i-registo"/></svg></span><span class="bv-tx"><b>${aberto?'Fechar registo de horas':'Abrir registo de horas'}</b><small>${todos?`👷 Toda a equipa (${S.workers.length}) · `:w?esc(w.nome)+' · ':''}${per}</small><span class="bv-chips"><i>📅 ${dias} ${dias===1?'dia preenchido':'dias preenchidos'}</i><i>⏱ ${hh(h)} h</i><i>➕ Adicionar dia à parte</i></span></span><span class="bv-seta" aria-hidden="true">▾</span>`;
+  b.innerHTML=`<span class="ic3d c-verde bv-ic3" aria-hidden="true"><svg><use href="#i-registo"/></svg></span><span class="bv-tx"><b>${aberto?'Fechar registo de horas':'Abrir registo de horas'}</b><small>${todos?`👷 Toda a equipa (${S.workers.length}) · `:w?esc(w.nome)+' · ':''}${per}</small><span class="bv-chips"><i>📅 ${dias} ${dias===1?'dia preenchido':'dias preenchidos'}</i><i>⏱ ${hh(h)} h</i></span></span><span class="bv-seta" aria-hidden="true">▾</span>`;
 }
 function renderBtnRep(){
   const b=document.getElementById('btn-rep'); if(!b) return;
@@ -3097,13 +3110,6 @@ function renderRegistro(){
       <td class="r"><input class="num" type="number" inputmode="decimal" min="0" step="any" value="${r.e||''}" ${r.e==null?'placeholder="vários"':''} title="Horas extra" data-wid="${wid}" data-iso="${iso}" data-k="e" aria-label="Horas extra de ${fmt(iso)}"></td><td class="r reg-val" data-viso="${iso}"></td></tr>`;
   });
   h+=`</tbody><tfoot><tr class="reg-tot"><td colspan="2">Total ${SEM?'da semana':'do mês'}${todos?' · equipa':''}</td><td class="r" id="rt-h"></td><td class="r" id="rt-e"></td><td class="r" id="rt-v"></td></tr></tfoot></table><button type="button" class="btn-salvar-reg" data-act="reg-salvar">✔ Concluir e fechar</button>`;
-  h+=`<div class="av-box"><h4>➕ Adicionar dia à parte (opcional)</h4><p>Para um dia extra, por exemplo um sábado ou um serviço fora do normal. Entra logo na semana a que pertence, com a etiqueta \"à parte\", e conta na soma dessa semana.</p>
-    <div class="av-grid"><label class="av-data">Dia<input type="date" id="av-data" value="${SEM||hojeISO()}"></label><label>Horas<input type="number" inputmode="decimal" min="0" step="any" id="av-h" placeholder="ex: 8"></label><label>Extra<input type="number" inputmode="decimal" min="0" step="any" id="av-e" placeholder="0"></label>
-    <label class="av-nota">Nota (opcional)<input id="av-nota" maxlength="60" placeholder="ex: sábado na obra da Rua do Sol"></label></div>
-    <button type="button" data-act="av-add">➕ Adicionar este dia${todos?' a toda a equipa':''}</button><p id="av-erro" class="av-erro" role="alert"></p>
-    ${(()=>{ const ds=diasReg(), lst=[]; (todos?S.workers:[sel]).forEach(w=>Object.values(S.regs).forEach(ws=>Object.entries((ws||{})[w.id]||{}).forEach(([iso,r])=>{ if(r.a&&(r.h>0||r.e>0)&&(SEM?naSem(iso,SEM):iso.startsWith(mk()))) lst.push({w,iso,r}); })));
-      lst.sort((a,b)=>a.iso.localeCompare(b.iso));
-      return lst.length?`<div class="av-lista"><b>Dias à parte ${SEM?'desta semana':'deste mês'}</b>${lst.map(x=>`<div class="av-item"><span>${fmt(x.iso)} ${DIAS_C[diaSemana(x.iso)]}${todos?' · '+esc(x.w.nome.split(' ')[0]):''} · ${hh(x.r.h)} h${x.r.e?` + ${hh(x.r.e)} extra`:''}${x.r.n?`<small>${esc(x.r.n)}</small>`:''}</span><button type="button" class="del" data-act="av-del" data-wid="${x.w.id}" data-iso="${x.iso}" title="Remover este dia" aria-label="Remover o dia ${fmt(x.iso)}">✕ Remover</button></div>`).join('')}</div>`:''; })()}</div>`;
   el.innerHTML=avisoLimiteDias(sel.id)+h;
   atualizarLimiteReg(); atualizarTotaisReg(); renderBtnReg();
 }
@@ -3165,7 +3171,8 @@ function contarCopia(){
 }
 function renderRepPainel(){
   const p=document.getElementById('rep-painel'); if(!p||p.hidden) return;
-  const sws=semanasRep(), quemSel=`<div class="rp-op"><label>Quem<select id="rpt-w"><option value="__todos">Toda a equipa</option>${S.workers.map(w=>`<option value="${w.id}" ${REPF.w===w.id?'selected':''}>${esc(w.nome)}</option>`).join('')}</select></label></div>`;
+  const so=soTrab(); if(so) REPF.w=so.id; else if(equipaToda()) REPF.w='__todos';
+  const sws=semanasRep(), quemSel=so||equipaToda()?`<p class="rp-quem">👷 Para: <b>${so?esc(so.nome):'Toda a equipa'}</b> · muda no seletor lá em cima</p>`:`<div class="rp-op"><label>Quem<select id="rpt-w"><option value="__todos">Toda a equipa</option>${S.workers.map(w=>`<option value="${w.id}" ${REPF.w===w.id?'selected':''}>${esc(w.nome)}</option>`).join('')}</select></label></div>`;
   if(!sws.length){ const nm=REPF.w==='__todos'?'A equipa':esc((S.workers.find(w=>w.id===REPF.w)||{}).nome||''); p.innerHTML=quemSel+`<p class="muted" style="margin:8px 0 0">${nm} ainda não tem nenhuma semana com horas para copiar. Registe primeiro as horas dessa pessoa, ou escolha outra pessoa em "Quem".</p><div class="rp-bts"><button type="button" class="sec" data-act="rp-fechar">Fechar</button></div>`; return; }
   if(!sws.includes(REPF.de)) REPF.de=sws[0];
   const destinos=[1,2,3,4,5,6].map(k=>somaDias(REPF.de,7*k));
@@ -3272,7 +3279,9 @@ function salvosHTML(app,wids,semAvulsos){
         <tr class="final"><td><b>${SEM?'Valor da semana':'Valor total'}</b></td><td class="r big">${eur(t.total)}</td></tr>
       </tbody></table>
       ${app&&dh.length?descontosHTML(w,dh):''}
+      ${app?outrosCartao(w,os):''}
       ${app?acoesCartao(w):''}
+      ${app&&finForm===w.id?lancarFormHTML(w):''}
     </div>`;
   }).join('') || '<p class="muted">Sem trabalhadores.</p>';
   return {lista,html,geral,geralRec,primeiro,ultimo};
@@ -3289,10 +3298,14 @@ function descontosHTML(w,dh){
     :`<div class="dh-item"><div><b>${hh(o.horas)} h · −${eur(o.valor)}</b><small>${dmy(o.data)} · ${esc(o.desc)}</small></div>
       <span><button type="button" class="sec" data-act="dh-editar" data-id="${o.id}" title="Editar">✏️</button><button type="button" class="del" data-act="dh-excluir" data-id="${o.id}" title="Excluir">🗑</button></span></div>`).join('')}</div>`;
 }
+function outrosCartao(w,os){ const l=os.filter(o=>!o.horas); if(!l.length) return '';
+  return `<div class="oc-lista"><b>Acréscimos e descontos</b>${l.sort((a,b)=>a.data.localeCompare(b.data)).map(o=>`<div class="oc-it"><span>${esc(o.desc)||'—'}<small>${o.data.split('-').reverse().join('/')}${(o.anexos||[]).length?' · 📎':''}</small></span><b class="${o.tipo==='desconto'?'neg':'pos'}">${o.tipo==='desconto'?'−':'+'}${eur(o.valor)}</b><button type="button" class="del oc-del" data-act="del-o" data-id="${o.id}" title="Excluir" aria-label="Excluir ${esc(o.desc)}">🗑</button></div>`).join('')}</div>`; }
 function acoesCartao(w){
   const hoje=isoDe(new Date()), f=svForm&&svForm.wid===w.id?svForm.tipo:null;
   const taxa=taxas(w).hr;
   return `<div class="sv-acoes">
+    ${PLANO==='bronze'?'':`<button type="button" class="sec" data-act="o-abrir" data-wid="${w.id}">➕ Acréscimo / desconto</button>`}
+    <button type="button" class="lc-bt2" data-act="lc-abrir" data-wid="${w.id}">💶 Marcar como pago</button>
     ${SEM?'':`<button type="button" class="del" data-act="svw-excluir" data-wid="${w.id}">🗑 Excluir todos os registos de ${esc(w.nome.split(' ')[0])}</button>`}
   </div>
   ${f==='horas'?`<div class="sv-form" data-wid="${w.id}">
@@ -3313,10 +3326,12 @@ function acoesCartao(w){
 
 function renderSalvos(){
   const so=soTrab(), temRegs=S.workers.some(w=>linhasDoTrab(w).length);
-  if(so){ salvoAberto[so.id]=true; document.getElementById('salvos').innerHTML=`<p class="sv-so">👤 A mostrar só <b>${esc(so.nome)}</b>. Para ver todos, escolha <b>Toda a equipa</b> no seletor.</p>`+salvosHTML(true,[so.id]).html; return; }
+  if(so){ salvoAberto[so.id]=true; document.getElementById('salvos').innerHTML=`<p class="sv-so">👤 A mostrar só <b>${esc(so.nome)}</b>. Para ver todos, escolha <b>Toda a equipa</b> no seletor.</p>`+salvosHTML(true,[so.id]).html; posSalvos(); return; }
   const eq=S.workers.length>1&&temRegs?`<div class="sv-eq"><span>👷 Toda a equipa · ${SEM?'semana '+nomeSem(SEM):'todas as semanas'}</span><div><button type="button" class="del" data-act="sve-excluir">🗑 Excluir ${SEM?'esta semana':'todos os registos'} da equipa</button></div></div>`:'';
   document.getElementById('salvos').innerHTML=eq+salvosHTML(true).html;
+  posSalvos();
 }
+function posSalvos(){ if(!finForm) return; preencherSemanas(); const sl=document.getElementById('ff-sem'); if(SEM&&sl&&[...sl.options].some(o=>o.value===SEM)){ sl.value=SEM; try{ aplicarSemana(); }catch(e){} } }
 // apaga os dias registados (com horas) dos trabalhadores indicados, só numa semana ou em todas
 function apagarRegs(wids,seg){ let n=0;
   Object.keys(S.regs).forEach(m=>wids.forEach(wid=>{ const ds=(S.regs[m]||{})[wid]; if(!ds) return;
@@ -3384,7 +3399,7 @@ function pvFds(){ if(!SEM) return ''; const ws=repWids(), anterior=somaDias(SEM,
     <div class="pv-fds-l"><label>Dia<input type="date" id="pv-fd-d" value="${sugestao}"></label><label>Horas<input type="number" inputmode="decimal" min="0" step="any" id="pv-fd-h" placeholder="se ainda não tem"></label><button type="button" class="nb" data-act="pv-fds">➕ Pagar nesta semana</button></div></div>`; }
 function pvPeriodo(){
   const sws=semanasComHoras(); if(SEM&&!sws.includes(SEM)) sws.unshift(SEM);
-  return `<div class="pv-per"><label>📅 Período<select id="pv-sem"><option value="">Todas as semanas (cada uma com a sua soma)</option>${sws.map(s=>`<option value="${s}" ${SEM===s?'selected':''}>Só a semana ${nomeSem(s)}/${s.slice(0,4)}</option>`).join('')}</select></label>
+  return `<div class="pv-per"><span class="pv-per-tx">📅 ${SEM?`Semana ${nomeSem(SEM)}/${SEM.slice(0,4)}`:'Todas as semanas, cada uma com a sua soma'}<small>Para mudar, feche e escolha a semana nos botões das semanas.</small></span>
     ${temAvulsos()?`<label><input type="checkbox" id="pv-av" ${REP_AV?'checked':''}> Incluir os dias à parte</label>`:''}</div>`;
 }
 async function refazerPreview(){
@@ -3631,6 +3646,7 @@ fo.addEventListener('submit',e=>{
   fo.reset(); f.data.value=data;
   fo.style.display='none';
   const bt=document.querySelector('[data-act=toggle-o]'); if(bt) bt.textContent='➕ Adicionar pagamento adicional ▾';
+  document.body.classList.remove('outros-aberto');
   renderAll();
 });
 function delOutro(id){
@@ -4367,8 +4383,23 @@ function mostrarMarca(){
 }
 
 /* ----- lançar valor recebido (em Pagamentos) ----- */
+function lancarFormHTML(w){
+  return `<div class="fx-form lc-card">
+      <b class="lc-tit">💶 Marcar como pago · ${esc(w.nome.split(' ')[0])}</b>
+      <select id="ff-w" hidden><option value="${w.id}" selected></option></select>
+      <label style="flex:1 1 100%">Semana registada<select id="ff-sem"></select></label>
+      <label>Data<input type="date" id="ff-data" value="${isoDe(new Date())}"></label>
+      <label>Valor pago (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="ff-valor"></label>
+      <label>Forma<select id="ff-forma"><option>MBWAY</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></label>
+      <label style="flex:1 1 100%">Nota (opcional)<input id="ff-nota" placeholder="ex: semana 30/11"></label>
+      <p class="lc-info">O valor entra no <b>Financeiro</b> e nos gráficos do Painel.</p>
+      <div class="lc-bts"><button type="button" class="sec" data-act="lc-fechar">Cancelar</button><button type="button" class="fx-btn" data-act="fin-lancar">Lançar</button></div>
+    </div>`;
+}
+function abrirLancar(wid){ finForm=wid; salvoAberto[wid]=true; renderSalvos();
+  setTimeout(()=>{ const x=document.querySelector('.lc-card'); if(x) x.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
 function renderLancar(){
-  const el=document.getElementById('lancar'); if(!el) return;
+  const el=document.getElementById('lancar'); if(!el) return; el.innerHTML=''; if(finForm) renderSalvos(); return;
   const sel=trabSel();
   if(!S.workers.length){ el.innerHTML=''; return; }
   const opcW=S.workers.map(w=>`<option value="${w.id}" ${sel&&w.id===sel.id?'selected':''}>${esc(w.nome)}</option>`).join('');
@@ -5954,7 +5985,7 @@ document.getElementById('mes').addEventListener('change',e=>{ ui.mes=+e.target.v
 document.getElementById('ano').addEventListener('change',e=>{ ui.ano=+e.target.value; renderAll(); });
 function aoAlterar(e){
   const t=e.target;
-  if(t.id==='sel-trab'){ wsel=t.value; REP_W=null; salvoAberto={}; renderRegistro(); renderSemEsc(); renderBtnReg(); renderSalvos(); renderBtnRep(); renderRelPag(); return; }
+  if(t.id==='sel-trab'){ wsel=t.value; REP_W=null; salvoAberto={}; finForm=false; REPF.w=equipaToda()?'__todos':wsel; if(REPF.de){ const sw=semanasRep(); if(!sw.includes(REPF.de)){ REPF.de=sw[0]||null; REPF.para=REPF.de?somaDias(REPF.de,7):null; } autoFds(); } renderRepPainel(); renderRegistro(); renderSemEsc(); renderBtnReg(); renderSalvos(); renderBtnRep(); renderRelPag(); return; }
   if(e.type!=='change'&&['reg-obra','rp-sub','rp-de','rp-para','rp-sab','rp-dom','rp-sab-d','rp-dom-d','rp-sab-h','rp-dom-h','rpt-w','pv-sem','pv-av'].includes(t.id)) return;
   if(e.type==='change'&&['or-fotos','or-produtos','or-valores'].includes(t.id)){ opcRelObra(t); return; }
   if(t.id==='reg-obra'){ OBRA_REG=t.value; try{ localStorage.setItem('mk_obra_reg',OBRA_REG); }catch(e){} return; }
@@ -6117,8 +6148,10 @@ document.addEventListener('click',e=>{
       if(!(v>0)||!data){ alert('Escreva o valor e a data.'); break; }
       S.fin=S.fin||[]; S.fin.push({id:uid(),wid:b.dataset.wid,data,valor:v,forma:document.getElementById('svf-forma').value,nota:document.getElementById('svf-nota').value.trim()});
       save(); svForm=null; renderSalvos(); break; }
-    case 'fin-novo': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores recebidos em Pagamentos.'; break; } finForm=!finForm; renderLancar(); break;
-    case 'ir-lancar': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores recebidos em Pagamentos.'; break; } finForm=true; mostrarTab('registo'); renderLancar(); setTimeout(()=>document.getElementById('lancar').scrollIntoView({behavior:'smooth',block:'start'}),80); break;
+    case 'lc-abrir': abrirLancar(b.dataset.wid); break;
+    case 'lc-fechar': finForm=false; renderSalvos(); break;
+    case 'fin-novo': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores recebidos em Pagamentos.'; break; } mostrarTab('registo'); abrirLancar(trabSel().id); break;
+    case 'ir-lancar': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores recebidos em Pagamentos.'; break; } mostrarTab('registo'); abrirLancar(trabSel().id); break;
     case 'ir-equipa': mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent=''; break;
     case 'ir-registo': mostrarTab('registo'); break;
     case 'fin-lancar': {
@@ -6162,6 +6195,9 @@ document.addEventListener('click',e=>{
     case 'ver-anexo': verAnexo(id,b.dataset.tipo); break;
     case 'ver-fechar': document.getElementById('ver-anexo').hidden=true; break;
     case 'tirar-anexo': anexoApagar(id); novosAnexos=novosAnexos.filter(a=>a.id!==id); mostrarNovos(); break;
+    case 'o-abrir': { const so_=document.querySelector('section.sec-outros'); if(so_&&so_.parentElement!==document.body) document.body.appendChild(so_); document.body.classList.add('outros-aberto'); fo.style.display=''; const sw=document.getElementById('o-wid'); if(sw) sw.value=b.dataset.wid;
+      const dt=fo.elements.data; if(dt) dt.value=(SEM&&!naSem(hojeISO(),SEM))?SEM:hojeISO(); window.scrollTo({top:0}); break; }
+    case 'o-fechar': document.body.classList.remove('outros-aberto'); break;
     case 'toggle-o': {
       const abrir=fo.style.display==='none';
       fo.style.display=abrir?'':'none';

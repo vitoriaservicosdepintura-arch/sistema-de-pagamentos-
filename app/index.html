@@ -1058,6 +1058,17 @@ main > section.sec-outros.ativa{margin-top:14px}
 .fx-sai-l{display:grid;gap:8px;margin-top:6px}.fx-sai-i{display:flex;align-items:center;gap:10px;animation:pfSobe .5s ease both}
 .fx-sai-c{flex:1;min-width:0;display:grid;gap:4px}.fx-sai-t{display:flex;justify-content:space-between;gap:8px;font-size:13px}.fx-sai-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx-sai-b{height:8px;border-radius:8px;background:rgba(0,0,0,.07);overflow:hidden}.fx-sai-b i{display:block;height:100%;border-radius:8px}
+.ic-logo{background:linear-gradient(180deg,#fff,#e9eef9) !important;box-shadow:0 4px 0 #b9c3d9,0 8px 16px rgba(30,50,110,.18),inset 0 2px 0 #fff !important}.ic-logo svg{width:80%;height:80%;fill:initial;filter:none}
+.reg-obra-t{display:inline-flex;align-items:center;gap:6px}
+.fx-obras{display:grid;gap:8px;align-content:start;padding:14px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--fxb,#eadfc6)}
+.fx-ob-cab{display:flex;align-items:center;gap:10px}.fx-ob-cab>div{flex:1}.fx-ob-cab b{display:block;font-size:16px}.fx-ob-cab small{color:var(--suave);font-size:12px}.fx-ob-ver{min-height:34px;padding:0 14px}
+.fx-ob-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}.fx-ob-k span{padding:8px;border-radius:12px;background:var(--th,#fbf5e8)}.fx-ob-k small{display:block;font-size:11px;color:var(--suave)}.fx-ob-k b{font-size:14px}.fx-ob-k b.ok{color:#1f8a4c}.fx-ob-k b.neg{color:#c62828}
+.fx-ob-i{display:flex !important;align-items:center;gap:10px;width:100%;text-align:left;padding:8px !important;min-height:0 !important;border-radius:12px;background:transparent !important;border:1px solid var(--line) !important;box-shadow:none !important;color:var(--ink) !important}
+.fx-ob-c{flex:1;min-width:0;display:grid;gap:3px}.fx-ob-c b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-ob-c small{font-size:11.5px;color:var(--suave)}
+.fx-ob-bar{height:7px;border-radius:7px;background:rgba(0,0,0,.07);overflow:hidden}.fx-ob-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#3fcf7f,#1f9d55)}
+.fx-ob-i em{font-style:normal;font-weight:800;font-size:13px;color:#e8590c}.fx-ob-mais{color:var(--suave);font-size:12px}
+.fx-trab-baixo{grid-column:1/-1;display:grid;gap:10px}.fx-trab-tit{font-size:15px}
+.fx-lanc{margin-top:8px}.fx-lanc summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--suave)}.fx-lanc .fx-item{margin-top:6px}
 .fx-sai-i em{font-style:normal;font-weight:800;font-size:12.5px;min-width:38px;text-align:right}
 .pf-donut-box{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
 @media (max-width:420px){.pf-donut-box{grid-template-columns:1fr}.pf-palco{margin:0 auto}}
@@ -1606,6 +1617,7 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
   .fx-anel{width:150px;height:150px}
   .fx-grande{font-size:38px}
   .fx-trab{grid-column:2;grid-row:1}
+  .fx-trab.fx-trab-baixo{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}.fx-trab-baixo>.fx-trab-tit{grid-column:1/-1}
   .fx-graf.fx-saidas{grid-column:2;grid-row:2}
   .fx-graf{grid-column:1;grid-row:2}
   .fx-palco{height:300px}
@@ -2008,6 +2020,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-equipa" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="9" r="2.8" opacity=".85"/><path d="M15.6 13.7c3.2-.4 6 1.6 6 5.8h-4.4c0-2.3-.6-4.3-1.6-5.8z" opacity=".85"/></symbol>
+  <symbol id="i-obra" viewBox="0 0 24 24"><rect x="4.2" y="2.6" width="2.4" height="18.6" rx=".5"/><rect x="1.6" y="2.6" width="20" height="2.2" rx=".6"/><path fill="#000" opacity=".25" d="M4.2 6h2.4v1H4.2zM4.2 9.4h2.4v1H4.2zM4.2 12.8h2.4v1H4.2zM4.2 16.2h2.4v1H4.2z"/><rect x="17.6" y="4.8" width=".9" height="3.6"/><path d="M16.8 8.2h2.5v1.2a1.25 1.25 0 0 1-2.5 0z"/><rect x="9.2" y="11" width="11" height="10.2" rx="1"/><path fill="#000" opacity=".28" d="M10.9 12.8h2.2v2h-2.2zM14.6 12.8h2.2v2h-2.2zM10.9 16.2h2.2v2h-2.2zM14.6 16.2h2.2v2h-2.2z"/><path fill="#000" opacity=".2" d="M9.2 11h11v1.2h-11z"/><rect x="1.4" y="20.6" width="21.2" height="1.8" rx=".9"/></symbol>
   <symbol id="i-repetir" viewBox="0 0 24 24"><path d="M17.6 2.4l4 3.6-4 3.6V7.4H8.2a3.4 3.4 0 0 0-3.4 3.4v1.4H2.2v-1.4a6 6 0 0 1 6-6h9.4z"/><path d="M6.4 21.6l-4-3.6 4-3.6v2.2h9.4a3.4 3.4 0 0 0 3.4-3.4v-1.4h2.6v1.4a6 6 0 0 1-6 6H6.4z"/><path fill="#000" opacity=".18" d="M2.2 11.4h2.6v.8H2.2zM19.2 12.6h2.6v.8h-2.6z"/></symbol>
   <symbol id="i-registo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><rect x="6.5" y="2.5" width="2.4" height="4.5" rx="1.2"/><rect x="15.1" y="2.5" width="2.4" height="4.5" rx="1.2"/><path fill="#000" opacity=".22" d="M3 9h18v1.6H3z"/><circle cx="16.5" cy="15.5" r="4.2" fill="#000" opacity=".18"/><path fill="#000" opacity=".35" d="M16 13h1v2.6l1.8 1.1-.5.8-2.3-1.4z"/></symbol>
   <symbol id="i-moedas" viewBox="0 0 24 24"><ellipse cx="10" cy="17" rx="7" ry="3"/><ellipse cx="10" cy="13.5" rx="7" ry="3" opacity=".9"/><ellipse cx="10" cy="10" rx="7" ry="3"/><circle cx="17.5" cy="7" r="4.5" opacity=".95"/><path fill="#000" opacity=".3" d="M16.9 4.6h1.2v1.8h1.8v1.2h-1.8v1.8h-1.2V7.6h-1.8V6.4h1.8z"/></symbol>
@@ -2062,7 +2075,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v125</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v126</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2188,7 +2201,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </section>
 
   <section data-tab="obras">
-    <h2><span class="ic3d c-laranja"><span class="emo" style="font-size:22px" data-setor-emo>🏗️</span></span><span data-termo="1">Obras</span></h2>
+    <h2><span data-obra-ico></span><span data-termo="1">Obras</span></h2>
     <div id="obras"></div>
   </section>
 
@@ -2651,7 +2664,7 @@ function aplicarSetor(k){
   if(typeof CAT_MOV!=='undefined'){ CAT_MOV.saida=CAT_MOV.saida.filter(c=>!c.setor); (st.desp||[]).slice().reverse().forEach(d=>{ if(!CAT_MOV.saida.some(c=>c[0]===d[0])){ const x=d.slice(); x.setor=1; CAT_MOV.saida.unshift(x); } }); }
   document.body.dataset.setor=k;
   document.querySelectorAll('[data-termo]').forEach(el=>{ el.textContent=TERMO[+el.dataset.termo]; });
-  document.querySelectorAll('[data-setor-emo]').forEach(el=>{ el.textContent=st.emo; });
+  document.querySelectorAll('[data-obra-ico]').forEach(el=>{ el.outerHTML=`<span data-obra-ico style="display:contents">${icoObraS(44)}</span>`; });
 }
 function verSetor(){ const k=setorAtual(); if(k!==SETOR||!document.body.dataset.setor) aplicarSetor(k); }
 const nomeCat=k=>(CAT_TRAB.find(c=>c[0]===k)||catInfo(k)||CAT_TRAB[CAT_TRAB.length-1])[1];
@@ -3143,7 +3156,7 @@ function desenharPortal(){
     ${p.docs.map(d=>`<div class="pt-pag"><div><b>${d.tipo==='application/pdf'?'📄':'🖼'} ${esc(d.nome)}</b></div><span class="pt-acoes"><a class="nb sec" href="${d.url}" target="_blank" rel="noopener">Abrir</a><button type="button" class="del" data-act="pt-doc-del" data-id="${d.id}" title="Apagar">🗑</button></span></div>`).join('')||'<p class="ct-vazio">Sem documentos.</p>'}`;
   if(sec==='novidades') corpo=evs.length?evs.map(e=>`<div class="pt-ev ${e.lido?'':'novo'}"><span>${{visto:'👀',aprovado:'✅',recusado:'❌',mensagem:'💬',pago:'💶'}[e.tipo]}</span><div><b>${{visto:'O cliente abriu o portal',aprovado:'Aprovou um trabalho a mais',recusado:'Recusou um trabalho a mais',mensagem:'Mensagem do cliente',pago:'Avisa que pagou uma prestação'}[e.tipo]}</b>${e.ref&&(e.tipo==='aprovado'||e.tipo==='recusado')?`<small>${esc((p.extras.find(x=>x.id===e.ref)||{}).desc||'')}</small>`:''}${e.ref&&e.tipo==='pago'?`<small>${esc((p.pagamentos.find(x=>x.id===e.ref)||{}).desc||'')}</small>`:''}${e.texto?`<p>“${esc(e.texto)}”</p>`:''}<small>${new Date(e.criado_em).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})}</small></div></div>`).join('')
     +(o.tel?`<a class="nb pt-wa" style="margin-top:10px" href="https://wa.me/${numWhats(o.tel)}" target="_blank" rel="noopener">💬 Responder ao cliente no WhatsApp</a>`:''):'<p class="ct-vazio">Ainda sem novidades. Quando o cliente abrir o portal, aprovar trabalhos, avisar pagamentos ou deixar mensagens, aparece aqui.</p>';
-  box.innerHTML=`<div class="pt-topo"><div>${ic3dEmo('🏗️','c-laranja',44)}<div><b>Portal do cliente</b><small>${esc(o.nome)}${o.cliente?' · '+esc(o.cliente):''}</small></div></div><button type="button" class="sec" data-act="pt-fechar" aria-label="Fechar">✕</button></div>
+  box.innerHTML=`<div class="pt-topo"><div>${icoObraS(44)}<div><b>Portal do cliente</b><small>${esc(o.nome)}${o.cliente?' · '+esc(o.cliente):''}</small></div></div><button type="button" class="sec" data-act="pt-fechar" aria-label="Fechar">✕</button></div>
     <nav class="pt-tabs">${tabs.map(([k,e,n])=>`<button type="button" class="nb ${sec===k?'on':''}" data-act="pt-sec" data-s="${k}" ${!p.ativo&&k!=='ligar'?'disabled':''}>${e} ${n}</button>`).join('')}</nav>
     <div class="pt-corpo">${corpo}</div><p id="pt-estado" class="pt-estado">${portalEstado}</p>`;
 }
@@ -3272,7 +3285,7 @@ function renderRegistro(){
   const obras=obrasAtivas();
   const per=SEM?`Semana ${nomeSem(SEM)}`:`${MESES[ui.mes]} de ${ui.ano}`, todos=equipaToda(), wid=todos?TODOS:sel.id;
   let h=`<div class="reg-tit"><b>📝 ${todos?`Toda a equipa (${S.workers.length})`:esc(sel.nome)}</b><span>${per}</span></div>${todos?'<p class="reg-todos">As horas que escrever aqui ficam para todos os trabalhadores. Os dias com valores diferentes aparecem em branco com "vários": só mudam se escrever lá.</p>':''}`;
-  if(obras.length) h+=`<label class="reg-obra">🏗️ Estas horas são da obra<select id="reg-obra"><option value="">— Sem obra —</option>${obras.map(o=>`<option value="${o.id}" ${OBRA_REG===o.id?'selected':''}>${esc(o.nome)}</option>`).join('')}</select></label>`;
+  if(obras.length) h+=`<label class="reg-obra"><span class="reg-obra-t">${icoObraS(26)} Estas horas são da obra</span><select id="reg-obra"><option value="">— Sem obra —</option>${obras.map(o=>`<option value="${o.id}" ${OBRA_REG===o.id?'selected':''}>${esc(o.nome)}</option>`).join('')}</select></label>`;
   h+=`<table class="reg-tab"><thead><tr><th>Dia</th><th></th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Valor</th></tr></thead><tbody>`;
   const wsV=todos?S.workers:[sel], vindos=[];
   if(SEM) Object.values(S.regs).forEach(m=>wsV.forEach(w=>Object.entries((m||{})[w.id]||{}).forEach(([iso,r])=>{ if(r.h>0&&r.p===SEM&&segundaDe(iso)!==SEM&&!vindos.includes(iso)) vindos.push(iso); })));
@@ -4369,6 +4382,11 @@ async function iconeInteligente(t){
     return id;
   }catch(e){ return 'objetivo'; }
 }
+const ic3dSvg=(id,cls,tam,extra='')=>`<span class="ic3d ${cls} ${extra}" style="--t:${tam||44}px;width:${tam||44}px;height:${tam||44}px"><svg><use href="#${id}"/></svg></span>`;
+// ícone de obra (desenho de construção) — no setor Limpeza usa o ícone do setor
+const icoObraS=(tam,extra='')=>SETOR==='limpeza'?ic3dEmo('🧹','c-ciano',tam,extra):ic3dSvg('i-obra','c-laranja',tam,extra);
+// ícone com a logo do sistema
+let LOGO_SVG=''; const icoLogo=(tam,extra='')=>{ if(!LOGO_SVG){ const l=document.querySelector('.tb-logo svg'); LOGO_SVG=l?l.outerHTML:''; } return `<span class="ic3d c-branco ic-logo ${extra}" style="--t:${tam||44}px;width:${tam||44}px;height:${tam||44}px">${LOGO_SVG}</span>`; };
 const ic3dEmo=(emo,cls,tam,extra='')=>`<span class="ic3d ${cls} ic-emo ${extra}" style="--t:${tam||44}px"><span class="emo">${emo}</span></span>`;
 const metaIcone=(id,tam,extra)=>{ const m=META_ICONES[id]||META_ICONES.objetivo; return ic3dEmo(m[0],m[1],tam,extra); };
 
@@ -4523,7 +4541,7 @@ function formMovHTML(){
       <label>Valor (€)<input id="mv-valor" type="number" inputmode="decimal" step="0.01" min="0" value="${x?x.valor:''}" placeholder="ex: 45,90"></label>
       <label>Data<input id="mv-data" type="date" value="${x?x.data:(ui.ano+'-'+pad(ui.mes+1)===hojeISO().slice(0,7)?hojeISO():ui.ano+'-'+pad(ui.mes+1)+'-01')}"></label>
       <label style="grid-column:1/-1">Descrição (opcional)<input id="mv-desc" maxlength="80" value="${esc(x&&x.desc||'')}" placeholder="${tipo==='saida'?'ex: 20 sacos de cimento':'ex: 2.ª prestação da obra'}"></label>
-      ${(S.obras||[]).length?`<label class="mv-obra">🏗️ Obra (opcional)<select id="mv-obra"><option value="">— Sem obra —</option>${S.obras.filter(o=>o.estado!=='concluida'||(x&&x.obra===o.id)).map(o=>`<option value="${o.id}" ${(x?x.obra===o.id:(MOV_OBRA||OBRA_REG)===o.id)?'selected':''}>${esc(o.nome)}</option>`).join('')}</select></label>`:''}
+      ${(S.obras||[]).length?`<label class="mv-obra"><span class="reg-obra-t">${icoObraS(26)} Obra (opcional)</span><select id="mv-obra"><option value="">— Sem obra —</option>${S.obras.filter(o=>o.estado!=='concluida'||(x&&x.obra===o.id)).map(o=>`<option value="${o.id}" ${(x?x.obra===o.id:(MOV_OBRA||OBRA_REG)===o.id)?'selected':''}>${esc(o.nome)}</option>`).join('')}</select></label>`:''}
     </div>
     <div class="mt-dep-bt"><button type="button" class="sec" data-act="mov-cancelar">Cancelar</button><button type="button" data-act="mov-guardar">💾 Guardar</button></div>
     <p id="mv-erro" class="erro-txt"></p>
@@ -4981,7 +4999,7 @@ function aplicarMenu(){
   const r=tb.querySelector('.tb-rec'); if(r){ r.querySelector('span').textContent=menuRecolhido?'»':'«'; r.querySelector('b').textContent=menuRecolhido?'Abrir':'Recolher'; r.title=menuRecolhido?'Abrir o menu':'Recolher o menu'; }
   const sub=document.getElementById('tb-sub'); if(!sub) return;
   const fx=document.getElementById('tb-fixos'), at0=((document.querySelector('main > section.ativa')||{}).dataset||{}).tab||'';
-  if(fx) fx.innerHTML=[['obras',TERMO[1],(window.SETORES&&SETORES[SETOR]||{}).emo||'🏗️','c-laranja',true],['clientes','Central de clientes','👑','c-laranja',E_DONO]].filter(x=>x[4]).map(([k,n,e,c])=>`<button type="button" class="tb-fx ${at0===k?'ativo':''}" data-act="ir-tab" data-t="${k}" title="${n}">${ic3dEmo(e,c,34)}<b>${n}</b></button>`).join('');
+  if(fx) fx.innerHTML=[['obras',TERMO[1],true],['clientes','Central de clientes',E_DONO]].filter(x=>x[2]).map(([k,n])=>`<button type="button" class="tb-fx ${at0===k?'ativo':''}" data-act="ir-tab" data-t="${k}" title="${n}">${k==='obras'?icoObraS(40):icoLogo(40)}<b>${n}</b></button>`).join('');
   const it=[['carteira','Metas','🎯','c-roxo',true],['pedidos','Lembretes','🔔','c-laranja',PODE.pedidos],['relat','Relatório total','📑','c-azul',PODE.relatorio]];
   it.push(['empresa','Cadastro','⚙️','c-ciano',true]);
   const atual=(document.querySelector('main > section.ativa')||{}).dataset; const at=atual?atual.tab:'';
@@ -5038,7 +5056,7 @@ function renderMais(){
   const nAt=(S.obras||[]).filter(o=>o.estado!=='concluida').length;
   t.unshift(['obras',TERMO[1],(window.SETORES&&SETORES[SETOR]||{}).emo||'🏗️','c-laranja',`${nAt} ${nAt===1?'obra ativa':'obras ativas'} · custos e margem`,true]);
   t.push(['empresa','Cadastro','⚙️','c-ciano',EMP().nome?esc(EMP().nome):'Pessoal ou empresarial',true]);
-  el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'} ${k==='obras'||k==='clientes'?'no-lateral':''}" data-act="ir-tab" data-t="${k}">${ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
+  el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'} ${k==='obras'||k==='clientes'?'no-lateral':''}" data-act="ir-tab" data-t="${k}">${k==='obras'?icoObraS(58,'mt-flut'):k==='clientes'?icoLogo(58,'mt-flut'):ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
 }
 
 setTimeout(()=>{ try{ if(document.body.classList.contains('logado')) avisarLembretes(); }catch(e){} },6500);
@@ -5612,12 +5630,7 @@ function renderFin(){
       </div>
     </div>
 
-    <div class="fx-trab">${d.porW.map((x,i)=>{ const p=d.rec>0?x.rec/d.rec*100:0, n=(S.fin||[]).filter(f=>f.wid===x.w.id&&f.data.startsWith(d.ano)).length; return `
-      <div class="fx-card" style="animation-delay:${.15+i*.1}s">
-        <div class="fx-card-top"><b>${avatar(x.w,38)}${esc(x.w.nome)}${botaoWhats(x.w.whats,"Olá "+x.w.nome.split(" ")[0]+"! ",true)}</b><span>${eur(x.rec)}</span></div>
-        <div class="fx-barra"><div style="--p:${p}%"></div></div>
-        <div class="fx-card-val"><span>Lançamentos<b>${n}</b></span><span>Parte do total<b class="c">${Math.round(p)}%</b></span><span></span></div>
-      </div>`;}).join('')}</div>
+    ${painelObrasHTML()}
 
     <div class="fx-graf">
       <div class="fx-graf-tit"><b>${finModo==='dia'?'Lançado por dia':'Lançado por mês'}</b><span class="fx-modo"><button type="button" class="${finModo==='dia'?'on':''}" data-act="fin-modo" data-m="dia">Dia</button><button type="button" class="${finModo==='mes'?'on':''}" data-act="fin-modo" data-m="mes">Mês</button></span></div>
@@ -5642,21 +5655,36 @@ function renderFin(){
     ${saidasCatHTML()}
 
     ${painelMetas()}${painelFinanceiro()}${painelPedidos()}
+    <div class="fx-trab fx-trab-baixo"><b class="fx-trab-tit">👷 Valores lançados por trabalhador · ${d.ano}</b>${d.porW.map((x,i)=>{ const p=d.rec>0?x.rec/d.rec*100:0, n=(S.fin||[]).filter(f=>f.wid===x.w.id&&f.data.startsWith(d.ano)).length; return `
+      <div class="fx-card" style="animation-delay:${.15+i*.1}s">
+        <div class="fx-card-top"><b>${avatar(x.w,38)}${esc(x.w.nome)}${botaoWhats(x.w.whats,"Olá "+x.w.nome.split(" ")[0]+"! ",true)}</b><span>${eur(x.rec)}</span></div>
+        <div class="fx-barra"><div style="--p:${p}%"></div></div>
+        <div class="fx-card-val"><span>Lançamentos<b>${n}</b></span><span>Parte do total<b class="c">${Math.round(p)}%</b></span><span></span></div>
+        ${n?`<details class="fx-lanc" ${finEdit&&(S.fin||[]).some(f=>f.id===finEdit&&f.wid===x.w.id)?'open':''}><summary>Ver lançamentos (${n})</summary>${lst.filter(f=>f.wid===x.w.id).map(itemFin).join('')}</details>`:''}
+      </div>`;}).join('')}</div>
+    ${lst.filter(f=>!S.workers.some(w=>w.id===f.wid)).length?`<div class="fx-hist"><b>⚠ Lançamentos sem trabalhador</b>${lst.filter(f=>!S.workers.some(w=>w.id===f.wid)).map(itemFin).join('')}</div>`:''}
 
-    <div class="fx-hist"><b>Histórico de ${d.ano}</b>
-      ${lst.length?lst.map(f=>{ const w=S.workers.find(x=>x.id===f.wid); if(finEdit===f.id) return `<div class="fx-form">
+  </div>`;
+  contar(el);
+  el.querySelectorAll('.pm-svg animateMotion').forEach(a=>{ try{ a.beginElement(); }catch(e){} });
+}
+function painelObrasHTML(){
+  const ob=(S.obras||[]).filter(o=>o.estado!=='concluida'), cc=(S.obras||[]).filter(o=>o.estado==='concluida').length;
+  if(!(S.obras||[]).length) return `<div class="fx-trab fx-obras"><div class="fx-ob-cab">${icoObraS(42)}<div><b>${TERMO[1]}</b><small>Ainda não tem ${TERMO[1].toLowerCase()} registad${TERMO[3]==='obra'?'a':'o'}s.</small></div></div><button type="button" class="fx-btn" data-act="ir-tab" data-t="obras">＋ ${TERMO[2]}</button></div>`;
+  let gasto=0, rec=0, orc=0; ob.forEach(o=>{ const c=contasObra(o); gasto+=c.gasto; rec+=c.rec; orc+=c.orc; });
+  return `<div class="fx-trab fx-obras"><div class="fx-ob-cab">${icoObraS(42)}<div><b>${TERMO[1]}</b><small>${ob.length} ${ob.length===1?'ativa':'ativas'}${cc?` · ${cc} ${cc===1?'concluída':'concluídas'}`:''}</small></div><button type="button" class="nb fx-ob-ver" data-act="ir-tab" data-t="obras">Ver</button></div>
+    <div class="fx-ob-k"><span><small>Gasto</small><b>${eur(gasto)}</b></span><span><small>Recebido</small><b class="ok">${eur(rec)}</b></span>${orc?`<span><small>Margem</small><b class="${orc-gasto<0?'neg':'ok'}">${eur(orc-gasto)}</b></span>`:''}</div>
+    ${ob.slice(0,4).map(o=>{ const a=andamento(o), t=tempoObra(o), est=ESTADOS_OBRA[o.estado]||ESTADOS_OBRA.curso; return `<button type="button" class="fx-ob-i" data-act="obra-abrir" data-id="${o.id}">${ico(tipoObra(o.tipo)[2],34)}<span class="fx-ob-c"><b>${esc(o.nome)}</b><small>${est[0]} ${est[1]}${o.cliente?' · '+esc(o.cliente):''}${t?` · ${t.falta>=0?`faltam ${t.falta} d`:'prazo passou'}`:''}</small><span class="fx-ob-bar"><i style="width:${a}%"></i></span></span><em>${a}%</em></button>`; }).join('')}
+    ${ob.length>4?`<small class="fx-ob-mais">+ ${ob.length-4} ${TERMO[1].toLowerCase()}</small>`:''}</div>`;
+}
+function itemFin(f){ const d={ano:String(ui.ano)};  const w=S.workers.find(x=>x.id===f.wid); if(finEdit===f.id) return `<div class="fx-form">
         <label style="flex:1 1 100%">Trabalhador<select id="fe-w">${w?'':'<option value="">— escolha —</option>'}${S.workers.map(x=>`<option value="${x.id}" ${x.id===f.wid?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>
         <label>Data<input type="date" id="fe-data" value="${f.data}"></label>
         <label>Valor (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="fe-valor" value="${f.valor}"></label>
         <label>Forma<select id="fe-forma">${['MBWAY','Transferência','Dinheiro','Outro'].map(x=>`<option ${x===f.forma?'selected':''}>${x}</option>`).join('')}</select></label>
         <label>Nota<input id="fe-nota" value="${esc(f.nota||'')}"></label>
         <button type="button" class="fx-sec" data-act="fin-ed-cancelar">Cancelar</button><button type="button" class="fx-btn" style="flex:1" data-act="fin-ed-salvar" data-id="${f.id}">💾 Salvar</button></div>`;
-      return `<div class="fx-item"><div><b>${eur(f.valor)}</b><small>${f.data.split('-').reverse().join('/')} · ${w?esc(w.nome):'<span class="fx-orfao">⚠ sem trabalhador — toque em ✏️ para escolher</span>'} · ${esc(f.forma||'')}${f.nota?' · '+esc(f.nota):''}</small></div><span class="fx-acoes"><button type="button" class="fx-ed" data-act="fin-editar" data-id="${f.id}" title="Editar">✏️</button><button type="button" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></span></div>`; }).join(''):'<p class="fx-vazio">Nenhum valor lançado.</p>'}
-    </div>
-  </div>`;
-  contar(el);
-  el.querySelectorAll('.pm-svg animateMotion').forEach(a=>{ try{ a.beginElement(); }catch(e){} });
-}
+      return `<div class="fx-item"><div><b>${eur(f.valor)}</b><small>${f.data.split('-').reverse().join('/')} · ${w?esc(w.nome):'<span class="fx-orfao">⚠ sem trabalhador — toque em ✏️ para escolher</span>'} · ${esc(f.forma||'')}${f.nota?' · '+esc(f.nota):''}</small></div><span class="fx-acoes"><button type="button" class="fx-ed" data-act="fin-editar" data-id="${f.id}" title="Editar">✏️</button><button type="button" data-act="fin-excluir" data-id="${f.id}" title="Excluir">🗑</button></span></div>`; }
 function contar(raiz){
   // números a subir de 0 até ao valor
   const els=raiz.querySelectorAll('[data-count]'), t0=performance.now(), dur=1100;
@@ -6222,7 +6250,7 @@ document.addEventListener('click',e=>{
   switch(b.dataset.act){
     case 'pdf': som('transicao'); openPreview(); break;
     case 'obra-portal': abrirPortal(id); break;
-    case 'obra-abrir': OBRA_AB=id; OBRA_SEC='resumo'; obraForm=null; renderObras(); window.scrollTo({top:0}); puxarPortal().then(ok=>{ if(ok&&OBRA_AB===id) renderObras(); }).catch(()=>{}); break;
+    case 'obra-abrir': if(!document.querySelector('section[data-tab=obras].ativa')) mostrarTab('obras'); OBRA_AB=id; OBRA_SEC='resumo'; obraForm=null; renderObras(); window.scrollTo({top:0}); puxarPortal().then(ok=>{ if(ok&&OBRA_AB===id) renderObras(); }).catch(()=>{}); break;
     case 'obra-fechar': OBRA_AB=null; obraForm=null; renderObras(); window.scrollTo({top:0}); break;
     case 'obra-sec': OBRA_SEC=b.dataset.s; renderObras(); break;
     case 'pr-chip': { const i=document.getElementById('pr-nome'); if(i){ i.value=b.dataset.n; const q=document.getElementById('pr-qtd'); if(q) q.focus(); } document.querySelectorAll('.pr-chip.on').forEach(x=>x.classList.remove('on')); b.classList.add('on'); break; }

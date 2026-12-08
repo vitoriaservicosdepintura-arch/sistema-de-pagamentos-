@@ -1671,7 +1671,10 @@ body.crm-on > header,body.crm-on main,body.crm-on #tabbar,body.crm-on #faixa-tes
 .sv-eq{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-bottom:12px;border-radius:14px;border:1px dashed var(--acc);background:var(--card2)}
 .sv-eq span{font-weight:800;font-size:13.5px}.sv-eq div{display:flex;gap:6px;flex-wrap:wrap}.sv-eq button{min-height:38px;font-size:13px}
 .sv-acoes .del{font-size:13px}
-.pv-fds{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px dashed #f0a040;background:#fff7ec;font-size:13px}.pv-fds span{flex:1 1 220px}.pv-fds input{width:80px}.pv-fds .nb{min-height:36px}
+.pv-fds{display:grid;gap:6px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px dashed #f0a040;background:#fff7ec;font-size:13px}.pv-fds small{color:#8a6a3a}
+.pv-fds-l{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.pv-fds-l label{display:grid;gap:2px;font-size:12px}.pv-fds-l input[type=number]{width:110px}.pv-fds .nb{min-height:38px}
+.pv-vindo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600;color:#1f7a45}.pv-vindo .nb{min-height:30px;font-size:12px}
+.tag-pg{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:#e7f0ff;color:#1b4fa8;font-size:10.5px;font-weight:700;vertical-align:middle}
 .sv-so{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--card2);font-size:13px}
 .reg-dow{display:none}
 @media (max-width:640px){.rp-fds{grid-template-columns:1fr}#registro .reg-tab td input.num{width:54px;padding-left:6px;padding-right:2px}.reg-tab th,.reg-tab td{padding:6px 3px}
@@ -1968,7 +1971,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v107</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v108</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -3029,17 +3032,20 @@ document.addEventListener('change',alterarPortal);
 
 /* ---------- semanas: escolher uma semana, somas separadas e dias à parte ---------- */
 let SEM=null;   // segunda-feira da semana escolhida (AAAA-MM-DD) ou null = todas as semanas
+// semana em que o dia é pago: a sua, ou outra escolhida (ex.: sábado pago na semana seguinte)
+const semPag=(iso,r)=>(r&&r.p)||segundaDe(iso);
+const pagoNoutra=(iso,r)=>!!(r&&r.p&&r.p!==segundaDe(iso));
 let REP_AV=true;   // incluir os dias adicionados à parte no relatório
 const fimSem=s=>somaDias(s,6);
 const naSem=(iso,s)=>iso>=s&&iso<=fimSem(s);
 const dmyC=iso=>iso.slice(8)+'/'+iso.slice(5,7);
 function semanasDoMes(){ const p=mk()+'-01', u=mk()+'-'+pad(diasDoMes()), out=[]; for(let x=segundaDe(p);x<=u;x=somaDias(x,7)) out.push(x); return out; }
-function horasSemana(s){ let h=0; for(let i=0;i<7;i++){ const iso=somaDias(s,i); S.workers.forEach(w=>{ const r=regOf(w.id,iso); if(!r.a) h+=(r.h||0)+(r.e||0); }); } return h; }
+function horasSemana(s){ let h=0; Object.values(S.regs).forEach(ws=>Object.values(ws||{}).forEach(ds=>Object.entries(ds||{}).forEach(([iso,r])=>{ if(!r.a&&semPag(iso,r)===s) h+=(r.h||0)+(r.e||0); }))); return h; }
 const diasReg=()=>SEM?Array.from({length:7},(_,i)=>somaDias(SEM,i)):diasView();
 const nomeSem=s=>`${dmyC(s)} a ${dmyC(fimSem(s))}`;
 function semanasComHoras(){
   const set=new Set();
-  Object.values(S.regs).forEach(ws=>Object.values(ws||{}).forEach(ds=>Object.entries(ds||{}).forEach(([iso,r])=>{ if(!r.a&&(r.h>0||r.e>0)) set.add(segundaDe(iso)); })));
+  Object.values(S.regs).forEach(ws=>Object.values(ws||{}).forEach(ds=>Object.entries(ds||{}).forEach(([iso,r])=>{ if(!r.a&&(r.h>0||r.e>0)) set.add(semPag(iso,r)); })));
   return [...set].sort().reverse();
 }
 function renderSemEsc(){
@@ -3200,7 +3206,7 @@ function noMes(m,fn){
 let salvoAberto={}, salvoEdit=null, svForm=null;   // svForm: formulário aberto no cartão {wid,tipo}   // cartões abertos e linha em edição
 function linhasDoTrab(w){
   const out=[];
-  Object.keys(S.regs).forEach(m=>Object.entries((S.regs[m]||{})[w.id]||{}).forEach(([iso,r])=>{ if((r.h>0||r.e>0)&&(!SEM||naSem(iso,SEM))) out.push({iso,r}); }));
+  Object.keys(S.regs).forEach(m=>Object.entries((S.regs[m]||{})[w.id]||{}).forEach(([iso,r])=>{ if((r.h>0||r.e>0)&&(!SEM||semPag(iso,r)===SEM)) out.push({iso,r}); }));
   return out.sort((a,b)=>a.iso.localeCompare(b.iso));
 }
 function salvosHTML(app,wids,semAvulsos){
@@ -3212,7 +3218,7 @@ function salvosHTML(app,wids,semAvulsos){
     const t={horas:0,extras:0,vN:0,vE:0,vO:0,total:0};
     const grupos={}, avs=[];
     const linha=({iso,r})=>{
-      const data=dmy(iso), dia=DIAS_C[diaSemana(iso)], tags=`${r.a?'<span class="tag-av">à parte</span>':''}${r.o&&nomeObra(r.o)?`<span class="tag-ob">${esc(nomeObra(r.o))}</span>`:''}${r.n?`<br><small class="muted">${esc(r.n)}</small>`:''}`;
+      const data=dmy(iso), dia=DIAS_C[diaSemana(iso)], tags=`${pagoNoutra(iso,r)?`<span class="tag-pg">da semana ${nomeSem(segundaDe(iso))}</span>`:''}${r.a?'<span class="tag-av">à parte</span>':''}${r.o&&nomeObra(r.o)?`<span class="tag-ob">${esc(nomeObra(r.o))}</span>`:''}${r.n?`<br><small class="muted">${esc(r.n)}</small>`:''}`;
       if(app&&salvoEdit&&salvoEdit.wid===w.id&&salvoEdit.iso===iso)
         return `<tr class="edit-row"><td>${data}</td><td>${dia}</td>
           <td class="r"><input class="num ed" type="number" inputmode="decimal" min="0" step="any" value="${r.h||''}" id="ed-h"></td>
@@ -3224,7 +3230,7 @@ function salvosHTML(app,wids,semAvulsos){
       const v=valoresReg(w,x.r);
       if(x.r.h>0) t.horas+=x.r.h; if(x.r.e>0) t.extras+=x.r.e; t.vN+=v.normal; t.vE+=v.extra;
       if(!primeiro||x.iso<primeiro) primeiro=x.iso; if(!ultimo||x.iso>ultimo) ultimo=x.iso;
-      (grupos[segundaDe(x.iso)]=grupos[segundaDe(x.iso)]||[]).push(x);
+      (grupos[semPag(x.iso,x.r)]=grupos[semPag(x.iso,x.r)]||[]).push(x);
     });
     const cabTab=`<thead><tr><th>Dia</th><th></th><th class="r">Horas</th><th class="r">Extra</th>${app?'<th></th>':''}</tr></thead>`;
     const bloco=(tit,sub,lst,cls,seg)=>{ let h=0,e=0,v=0; lst.forEach(x=>{ h+=x.r.h||0; e+=x.r.e||0; const y=valoresReg(w,x.r); v+=y.normal+y.extra; });
@@ -3300,9 +3306,9 @@ function renderSalvos(){
 // apaga os dias registados (com horas) dos trabalhadores indicados, só numa semana ou em todas
 function apagarRegs(wids,seg){ let n=0;
   Object.keys(S.regs).forEach(m=>wids.forEach(wid=>{ const ds=(S.regs[m]||{})[wid]; if(!ds) return;
-    Object.keys(ds).forEach(iso=>{ if(!seg||naSem(iso,seg)){ if(ds[iso].h>0||ds[iso].e>0) n++; delete ds[iso]; } }); }));
+    Object.keys(ds).forEach(iso=>{ if(!seg||semPag(iso,ds[iso])===seg){ if(ds[iso].h>0||ds[iso].e>0) n++; delete ds[iso]; } }); }));
   return n; }
-function contarRegs(wids,seg){ let n=0; Object.values(S.regs).forEach(ws=>wids.forEach(wid=>Object.entries((ws||{})[wid]||{}).forEach(([iso,r])=>{ if((r.h>0||r.e>0)&&(!seg||naSem(iso,seg))) n++; }))); return n; }
+function contarRegs(wids,seg){ let n=0; Object.values(S.regs).forEach(ws=>wids.forEach(wid=>Object.entries((ws||{})[wid]||{}).forEach(([iso,r])=>{ if((r.h>0||r.e>0)&&(!seg||semPag(iso,r)===seg)) n++; }))); return n; }
 function editarRegs(wid,seg){
   wsel=wid; if(seg){ SEM=seg; ui={ano:+seg.slice(0,4),mes:+seg.slice(5,7)-1}; }
   renderAll(); const r=document.getElementById('registro'); r.style.display=''; renderBtnReg();
@@ -3354,10 +3360,14 @@ function renderPvOpc(){
 }
 function temAvulsos(){ return Object.values(S.regs).some(ws=>Object.values(ws||{}).some(ds=>Object.entries(ds||{}).some(([iso,r])=>r.a&&![0,6].includes(diaSemana(iso))&&(r.h>0||r.e>0)&&(!SEM||naSem(iso,SEM))))); }
 // semana escolhida sem sábado/domingo registado: avisa e deixa adicionar ali mesmo
-function pvFds(){ if(!SEM) return ''; const ws=repWids();
-  return [5,6].map(i=>{ const iso=somaDias(SEM,i); if(ws.some(id=>(regOf(id,iso).h||0)>0)) return '';
-    const nm=i===5?'sábado':'domingo';
-    return `<div class="pv-fds"><span>${i===5?'🟧':'🟪'} Esta semana não tem ${nm} ${dmyC(iso)} registado.</span><input type="number" inputmode="decimal" min="0" step="any" id="pv-fh-${i}" placeholder="horas" aria-label="Horas do ${nm}"><button type="button" class="nb" data-act="pv-fds" data-i="${i}">➕ Adicionar ${nm} ${dmyC(iso)}</button></div>`; }).join(''); }
+function pvFds(){ if(!SEM) return ''; const ws=repWids(), anterior=somaDias(SEM,-2);
+  const tem=i=>ws.some(id=>(regOf(id,somaDias(SEM,i)).h||0)>0);
+  const vindos=[]; Object.values(S.regs).forEach(m=>ws.forEach(id=>Object.entries((m||{})[id]||{}).forEach(([iso,r])=>{ if(r.h>0&&pagoNoutra(iso,r)&&r.p===SEM&&!vindos.includes(iso)) vindos.push(iso); })));
+  const sugestao=!tem(5)?somaDias(SEM,5):anterior;
+  return `<div class="pv-fds"><b>🗓️ Sábado ou domingo a pagar nesta semana</b>
+    <small>${tem(5)?`Sábado ${dmyC(somaDias(SEM,5))} já está registado.`:`Esta semana ainda não tem o sábado ${dmyC(somaDias(SEM,5))}.`} Pode escolher qualquer data, por exemplo o sábado da semana passada que vai receber agora.</small>
+    ${vindos.sort().map(iso=>`<span class="pv-vindo">✔ ${DIAS_C[diaSemana(iso)]} ${dmyC(iso)} (da semana ${nomeSem(segundaDe(iso))}) é pago nesta semana <button type="button" class="nb" data-act="pv-fds-volta" data-iso="${iso}">↩ Devolver à sua semana</button></span>`).join('')}
+    <div class="pv-fds-l"><label>Dia<input type="date" id="pv-fd-d" value="${sugestao}"></label><label>Horas<input type="number" inputmode="decimal" min="0" step="any" id="pv-fd-h" placeholder="se ainda não tem"></label><button type="button" class="nb" data-act="pv-fds">➕ Pagar nesta semana</button></div></div>`; }
 function pvPeriodo(){
   const sws=semanasComHoras(); if(SEM&&!sws.includes(SEM)) sws.unshift(SEM);
   return `<div class="pv-per"><label>📅 Período<select id="pv-sem"><option value="">Todas as semanas (cada uma com a sua soma)</option>${sws.map(s=>`<option value="${s}" ${SEM===s?'selected':''}>Só a semana ${nomeSem(s)}/${s.slice(0,4)}</option>`).join('')}</select></label>
@@ -3382,7 +3392,7 @@ function renderRelPag(){ const el=document.getElementById('rel-pag'); if(el) el.
 function comprovativosHTML(wids){
   // pagamentos adicionais com comprovativos anexados (imagens já carregadas em "urls")
   const dmy=iso=>iso.split('-').reverse().join('/');
-  const semHoras=wid=>{ const set=new Set(); Object.values(S.regs).forEach(ws=>Object.entries((ws||{})[wid]||{}).forEach(([iso,r])=>{ if(r.h>0||r.e>0) set.add(segundaDe(iso)); })); return set; }, cache={};
+  const semHoras=wid=>{ const set=new Set(); Object.values(S.regs).forEach(ws=>Object.entries((ws||{})[wid]||{}).forEach(([iso,r])=>{ if(r.h>0||r.e>0) set.add(semPag(iso,r)); })); return set; }, cache={};
   const noPeriodo=o=>SEM?naSem(o.data,SEM):(cache[o.wid]=cache[o.wid]||semHoras(o.wid)).has(segundaDe(o.data));
   const lst=S.outros.filter(o=>(o.anexos||[]).length&&(!wids||wids.includes(o.wid))&&noPeriodo(o)).sort((a,b)=>a.data.localeCompare(b.data));
   if(!lst.length) return '';
@@ -5418,7 +5428,7 @@ function semanasDe(w){
   const mapa={};
   Object.keys(S.regs).forEach(m=>Object.entries((S.regs[m]||{})[w.id]||{}).forEach(([iso,r])=>{
     if(!(r.h>0||r.e>0)) return;
-    const seg=segundaDe(iso), v=valoresDia(w,iso);
+    const seg=semPag(iso,r), v=valoresDia(w,iso);
     const x=mapa[seg]=mapa[seg]||{seg,h:0,e:0,v:0};
     x.h+=r.h||0; x.e+=r.e||0; x.v+=v.normal+v.extra;
   }));
@@ -6148,10 +6158,14 @@ document.addEventListener('click',e=>{
       const r=document.getElementById('registro'), abrir=r.style.display==='none';
       r.style.display=abrir?'':'none'; som(abrir?'transicao':'saida'); renderBtnReg();
       break; }
-    case 'pv-fds': { const i=+b.dataset.i, iso=somaDias(SEM,i), hv=Math.max(0,Number((document.getElementById('pv-fh-'+i)||{}).value)||0);
-      if(!(hv>0)){ alert('Escreva as horas desse dia.'); break; }
-      repWids().forEach(id=>{ if(setReg(id,iso,'h',hv)){ const x=S.regs[iso.slice(0,7)][id][iso]; delete x.a; if(OBRA_REG) x.o=OBRA_REG; } });
+    case 'pv-fds': { const iso=(document.getElementById('pv-fd-d')||{}).value, hv=Math.max(0,Number((document.getElementById('pv-fd-h')||{}).value)||0);
+      if(!iso){ alert('Escolha o dia no calendário.'); break; }
+      const ids=repWids(); let n=0;
+      ids.forEach(id=>{ if(hv>0) setReg(id,iso,'h',hv); const x=((S.regs[iso.slice(0,7)]||{})[id]||{})[iso]; if(!x||!(x.h>0||x.e>0)) return;
+        delete x.a; if(segundaDe(iso)===SEM) delete x.p; else x.p=SEM; if(OBRA_REG&&!x.o) x.o=OBRA_REG; n++; });
+      if(!n){ alert(`O dia ${dmyC(iso)} não tem horas registadas. Escreva as horas desse dia.`); break; }
       save(); som('linha'); renderAll(); refazerPreview(); break; }
+    case 'pv-fds-volta': { const iso=b.dataset.iso; repWids().forEach(id=>{ const x=((S.regs[iso.slice(0,7)]||{})[id]||{})[iso]; if(x) delete x.p; }); save(); renderAll(); refazerPreview(); break; }
     case 'sem': SEM=b.dataset.s||null; som('aba'); salvoEdit=null; renderPag(); break;
     case 'av-add': adicionarAvulso(); break;
     case 'av-del': { const wd=b.dataset.wid, iso=b.dataset.iso, w=S.workers.find(x=>x.id===wd); if(!confirm(`Remover o dia à parte ${iso.split('-').reverse().join('/')}${w?' de '+w.nome:''}?`)) break;

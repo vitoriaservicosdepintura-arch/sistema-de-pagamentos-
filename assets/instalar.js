@@ -5,16 +5,23 @@
   var S = document.currentScript || {}, D = S.dataset || {};
   var naApp = D.local === 'app', atraso = +(D.atraso || 2500);
   var KEY = 'mk_inst_fechado';
-  var pedido = null, el = null, aberto = false;
+  var pedido = window.mkPedidoInstalar || null, el = null, aberto = false, espera = null;
   var ua = navigator.userAgent, iOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /android/i.test(ua), movel = iOS || android || /mobi/i.test(ua);
   var forcar = /[?&]instalar=1/.test(location.search);
 
-  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); pedido = e; window.mkPedidoInstalar = e; if (el) el.classList.add('mki-pronto'); });
+  function pronto(e){ pedido = e || window.mkPedidoInstalar; if (!el) return; el.classList.add('mki-pronto');
+    if (espera){ clearTimeout(espera); espera = null; el.classList.remove('mki-espera'); var b = el.querySelector('.mki-bt'); b.textContent = 'Instalar'; b.disabled = false;
+      el.querySelector('.mki-t span').textContent = 'Pronta a instalar ✓'; b.focus(); } }
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.mkPedidoInstalar = e; pronto(e); });
+  document.addEventListener('mk-instalavel', function(){ pronto(window.mkPedidoInstalar); });
+  var suporta = 'onbeforeinstallprompt' in window;
   addEventListener('appinstalled', function(){ pedido = null; fechar(true); try{ localStorage.setItem('mk_inst_feito','1'); }catch(x){} });
 
   function fechadoRecente(){ try{ var t = +localStorage.getItem(KEY) || 0; return Date.now() - t < 3*24*3600*1000; }catch(x){ return false; } }
   if (!forcar && fechadoRecente()) return;
+  // já instalada neste aparelho? então não mostra
+  if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function(l){ if (l && l.length){ try{ localStorage.setItem('mk_inst_feito','1'); }catch(x){} if (el){ el.remove(); el = null; } } }).catch(function(){});
   try{ if (localStorage.getItem('mk_inst_feito') && !forcar) return; }catch(x){}
 
   var css = '\
@@ -31,6 +38,11 @@
 #mk-inst .mki-t b{font-family:"Sora","Figtree",system-ui,sans-serif;font-size:21px;letter-spacing:-.01em}\
 #mk-inst .mki-t span{font-size:12.5px;color:#ffd36b}\
 #mk-inst .mki-bt{flex:none;border:2px solid #fff;background:#fff;color:#0e2a4a;font:700 15px "Figtree",system-ui,sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer;box-shadow:0 3px 0 #b9c7dc}\
+#mk-inst.mki-pronto .mki-bt{background:#ffd36b;border-color:#ffd36b;box-shadow:0 3px 0 #b8860b;animation:mkiPulsa 1.2s ease-in-out infinite}\
+@keyframes mkiPulsa{50%{transform:scale(1.06)}}\
+#mk-inst.mki-espera .mki-bt{opacity:.8;cursor:progress}\
+#mk-inst.mki-espera .mki-bt::before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-2px;border:2px solid #0e2a4a;border-right-color:transparent;border-radius:50%;animation:mkiGira .8s linear infinite}\
+@keyframes mkiGira{to{transform:rotate(360deg)}}\
 #mk-inst .mki-bt:active{transform:translateY(2px);box-shadow:0 1px 0 #b9c7dc}\
 #mk-inst .mki-bt:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}\
 @media (max-width:380px){#mk-inst .mki-t b{font-size:18px}#mk-inst .mki-ico{width:50px;height:50px}#mk-inst .mki-bt{padding:10px 12px;font-size:14px}}\
@@ -71,8 +83,18 @@
       p.userChoice.then(function(r){ if (r && r.outcome === 'accepted') fechar(true); }).catch(function(){});
       pedido = null; window.mkPedidoInstalar = null; return;
     }
-    // na página inicial, a instalação acontece dentro da app
-    if (!naApp && !iOS){ location.href = '/app/?instalar=1'; return; }
+    if (iOS){ ajuda(); return; }
+    if (suporta){
+      // o navegador ainda está a preparar a instalação: espera por ele em vez de mandar o utilizador ao menu
+      if (espera) return;
+      var b = el.querySelector('.mki-bt'); b.textContent = 'A preparar…'; b.disabled = true; el.classList.add('mki-espera');
+      el.querySelector('.mki-t span').textContent = 'A preparar a instalação';
+      espera = setTimeout(function(){ espera = null; el.classList.remove('mki-espera'); b.disabled = false; b.textContent = 'Descarregar';
+        el.querySelector('.mki-t span').textContent = 'Telemóvel e computador';
+        if (!naApp){ location.href = '/app/?instalar=1'; return; } ajuda(); }, naApp ? 30000 : 6000);
+      return;
+    }
+    if (!naApp){ location.href = '/app/?instalar=1'; return; }
     ajuda();
   }
   function ajuda(){

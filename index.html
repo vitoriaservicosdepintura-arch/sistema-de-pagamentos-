@@ -228,6 +228,14 @@ legend{font-weight:600;font-size:15px;margin-bottom:10px}
 .app-gratis .outros a{color:#ffd36b}
 .hero-apk{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#ffd36b;font-weight:700;text-decoration:none;font-size:15px}
 .hero-apk:hover{text-decoration:underline}
+.promo{background:linear-gradient(180deg,#0b1f3d,#10295a);color:#fff;padding:90px 0}
+.promo .titulo{color:#fff}
+.promo-caixa{position:relative;margin-top:36px;border-radius:26px;overflow:hidden;background:#081330;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.promo-caixa video{display:block;width:100%;aspect-ratio:16/9;background:#081330}
+.promo-fim{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(5,12,30,.72);backdrop-filter:blur(4px)}
+.promo-fim[hidden]{display:none}
+.promo-rever{background:none;border:0;color:#cfdcff;font:600 16px var(--texto);cursor:pointer;text-decoration:underline}
+.promo-seg{margin:18px 0 0;font-size:17px}.promo-seg a{color:#ffd36b;font-weight:700}
 footer{background:#081a30;color:#9fb6d2;padding:50px 0 120px;font-size:15px}
 footer .largura{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer a{color:#fff}
@@ -296,7 +304,7 @@ footer a{color:#fff}
       <p>Feito para a construção civil, do empreiteiro por conta própria à empresa com várias obras: horas de pedreiros, serventes e eletricistas em cada obra, materiais e máquinas, o que o cliente já pagou e a margem de cada obra. O MkonPay faz as contas, mostra o que falta receber, dá ao cliente um portal privado para acompanhar a obra e adapta-se ao seu setor — no telemóvel e no computador.</p>
       <div class="acoes">
         <a class="btn btn-moeda" href="#registo">Testar grátis 14 dias</a>
-        <a class="btn btn-vidro" href="#como">Ver como funciona</a>
+        <a class="btn btn-vidro" href="#conheca">Ver como funciona</a>
       </div>
       <a class="hero-apk" href="/download/MkonPay.apk" download>📲 Baixar a app Android grátis</a>
     </div>
@@ -309,9 +317,23 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="seccao promo" id="conheca" aria-labelledby="promo-t">
+  <div class="largura">
+    <h2 class="titulo" id="promo-t">Conheça o MkonPay em 35 segundos.</h2>
+    <div class="promo-caixa">
+      <video id="promo" src="assets/mkonpay-promo.mp4" poster="assets/promo-poster.jpg" controls playsinline preload="metadata"></video>
+      <div class="promo-fim" id="promo-fim" hidden>
+        <button type="button" class="btn btn-moeda" data-ir-demo>▶ Ver a demonstração completa</button>
+        <button type="button" class="promo-rever" id="promo-rever">↺ Ver outra vez</button>
+      </div>
+    </div>
+    <p class="promo-seg"><a href="#como" data-ir-demo>Quer ver tudo em detalhe? Veja a demonstração completa, ecrã a ecrã ↓</a></p>
+  </div>
+</section>
+
 <section class="seccao" id="como">
   <div class="largura">
-    <h2 class="titulo">Veja a app a funcionar em menos de um minuto.</h2>
+    <h2 class="titulo">A demonstração completa, ecrã a ecrã.</h2>
     <p class="intro">Um passeio narrado pelos ecrãs reais do MkonPay: Painel, metas, Financeiro em 3D, equipa, horas, obras com valor a receber, portal e mensagens do cliente, produtos e tema do seu setor, relatórios e a app grátis.</p>
     <div class="video-moldura">
       <div class="video-caixa" id="video-caixa">
@@ -542,6 +564,12 @@ function inclinaVideo(){
 }
 addEventListener('scroll',inclinaVideo,{passive:true}); inclinaVideo();
 const caps=[...document.querySelectorAll('#capitulos button')];
+{ const pv=document.getElementById('promo'), fim=document.getElementById('promo-fim');
+  pv.addEventListener('ended',()=>{ fim.hidden=false; });
+  pv.addEventListener('play',()=>{ fim.hidden=true; });
+  document.getElementById('promo-rever').addEventListener('click',()=>{ pv.currentTime=0; pv.play().catch(()=>{}); });
+  document.querySelectorAll('[data-ir-demo]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); pv.pause();
+    document.getElementById('como').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ video.currentTime=0; video.play().catch(()=>{}); },700); })); }
 caps.forEach(b=>b.addEventListener('click',()=>{ video.currentTime=+b.dataset.t; video.play().catch(()=>{}); }));
 video.addEventListener('timeupdate',()=>{ let ativo=null; caps.forEach(b=>{ if(video.currentTime>=+b.dataset.t-0.05) ativo=b; }); caps.forEach(b=>b.classList.toggle('on',b===ativo)); });
 

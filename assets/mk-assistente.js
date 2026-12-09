@@ -7,6 +7,7 @@
   var CFG = window.MK_ASSISTENTE || {};
   var MODO = D.modo || CFG.modo || 'site';
   var URL_IA = 'https://wgvxcbfnqzhzjwecoqvg.supabase.co/functions/v1/agente-mkonpay';
+  var URL_VOZ = 'https://wehpnwotlifxbfpxqtqs.supabase.co/functions/v1/voz-assistente';
   var WHATS = CFG.whats || '351965838589';
   var CHAVE = 'mk_ass_' + MODO;
   var reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -274,8 +275,12 @@
   }
   function frase(nome){
     if (cache[nome]) return cache[nome];
-    cache[nome] = fetch('/assets/voz/assistente-' + nome + '.mp3?v=3').then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
-      .then(function(b){ return new Promise(function(ok, falha){ ac.decodeAudioData(b, ok, falha); }); });
+    // frase fixa com a voz Puck (gerada uma vez no servidor e guardada também neste navegador)
+    var k = 'mka_frase_v1_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    cache[nome] = (guard && guard.audio ? Promise.resolve(guard)
+      : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome})})
+          .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.audio) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))
+      .then(function(d){ return pcmBuffer(d.audio, d.rate); });
     cache[nome].catch(function(){ delete cache[nome]; });
     return cache[nome];
   }
@@ -429,7 +434,7 @@
     var meu = ++pedidoVoz; if (!audioCtx()) return;
     if (!token){ vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); return; }
     estado.textContent = '🔊 A preparar a voz…';
-    fetch(URL_IA, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt()})})
+    fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt()})})
       .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.audio) throw 0; return d; }); })
       .then(function(d){ if (meu !== pedidoVoz || painel.hidden) return; estado.textContent = ''; tocar(pcmBuffer(d.audio, d.rate), robTopo); })
       .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); });

@@ -12,9 +12,9 @@
   var reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var BOAS = {
-    site: 'Olá! 🤖 Sou o assistente do MkonPay. Em que posso ajudar? Posso explicar a app ou ajudar a escolher o plano certo.',
-    app: 'Olá! 🤖 Em que posso ajudar? Pergunte-me como fazer qualquer coisa no MkonPay. Também pode enviar uma fotografia do ecrã ou falar comigo por áudio.',
-    admin: 'Olá! 🤖 Em que posso ajudar? Posso explicar a Central de clientes, os planos, os pagamentos ou qualquer parte do sistema.'
+    site: 'Olá! 😊 Sou o assistente do MkonPay. Em que posso ajudar? Posso explicar a app ou ajudar a escolher o plano certo.',
+    app: 'Olá! 😊 Em que posso ajudar? Pergunte-me como fazer qualquer coisa no MkonPay. Também pode enviar uma fotografia do ecrã ou falar comigo por áudio.',
+    admin: 'Olá! 😊 Em que posso ajudar? Posso explicar a Central de clientes, os planos, os pagamentos ou qualquer parte do sistema.'
   };
 
   /* ---------- estilos ---------- */
@@ -23,13 +23,25 @@
 #mka-pilha{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9980;display:flex;flex-direction:column;align-items:flex-end;gap:12px}\
 #mka-pilha.mka-app{bottom:calc(98px + env(safe-area-inset-bottom))}\
 @media (min-width:900px){#mka-pilha.mka-app{bottom:22px}}\
-#mka-bt{display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 22px 0 8px;border:0;border-radius:999px;background:#fff;color:#14112b;font-weight:800;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 14px 34px rgba(20,10,60,.35),0 0 0 1px rgba(123,92,255,.15);transition:transform .2s}\
-#mka-bt:hover{transform:translateY(-2px)}\
-#mka-bt:focus-visible{outline:3px solid #9d86ff;outline-offset:3px}\
-#mka-bt .mka-rob{width:52px;height:52px}\
-#mka-pilha.so-icone #mka-bt{padding:0 6px;width:64px;justify-content:center}\
-#mka-pilha.so-icone #mka-bt .mka-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\
-@media (max-width:560px){#mka-bt{padding:0 6px;width:62px;height:62px;justify-content:center}#mka-bt .mka-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}\
+#mka-bt{position:relative;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:#fff;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}\
+#mka-bt:focus-visible{outline:3px solid #9d86ff;outline-offset:4px;border-radius:999px}\
+#mka-bt .mka-pes{position:relative;z-index:2;width:78px;height:87px;margin-right:-30px;flex:none;filter:drop-shadow(0 10px 20px rgba(70,40,210,.5));transition:transform .25s cubic-bezier(.2,1.4,.4,1)}\
+#mka-bt:hover .mka-pes{transform:translateY(-3px) scale(1.04)}\
+.mka-cv{display:block;width:100%;height:100%}\
+#mka-bt .mka-rot{display:inline-flex;align-items:center;gap:10px;height:54px;margin-top:22px;padding:0 24px 0 42px;border-radius:999px;background:linear-gradient(135deg,rgba(30,22,72,.94),rgba(12,9,30,.94));border:1.5px solid rgba(165,140,255,.8);box-shadow:0 0 0 4px rgba(123,92,255,.12),0 0 26px rgba(123,92,255,.55),0 14px 30px rgba(0,0,0,.45);font-weight:800;font-size:17px;letter-spacing:-.01em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .25s}\
+#mka-bt:hover .mka-rot{box-shadow:0 0 0 5px rgba(123,92,255,.2),0 0 34px rgba(123,92,255,.75),0 14px 30px rgba(0,0,0,.45)}\
+#mka-bt .mka-rot svg{width:24px;height:24px;color:#cdbfff;filter:drop-shadow(0 0 6px rgba(157,134,255,.8))}\
+.mka-fx{position:absolute;left:-4px;top:2px;width:26px;height:26px;z-index:3;pointer-events:none}\
+.mka-fx i{position:absolute;left:50%;top:50%;width:3px;height:11px;margin:-5.5px -1.5px;border-radius:3px;background:linear-gradient(#b9a6ff,#7b5cff);box-shadow:0 0 6px #9d86ff;opacity:.9}\
+.mka-fx i:nth-child(1){transform:rotate(-70deg) translateY(-11px)}.mka-fx i:nth-child(2){transform:rotate(-35deg) translateY(-13px)}.mka-fx i:nth-child(3){transform:rotate(0deg) translateY(-11px)}\
+.mka-fx.on i{animation:mkaFx .5s ease-in-out 3 alternate}\
+@keyframes mkaFx{to{opacity:.2;height:5px}}\
+#mka-pilha.so-icone #mka-bt .mka-rot,#mka-pilha.so-icone #mka-bt .mka-fx{display:none}\
+#mka-pilha.so-icone #mka-bt .mka-pes{margin:0;width:70px;height:78px}\
+@media (max-width:560px){#mka-bt .mka-rot{display:none}#mka-bt .mka-pes{margin:0;width:70px;height:78px}.mka-fx{display:none}}\
+.mka-pes.salta,.mka-av.salta{animation:mkaSalta .9s cubic-bezier(.3,1.6,.5,1)}\
+.mka-av.pop{animation:mkaPopAv .8s cubic-bezier(.2,1.5,.4,1)}\
+@keyframes mkaPopAv{0%{transform:scale(.3) rotate(-25deg)}55%{transform:scale(1.18) rotate(6deg)}75%{transform:scale(.95) rotate(-2deg)}100%{transform:none}}\
 .mka-whats{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1fa855;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none}\
 .mka-whats svg{width:30px;height:30px}\
 .mka-whats:focus-visible{outline:3px solid #9d86ff;outline-offset:3px}\
@@ -53,8 +65,6 @@
 .mka-mao{position:absolute;width:30px;height:33px;transform-origin:50% 95%;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}\
 .mka-mao svg{width:100%;height:100%;display:block}\
 .mka-mao.on{opacity:1;animation:mkaMaoE .35s cubic-bezier(.3,1.6,.5,1) both,mkaMao .42s ease-in-out .3s 5 alternate}\
-#mka-bt{position:relative}\
-#mka-bt .mka-mao{left:-6px;top:-14px}\
 .mka-fala.on{animation:mkaPop .45s cubic-bezier(.3,1.6,.5,1)}\
 .mka-rob.pirueta{animation:mkaPirueta 1.1s cubic-bezier(.3,1.4,.5,1)}\
 .mka-rob.flash .mka-luz{animation:mkaFlash .18s linear 6 alternate}\
@@ -62,9 +72,10 @@
 .mka-brilho{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;pointer-events:none;animation:mkaBrilho .8s cubic-bezier(.2,.8,.3,1) forwards}\
 .mka-brilho.e{border-radius:1px;width:9px;height:9px;margin:-4.5px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}\
 #mka-painel.abre{animation:mkaAbre .6s cubic-bezier(.2,1.35,.4,1) both}\
+#mka-painel.abre .mka-av{animation:mkaPopAv .8s .1s cubic-bezier(.2,1.5,.4,1) both}\
 #mka-painel.abre .mka-topo{animation:mkaDesce .5s .12s cubic-bezier(.2,1.3,.4,1) both}\
 #mka-painel.abre form,#mka-painel.abre .mka-form,#mka-painel.abre #mka-form{animation:mkaSobe .5s .25s cubic-bezier(.2,1.3,.4,1) both}\
-.mka-onda{position:absolute;inset:-4px;border-radius:20px;border:2px solid #5ee7ff;pointer-events:none;animation:mkaOnda .9s ease-out forwards}\
+.mka-onda{position:absolute;inset:-4px;border-radius:50%;border:2px solid #5ee7ff;pointer-events:none;animation:mkaOnda .9s ease-out forwards}\
 @keyframes mkaMaoE{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}\
 @keyframes mkaPop{0%{transform:translateY(10px) scale(.6)}100%{transform:none}}\
 @keyframes mkaPirueta{0%{transform:scale(.6) rotate(-20deg)}35%{transform:translateY(-12px) scale(1.15) rotate(200deg)}65%{transform:translateY(0) scale(.95) rotate(360deg)}85%{transform:translateY(-4px) scale(1.04) rotate(360deg)}100%{transform:rotate(360deg)}}\
@@ -89,9 +100,11 @@
 @media (min-width:900px){.mka-app-p#mka-painel{bottom:100px}}\
 @media (max-width:560px){#mka-painel{left:10px;right:10px;width:auto;height:min(74vh,calc(100vh - 120px))}}\
 .mka-topo{position:relative;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:radial-gradient(120% 140% at 10% 0%,rgba(123,92,255,.55),transparent 60%),linear-gradient(135deg,#1b1540,#110d27);border-bottom:1px solid var(--l)}\
-.mka-topo .mka-av{position:relative;width:54px;height:54px;flex:none;border-radius:18px;background:rgba(255,255,255,.06);display:grid;place-items:center}\
-.mka-topo .mka-av .mka-rob{width:46px;height:46px}\
-.mka-topo .mka-av .mka-mao{right:-8px;top:-6px}\
+.mka-topo .mka-av{position:relative;width:58px;height:58px;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5c46ff,#1a1046);border:2px solid rgba(176,150,255,.85);box-shadow:0 0 18px rgba(123,92,255,.6)}\
+.mka-topo .mka-av .mka-cv{border-radius:50%}\
+.mka-topo .mka-av.fala{box-shadow:0 0 0 3px rgba(123,92,255,.35),0 0 24px rgba(123,92,255,.9)}\
+\
+\
 .mka-topo b{display:block;font-size:17px;font-weight:800}\
 .mka-topo small{display:flex;align-items:center;gap:6px;color:#c9c1f5;font-size:12.5px}\
 .mka-topo small i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}\
@@ -137,40 +150,13 @@
 
   /* ---------- robô (SVG) ---------- */
   var uid = 0;
-  function robo(){
-    uid++;
-    return '<svg class="mka-rob mka-flu" viewBox="0 0 64 64" aria-hidden="true">'
-      + '<defs><linearGradient id="mkaC' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dcef"/></linearGradient>'
-      + '<radialGradient id="mkaV' + uid + '" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#1d2550"/><stop offset="1" stop-color="#070a1f"/></radialGradient>'
-      + '<filter id="mkaB' + uid + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-      + '<g class="mka-ant"><line x1="32" y1="12" x2="32" y2="5" stroke="#b8bdd6" stroke-width="2.4" stroke-linecap="round"/><circle class="mka-luz" cx="32" cy="4.5" r="3.4" fill="#5ee7ff" filter="url(#mkaB' + uid + ')"/></g>'
-      + '<rect x="4" y="25" width="7" height="17" rx="3.5" fill="#c7cbe2"/><rect x="53" y="25" width="7" height="17" rx="3.5" fill="#c7cbe2"/>'
-      + '<rect x="9" y="11" width="46" height="44" rx="17" fill="url(#mkaC' + uid + ')"/>'
-      + '<rect x="14.5" y="20" width="35" height="24" rx="11" fill="url(#mkaV' + uid + ')"/>'
-      + '<g class="mka-olhos" filter="url(#mkaB' + uid + ')">'
-      +   '<rect class="mka-ol" x="22" y="26" width="6.5" height="9" rx="3.25" fill="#5ee7ff"/><rect class="mka-ol" x="35.5" y="26" width="6.5" height="9" rx="3.25" fill="#5ee7ff"/>'
-      +   '<path class="mka-fz" d="M22 32 q3.25 -5 6.5 0 M35.5 32 q3.25 -5 6.5 0" stroke="#5ee7ff" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-      + '</g>'
-      + '<path class="mka-boca" d="M28.5 39 q3.5 3 7 0" stroke="#5ee7ff" stroke-width="2" fill="none" stroke-linecap="round"/>'
-      + '</svg>';
-  }
-  function maoRobo(){
-    var u = 'm' + Math.random().toString(36).slice(2, 7);
-    return '<svg viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="mkaM' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dcef"/></linearGradient></defs>'
-      + '<rect x="9" y="3" width="6.4" height="19" rx="3.2" fill="url(#mkaM' + u + ')" stroke="#b8bdd6" stroke-width=".8"/>'
-      + '<rect x="16.8" y="1" width="6.4" height="20" rx="3.2" fill="url(#mkaM' + u + ')" stroke="#b8bdd6" stroke-width=".8"/>'
-      + '<rect x="24.6" y="3.5" width="6.4" height="18" rx="3.2" fill="url(#mkaM' + u + ')" stroke="#b8bdd6" stroke-width=".8"/>'
-      + '<rect x="1.5" y="17" width="6.2" height="14" rx="3.1" transform="rotate(-32 4.6 24)" fill="url(#mkaM' + u + ')" stroke="#b8bdd6" stroke-width=".8"/>'
-      + '<rect x="7" y="15" width="26" height="20" rx="8" fill="url(#mkaM' + u + ')" stroke="#b8bdd6" stroke-width=".8"/>'
-      + '<circle cx="12.2" cy="12" r="1.5" fill="#5ee7ff"/><circle cx="20" cy="10.5" r="1.5" fill="#5ee7ff"/><circle cx="27.8" cy="12.5" r="1.5" fill="#5ee7ff"/>'
-      + '<circle cx="20" cy="25" r="3.6" fill="#1d2550"/><circle cx="20" cy="25" r="1.9" fill="#5ee7ff"/>'
-      + '<rect x="11" y="34" width="18" height="8" rx="3" fill="#3b6dff"/><rect x="11" y="36.6" width="18" height="2" fill="#5ee7ff" opacity=".8"/></svg>';
-  }
+  function robo(){ return '<canvas class="mka-cv" aria-hidden="true"></canvas>'; }
   var ICON = {
     whats: '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.5 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.3 1.1 1.2-4.2-.2-.4a10.4 10.4 0 0 1-1.6-5.5C5.6 9.9 10.3 5.3 16 5.3s10.4 4.6 10.4 10.3S21.7 26.1 16 26.1zm5.7-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>',
     clip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.5l-8.3 8.3a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>',
     mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     parar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v7a3.5 3.5 0 0 1-3.5 3.5H10l-4.6 3.6c-.6.5-1.4 0-1.4-.7V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.5" cy="9.2" r="1.2" fill="currentColor"/><circle cx="12" cy="9.2" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.2" r="1.2" fill="currentColor"/></svg>',
     som: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
@@ -179,13 +165,13 @@
   var linkW = function(t){ return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t); };
   pilha.innerHTML = (MODO === 'app' ? '<a class="mka-whats" href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">' + ICON.whats + '</a>' : '')
     + '<div style="position:relative"><div class="mka-fala" id="mka-fala" role="status" aria-live="polite"></div>'
-    + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel">' + robo() + '<span class="mka-mao" aria-hidden="true">' + maoRobo() + '</span><span class="mka-rot">Assistente</span></button></div>';
+    + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir o assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '</span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
   var painel = document.createElement('div'); painel.id = 'mka-painel'; painel.className = 'mka' + (MODO !== 'site' ? ' mka-app-p' : '');
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente MkonPay'); painel.hidden = true;
-  painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '<span class="mka-mao" aria-hidden="true">' + maoRobo() + '</span></div>'
+  painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '</div>'
     + '<div><b>Assistente MkonPay</b><small><i></i>Online · responde em segundos</small></div>'
     + '<div class="mka-acoes">' + (MODO === 'app' ? '<a href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar com uma pessoa no WhatsApp" title="Falar com uma pessoa">' + ICON.whats + '</a>' : '')
-    + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Ler as respostas em voz alta" title="Ler as respostas em voz alta">' + ICON.som + '</button>'
+    + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Responder em voz alta" title="Responder em voz alta">' + ICON.som + '</button>'
     + '<button type="button" id="mka-fechar" aria-label="Fechar o assistente">✕</button></div>'
     + '<div class="mka-ola" id="mka-ola">Olá! Em que posso ajudar? 😊</div></div>'
     + '<div id="mka-msgs" aria-live="polite"></div>'
@@ -197,31 +183,124 @@
     + '<label class="mka-sr" for="mka-txt">Mensagem</label><input type="text" id="mka-txt" autocomplete="off" placeholder="Escreva a sua pergunta…">'
     + '<button type="submit" class="mka-env" id="mka-env">Enviar</button></form>';
   function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); }
-  if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
 
   /* ---------- lógica ---------- */
   var bt, robBt, robTopo, fala, msgs, form, txt, ola, mao, prev, estado, somBt;
   var hist = [], imgDados = null, falar = false, ocupado = false;
   try{ hist = JSON.parse(sessionStorage.getItem(CHAVE) || '[]'); }catch(e){}
-  try{ falar = localStorage.getItem('mka_voz') === '1'; }catch(e){}
+  falar = true; try{ falar = localStorage.getItem('mka_voz2') !== '0'; }catch(e){}
   var guarda = function(){ try{ sessionStorage.setItem(CHAVE, JSON.stringify(hist.slice(-30))); }catch(e){} };
   var sessao = (function(){ try{ var x = sessionStorage.getItem('mka_s'); if(!x){ x = Math.random().toString(36).slice(2,8).toUpperCase(); sessionStorage.setItem('mka_s', x); } return x; }catch(e){ return ''; } })();
 
   function classeTemp(el, c, ms){ el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); setTimeout(function(){ el.classList.remove(c); }, ms); }
-  var VOZ_URL = '/assets/voz/assistente-', vozAud = null;
-  function emPt(){ return !(window.IDIOMA && IDIOMA.code && IDIOMA.code !== 'pt'); }
-  function vozRobo(u){ u.pitch = 1.75; u.rate = 1.08; }
-  function dizer(nome, texto, rob){
-    try{ if (window.speechSynthesis) speechSynthesis.cancel(); if (vozAud){ vozAud.pause(); } }catch(e){}
-    var fim = function(){ rob.classList.remove('fala'); };
-    if (emPt()){
-      vozAud = new Audio(VOZ_URL + nome + '.mp3'); vozAud.volume = .9;
-      vozAud.onplaying = function(){ rob.classList.add('fala'); }; vozAud.onended = fim; vozAud.onpause = fim;
-      vozAud.play().catch(fim); return;
+  /* ---------- avatar com olhos e boca animados (sobre a fotografia) ---------- */
+  var AV_IMG = new Image(), avPronto = false, AVS = [];
+  var OLHOS = [
+    {cx:148.5, cy:108, rx:13.5, ry:4.6, ix:148.5, iy:107.6, r:4.9, mx:3.4, my:.9},
+    {cx:198.2, cy:116.6, rx:10.4, ry:3.6, ix:199.4, iy:116.3, r:3.9, mx:2.8, my:.7}
+  ];
+  var BOCA = {cx:165.5, meia:26, y0:170.6, curva:3.4, y1:207, x0:120, x1:212, max:6.5};
+  AV_IMG.onload = function(){ avPronto = true; amostrarCores(); };
+  AV_IMG.src = '/assets/assistente-avatar.png?v=1';
+  function amostrarCores(){
+    try{
+      var c = document.createElement('canvas'); c.width = AV_IMG.width; c.height = AV_IMG.height; var g = c.getContext('2d'); g.drawImage(AV_IMG, 0, 0);
+      var px = function(x, y){ var d = g.getImageData(Math.round(x) - 1, Math.round(y) - 1, 3, 3).data, r = 0, gg = 0, b = 0; for (var k = 0; k < 36; k += 4){ r += d[k]; gg += d[k+1]; b += d[k+2]; } return 'rgb(' + Math.round(r/9) + ',' + Math.round(gg/9) + ',' + Math.round(b/9) + ')'; };
+      OLHOS.forEach(function(o){ o.pele = px(o.cx, o.cy - o.ry - 3); o.escl = px(o.ix + o.r + 2.4, o.iy + .6); });
+    }catch(e){}
+  }
+  function Avatar(cv, rc){ this.cv = cv; this.g = cv.getContext('2d'); this.rc = rc; cv.width = rc[2]; cv.height = rc[3];
+    this.ox = 0; this.oy = 0; this.tx = 0; this.ty = 0; this.pisT = 0; this.boca = 0; this.fala = false; AVS.push(this); }
+  Avatar.prototype.olhar = function(x, y){ this.tx = Math.max(-1, Math.min(1, x)); this.ty = Math.max(-1, Math.min(1, y)); };
+  Avatar.prototype.piscar = function(){ this.pisT = performance.now(); };
+  function pesoBoca(x){ var u = (x - BOCA.cx) / ((BOCA.x1 - BOCA.x0) / 2); return Math.pow(Math.max(0, Math.cos(u * Math.PI / 2)), 1.3); }
+  function topoBoca(x){ var xx = Math.max(BOCA.cx - BOCA.meia, Math.min(BOCA.cx + BOCA.meia, x)), u = (xx - BOCA.cx) / BOCA.meia; return BOCA.y0 - BOCA.curva * u * u; }
+  Avatar.prototype.desenhar = function(agora, amp){
+    if (!avPronto) return;
+    var g = this.g, rc = this.rc, self = this;
+    this.ox += (this.tx - this.ox) * .2; this.oy += (this.ty - this.oy) * .2;
+    var pb = 0; if (this.pisT){ var e = (agora - this.pisT) / 85; if (e >= 2) this.pisT = 0; else pb = e < 1 ? e : 2 - e; }
+    var alvo = this.fala ? amp : 0; this.boca += (alvo - this.boca) * (alvo > this.boca ? .6 : .35);
+    g.setTransform(1, 0, 0, 1, -rc[0], -rc[1]); g.clearRect(rc[0], rc[1], rc[2], rc[3]);
+    g.drawImage(AV_IMG, 0, 0);
+    // boca: o queixo desce e abre a boca ao ritmo da voz
+    var d = this.boca * BOCA.max, x;
+    if (d > .2){
+      g.beginPath();
+      for (x = BOCA.cx - BOCA.meia; x <= BOCA.cx + BOCA.meia; x += 2) g.lineTo(x, topoBoca(x) - .3);
+      for (x = BOCA.cx + BOCA.meia; x >= BOCA.cx - BOCA.meia; x -= 2) g.lineTo(x, topoBoca(x) + d * pesoBoca(x) + .8);
+      g.closePath(); var gr = g.createLinearGradient(0, BOCA.y0, 0, BOCA.y0 + d); gr.addColorStop(0, '#2a0c0f'); gr.addColorStop(.7, '#4a171b'); gr.addColorStop(1, '#7a3a3a'); g.fillStyle = gr; g.fill();
+      for (x = BOCA.x0; x < BOCA.x1; x += 2){ var dd = d * pesoBoca(x); if (dd < .2) continue; var ys = topoBoca(x), h = BOCA.y1 - ys; g.drawImage(AV_IMG, x, ys, 2, h, x, ys + dd, 2.4, h - dd); }
     }
-    if (!window.speechSynthesis) return;
-    try{ var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')); u.lang = IDIOMA.code; vozRobo(u);
-      u.onstart = function(){ rob.classList.add('fala'); }; u.onend = fim; speechSynthesis.speak(u); }catch(e){}
+    // olhos: a íris mexe-se (segue o rato) e as pálpebras piscam
+    OLHOS.forEach(function(o){
+      var dx = self.ox * o.mx, dy = self.oy * o.my;
+      if (Math.abs(dx) > .15 || Math.abs(dy) > .15){
+        g.save(); g.beginPath(); g.ellipse(o.cx, o.cy, o.rx, o.ry, 0, 0, Math.PI * 2); g.clip();
+        g.fillStyle = '#d9cdc6'; g.beginPath(); g.arc(o.ix, o.iy, o.r + .9, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(o.ix + dx, o.iy + dy, o.r + .5, 0, Math.PI * 2); g.clip();
+        g.drawImage(AV_IMG, o.ix - o.r - 1, o.iy - o.r - 1, 2 * o.r + 2, 2 * o.r + 2, o.ix - o.r - 1 + dx, o.iy - o.r - 1 + dy, 2 * o.r + 2, 2 * o.r + 2);
+        g.restore();
+      }
+      if (pb > 0){
+        g.save(); g.beginPath(); g.ellipse(o.cx, o.cy, o.rx + .8, o.ry + 1, 0, 0, Math.PI * 2); g.clip();
+        var hh = (2 * o.ry + 2) * pb; g.drawImage(AV_IMG, o.cx - o.rx - 1, o.cy - o.ry - 7, 2 * o.rx + 2, 6, o.cx - o.rx - 1, o.cy - o.ry - 1, 2 * o.rx + 2, hh);
+        g.fillStyle = 'rgba(45,25,20,.85)'; g.fillRect(o.cx - o.rx - 1, o.cy - o.ry - 1 + hh - 1, 2 * o.rx + 2, 1); g.restore();
+      }
+    });
+  };
+  /* som: Web Audio com analisador para sincronizar a boca */
+  var ac = null, an = null, abuf = null, fonte = null, avFala = null, sint = 0, ultQ = 0, cache = {};
+  function audioCtx(){
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    if (!ac){ ac = new C(); an = ac.createAnalyser(); an.fftSize = 1024; abuf = new Float32Array(an.fftSize); an.connect(ac.destination); }
+    if (ac.state === 'suspended') ac.resume(); return ac;
+  }
+  function pararVoz(){
+    if (fonte){ try{ fonte.onended = null; fonte.stop(); }catch(e){} fonte = null; }
+    sint = 0; AVS.forEach(function(a){ a.fala = false; a.cv.parentNode.classList.remove('fala'); });
+    try{ if (window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  }
+  function tocar(ab, av, fim){
+    pararVoz(); if (!ac) return;
+    var s = ac.createBufferSource(); s.buffer = ab; s.connect(an); fonte = s; avFala = av; av.fala = true; av.cv.parentNode.classList.add('fala');
+    s.onended = function(){ if (fonte === s){ fonte = null; av.fala = false; av.cv.parentNode.classList.remove('fala'); } if (fim) fim(); };
+    s.start();
+  }
+  function pcmBuffer(b64, rate){
+    var bin = atob(b64), n = bin.length >> 1, ab = ac.createBuffer(1, n, rate || 24000), ch = ab.getChannelData(0);
+    for (var i = 0; i < n; i++){ var v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v > 32767) v -= 65536; ch[i] = v / 32768; }
+    return ab;
+  }
+  function frase(nome){
+    if (cache[nome]) return cache[nome];
+    cache[nome] = fetch('/assets/voz/assistente-' + nome + '.mp3?v=3').then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function(b){ return new Promise(function(ok, falha){ ac.decodeAudioData(b, ok, falha); }); });
+    cache[nome].catch(function(){ delete cache[nome]; });
+    return cache[nome];
+  }
+  function emPt(){ return !(window.IDIOMA && IDIOMA.code && IDIOMA.code !== 'pt'); }
+  // voz do aparelho só como recurso e só masculina (nunca a voz feminina por omissão)
+  function vozAparelho(texto, av, lang){
+    if (!window.speechSynthesis) return false;
+    var vs = speechSynthesis.getVoices(), L = (lang || 'pt').slice(0, 2);
+    var v = vs.find(function(x){ return x.lang.slice(0, 2) === L && /duarte|daniel|ant[oó]nio|jorge|diogo|male|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric/i.test(x.name); });
+    if (!v) return false;
+    try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); u.voice = v; u.lang = v.lang; u.rate = 1.07; u.pitch = 1.05;
+      u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; }; speechSynthesis.speak(u); return true; }catch(e){ return false; }
+  }
+  function dizer(nome, texto, av){
+    if (!audioCtx()) return;
+    if (emPt()){ frase(nome).then(function(ab){ tocar(ab, av); }).catch(function(){}); return; }
+    vozAparelho(texto, av, IDIOMA.code);
+  }
+  function quadro(t){
+    requestAnimationFrame(quadro);
+    if (document.hidden || t - ultQ < 30) return; ultQ = t;
+    var amp = 0;
+    if (fonte && an){ an.getFloatTimeDomainData(abuf); var q = 0; for (var i = 0; i < abuf.length; i++) q += abuf[i] * abuf[i]; amp = Math.min(1, Math.sqrt(q / abuf.length) * 6.5); amp = amp < .06 ? 0 : amp; }
+    else if (sint) amp = .25 + .55 * Math.abs(Math.sin(t / 90)) * Math.abs(Math.sin(t / 41 + 1));
+    for (var k = 0; k < AVS.length; k++){ var a = AVS[k]; if (a.cv.offsetParent !== null || a === avFala) a.desenhar(t, a === avFala ? amp : 0); }
   }
   function brilhos(av){
     if (reduzir) return;
@@ -238,25 +317,33 @@
   function falaBalao(texto, ms){ fala.textContent = texto; fala.classList.add('on'); clearTimeout(fala._t); fala._t = setTimeout(function(){ fala.classList.remove('on'); }, ms || 3000); }
 
   function ligar(){
-    bt = document.getElementById('mka-bt'); robBt = bt.querySelector('.mka-rob'); robTopo = painel.querySelector('.mka-av .mka-rob');
+    bt = document.getElementById('mka-bt');
+    robBt = new Avatar(bt.querySelector('.mka-cv'), [0, 0, 288, 322]);
+    robTopo = new Avatar(painel.querySelector('.mka-av .mka-cv'), [62, 22, 172, 172]);
+    requestAnimationFrame(quadro);
     fala = document.getElementById('mka-fala'); msgs = document.getElementById('mka-msgs'); form = document.getElementById('mka-form'); txt = document.getElementById('mka-txt');
-    ola = document.getElementById('mka-ola'); mao = painel.querySelector('.mka-mao'); prev = document.getElementById('mka-prev'); estado = document.getElementById('mka-estado'); somBt = document.getElementById('mka-som');
+    ola = document.getElementById('mka-ola'); prev = document.getElementById('mka-prev'); estado = document.getElementById('mka-estado'); somBt = document.getElementById('mka-som');
     somBt.setAttribute('aria-pressed', String(falar));
 
-    // olhos seguem o rato (fechado) e piscam
-    var olhosBt = robBt.querySelector('.mka-olhos');
+    // olhos seguem o rato e piscam; sem rato (telemóvel), olham à volta de vez em quando
+    var ultRato = 0;
     addEventListener('pointermove', function(e){
-      if (reduzir || !painel.hidden) return;
-      var r = robBt.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
-      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d/220);
-      olhosBt.style.transform = 'translate(' + (dx/d*4*k).toFixed(2) + 'px,' + (dy/d*3*k).toFixed(2) + 'px)';
+      if (reduzir) return; ultRato = Date.now();
+      [robBt, robTopo].forEach(function(a){
+        var r = a.cv.getBoundingClientRect(); if (!r.width) return;
+        var cx = r.left + r.width * .6, cy = r.top + r.height * .33;
+        a.olhar((e.clientX - cx) / 260, (e.clientY - cy) / 200);
+      });
     }, {passive:true});
-    if (!reduzir) setInterval(function(){ [robBt, robTopo].forEach(function(r){ classeTemp(r, 'pisca', 200); }); }, 4200);
+    if (!reduzir){
+      (function pisca(){ setTimeout(function(){ robBt.piscar(); robTopo.piscar(); pisca(); }, 2600 + Math.random() * 3400); })();
+      setInterval(function(){ if (Date.now() - ultRato < 4000) return; var x = (Math.random() - .5) * 1.6, y = (Math.random() - .5) * .8; robBt.olhar(x, y); robTopo.olhar(x, y); setTimeout(function(){ robBt.olhar(0, 0); robTopo.olhar(0, 0); }, 1400); }, 3800);
+    }
 
     bt.addEventListener('click', function(){ painel.hidden ? abrir() : fechar(); });
     document.getElementById('mka-fechar').addEventListener('click', fechar);
     addEventListener('keydown', function(e){ if (e.key === 'Escape' && !painel.hidden) fechar(); });
-    somBt.addEventListener('click', function(){ falar = !falar; somBt.setAttribute('aria-pressed', String(falar)); try{ localStorage.setItem('mka_voz', falar ? '1' : '0'); }catch(e){} if (!falar && window.speechSynthesis) speechSynthesis.cancel(); });
+    somBt.addEventListener('click', function(){ falar = !falar; somBt.setAttribute('aria-pressed', String(falar)); try{ localStorage.setItem('mka_voz2', falar ? '1' : '0'); }catch(e){} if (!falar) pararVoz(); });
 
     // imagem
     var file = document.getElementById('mka-file');
@@ -270,14 +357,12 @@
 
   function abrir(){
     painel.hidden = false; bt.setAttribute('aria-expanded', 'true'); fala.classList.remove('on');
-    // animação de boas-vindas: painel salta, robô dá uma pirueta, antena pisca, brilhos, olhos felizes e acena com a mão de robô
-    if (!reduzir){ classeTemp(painel, 'abre', 700); classeTemp(robTopo, 'pirueta', 1100); classeTemp(robTopo, 'flash', 1200);
-      robTopo.classList.add('feliz'); setTimeout(function(){ robTopo.classList.remove('feliz'); }, 2400);
-      setTimeout(function(){ brilhos(painel.querySelector('.mka-av')); }, 250);
-      mao.classList.remove('on'); void mao.offsetWidth; setTimeout(function(){ mao.classList.add('on'); }, 500); setTimeout(function(){ mao.classList.remove('on'); }, 2900); }
+    // animação de boas-vindas: painel salta, avatar aparece com brilhos e onda de luz, sorri e fala
+    audioCtx();
+    if (!reduzir){ classeTemp(painel, 'abre', 900); setTimeout(function(){ brilhos(painel.querySelector('.mka-av')); }, 300); classeTemp(bt.querySelector('.mka-fx'), 'on', 1600); }
     var deNovo = hist.length > 0;
     ola.textContent = deNovo ? 'Olá de novo! Em que posso ajudar? 😊' : 'Olá! Em que posso ajudar? 😊';
-    dizer(deNovo ? 'ola2' : 'ola', ola.textContent, robTopo);
+    setTimeout(function(){ dizer(deNovo ? 'ola2' : 'ola', ola.textContent, robTopo); }, reduzir ? 0 : 350);
     ola.classList.add('on'); clearTimeout(ola._t); ola._t = setTimeout(function(){ ola.classList.remove('on'); }, 2600);
     if (!msgs.childElementCount){
       if (!hist.length){ var esc = digita(); setTimeout(function(){ esc.remove(); bolha('assistant', BOAS[MODO] || BOAS.site); }, reduzir ? 0 : 700); }
@@ -288,10 +373,9 @@
   function fechar(){
     painel.hidden = true; bt.setAttribute('aria-expanded', 'false'); bt.focus();
     pararGravacao(true);
-    // animação de despedida: acena com a mão de robô, olhos felizes, agradece em voz alta
-    var maoBt = bt.querySelector('.mka-mao');
-    if (!reduzir){ classeTemp(robBt, 'acena', 1400); classeTemp(robBt, 'flash', 1000); robBt.classList.add('feliz'); setTimeout(function(){ robBt.classList.remove('feliz'); }, 3000);
-      maoBt.classList.remove('on'); void maoBt.offsetWidth; maoBt.classList.add('on'); setTimeout(function(){ maoBt.classList.remove('on'); }, 2600); }
+    // animação de despedida: o avatar salta, as faíscas piscam e agradece em voz alta
+    pararVoz(); audioCtx();
+    if (!reduzir){ classeTemp(bt.querySelector('.mka-pes'), 'salta', 900); classeTemp(bt.querySelector('.mka-fx'), 'on', 1600); }
     falaBalao('Obrigado! Estou sempre à disposição 😊', 3600);
     dizer('obg', 'Obrigado! Estou sempre à disposição', robBt);
   }
@@ -304,7 +388,7 @@
     msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
   }
   function bolhaAcao(el){ var d = document.createElement('div'); d.className = 'mka-m acao'; d.appendChild(el); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
-  function digita(){ var e = document.createElement('div'); e.className = 'mka-esc'; e.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(e); msgs.scrollTop = msgs.scrollHeight; robTopo.classList.add('fala'); return { remove: function(){ e.remove(); robTopo.classList.remove('fala'); } }; }
+  function digita(){ var e = document.createElement('div'); e.className = 'mka-esc'; e.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(e); msgs.scrollTop = msgs.scrollHeight; return { remove: function(){ e.remove(); } }; }
 
   function reduzirImagem(f){
     if (!/^image\//.test(f.type)){ estado.textContent = 'Escolha uma imagem (JPG, PNG…).'; return; }
@@ -339,12 +423,16 @@
   }
   function pararGravacao(cancela){ if (rec){ cancelar = !!cancela; try{ rec.stop(); }catch(e){} } }
 
-  function lerVoz(t){
-    if (!falar || !window.speechSynthesis) return;
-    try{ speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ''));
-      u.lang = 'pt-PT'; var v = speechSynthesis.getVoices().find(function(x){ return /pt-PT/i.test(x.lang); }) || speechSynthesis.getVoices().find(function(x){ return /^pt/i.test(x.lang); }); if (v) u.voice = v;
-      vozRobo(u); u.onstart = function(){ robTopo.classList.add('fala'); }; u.onend = function(){ robTopo.classList.remove('fala'); };
-      speechSynthesis.speak(u); }catch(e){}
+  var pedidoVoz = 0;
+  function lerVoz(t, token){
+    if (!falar || !t) return;
+    var meu = ++pedidoVoz; if (!audioCtx()) return;
+    if (!token){ vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); return; }
+    estado.textContent = '🔊 A preparar a voz…';
+    fetch(URL_IA, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt()})})
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.audio) throw 0; return d; }); })
+      .then(function(d){ if (meu !== pedidoVoz || painel.hidden) return; estado.textContent = ''; tocar(pcmBuffer(d.audio, d.rate), robTopo); })
+      .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); });
   }
 
   function enviar(texto, audio){
@@ -354,6 +442,7 @@
     var bolhaEu = null;
     if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }
     else { bolhaEu = bolha('user', '🎤 …'); estado.textContent = 'A ouvir o seu áudio…'; }
+    pedidoVoz++; pararVoz();
     var esc = digita(); ocupado = true; document.getElementById('mka-env').disabled = true;
     var ctx = {}; try{ ctx = (CFG.contexto && CFG.contexto()) || {}; }catch(e){}
     var corpo = { modo: MODO, sessao: sessao, contexto: ctx,
@@ -368,8 +457,9 @@
         esc.remove(); estado.textContent = '';
         if (audio){ if (x.d && x.d.transcricao){ bolhaEu.textContent = '🎤 ' + x.d.transcricao; hist.push({role:'user', text: x.d.transcricao}); } else { bolhaEu.textContent = '🎤 (áudio)'; } }
         if (!x.ok || !x.d.reply) throw new Error();
-        hist.push({role:'assistant', text: x.d.reply}); guarda(); bolha('assistant', x.d.reply);
-        if (audio && !falar && window.speechSynthesis){ var antes = falar; falar = true; lerVoz(x.d.reply); falar = antes; } else lerVoz(x.d.reply);
+        var resp = String(x.d.reply).replace(/\*\*/g, '');
+        hist.push({role:'assistant', text: resp}); guarda(); bolha('assistant', resp);
+        lerVoz(x.d.reply, x.d.voz_token);
         var a = x.d.acao;
         if (a && !(CFG.onAcao && CFG.onAcao(a, fechar))){
           if (a.tipo === 'whatsapp'){ var l = document.createElement('a'); l.className = 'mka-btn verde'; l.target = '_blank'; l.rel = 'noopener'; l.href = linkW(a.texto || 'Olá! Preciso de ajuda com o MkonPay.'); l.textContent = 'Falar com uma pessoa'; bolhaAcao(l); }
@@ -382,5 +472,6 @@
       .then(function(){ ocupado = false; document.getElementById('mka-env').disabled = false; guarda(); });
   }
 
-  window.mkAssistente = { abrir: function(){ if (painel.hidden) abrir(); }, fechar: function(){ if (!painel.hidden) fechar(); } };
+  if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
+  window.mkAssistente = { abrir: function(){ if (painel.hidden) abrir(); }, fechar: function(){ if (!painel.hidden) fechar(); }, avatares: function(){ return [robBt, robTopo]; } };
 })();

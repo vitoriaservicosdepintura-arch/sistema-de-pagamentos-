@@ -91,16 +91,15 @@
       el.querySelector('.mki-t span').textContent = 'A preparar a instalação';
       espera = setTimeout(function(){ espera = null; el.classList.remove('mki-espera'); b.disabled = false; b.textContent = 'Descarregar';
         el.querySelector('.mki-t span').textContent = 'Telemóvel e computador';
-        if (!naApp){ location.href = '/app/?instalar=1'; return; } ajuda(); }, naApp ? 30000 : 6000);
+        ajuda(); }, 45000);
       return;
     }
-    if (!naApp){ location.href = '/app/?instalar=1'; return; }
     ajuda();
   }
   function ajuda(){
     var passos;
     if (iOS) passos = '<li>Carregue em <span class="k">Partilhar ⬆️</span> na barra do Safari.</li><li>Escolha <span class="k">Adicionar ao ecrã principal ➕</span>.</li><li>Carregue em <span class="k">Adicionar</span>. O MkonPay fica no ecrã como uma app.</li>';
-    else if (android) passos = '<li>Carregue no menu <span class="k">⋮</span> do navegador, em cima à direita.</li><li>Escolha <span class="k">Instalar app</span> ou <span class="k">Adicionar ao ecrã principal</span>.</li><li>Confirme em <span class="k">Instalar</span>.</li>';
+    else if (android) passos = '<li>Carregue no menu <span class="k">⋮</span> do navegador, em cima à direita.</li><li>Escolha <span class="k">Instalar app</span> ou <span class="k">Instale e crie um atalho</span>.</li><li>Confirme em <span class="k">Instalar</span>.</li>';
     else passos = '<li>Use o <b>Chrome</b> ou o <b>Edge</b>.</li><li>Na barra de endereço, carregue no ícone <span class="k">⊕ Instalar</span> (à direita), ou no menu <span class="k">⋮</span> → <span class="k">Transmitir, guardar e partilhar</span> → <span class="k">Instalar MkonPay</span>.</li><li>Confirme em <span class="k">Instalar</span>. O MkonPay abre numa janela própria e fica no ambiente de trabalho.</li>';
     var a = document.createElement('div'); a.id = 'mk-inst-ajuda';
     a.innerHTML = '<div role="dialog" aria-label="Como instalar o MkonPay"><h3><img src="/app/icon-192.png" alt="">Instalar o MkonPay</h3><ol>' + passos + '</ol><button type="button">Percebi</button></div>';

@@ -18,7 +18,7 @@
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mkonpay.vercel.app/assets/og-mkonpay.jpg">
-<meta name="theme-color" content="#0e2a4a">
+<meta name="theme-color" content="#06050d">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="/app/manifest.json">
@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --noite:#0e2a4a; --planta:#2f6db5; --ceu:#dcebfa; --papel:#f6f9fd; --moeda:#e8b530; --tinta:#13253b; --suave:#5a6f88;
@@ -278,12 +278,168 @@ footer a{color:#fff}
 .teste-box .tb-sel{display:inline-block;background:#ffd84d;color:#2a2000;font-weight:900;padding:4px 12px;border-radius:9px;letter-spacing:.5px}
 .teste-box h3{font-family:var(--display);font-size:24px;margin:12px 0 8px;color:#fff}
 .teste-box ul{margin:8px 0 10px 18px;line-height:1.6}.teste-box p{color:#c9d8ec}
+/* =========================================================
+   TEMA NOVO — preto e roxo, Plus Jakarta Sans (v143)
+   ========================================================= */
+:root{
+  --fundo:#06050d; --fundo2:#0b0918; --fundo3:#110e24; --roxo:#7b5cff; --roxo2:#9d86ff; --roxo3:#5a3ff0; --lilas:#ece7ff;
+  --tinta:#f4f2ff; --suave:#a9a3c9; --linha:rgba(255,255,255,.09); --cartao:rgba(255,255,255,.035);
+  --display:"Plus Jakarta Sans",system-ui,sans-serif; --texto:"Plus Jakarta Sans",system-ui,sans-serif;
+  --noite:#06050d; --planta:#7b5cff; --papel:#06050d;
+}
+body{background:var(--fundo);color:var(--tinta)}
+h1,h2,h3{letter-spacing:-.03em}
+:focus-visible{outline-color:var(--roxo2)}
+.roxo{color:var(--roxo2);background:linear-gradient(90deg,#8c6bff,#b29dff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* topo */
+.topo.solido{background:rgba(6,5,13,.78);box-shadow:0 1px 0 var(--linha)}
+.marca{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em}
+.marca .pay{color:var(--roxo2)}
+.marca-svg{filter:drop-shadow(0 0 12px rgba(123,92,255,.55))}
+.topo nav a{color:#ece9ff;font-size:16px;font-weight:600}
+.topo nav a:hover{background:rgba(123,92,255,.14)}
+.topo nav a.entrar{background:linear-gradient(180deg,#f4f0ff,#ded5ff);color:#1a1240;padding:10px 20px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 8px 24px rgba(123,92,255,.45)}
+.mki-bt{border-color:rgba(255,255,255,.16) !important;background:rgba(255,255,255,.05) !important;border-radius:14px !important;padding:9px 12px !important}
+/* hero */
+.hero{background:var(--fundo);overflow:clip}
+.hero-palco{background:radial-gradient(60% 70% at 78% 58%,rgba(123,92,255,.42),transparent 62%),radial-gradient(45% 40% at 95% 95%,rgba(90,63,240,.35),transparent 70%),radial-gradient(40% 50% at 10% 10%,rgba(123,92,255,.10),transparent 70%),linear-gradient(180deg,#07060f,#0a0718 60%,#07060f)}
+.hero-grade{display:none}
+.hero-brilho{position:absolute;inset:-20%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.75}
+.hero-brilho i{position:absolute;border-radius:50%}
+.hero-brilho i:nth-child(1){width:46vw;height:46vw;right:6%;top:22%;background:radial-gradient(circle,rgba(123,92,255,.55),transparent 65%);animation:hb1 16s ease-in-out infinite alternate}
+.hero-brilho i:nth-child(2){width:34vw;height:34vw;right:28%;top:52%;background:radial-gradient(circle,rgba(157,134,255,.35),transparent 65%);animation:hb2 21s ease-in-out infinite alternate}
+.hero-brilho i:nth-child(3){width:30vw;height:30vw;left:4%;top:8%;background:radial-gradient(circle,rgba(70,40,200,.30),transparent 65%);animation:hb3 25s ease-in-out infinite alternate}
+@keyframes hb1{to{transform:translate(-8vw,6vh) scale(1.15)}}
+@keyframes hb2{to{transform:translate(10vw,-8vh) scale(.85)}}
+@keyframes hb3{to{transform:translate(6vw,12vh) scale(1.2)}}
+.hero-chao{position:absolute;left:40%;right:-10%;bottom:-6%;height:34%;background:radial-gradient(50% 50% at 50% 50%,rgba(123,92,255,.45),transparent 70%);filter:blur(30px);pointer-events:none}
+#cena{z-index:1}
+.hero-texto h1,.leg h2{font-family:var(--display);font-weight:800;letter-spacing:-.045em;color:#fff;text-shadow:none}
+.hero-texto h1{font-size:clamp(38px,5.2vw,78px);line-height:1.02}
+.hero-texto{width:min(640px,90vw)}
+.leg h2{font-size:clamp(40px,6.4vw,100px);line-height:.98;margin:10px 0 22px}
+.leg .num{font-family:var(--display);font-weight:800;font-size:30px;color:var(--roxo2)}
+.leg{width:min(760px,90vw);pointer-events:none}
+.leg.on{pointer-events:auto}
+.leg p,.hero-texto p{color:#c9c4e6;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
+.leg .acoes{margin-top:30px}
+.btn{border-radius:999px;font-family:var(--display);font-weight:700}
+.btn-roxo{min-height:62px;padding:0 10px 0 30px;gap:18px;font-size:19px;color:#fff;background:linear-gradient(135deg,#8467ff,#6446f2 60%,#5a3ff0);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 14px 40px rgba(123,92,255,.55)}
+.btn-roxo:hover{box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 18px 50px rgba(123,92,255,.75);transform:translateY(-1px)}
+.btn-roxo .seta{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#5a3ff0}
+.btn-roxo .seta svg{width:22px;height:22px}
+.btn-vidro{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;min-height:62px;padding:0 26px}
+.btn-moeda{background:linear-gradient(135deg,#8467ff,#5a3ff0);color:#fff;box-shadow:0 12px 34px rgba(123,92,255,.5)}
+.btn-moeda:hover{box-shadow:0 16px 44px rgba(123,92,255,.7)}
+.hero-apk{color:var(--roxo2)}
+.hero-dica{color:#8f88b8}.hero-dica i{border-color:#8f88b8}.hero-dica i::after{background:#8f88b8}
+.sem-3d .telefone-css{box-shadow:0 0 0 2px rgba(157,134,255,.5),0 40px 90px rgba(123,92,255,.45)}
+/* secções */
+.seccao{background:var(--fundo);color:var(--tinta)}
+.seccao:nth-of-type(even){background:var(--fundo2)}
+.seccao h2.titulo{font-family:var(--display);font-weight:800;color:#fff;font-size:clamp(32px,4.4vw,58px);letter-spacing:-.04em}
+.seccao .intro{color:var(--suave)}
+.olho{display:block;margin-bottom:16px;font:700 13px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.18em;color:var(--roxo2);text-transform:uppercase}
+.promo{background:radial-gradient(60% 80% at 80% 0%,rgba(123,92,255,.22),transparent 60%),var(--fundo2)}
+.promo-caixa{box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(157,134,255,.25),0 0 80px rgba(123,92,255,.2)}
+.promo-seg a{color:var(--roxo2)}
+.video-caixa{background:#0b0918;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(157,134,255,.2)}
+.capitulos button{background:var(--cartao);border-color:var(--linha);color:#ddd8f5}
+.capitulos button b{background:rgba(123,92,255,.18);color:var(--roxo2)}
+.capitulos button.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.capitulos button.on b{background:#fff;color:var(--roxo3)}
+.faz{background:var(--fundo)}
+.tel figure{background:#0d0b1c;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(157,134,255,.18)}
+.tel h3{color:#fff}.tel p{color:var(--suave)}
+.tel .novo{background:var(--roxo)}
+.faz-sub{color:#fff}
+.planos-sec{background:radial-gradient(60% 60% at 50% 0%,rgba(123,92,255,.18),transparent 70%),var(--fundo2)}
+.planos-sec .intro,.nota-planos{color:var(--suave)}
+.plano{box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(123,92,255,.15)}
+.teste-box{background:rgba(123,92,255,.08);border:1.5px dashed rgba(157,134,255,.55);color:#e4e0fb}
+.teste-box .tb-sel{background:var(--roxo);color:#fff}
+.teste-box p{color:var(--suave)}
+.registo{background:var(--fundo)}
+.passos-reg li{color:#e4e0fb}
+.passos-reg li::before{background:var(--roxo)}
+form.cartao{background:var(--fundo3);border:1px solid var(--linha);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(123,92,255,.12);color:var(--tinta)}
+.campo input{background:#0b0918;border-color:#2a2450;color:#fff}
+.campo input::placeholder{color:#6f6996}
+.campo input:focus{border-color:var(--roxo);box-shadow:0 0 0 4px rgba(123,92,255,.2)}
+.campo small{color:var(--suave)}
+.senha-linha button{color:var(--roxo2)}
+#u-ajuda b{color:var(--roxo2)}
+.escolha input:checked+span{border-color:#fff;box-shadow:0 0 0 3px var(--roxo),0 10px 24px rgba(123,92,255,.4)}
+.btn-whats{background:linear-gradient(135deg,#8467ff,#5a3ff0);box-shadow:0 12px 34px rgba(123,92,255,.45)}
+.aviso{color:var(--suave)}
+.sucesso .ok{background:rgba(123,92,255,.18);color:var(--roxo2)}
+.perguntas{background:var(--fundo2)}
+.perguntas details{border-color:var(--linha)}
+.perguntas summary{color:#fff}
+.perguntas summary::after{color:var(--roxo2)}
+.perguntas p{color:var(--suave)}
+.perguntas a{color:var(--roxo2)}
+footer{background:#040309;color:var(--suave)}
+footer a{color:#fff}
+.app-gratis{background:linear-gradient(135deg,rgba(123,92,255,.25),rgba(90,63,240,.08));border-color:rgba(157,134,255,.3)}
+.app-gratis img{box-shadow:0 0 30px rgba(123,92,255,.5)}
+.app-gratis .outros a{color:var(--roxo2)}
+.btn-apk{color:#1a1240;box-shadow:0 10px 30px rgba(123,92,255,.35)}
+/* secção dos setores (janelas flutuantes) */
+.setor-sec{position:relative;overflow:hidden;background:radial-gradient(50% 60% at 85% 40%,rgba(123,92,255,.2),transparent 70%),var(--fundo)}
+.setor-grelha{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:40px;align-items:center}
+@media (max-width:980px){.setor-grelha{grid-template-columns:1fr}}
+.setor-sec h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.04em;color:#fff}
+.setor-lista{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:22px}
+.setor-lista li{display:flex;gap:16px;align-items:center}
+.setor-lista .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(157,134,255,.35);background:rgba(123,92,255,.08);color:#cfc4ff}
+.setor-lista .ic svg{width:22px;height:22px}
+.setor-lista b{color:#fff;font-weight:700}
+.setor-lista em{font-style:normal;color:var(--roxo2);font-weight:700}
+.setor-lista span{display:block;color:var(--suave);font-size:16px}
+.janelas{position:relative;height:560px;perspective:1400px}
+@media (max-width:980px){.janelas{height:520px}}
+@media (max-width:560px){.janelas{height:600px}}
+.jan{position:absolute;border-radius:16px;background:linear-gradient(180deg,#171331,#100d22);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(123,92,255,.08);color:#e6e2fb;overflow:hidden;font-size:13px;transition:transform .3s}
+.jan-t{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.jan-t .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:16px;background:rgba(255,255,255,.06)}
+.jan-t b{font-weight:700;font-size:14px;color:#fff}
+.jan-t small{display:block;color:#8d87b3;font:500 11px ui-monospace,Menlo,monospace}
+.jan-t .pts{margin-left:auto;color:#6f6996;letter-spacing:2px}
+.jan-c{padding:12px 14px}
+.jan-l{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.jan-l:last-child{border-bottom:0}
+.jan-l i{font-style:normal;font-size:16px}
+.jan-l .bar{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.jan-l .bar u{display:block;height:100%;background:linear-gradient(90deg,#7b5cff,#b29dff)}
+.jan-l .v{margin-left:auto;font:600 12px ui-monospace,Menlo,monospace;color:#cfc4ff}
+.jan-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jan-set span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);text-align:center;font-size:11.5px;color:#d9d4f4;font-weight:600}
+.jan-set span i{font-style:normal;font-size:22px}
+.jan-set span.on{background:rgba(123,92,255,.22);border-color:rgba(157,134,255,.6);color:#fff}
+.jan-graf{display:flex;align-items:flex-end;gap:6px;height:90px;padding:6px 2px 0}
+.jan-graf u{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#9d86ff,#5a3ff0)}
+.jan-graf u:nth-child(even){background:linear-gradient(180deg,#c6b8ff,#8467ff);opacity:.7}
+.jan-tel{position:absolute;width:190px;border-radius:30px;padding:7px;background:#0b0918;box-shadow:0 0 0 1px rgba(157,134,255,.35),0 30px 60px rgba(0,0,0,.6)}
+.jan-tel img{border-radius:24px;aspect-ratio:390/844;object-fit:cover;object-position:top;width:100%}
+.janelas .j1{left:0;top:40px;width:300px;transform:rotate(-3deg)}
+.janelas .j2{left:30%;top:0;width:330px;z-index:2}
+.janelas .j3{right:0;top:70px;width:290px;transform:rotate(2deg)}
+.janelas .j4{left:6%;top:300px;width:330px;z-index:3;transform:rotate(1.5deg)}
+.janelas .j5{right:4%;top:330px;width:300px;z-index:2;transform:rotate(-2deg)}
+.janelas .jan-tel{left:46%;top:210px;z-index:4;transform:rotate(4deg)}
+@media (max-width:560px){
+  .janelas .j1{left:-4%;top:0;width:250px}.janelas .j2{left:auto;right:-4%;top:120px;width:260px}
+  .janelas .j3{display:none}.janelas .j4{left:-2%;top:300px;width:270px}.janelas .j5{display:none}
+  .janelas .jan-tel{left:auto;right:2%;top:330px;width:150px}
+}
+@media (prefers-reduced-motion:reduce){.hero-brilho i{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="topo" id="topo">
-  <a class="marca" href="#inicio" aria-label="MkonPay, início"><svg class="marca-svg" viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="ldnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE4F5"/></linearGradient><radialGradient id="ldb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B5D8FF"/><stop offset="1" stop-color="#4D9BFF"/></radialGradient><radialGradient id="ldg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="ldo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="ldf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#ldf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#9DAED6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#ldnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#2468C9"/><circle cx="20" cy="27.5" r="11" fill="url(#ldb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#ldg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#ldo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg>MkonPay</a>
+  <a class="marca" href="#inicio" aria-label="MkonPay, início"><svg class="marca-svg" viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="ldnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE4F5"/></linearGradient><radialGradient id="ldb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B5D8FF"/><stop offset="1" stop-color="#4D9BFF"/></radialGradient><radialGradient id="ldg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="ldo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="ldf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#ldf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#9DAED6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#ldnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#2468C9"/><circle cx="20" cy="27.5" r="11" fill="url(#ldb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#ldg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#ldo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg><span>Mkon<span class="pay">Pay</span></span></a>
   <nav aria-label="Principal">
     <a class="so-largo" href="#como">Como funciona</a>
     <a class="so-largo" href="#planos">Planos</a>
@@ -297,21 +453,22 @@ footer a{color:#fff}
 <section class="hero" id="inicio" aria-label="Apresentação">
   <div class="hero-palco">
     <div class="hero-grade" aria-hidden="true"></div>
+    <div class="hero-brilho" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-chao" aria-hidden="true"></div>
     <canvas id="cena" aria-hidden="true"></canvas>
     <div class="telefone-css" aria-hidden="true"><img src="assets/v2_02_painel.jpg" alt=""></div>
     <div class="hero-texto" id="hero-texto">
-      <h1>As suas obras, a sua equipa e o seu dinheiro, sob controlo.</h1>
-      <p>Feito para a construção civil, do empreiteiro por conta própria à empresa com várias obras: horas de pedreiros, serventes e eletricistas em cada obra, materiais e máquinas, o que o cliente já pagou e a margem de cada obra. O MkonPay faz as contas, mostra o que falta receber, dá ao cliente um portal privado para acompanhar a obra e adapta-se ao seu setor — no telemóvel e no computador.</p>
+      <h1>As suas obras, a sua equipa e o seu dinheiro, sob <span class="roxo">controlo</span>.</h1>
+      <p>Obras, equipa, pagamentos e clientes num só lugar. O MkonPay faz as contas, mostra o que falta receber e dá ao cliente um portal privado para acompanhar a obra — no telemóvel e no computador.</p>
       <div class="acoes">
-        <a class="btn btn-moeda" href="#registo">Testar grátis 14 dias</a>
+        <a class="btn btn-roxo" href="#registo">Pedir Teste Grátis<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="btn btn-vidro" href="#conheca">Ver como funciona</a>
       </div>
       <a class="hero-apk" href="/download/MkonPay.apk" download>📲 Baixar a app Android grátis</a>
     </div>
-    <div class="legendas" aria-hidden="true">
-      <div class="leg" data-i="1"><span class="num">1</span><h2>Horas da equipa em cada obra.</h2><p>Marque as horas da semana, escolha a obra e o MkonPay calcula o que paga a cada trabalhador.</p></div>
-      <div class="leg" data-i="2"><span class="num">2</span><h2>Custos, margem e valor a receber.</h2><p>Mão de obra, materiais e máquinas, o que o cliente pagou e o que falta receber, comparados com o orçamento.</p></div>
-      <div class="leg" data-i="3"><span class="num">3</span><h2>O cliente acompanha a obra.</h2><p>Portal privado com andamento, fotografias e pagamentos, mensagens do cliente e WhatsApp da equipa.</p></div>
+    <div class="legendas">
+      <div class="leg" data-i="1"><span class="num">1</span><h2>Horas da equipa em cada <span class="roxo">obra</span>.</h2><p>Marque as horas da semana, escolha a obra e o MkonPay calcula o que paga a cada trabalhador.</p><div class="acoes"><a class="btn btn-roxo" href="#registo">Pedir Teste Grátis<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
+      <div class="leg" data-i="2"><span class="num">2</span><h2>Custos, margem e valor a <span class="roxo">receber</span>.</h2><p>Mão de obra, materiais e máquinas, o que o cliente pagou e o que falta receber, comparados com o orçamento.</p><div class="acoes"><a class="btn btn-roxo" href="#registo">Pedir Teste Grátis<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
+      <div class="leg" data-i="3"><span class="num">3</span><h2>O cliente acompanha a <span class="roxo">obra</span>.</h2><p>Portal privado com andamento, fotografias e pagamentos, mensagens do cliente e WhatsApp da equipa.</p><div class="acoes"><a class="btn btn-roxo" href="#registo">Pedir Teste Grátis<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
     </div>
     <div class="hero-dica" id="hero-dica" aria-hidden="true"><i></i>Deslize para ver</div>
   </div>
@@ -390,11 +547,6 @@ footer a{color:#fff}
       <div class="tel"><figure><img src="assets/v3_setor.jpg" alt="Tema do seu setor" loading="lazy"></figure><h3>Tema do seu setor<span class="novo">NOVO</span></h3><p>Construção, pintura, limpeza, eletricidade e mais 8 setores: cores, ícones, categorias e nomes mudam sozinhos.</p></div>
       <div class="tel"><figure><img src="assets/v3_reltotal.jpg" alt="Relatório total" loading="lazy"></figure><h3>Relatório total<span class="novo">NOVO</span></h3><p>Obras com valor a receber e o Financeiro detalhado por categorias, em PDF ou imagem.</p></div>
     </div>
-    <h3 class="faz-sub">Feito para o seu setor</h3>
-    <p class="intro">Escolha o setor no Cadastro e o MkonPay muda as cores, os ícones, as categorias de trabalho, os produtos e as despesas.</p>
-    <div class="setores" aria-label="Setores">
-      <span><i>🏗️</i>Construção civil</span><span><i>🎨</i>Pintura</span><span><i>🧹</i>Limpeza</span><span><i>⚡</i>Eletricidade</span><span><i>🚿</i>Canalização</span><span><i>📐</i>Pladur e tetos falsos</span><span><i>🏠</i>Telhados</span><span><i>🟫</i>Pavimentos</span><span><i>🔩</i>Serralharia</span><span><i>🪚</i>Carpintaria</span><span><i>🏢</i>Capoto e fachadas</span><span><i>🚜</i>Terraplanagem</span>
-    </div>
   </div>
 </section>
 
@@ -426,13 +578,40 @@ footer a{color:#fff}
       </article>
     </div>
 
-    <div class="compara"><table><caption>Compare os planos</caption><thead><tr><th scope="col">O que inclui</th><th scope="col" class="b">Bronze</th><th scope="col" class="p">Prata</th><th scope="col" class="o">Ouro</th></tr></thead><tbody><tr class="grupo"><td colspan="4">Equipa e obras</td></tr><tr><td>Trabalhadores</td><td>3</td><td>10</td><td>Ilimitados</td></tr><tr><td>Obras ou serviços em curso</td><td>3</td><td>15</td><td>Ilimitadas</td></tr><tr><td>Fotografias por obra</td><td>10</td><td>50</td><td>Ilimitadas</td></tr><tr><td>Horas, extras e pagamentos à equipa</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Valor a receber e concluir só com tudo pago</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Trabalhos com % e vários responsáveis</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Tema, categorias e produtos do setor</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr class="grupo"><td colspan="4">Clientes</td></tr><tr><td>Portal do cliente (link privado)</td><td class="nao">—</td><td>5 obras</td><td>Ilimitado</td></tr><tr><td>Mensagens e fotos do cliente</td><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Pedidos de clientes por mês</td><td class="nao">—</td><td>30</td><td>Ilimitados</td></tr><tr class="grupo"><td colspan="4">Dinheiro e relatórios</td></tr><tr><td>Financeiro automático com gráficos 3D</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Metas</td><td>1</td><td>5</td><td>Ilimitadas</td></tr><tr><td>Pagamentos adicionais, descontos e recibos</td><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Repetir semana</td><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Relatórios coloridos</td><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Relatório total (obras e Financeiro por categorias)</td><td class="nao">—</td><td class="nao">—</td><td class="sim">✓</td></tr><tr><td>Logótipo da empresa nos relatórios</td><td class="nao">—</td><td class="nao">—</td><td class="sim">✓</td></tr><tr><td>Avisos no telemóvel</td><td class="nao">—</td><td class="nao">—</td><td class="sim">✓</td></tr><tr class="grupo"><td colspan="4">Apoio</td></tr><tr><td>App Android, iPhone e computador</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr><tr><td>Ajuda no WhatsApp</td><td class="nao">—</td><td>Dias úteis</td><td>Prioritária</td></tr><tr><td>Registamos a sua equipa e 30 min de formação</td><td class="nao">—</td><td class="nao">—</td><td class="sim">✓</td></tr></tbody></table></div>
     <div class="teste-box">
       <div class="tb-sel">🧪 Teste grátis</div>
       <h3>Experimente qualquer plano durante 14 dias, sem pagar nada.</h3>
       <p>Crie a conta, escolha o plano e entre logo na app. Durante o teste tem tudo o que o plano inclui, com estes limites:</p>
       <ul><li>até 2 funcionários e 2 obras em curso</li><li>1 portal do cliente e 10 fotografias por obra</li><li>1 meta e até 5 pedidos</li><li>relatórios com a marca “TESTE”</li><li>sem Relatório total, sem avisos no telemóvel e sem logótipo nos relatórios</li></ul>
       <p>Para continuar, pague por MB WAY ou transferência e toque em “Já paguei” dentro da app. Confirmamos e a conta fica ativa, com todos os dados que registou.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccao setor-sec" id="setores" aria-labelledby="setor-t">
+  <div class="largura setor-grelha">
+    <div>
+      <span class="olho">02 · O seu setor</span>
+      <h2 id="setor-t">Feito para o seu setor,<br><span class="roxo">com as cores do seu trabalho</span></h2>
+      <ul class="setor-lista">
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b><em>12 setores</em> prontos a usar</b><span>construção, pintura, limpeza, eletricidade e mais 8</span></div></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20c2.5 0 4-1.5 4-3.5a2.5 2.5 0 0 0-5 0c0 1.2-.5 2.2-1 3.5h2zM9.5 14.5 20 4l1 1L10.5 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Cores e <em>ícones</em> mudam sozinhos</b><span>escolha o setor no Cadastro e a app atualiza-se</span></div></li>
+        <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Categorias, <em>produtos</em> e despesas</b><span>do seu trabalho, sem configurar nada</span></div></li>
+      </ul>
+    </div>
+    <div class="janelas" aria-hidden="true">
+      <div class="jan j1"><div class="jan-t"><span class="ico">⚡</span><div><b>Eletricidade</b><small>Categorias de trabalho</small></div><span class="pts">···</span></div>
+        <div class="jan-c"><div class="jan-l"><i>⚡</i>Instalação elétrica nova</div><div class="jan-l"><i>🗄️</i>Quadros elétricos</div><div class="jan-l"><i>💡</i>Iluminação</div><div class="jan-l"><i>☀️</i>Painéis solares</div></div></div>
+      <div class="jan j2"><div class="jan-t"><span class="ico">🧩</span><div><b>Setores</b><small>Cadastro · escolha um</small></div><span class="pts">···</span></div>
+        <div class="jan-c"><div class="jan-set"><span><i>🏗️</i>Construção civil</span><span><i>🎨</i>Pintura</span><span><i>🧹</i>Limpeza</span><span class="on"><i>⚡</i>Eletricidade</span><span><i>🚿</i>Canalização</span><span><i>📐</i>Pladur</span><span><i>🏠</i>Telhados</span><span><i>🧱</i>Pavimentos</span><span><i>🔩</i>Serralharia</span><span><i>🪚</i>Carpintaria</span><span><i>🧊</i>Capoto</span><span><i>🚜</i>Terraplanagem</span></div></div></div>
+      <div class="jan j3"><div class="jan-t"><span class="ico">🎨</span><div><b>Pintura · Produtos</b><small>Catálogo do setor</small></div><span class="pts">···</span></div>
+        <div class="jan-c"><div class="jan-l"><i>🪣</i>Tinta plástica interior<span class="v">15 L</span></div><div class="jan-l"><i>🧴</i>Primário<span class="v">5 L</span></div><div class="jan-l"><i>🧱</i>Massa fina<span class="v">25 kg</span></div><div class="jan-l"><i>🖌️</i>Rolos e trinchas<span class="v">6 un</span></div></div></div>
+      <div class="jan j4"><div class="jan-t"><span class="ico">🏗️</span><div><b>Construção civil · Despesas</b><small>Saídas por categoria</small></div><span class="pts">···</span></div>
+        <div class="jan-c"><div class="jan-graf"><u style="height:70%"></u><u style="height:45%"></u><u style="height:85%"></u><u style="height:55%"></u><u style="height:95%"></u><u style="height:62%"></u><u style="height:78%"></u><u style="height:40%"></u><u style="height:88%"></u><u style="height:66%"></u></div>
+        <div class="jan-l"><i>🧱</i>Materiais de construção<span class="bar"><u style="width:70%"></u></span><span class="v">70%</span></div><div class="jan-l"><i>🚜</i>Aluguer de máquinas<span class="bar"><u style="width:16%"></u></span><span class="v">16%</span></div></div></div>
+      <div class="jan j5"><div class="jan-t"><span class="ico">🧹</span><div><b>Limpeza · Serviços</b><small>“Obras” passam a “Serviços”</small></div><span class="pts">···</span></div>
+        <div class="jan-c"><div class="jan-l"><i>🏗️</i>Limpeza pós-obra</div><div class="jan-l"><i>🏢</i>Escritórios e lojas</div><div class="jan-l"><i>🏬</i>Condomínios e escadas</div></div></div>
+      <div class="jan-tel"><img src="assets/v3_setor.jpg" alt="" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -468,7 +647,6 @@ footer a{color:#fff}
             </div>
           </fieldset>
           <button type="submit" class="btn btn-whats" id="btn-registo">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
             Criar conta e testar grátis
           </button>
           <p class="aviso">Ao criar a conta aceita ser contactado no WhatsApp sobre o seu teste e o pagamento do plano.</p>
@@ -524,19 +702,6 @@ footer a{color:#fff}
   </div>
 </footer>
 
-<div class="flutua">
-  <button type="button" class="bolha chat" id="abrir-chat" aria-expanded="false" aria-controls="painel-chat">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg><span class="rot">Assistente</span>
-  </button>
-  <a class="bolha whats" href="https://wa.me/351965838589?text=Ol%C3%A1!%20Vim%20do%20site%20MkonPay%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span class="rot">WhatsApp</span>
-  </a>
-</div>
-<div id="painel-chat" role="dialog" aria-label="Assistente MkonPay" hidden>
-  <div class="chat-topo"><div><b>Assistente MkonPay</b><small>Ajuda a escolher o plano e a registar-se</small></div><button type="button" id="fechar-chat" aria-label="Fechar o assistente">✕</button></div>
-  <div id="chat-msgs" aria-live="polite"></div>
-  <form id="form-chat"><label class="sr" for="chat-txt">Mensagem</label><input id="chat-txt" autocomplete="off" maxlength="1500" placeholder="Escreva a sua pergunta"><button type="submit">Enviar</button></form>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
@@ -650,53 +815,15 @@ fr.addEventListener('submit',async e=>{
   }finally{ btn.disabled=false; }
 });
 
-/* ---------- assistente (mesma IA do agente da Gifts da Lia) ---------- */
-const painel=document.getElementById('painel-chat'), abrirC=document.getElementById('abrir-chat'), msgs=document.getElementById('chat-msgs');
-let hist=[]; try{ hist=JSON.parse(sessionStorage.getItem('mk_chat')||'[]'); }catch(e){}
-const guardaHist=()=>{ try{ sessionStorage.setItem('mk_chat',JSON.stringify(hist.slice(-30))); }catch(e){} };
-function bolhaMsg(role,text,traduzir){ const d=document.createElement('div'); d.className='msg '+(role==='user'?'eu':'ela'); if(traduzir) d.dataset.tr='1'; d.textContent=text; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; }
-function bolhaAcao(el){ const d=document.createElement('div'); d.className='msg acao'; d.appendChild(el); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; }
-function abrirChat(){
-  painel.hidden=false; abrirC.setAttribute('aria-expanded','true');
-  if(!msgs.childElementCount){
-    if(!hist.length) bolhaMsg('assistant','Olá! 😊 Sou a assistente do MkonPay. Quantas pessoas tem na sua equipa? Ajudo a escolher o plano certo.',true);
-    hist.forEach(m=>bolhaMsg(m.role,m.text));
-  }
-  setTimeout(()=>document.getElementById('chat-txt').focus(),200);
-}
-abrirC.addEventListener('click',()=>painel.hidden?abrirChat():fecharChat());
-function fecharChat(){ painel.hidden=true; abrirC.setAttribute('aria-expanded','false'); abrirC.focus(); }
-document.getElementById('fechar-chat').addEventListener('click',fecharChat);
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&!painel.hidden) fecharChat(); });
-document.getElementById('form-chat').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const inp=document.getElementById('chat-txt'), t=inp.value.trim(); if(!t) return;
-  inp.value=''; hist.push({role:'user',text:t}); guardaHist(); bolhaMsg('user',t);
-  const esc=document.createElement('div'); esc.className='escreve'; esc.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(esc); msgs.scrollTop=msgs.scrollHeight;
-  try{
-    const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-20),total_user:hist.filter(m=>m.role==='user').length,sessao:chatSessao(),idioma:(window.IDIOMA&&IDIOMA.code!=='pt')?IDIOMA:null})});
-    const d=await r.json(); esc.remove();
-    if(!r.ok||!d.reply) throw new Error();
-    hist.push({role:'assistant',text:d.reply}); guardaHist(); bolhaMsg('assistant',d.reply);
-    if(d.acao&&d.acao.tipo==='registo'&&PLANOS[d.acao.plano]){
-      const b=document.createElement('button'); b.type='button'; b.className='btn btn-moeda'; b.textContent='Registar no plano '+PLANOS[d.acao.plano].nome;
-      b.addEventListener('click',()=>{ fecharChat(); escolherPlano(d.acao.plano); }); bolhaAcao(b);
-    }
-    if(d.acao&&d.acao.tipo==='whatsapp'){
-      const a=document.createElement('a'); a.className='btn btn-whats'; a.target='_blank'; a.rel='noopener'; a.href=linkWhats(d.acao.texto||'Olá! Vim do site MkonPay.'); a.textContent='Continuar no WhatsApp'; bolhaAcao(a);
-    }
-  }catch(x){
-    esc.remove(); bolhaMsg('assistant','O assistente não respondeu agora. Pode falar connosco diretamente no WhatsApp.',true);
-    const a=document.createElement('a'); a.className='btn btn-whats'; a.target='_blank'; a.rel='noopener'; a.href=linkWhats('Olá! Vim do site MkonPay e tenho uma dúvida.'); a.textContent='Abrir o WhatsApp'; bolhaAcao(a);
-  }
-});
 </script>
 
 
+<script>window.MK_ASSISTENTE={onAcao:function(a,fechar){ if(a.tipo==='registo'&&PLANOS[a.plano]){ fechar(); escolherPlano(a.plano); return true; } return false; }};</script>
+<script src="/assets/mk-assistente.js?v=1" data-modo="site"></script>
 <script src="/assets/mk-i18n.js?v=91"></script>
 <script>
 MKI18N.init({
-  ignorar:e=>e.classList.contains('msg')&&!e.classList.contains('acao')&&!e.dataset.tr
+  ignorar:e=>(e.classList.contains('mka-m')&&!e.dataset.tr)||e.id==='mka-txt'
 });
 MKI18N.montar(document.getElementById('idioma-slot'),'escuro');
 </script>
@@ -723,7 +850,7 @@ if(renderer){
   const pm=new THREE.PMREMGenerator(renderer); cena.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
   const cam=new THREE.PerspectiveCamera(32,1,0.1,100); cam.position.set(0,0,15);
   const luz=new THREE.DirectionalLight(0xfff1d6,2.2); luz.position.set(4,6,8); cena.add(luz);
-  const luz2=new THREE.PointLight(0x5aa0ff,30,30); luz2.position.set(-5,-2,4); cena.add(luz2);
+  const luz2=new THREE.PointLight(0x8b6cff,60,30); luz2.position.set(-5,-2,4); cena.add(luz2);
 
   // ecrãs (prints reais da app) com cantos arredondados
   const ECRAS=['assets/v2_07_lancar.jpg','assets/v2_03_metas_percurso.jpg','assets/v2_05_equipa_whats.jpg'];
@@ -735,7 +862,7 @@ if(renderer){
 
   // telemóvel
   const tel=new THREE.Group(); cena.add(tel);
-  const corpo=new THREE.Mesh(new RoundedBoxGeometry(3.25,6.75,0.36,8,0.46),new THREE.MeshPhysicalMaterial({color:0x1a2333,metalness:.75,roughness:.28,clearcoat:1,clearcoatRoughness:.15}));
+  const corpo=new THREE.Mesh(new RoundedBoxGeometry(3.25,6.75,0.36,8,0.46),new THREE.MeshPhysicalMaterial({color:0x1d1838,metalness:.75,roughness:.28,clearcoat:1,clearcoatRoughness:.15}));
   tel.add(corpo);
   const ecra=new THREE.Mesh(new THREE.PlaneGeometry(3.0,6.49),new THREE.MeshBasicMaterial({map:texturas[0],transparent:true,toneMapped:false}));
   ecra.position.z=0.185; tel.add(ecra);

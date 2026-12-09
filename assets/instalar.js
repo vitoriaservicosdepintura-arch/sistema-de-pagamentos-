@@ -16,6 +16,9 @@
   addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.mkPedidoInstalar = e; pronto(e); });
   document.addEventListener('mk-instalavel', function(){ pronto(window.mkPedidoInstalar); });
   var suporta = 'onbeforeinstallprompt' in window;
+  // app Android (APK): se o ficheiro existir no site, o Android descarrega e instala a app verdadeira
+  var APK = '/download/MkonPay.apk', apkOk = false;
+  if (android) fetch(APK, {method:'HEAD', cache:'no-store'}).then(function(r){ apkOk = r.ok && !/text\/html/.test(r.headers.get('content-type')||''); }).catch(function(){});
   addEventListener('appinstalled', function(){ pedido = null; fechar(true); try{ localStorage.setItem('mk_inst_feito','1'); }catch(x){} });
 
   function fechadoRecente(){ try{ var t = +localStorage.getItem(KEY) || 0; return Date.now() - t < 3*24*3600*1000; }catch(x){ return false; } }
@@ -84,6 +87,7 @@
       pedido = null; window.mkPedidoInstalar = null; return;
     }
     if (iOS){ ajuda(); return; }
+    if (android && apkOk){ var a = document.createElement('a'); a.href = APK; a.download = 'MkonPay.apk'; document.body.appendChild(a); a.click(); a.remove(); ajudaApk(); return; }
     if (suporta){
       // o navegador ainda está a preparar a instalação: espera por ele em vez de mandar o utilizador ao menu
       if (espera) return;
@@ -105,6 +109,15 @@
     a.innerHTML = '<div role="dialog" aria-label="Como instalar o MkonPay"><h3><img src="/app/icon-192.png" alt="">Instalar o MkonPay</h3><ol>' + passos + '</ol><button type="button">Percebi</button></div>';
     a.addEventListener('click', function(e){ if (e.target === a || e.target.tagName === 'BUTTON') a.remove(); });
     document.body.appendChild(a); a.querySelector('button').focus();
+  }
+  function ajudaApk(){
+    var a = document.createElement('div'); a.id = 'mk-inst-ajuda';
+    a.innerHTML = '<div role="dialog" aria-label="Instalar a app MkonPay"><h3><img src="/app/icon-192.png" alt="">A app está a descarregar</h3><ol>'
+      + '<li>Quando terminar, toque em <span class="k">Abrir</span> na notificação (ou em Transferências → <span class="k">MkonPay.apk</span>).</li>'
+      + '<li>Se o Android pedir, toque em <span class="k">Definições</span> e ative <span class="k">Permitir desta fonte</span>. Só é preciso da primeira vez.</li>'
+      + '<li>Toque em <span class="k">Instalar</span>. O MkonPay fica no ecrã inicial como uma app.</li></ol><button type="button">Percebi</button></div>';
+    a.addEventListener('click', function(e){ if (e.target === a || e.target.tagName === 'BUTTON') a.remove(); });
+    document.body.appendChild(a);
   }
   window.mkMostrarInstalar = function(){ try{ localStorage.removeItem(KEY); }catch(x){} montar(); };
   function iniciar(){ setTimeout(montar, forcar ? 600 : atraso); }

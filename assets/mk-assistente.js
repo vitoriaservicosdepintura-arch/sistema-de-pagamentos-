@@ -188,6 +188,12 @@
 .mka-sim button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;background:#2fd66b;color:#06210f}\
 .mka-sim button+button{background:rgba(255,255,255,.12);color:#fff}\
 .mka-alvo{outline:3px solid #f5b400 !important;outline-offset:3px !important;box-shadow:0 0 0 8px rgba(245,180,0,.25) !important;transition:outline-color .2s}\
+#mka-painel.mini{opacity:0 !important;visibility:hidden;pointer-events:none;transform:scale(.3) translateY(60px) !important}\
+#mka-bt.vivo .mka-pes::before{content:"";position:absolute;inset:6px 4px 2px;border-radius:50%;box-shadow:0 0 0 0 rgba(80,140,255,.7);animation:mkaVivo 1.6s ease-out infinite;pointer-events:none}\
+#mka-bt.vivo.fala .mka-pes::before{animation-duration:.8s;box-shadow:0 0 0 0 rgba(157,134,255,.8)}\
+@keyframes mkaVivo{0%{box-shadow:0 0 0 0 rgba(80,140,255,.7)}70%{box-shadow:0 0 0 14px rgba(80,140,255,0)}100%{box-shadow:0 0 0 0 rgba(80,140,255,0)}}\
+.mka-fala.fixa{opacity:1;transform:none}\
+@media (max-width:560px){#mka-painel{height:min(54vh,460px)}#mka-painel .mka-topo b{font-size:14.5px}}\
 .mka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\
 @media (prefers-reduced-motion:reduce){.mka-rob,.mka-rob *,.mka-mao,#mka-painel,#mka-painel *,.mka-m,.mka-fala,.mka-brilho,.mka-onda{animation:none !important;transition:none !important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -204,6 +210,7 @@
     onda: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v4M10 7v10M14 5v14M18 9v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
     seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
     raio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/></svg>',
+    min: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h12" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
     som: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
@@ -215,11 +222,12 @@
     + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir o assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '<i class="mka-on" title="Online"></i></span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
   var painel = document.createElement('div'); painel.id = 'mka-painel'; painel.className = 'mka' + (MODO !== 'site' ? ' mka-app-p' : '');
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente MkonPay'); painel.hidden = true;
-  painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '<i class="mka-on"></i></div>'
+  painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '</div>'
     + '<div><b>Assistente MkonPay</b><small><i></i>Online</small></div>'
     + '<div class="mka-acoes">' + (MODO === 'app' ? '<a href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar com uma pessoa no WhatsApp" title="Falar com uma pessoa">' + ICON.whats + '</a>' : '')
     + (MODO !== 'site' ? '<button type="button" id="mka-ag" aria-pressed="false" aria-label="Modo agente: o assistente usa a app por si" title="Modo agente: o assistente usa a app por si">' + ICON.raio + '</button>' : '')
     + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Responder em voz alta" title="Responder em voz alta">' + ICON.som + '</button>'
+    + '<button type="button" id="mka-min" aria-label="Minimizar (continua a ouvir)" title="Minimizar — continua a ouvir">' + ICON.min + '</button>'
     + '<button type="button" id="mka-fechar" aria-label="Fechar o assistente">✕</button></div>'
     + '<div class="mka-ola" id="mka-ola">Olá! Em que posso ajudar? 😊</div></div>'
     + '<div class="mka-agbar" id="mka-agbar" hidden>⚡ Modo agente ligado — peça e eu faço na app por si</div>'
@@ -236,6 +244,18 @@
 
   /* ---------- lógica ---------- */
   var bt, robBt, robTopo, fala, msgs, form, txt, ola, mao, prev, estado, somBt;
+  var mini = false;
+  function avAtivo(){ return mini ? robBt : robTopo; }
+  function minimizar(){
+    mini = true; painel.classList.add('mini'); bt.setAttribute('aria-expanded', 'false');
+    bt.classList.toggle('vivo', !!modoVoz);
+    if (modoVoz){ fala.classList.add('on', 'fixa'); fala.textContent = estadoV === 'ouve' ? '🎙️ Continuo a ouvir…' : estadoV === 'fala' ? '🔊 A falar…' : '⏳ A pensar…'; }
+    else falaBalao('Estou aqui em baixo 😊 Toque para voltar.', 2500);
+  }
+  function restaurar(){
+    mini = false; painel.classList.remove('mini'); bt.setAttribute('aria-expanded', 'true'); bt.classList.remove('vivo', 'fala');
+    fala.classList.remove('on', 'fixa'); msgs.scrollTop = msgs.scrollHeight;
+  }
   var hist = [], imgDados = null, falar = false, ocupado = false, agente = false, ultimaImg = null;
   try{ agente = MODO !== 'site' && localStorage.getItem('mka_agente') === '1'; }catch(e){}
   try{ hist = JSON.parse(sessionStorage.getItem(CHAVE) || '[]'); }catch(e){}
@@ -438,7 +458,8 @@
       setInterval(function(){ if (Date.now() - ultRato < 4000) return; var x = (Math.random() - .5) * 1.6, y = (Math.random() - .5) * .8; robBt.olhar(x, y); robTopo.olhar(x, y); setTimeout(function(){ robBt.olhar(0, 0); robTopo.olhar(0, 0); }, 1400); }, 3800);
     }
 
-    bt.addEventListener('click', function(){ painel.hidden ? abrir() : fechar(); });
+    bt.addEventListener('click', function(){ if (mini) restaurar(); else painel.hidden ? abrir() : fechar(); });
+    document.getElementById('mka-min').addEventListener('click', minimizar);
     document.getElementById('mka-fechar').addEventListener('click', fechar);
     addEventListener('keydown', function(e){ if (e.key === 'Escape' && !painel.hidden) fechar(); });
     var agBt = document.getElementById('mka-ag');
@@ -481,7 +502,7 @@
     setTimeout(function(){ txt.focus(); }, 250);
   }
   function fechar(){
-    terminarModoVoz();
+    terminarModoVoz(); mini = false; painel.classList.remove('mini'); fala.classList.remove('fixa');
     painel.hidden = true; bt.setAttribute('aria-expanded', 'false'); bt.focus();
     pararGravacao(true);
     // animação de despedida: o avatar salta, as faíscas piscam e agradece em voz alta
@@ -540,19 +561,20 @@
     if ((!falar && !modoVoz) || !t){ acabou(); return; }
     var meu = ++pedidoVoz; if (!audioCtx()){ acabou(); return; }
     var lg = emPt() ? 'pt' : IDIOMA.code;
-    if (!token){ vozAparelho(t, robTopo, lg, acabou); return; }
+    if (!token){ vozAparelho(t, avAtivo(), lg, acabou); return; }
     if (!modoVoz) estado.textContent = '🔊 A preparar a voz…'; else vozEstado('pensa', 'A preparar a resposta…');
     fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt(), lang: lg})})
       .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; return d; }); })
       .then(paraBuffer)
-      .then(function(ab){ if (meu !== pedidoVoz || painel.hidden){ return; } estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); tocar(ab, robTopo, acabou); })
-      .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, robTopo, lg, acabou); });
+      .then(function(ab){ if (meu !== pedidoVoz || painel.hidden){ return; } estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); tocar(ab, avAtivo(), acabou); })
+      .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, avAtivo(), lg, acabou); });
   }
 
   /* ---------- conversa por voz (como no ChatGPT): ouve, responde em voz alta e volta a ouvir ---------- */
   var modoVoz = false, micStream = null, micAn = null, micBuf = null, vadT = null, recV = null, pedV = [], gravaV = false, falaMs = 0, silMs = 0, ruido = .01, calib = 0, inicioV = 0, estadoV = '';
   function vozEstado(tipo, txtE, sub){
-    estadoV = tipo; var bar = document.getElementById('mka-vozbar'); bar.classList.toggle('pensa', tipo === 'pensa');
+    estadoV = tipo;
+    if (mini){ bt.classList.add('vivo'); bt.classList.toggle('fala', tipo === 'fala'); fala.classList.add('on', 'fixa'); fala.textContent = tipo === 'ouve' ? '🎙️ Continuo a ouvir…' : tipo === 'fala' ? '🔊 A falar…' : '⏳ ' + txtE; } var bar = document.getElementById('mka-vozbar'); bar.classList.toggle('pensa', tipo === 'pensa');
     document.getElementById('mka-vozest').innerHTML = txtE + '<small>' + (sub || (tipo === 'ouve' ? 'Fale à vontade, eu respondo em voz alta' : tipo === 'fala' ? 'Pode responder quando eu acabar' : 'Um momento…')) + '</small>';
   }
   function iniciarModoVoz(){
@@ -598,6 +620,7 @@
     if (!modoVoz) return; modoVoz = false; clearInterval(vadT); gravaV = false;
     try{ recV && recV.stop(); }catch(e){} try{ micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
     micStream = null; document.getElementById('mka-vozbar').hidden = true; pararVoz(); pedidoVoz++;
+    bt.classList.remove('vivo', 'fala'); if (mini){ fala.classList.remove('fixa'); falaBalao('Conversa por voz terminada.', 2000); }
   }
 
   /* imagens do ecrã que o assistente mostra */

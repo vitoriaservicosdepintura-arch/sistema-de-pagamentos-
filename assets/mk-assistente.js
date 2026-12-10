@@ -145,6 +145,39 @@
 .mka-env[disabled]{opacity:.6}\
 .mka-estado{padding:0 14px 8px;font-size:12.5px;color:var(--s);min-height:0}\
 .mka-estado:empty{display:none}\
+.mka-on{position:absolute;right:6px;bottom:8px;z-index:3;width:15px;height:15px;border-radius:50%;background:#2fd66b;border:2.5px solid #120d2c;box-shadow:0 0 0 0 rgba(47,214,107,.6);animation:mkaOn 2s ease-out infinite}\
+.mka-topo .mka-av .mka-on{right:-1px;bottom:1px;width:12px;height:12px;border-width:2px}\
+@keyframes mkaOn{0%{box-shadow:0 0 0 0 rgba(47,214,107,.6)}70%{box-shadow:0 0 0 8px rgba(47,214,107,0)}100%{box-shadow:0 0 0 0 rgba(47,214,107,0)}}\
+#mka-painel{width:min(360px,calc(100vw - 24px));height:min(540px,calc(100vh - 140px))}\
+@media (max-width:560px){#mka-painel{left:12px;right:12px;width:auto;height:min(60vh,500px)}}\
+.mka-topo{padding:10px 10px 10px 12px;gap:10px}\
+.mka-topo .mka-av{width:46px;height:46px}\
+.mka-topo b{font-size:15.5px;white-space:nowrap}\
+.mka-topo small{font-size:11.5px;white-space:nowrap}\
+.mka-topo .mka-acoes a,.mka-topo .mka-acoes button{width:34px;height:34px;border-radius:11px}\
+#mka-msgs{padding:12px 10px;gap:8px}\
+.mka-m{font-size:14px;padding:9px 12px;border-radius:16px}\
+.mka-form{padding:8px;gap:5px}\
+.mka-form input[type=text]{min-height:42px;font-size:15px;border-radius:12px}\
+.mka-ib{width:40px;height:42px;border-radius:12px}\
+.mka-env{height:42px;width:42px;padding:0;border-radius:50%;display:grid;place-items:center}\
+.mka-env svg{width:22px;height:22px}\
+.mka-env.voz{background:linear-gradient(135deg,#3b82f6,#6d5cff)}\
+.mka-imgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}\
+.mka-imgs button{padding:0;border:1px solid var(--l);border-radius:10px;overflow:hidden;background:#000;cursor:zoom-in;width:108px;text-align:left;color:#cfc8f2;font-weight:600;font-size:11px;line-height:1.3;font-family:inherit}\
+.mka-imgs img{display:block;width:108px;height:150px;object-fit:cover;object-position:top}\
+.mka-imgs span{display:block;padding:4px 6px;background:#15112e}\
+.mka-zoom{position:absolute;inset:0;z-index:5;background:rgba(6,4,16,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}\
+.mka-zoom img{max-width:100%;max-height:calc(100% - 50px);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6)}\
+.mka-zoom button{border:0;border-radius:10px;padding:8px 14px;background:var(--r);color:#fff;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}\
+.mka-vozbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(180deg,rgba(13,10,31,.9),#0d0a1f);border-top:1px solid var(--l)}\
+.mka-vozbar[hidden]{display:none}\
+.mka-orbe{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fd0ff,#3b82f6 45%,#6d5cff);box-shadow:0 0 20px rgba(80,130,255,.6);transition:transform .08s}\
+.mka-vozbar.pensa .mka-orbe{animation:mkaPensa 1s ease-in-out infinite}\
+@keyframes mkaPensa{50%{transform:scale(.85);opacity:.7}}\
+.mka-vozbar b{flex:1;font-size:14px;color:#e9e4ff}\
+.mka-vozbar b small{display:block;font-weight:500;font-size:12px;color:var(--s)}\
+.mka-vozbar button{border:0;border-radius:999px;padding:10px 16px;background:#e5484d;color:#fff;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}\
 .mka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\
 @media (prefers-reduced-motion:reduce){.mka-rob,.mka-rob *,.mka-mao,#mka-painel,#mka-painel *,.mka-m,.mka-fala,.mka-brilho,.mka-onda{animation:none !important;transition:none !important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -158,6 +191,8 @@
     mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     parar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v7a3.5 3.5 0 0 1-3.5 3.5H10l-4.6 3.6c-.6.5-1.4 0-1.4-.7V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.5" cy="9.2" r="1.2" fill="currentColor"/><circle cx="12" cy="9.2" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.2" r="1.2" fill="currentColor"/></svg>',
+    onda: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v4M10 7v10M14 5v14M18 9v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
+    seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
     som: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
@@ -166,10 +201,10 @@
   var linkW = function(t){ return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t); };
   pilha.innerHTML = (MODO === 'app' ? '<a class="mka-whats" href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">' + ICON.whats + '</a>' : '')
     + '<div style="position:relative"><div class="mka-fala" id="mka-fala" role="status" aria-live="polite"></div>'
-    + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir o assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '</span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
+    + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir o assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '<i class="mka-on" title="Online"></i></span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
   var painel = document.createElement('div'); painel.id = 'mka-painel'; painel.className = 'mka' + (MODO !== 'site' ? ' mka-app-p' : '');
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente MkonPay'); painel.hidden = true;
-  painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '</div>'
+  painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '<i class="mka-on"></i></div>'
     + '<div><b>Assistente MkonPay</b><small><i></i>Online · responde em segundos</small></div>'
     + '<div class="mka-acoes">' + (MODO === 'app' ? '<a href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar com uma pessoa no WhatsApp" title="Falar com uma pessoa">' + ICON.whats + '</a>' : '')
     + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Responder em voz alta" title="Responder em voz alta">' + ICON.som + '</button>'
@@ -182,7 +217,8 @@
     + '<button type="button" class="mka-ib" id="mka-clip" aria-label="Enviar uma imagem" title="Enviar uma imagem">' + ICON.clip + '</button>'
     + '<button type="button" class="mka-ib" id="mka-mic" aria-label="Falar por áudio" title="Falar por áudio">' + ICON.mic + '</button>'
     + '<label class="mka-sr" for="mka-txt">Mensagem</label><input type="text" id="mka-txt" autocomplete="off" placeholder="Escreva a sua pergunta…">'
-    + '<button type="submit" class="mka-env" id="mka-env">Enviar</button></form>';
+    + '<button type="submit" class="mka-env voz" id="mka-env" aria-label="Conversar por voz" title="Conversar por voz">' + ICON.onda + '</button></form>'
+    + '<div class="mka-vozbar" id="mka-vozbar" hidden><span class="mka-orbe" id="mka-orbe"></span><b id="mka-vozest">A ouvir…<small>Fale à vontade, eu respondo em voz alta</small></b><button type="button" id="mka-vozfim">Terminar</button></div>';
   function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); }
 
   /* ---------- lógica ---------- */
@@ -306,11 +342,12 @@
     return Promise.resolve(pcmBuffer(d.audio, d.rate));
   }
   function frase(nome){
+    var lg = emPt() ? 'pt' : String(IDIOMA.code || 'pt').slice(0, 5); nome = nome + (lg === 'pt' ? '' : ':' + lg);
     if (cache[nome]) return cache[nome];
     // frase fixa com a voz Puck (gerada uma vez no servidor e guardada também neste navegador)
-    var k = 'mka_frase_v4_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    var k = 'mka_frase_v5_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
     cache[nome] = (guard && (guard.audio || guard.mp3) ? Promise.resolve(guard)
-      : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome})})
+      : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome.split(':')[0], lang: lg})})
           .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))
       .then(paraBuffer);
     cache[nome].catch(function(){ delete cache[nome]; });
@@ -318,18 +355,17 @@
   }
   function emPt(){ return !(window.IDIOMA && IDIOMA.code && IDIOMA.code !== 'pt'); }
   // voz do aparelho só como recurso e só masculina (nunca a voz feminina por omissão)
-  function vozAparelho(texto, av, lang){
-    if (!window.speechSynthesis) return false;
+  function vozAparelho(texto, av, lang, fim){
+    if (!window.speechSynthesis){ if (fim) fim(); return false; }
     var vs = speechSynthesis.getVoices(), L = (lang || 'pt').slice(0, 2);
     var v = vs.find(function(x){ return x.lang.slice(0, 2) === L && /duarte|daniel|ant[oó]nio|jorge|diogo|male|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric/i.test(x.name); });
-    if (!v) return false;
+    if (!v){ if (fim) fim(); return false; }
     try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); u.voice = v; u.lang = v.lang; u.rate = 1.07; u.pitch = 1.05;
-      u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; }; speechSynthesis.speak(u); return true; }catch(e){ return false; }
+      u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; if (fim) fim(); }; speechSynthesis.speak(u); return true; }catch(e){ if (fim) fim(); return false; }
   }
   function dizer(nome, texto, av){
     if (!audioCtx()) return;
-    if (emPt()){ frase(nome).then(function(ab){ tocar(ab, av); }).catch(function(){}); return; }
-    vozAparelho(texto, av, IDIOMA.code);
+    frase(nome).then(function(ab){ tocar(ab, av); }).catch(function(){ if (!emPt()) vozAparelho(texto, av, IDIOMA.code); });
   }
   function quadro(t){
     requestAnimationFrame(quadro);
@@ -400,7 +436,12 @@
     document.getElementById('mka-tirar').addEventListener('click', function(){ imgDados = null; prev.hidden = true; });
     // áudio
     document.getElementById('mka-mic').addEventListener('click', alternarGravacao);
-    form.addEventListener('submit', function(e){ e.preventDefault(); enviar(txt.value.trim(), null); });
+    var envBt = document.getElementById('mka-env');
+    var atualizaEnv = function(){ var temTxt = !!txt.value.trim() || !!imgDados; envBt.classList.toggle('voz', !temTxt); envBt.innerHTML = temTxt ? ICON.seta : ICON.onda;
+      envBt.setAttribute('aria-label', temTxt ? 'Enviar' : 'Conversar por voz'); envBt.title = temTxt ? 'Enviar' : 'Conversar por voz'; };
+    txt.addEventListener('input', atualizaEnv); window.__mkaEnv = atualizaEnv;
+    form.addEventListener('submit', function(e){ e.preventDefault(); if (txt.value.trim() || imgDados){ enviar(txt.value.trim(), null); atualizaEnv(); } else if (modoVoz) terminarModoVoz(); else iniciarModoVoz(); });
+    document.getElementById('mka-vozfim').addEventListener('click', terminarModoVoz);
   }
 
   function abrir(){
@@ -414,11 +455,12 @@
     ola.classList.add('on'); clearTimeout(ola._t); ola._t = setTimeout(function(){ ola.classList.remove('on'); }, 2600);
     if (!msgs.childElementCount){
       if (!hist.length){ var esc = digita(); setTimeout(function(){ esc.remove(); bolha('assistant', BOAS[MODO] || BOAS.site); }, reduzir ? 0 : 700); }
-      else hist.forEach(function(m){ bolha(m.role, m.text, m.img); });
+      else hist.forEach(function(m){ var b = bolha(m.role, m.text, m.img); juntarImagens(b, m.imgs); });
     }
     setTimeout(function(){ txt.focus(); }, 250);
   }
   function fechar(){
+    terminarModoVoz();
     painel.hidden = true; bt.setAttribute('aria-expanded', 'false'); bt.focus();
     pararGravacao(true);
     // animação de despedida: o avatar salta, as faíscas piscam e agradece em voz alta
@@ -445,7 +487,7 @@
       var M = 1280, w = im.width, h = im.height, k = Math.min(1, M/Math.max(w, h));
       var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      imgDados = c.toDataURL('image/jpeg', .82); prev.querySelector('img').src = imgDados; prev.hidden = false; estado.textContent = ''; txt.focus();
+      imgDados = c.toDataURL('image/jpeg', .82); prev.querySelector('img').src = imgDados; prev.hidden = false; estado.textContent = ''; txt.focus(); if (window.__mkaEnv) __mkaEnv();
     }; im.src = r.result; };
     r.readAsDataURL(f);
   }
@@ -472,21 +514,88 @@
   function pararGravacao(cancela){ if (rec){ cancelar = !!cancela; try{ rec.stop(); }catch(e){} } }
 
   var pedidoVoz = 0;
-  function lerVoz(t, token){
-    if (!falar || !t) return;
-    var meu = ++pedidoVoz; if (!audioCtx()) return;
-    if (!token){ vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); return; }
-    estado.textContent = '🔊 A preparar a voz…';
-    fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt()})})
+  function lerVoz(t, token, fim){
+    var acabou = function(){ if (fim){ var f = fim; fim = null; f(); } };
+    if ((!falar && !modoVoz) || !t){ acabou(); return; }
+    var meu = ++pedidoVoz; if (!audioCtx()){ acabou(); return; }
+    var lg = emPt() ? 'pt' : IDIOMA.code;
+    if (!token){ vozAparelho(t, robTopo, lg, acabou); return; }
+    if (!modoVoz) estado.textContent = '🔊 A preparar a voz…'; else vozEstado('pensa', 'A preparar a resposta…');
+    fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt(), lang: lg})})
       .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; return d; }); })
       .then(paraBuffer)
-      .then(function(ab){ if (meu !== pedidoVoz || painel.hidden) return; estado.textContent = ''; tocar(ab, robTopo); })
-      .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); });
+      .then(function(ab){ if (meu !== pedidoVoz || painel.hidden){ return; } estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); tocar(ab, robTopo, acabou); })
+      .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, robTopo, lg, acabou); });
   }
 
-  function enviar(texto, audio){
-    if (ocupado) return;
-    if (!texto && !imgDados && !audio) return;
+  /* ---------- conversa por voz (como no ChatGPT): ouve, responde em voz alta e volta a ouvir ---------- */
+  var modoVoz = false, micStream = null, micAn = null, micBuf = null, vadT = null, recV = null, pedV = [], gravaV = false, falaMs = 0, silMs = 0, ruido = .01, calib = 0, inicioV = 0, estadoV = '';
+  function vozEstado(tipo, txtE, sub){
+    estadoV = tipo; var bar = document.getElementById('mka-vozbar'); bar.classList.toggle('pensa', tipo === 'pensa');
+    document.getElementById('mka-vozest').innerHTML = txtE + '<small>' + (sub || (tipo === 'ouve' ? 'Fale à vontade, eu respondo em voz alta' : tipo === 'fala' ? 'Pode responder quando eu acabar' : 'Um momento…')) + '</small>';
+  }
+  function iniciarModoVoz(){
+    if (modoVoz) return; if (!navigator.mediaDevices || !window.MediaRecorder){ estado.textContent = 'Este navegador não permite conversa por voz. Escreva a sua pergunta.'; return; }
+    audioCtx();
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}).then(function(st){
+      micStream = st; var src = ac.createMediaStreamSource(st); micAn = ac.createAnalyser(); micAn.fftSize = 1024; micBuf = new Float32Array(micAn.fftSize); src.connect(micAn);
+      modoVoz = true; document.getElementById('mka-vozbar').hidden = false; pararVoz(); ouvir();
+    }).catch(function(){ estado.textContent = 'Sem acesso ao microfone. Autorize o microfone no navegador.'; });
+  }
+  function ouvir(){
+    if (!modoVoz) return; vozEstado('ouve', 'A ouvir…'); gravaV = false; falaMs = 0; silMs = 0; calib = 0; clearInterval(vadT);
+    vadT = setInterval(function(){
+      if (!modoVoz || estadoV !== 'ouve') return;
+      micAn.getFloatTimeDomainData(micBuf); var q = 0; for (var i = 0; i < micBuf.length; i++) q += micBuf[i] * micBuf[i]; var rms = Math.sqrt(q / micBuf.length);
+      var orbe = document.getElementById('mka-orbe'); orbe.style.transform = 'scale(' + (1 + Math.min(.45, rms * 8)).toFixed(3) + ')';
+      if (calib < 10){ ruido = calib ? ruido * .8 + rms * .2 : rms; calib++; return; }
+      var lim = Math.max(.018, ruido * 2.6);
+      if (!gravaV){
+        if (rms > lim){ falaMs += 50; if (falaMs >= 150) comecarGravar(); } else { falaMs = 0; ruido = ruido * .97 + rms * .03; }
+      } else {
+        if (rms < lim){ silMs += 50; if (silMs >= 1200) acabarGravar(); } else silMs = 0;
+        if (Date.now() - inicioV > 30000) acabarGravar();
+      }
+    }, 50);
+  }
+  function comecarGravar(){
+    var tipo = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(function(t){ return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); }) || '';
+    try{ recV = new MediaRecorder(micStream, tipo ? {mimeType: tipo} : undefined); }catch(e){ return; }
+    pedV = []; gravaV = true; silMs = 0; inicioV = Date.now();
+    recV.ondataavailable = function(e){ if (e.data && e.data.size) pedV.push(e.data); };
+    recV.onstop = function(){
+      var blob = new Blob(pedV, {type: recV.mimeType || 'audio/webm'}); recV = null;
+      if (!modoVoz) return;
+      if (blob.size < 2500 || Date.now() - inicioV < 500){ ouvir(); return; }
+      vozEstado('pensa', 'A pensar…');
+      var fr = new FileReader(); fr.onload = function(){ enviar('', {data: String(fr.result).split(',')[1], tipo: blob.type}, function(){ if (modoVoz) ouvir(); }); }; fr.readAsDataURL(blob);
+    };
+    recV.start(); vozEstado('ouve', 'A ouvir…', 'Estou a ouvir — faça uma pausa quando terminar');
+  }
+  function acabarGravar(){ gravaV = false; estadoV = 'pensa'; try{ recV && recV.stop(); }catch(e){} }
+  function terminarModoVoz(){
+    if (!modoVoz) return; modoVoz = false; clearInterval(vadT); gravaV = false;
+    try{ recV && recV.stop(); }catch(e){} try{ micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    micStream = null; document.getElementById('mka-vozbar').hidden = true; pararVoz(); pedidoVoz++;
+  }
+
+  /* imagens do ecrã que o assistente mostra */
+  function zoom(src, leg){
+    var z = document.createElement('div'); z.className = 'mka-zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', leg || 'Imagem');
+    var im = document.createElement('img'); im.src = src; im.alt = leg || ''; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Fechar';
+    b.onclick = function(){ z.remove(); }; z.onclick = function(e){ if (e.target === z) z.remove(); }; z.appendChild(im); if (leg){ var p = document.createElement('div'); p.style.cssText = 'color:#e9e4ff;font-size:13px;text-align:center'; p.textContent = leg; z.appendChild(p); } z.appendChild(b); painel.appendChild(z); b.focus();
+  }
+  function juntarImagens(el, imgs){
+    if (!imgs || !imgs.length) return; var w = document.createElement('div'); w.className = 'mka-imgs';
+    imgs.slice(0, 3).forEach(function(m){ var b = document.createElement('button'); b.type = 'button'; b.title = 'Ver maior';
+      var im = document.createElement('img'); im.src = m.url; im.alt = m.titulo || 'Ecrã da app'; im.loading = 'lazy'; var sp = document.createElement('span'); sp.textContent = m.titulo || '';
+      b.appendChild(im); b.appendChild(sp); b.onclick = function(){ zoom(m.url, m.titulo); }; w.appendChild(b); });
+    el.appendChild(w); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function enviar(texto, audio, aoFim){
+    if (ocupado){ if (aoFim) aoFim(); return; }
+    if (!texto && !imgDados && !audio){ if (aoFim) aoFim(); return; }
     var img = imgDados; imgDados = null; prev.hidden = true; txt.value = '';
     var bolhaEu = null;
     if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }
@@ -507,8 +616,9 @@
         if (audio){ if (x.d && x.d.transcricao){ bolhaEu.textContent = '🎤 ' + x.d.transcricao; hist.push({role:'user', text: x.d.transcricao}); } else { bolhaEu.textContent = '🎤 (áudio)'; } }
         if (!x.ok || !x.d.reply) throw new Error();
         var resp = String(x.d.reply).replace(/\*\*/g, '');
-        hist.push({role:'assistant', text: resp}); guarda(); bolha('assistant', resp);
-        lerVoz(x.d.reply, x.d.voz_token);
+        var imgs = Array.isArray(x.d.imagens) ? x.d.imagens.filter(function(m){ return m && /^\/assets\/[\w.-]+\.(jpg|png|webp)$/.test(m.url); }) : [];
+        hist.push({role:'assistant', text: resp, imgs: imgs.length ? imgs : undefined}); guarda(); var bR = bolha('assistant', resp); juntarImagens(bR, imgs);
+        lerVoz(x.d.reply, x.d.voz_token, aoFim); aoFim = null;
         var a = x.d.acao;
         if (a && !(CFG.onAcao && CFG.onAcao(a, fechar))){
           if (a.tipo === 'whatsapp'){ var l = document.createElement('a'); l.className = 'mka-btn verde'; l.target = '_blank'; l.rel = 'noopener'; l.href = linkW(a.texto || 'Olá! Preciso de ajuda com o MkonPay.'); l.textContent = 'Falar com uma pessoa'; bolhaAcao(l); }
@@ -517,6 +627,7 @@
       .catch(function(){ esc.remove(); estado.textContent = '';
         if (audio && bolhaEu) bolhaEu.textContent = '🎤 (áudio)';
         bolha('assistant', 'Não consegui responder agora. Tente outra vez daqui a pouco' + (MODO === 'site' ? '.' : ', ou fale connosco no WhatsApp.'));
+        if (aoFim){ var f = aoFim; aoFim = null; setTimeout(f, 800); }
       })
       .then(function(){ ocupado = false; document.getElementById('mka-env').disabled = false; guarda(); });
   }

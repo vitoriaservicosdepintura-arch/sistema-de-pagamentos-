@@ -194,6 +194,11 @@
 @keyframes mkaVivo{0%{box-shadow:0 0 0 0 rgba(80,140,255,.7)}70%{box-shadow:0 0 0 14px rgba(80,140,255,0)}100%{box-shadow:0 0 0 0 rgba(80,140,255,0)}}\
 .mka-fala.fixa{opacity:1;transform:none}\
 @media (max-width:560px){#mka-painel{height:min(54vh,460px)}#mka-painel .mka-topo b{font-size:14.5px}}\
+#mka-painel.full{left:0 !important;right:0 !important;top:0 !important;bottom:0 !important;width:auto !important;height:auto !important;border-radius:0 !important;border:0}\
+#mka-painel.full .mka-topo{padding-top:calc(10px + env(safe-area-inset-top))}\
+#mka-painel.full .mka-form{padding-bottom:calc(8px + env(safe-area-inset-bottom))}\
+#mka-painel.full .mka-vozbar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}\
+.mka-m.agenda{align-self:center;background:rgba(47,214,107,.12);border:1px solid rgba(47,214,107,.4);color:#bff5d2;font-size:13px}\
 .mka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\
 @media (prefers-reduced-motion:reduce){.mka-rob,.mka-rob *,.mka-mao,#mka-painel,#mka-painel *,.mka-m,.mka-fala,.mka-brilho,.mka-onda{animation:none !important;transition:none !important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -240,7 +245,70 @@
     + '<label class="mka-sr" for="mka-txt">Mensagem</label><input type="text" id="mka-txt" autocomplete="off" placeholder="Escreva a sua pergunta…">'
     + '<button type="submit" class="mka-env voz" id="mka-env" aria-label="Conversar por voz" title="Conversar por voz">' + ICON.onda + '</button></form>'
     + '<div class="mka-vozbar" id="mka-vozbar" hidden><span class="mka-orbe" id="mka-orbe"></span><b id="mka-vozest">A ouvir…<small>Fale à vontade, eu respondo em voz alta</small></b><button type="button" id="mka-vozfim">Terminar</button></div>';
-  function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); }
+  function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); iniciarAgenda(); iniciarPessoal(); }
+
+  /* ---------- assistente pessoal (ecrã inicial): abre em ecrã inteiro ---------- */
+  var PESSOAL = /(^|[?&])assistente=1(&|$)/.test(location.search);
+  function iniciarPessoal(){
+    if (!PESSOAL) return;
+    painel.classList.add('full');
+    var tenta = 0, t = setInterval(function(){
+      tenta++;
+      var pronto = MODO === 'site' || document.body.classList.contains('logado');
+      if (pronto && painel.hidden){ clearInterval(t); abrir(); }
+      if (tenta > 120) clearInterval(t);
+    }, 500);
+  }
+
+  /* ---------- agendados: lembretes e tarefas para uma data/hora ---------- */
+  var AG_K = 'mka_agenda_' + MODO;
+  function lerAgenda(){ try{ return JSON.parse(localStorage.getItem(AG_K) || '[]'); }catch(e){ return []; } }
+  function gravarAgenda(l){ try{ localStorage.setItem(AG_K, JSON.stringify(l.slice(-60))); }catch(e){} }
+  function isoLocal(d){ var o = -d.getTimezoneOffset(), s = o >= 0 ? '+' : '-', p = function(n){ return String(Math.floor(Math.abs(n))).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + s + p(o / 60) + ':' + p(o % 60); }
+  function dataBonita(ms){ var d = new Date(ms); return d.toLocaleDateString('pt-PT', {weekday:'short', day:'2-digit', month:'2-digit'}) + ' às ' + d.toLocaleTimeString('pt-PT', {hour:'2-digit', minute:'2-digit'}); }
+  function notificar(txt){
+    try{
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      var op = {body: txt, icon: '/assistente/icon-192.png', badge: '/assistente/icon-192.png', tag: 'mka-' + Date.now()};
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification('Assistente MkonPay', op); else new Notification('Assistente MkonPay', op); });
+      else new Notification('Assistente MkonPay', op);
+    }catch(e){}
+  }
+  function pedirNotificacoes(){ try{ if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(function(){}); }catch(e){} }
+  var fila = [];
+  function correrAgendado(it, atrasado){
+    var quando = new Date(it.quando).toLocaleTimeString('pt-PT', {hour:'2-digit', minute:'2-digit'});
+    notificar((it.tipo === 'tarefa' ? '⚡ Tarefa: ' : '⏰ Lembrete: ') + it.texto);
+    if (painel.hidden && !mini) abrir();
+    var d = document.createElement('div'); d.className = 'mka-m agenda'; d.textContent = (it.tipo === 'tarefa' ? '⚡ Tarefa agendada' : '⏰ Lembrete') + (atrasado ? ' (era para as ' + quando + ')' : '') + ': ' + it.texto; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    var pedido = it.tipo === 'tarefa' && agente
+      ? '[TAREFA AGENDADA' + (atrasado ? ' (estava marcada para as ' + quando + ')' : '') + '] Faz agora na app: ' + it.texto
+      : '[LEMBRETE AGENDADO' + (atrasado ? ' (era para as ' + quando + ')' : '') + '] Lembra o utilizador disto numa frase curta e simpática, em voz alta: ' + it.texto + (it.tipo === 'tarefa' ? ' (o modo agente está desligado: pergunta se quer que o faças)' : '');
+    fila.push(pedido); processarFila();
+  }
+  function processarFila(){ if (ocupado || !fila.length) return; enviar(fila.shift(), null, null, true); }
+  function verAgenda(arranque){
+    var l = lerAgenda(), agora = Date.now(), mudou = false;
+    l.forEach(function(it){ if (!it.feito && it.quando <= agora){ it.feito = true; mudou = true; correrAgendado(it, arranque || agora - it.quando > 120000); } });
+    if (mudou) gravarAgenda(l);
+    processarFila();
+  }
+  function iniciarAgenda(){
+    if (MODO === 'site') return;
+    setTimeout(function(){ verAgenda(true); }, 4000);
+    setInterval(function(){ verAgenda(false); }, 15000);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) verAgenda(false); });
+  }
+  function aplicarAgenda(ag){
+    if (!ag) return; var l = lerAgenda(), msg = [];
+    (ag.cancelar || []).forEach(function(id){ var i = l.findIndex(function(x){ return x.id === id; }); if (i >= 0){ msg.push('❌ Cancelado: ' + l[i].texto); l.splice(i, 1); } });
+    (ag.novos || []).forEach(function(n){ var ms = Date.parse(n.quando); if (!ms || !n.texto) return; var it = {id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), quando: ms, texto: String(n.texto).slice(0, 300), tipo: n.tipo === 'tarefa' ? 'tarefa' : 'lembrete', feito: false};
+      l.push(it); msg.push('📅 Agendado para ' + dataBonita(ms) + ': ' + it.texto); });
+    gravarAgenda(l);
+    msg.forEach(function(t){ var d = document.createElement('div'); d.className = 'mka-m agenda'; d.textContent = t; msgs.appendChild(d); });
+    if (msg.length){ msgs.scrollTop = msgs.scrollHeight; pedirNotificacoes(); }
+  }
 
   /* ---------- lógica ---------- */
   var bt, robBt, robTopo, fala, msgs, form, txt, ola, mao, prev, estado, somBt;
@@ -482,7 +550,7 @@
     var atualizaEnv = function(){ var temTxt = !!txt.value.trim() || !!imgDados; envBt.classList.toggle('voz', !temTxt); envBt.innerHTML = temTxt ? ICON.seta : ICON.onda;
       envBt.setAttribute('aria-label', temTxt ? 'Enviar' : 'Conversar por voz'); envBt.title = temTxt ? 'Enviar' : 'Conversar por voz'; };
     txt.addEventListener('input', atualizaEnv); window.__mkaEnv = atualizaEnv;
-    form.addEventListener('submit', function(e){ e.preventDefault(); if (txt.value.trim() || imgDados){ enviar(txt.value.trim(), null); atualizaEnv(); } else if (modoVoz) terminarModoVoz(); else iniciarModoVoz(); });
+    form.addEventListener('submit', function(e){ e.preventDefault(); if (MODO !== 'site' && lerAgenda().length) pedirNotificacoes(); if (txt.value.trim() || imgDados){ enviar(txt.value.trim(), null); atualizaEnv(); } else if (modoVoz) terminarModoVoz(); else iniciarModoVoz(); });
     document.getElementById('mka-vozfim').addEventListener('click', terminarModoVoz);
   }
 
@@ -742,7 +810,7 @@
     if (!texto && !imgDados && !audio){ if (aoFim) aoFim(); return; }
     var img = oculto ? null : imgDados; if (!oculto){ imgDados = null; prev.hidden = true; txt.value = ''; if (window.__mkaEnv) __mkaEnv(); }
     if (img) ultimaImg = img;
-    if (!oculto) rondas = 0;
+    if (!oculto || /^\[(TAREFA|LEMBRETE)/.test(texto)) rondas = 0;
     var bolhaEu = null;
     if (oculto) hist.push({role:'user', text: texto, oculto: true});
     else if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }
@@ -756,6 +824,8 @@
       idioma: (window.IDIOMA && IDIOMA.code !== 'pt') ? {code: IDIOMA.code, nome: IDIOMA.nome} : null };
     if (img) corpo.imagem = img;
     if (audio) corpo.audio = audio;
+    if (MODO !== 'site'){ var agora = new Date(); corpo.agora = isoLocal(agora); corpo.fuso = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '';
+      corpo.agenda = lerAgenda().filter(function(x){ return !x.feito; }).map(function(x){ return {id: x.id, quando: isoLocal(new Date(x.quando)), texto: x.texto, tipo: x.tipo}; }).slice(0, 30); }
     if (agente && MODO !== 'site'){ try{ corpo.agente = ecra(); corpo.agente.imagem_no_chat = !!ultimaImg; corpo.agente.ronda = rondas; }catch(e){} }
     var continuar = false;
     fetch(URL_IA, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(corpo)})
@@ -767,6 +837,7 @@
         var resp = String(x.d.reply).replace(/\*\*/g, '');
         var imgs = Array.isArray(x.d.imagens) ? x.d.imagens.filter(function(m){ return m && /^\/assets\/[\w.-]+\.(jpg|png|webp)$/.test(m.url); }) : [];
         var acoes = Array.isArray(x.d.acoes) ? x.d.acoes : [];
+        aplicarAgenda(x.d.agenda);
         var interino = acoes.length && agente && x.d.continuar;
         hist.push({role:'assistant', text: resp, imgs: imgs.length ? imgs : undefined, oculto: interino || undefined}); guarda();
         if (interino) passo(resp); else { var bR = bolha('assistant', resp); juntarImagens(bR, imgs); }
@@ -790,7 +861,7 @@
         bolha('assistant', 'Não consegui responder agora. Tente outra vez daqui a pouco' + (MODO === 'site' ? '.' : ', ou fale connosco no WhatsApp.'));
         if (aoFim){ var f = aoFim; aoFim = null; setTimeout(f, 800); }
       })
-      .then(function(){ if (continuar) return; ocupado = false; document.getElementById('mka-env').disabled = false; guarda(); });
+      .then(function(){ if (continuar) return; ocupado = false; document.getElementById('mka-env').disabled = false; guarda(); setTimeout(processarFila, 1500); });
   }
 
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);

@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
+<script>if(/github\.io$/.test(location.hostname))location.replace("https://mkonpay.vercel.app/assistente/");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assistente MkonPay</title>
 <meta name="theme-color" content="#1b1540">
@@ -26,7 +27,7 @@
 <body>
 <div class="abre" id="abre"><img src="icon-192.png" alt=""><b>Assistente MkonPay</b><small>A preparar…</small></div>
 <button id="inst" type="button">📲 Pôr o assistente no ecrã inicial</button>
-<iframe id="app" title="MkonPay com o assistente" src="/app/?assistente=1" allow="microphone; autoplay; clipboard-write"></iframe>
+<iframe id="app" title="MkonPay com o assistente" src="../app/?assistente=1" allow="microphone; autoplay; clipboard-write"></iframe>
 <script>
   // abre a app com o assistente em ecrã inteiro (a sessão é a mesma da app MkonPay neste aparelho)
   document.getElementById('app').addEventListener('load',function(){ setTimeout(function(){ var a=document.getElementById('abre'); a.style.opacity=0; setTimeout(function(){ a.remove(); },450); },500); });
@@ -35,7 +36,7 @@
   window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pedido=e; bi.classList.add('on'); });
   bi.addEventListener('click',function(){ if(!pedido) return; pedido.prompt(); pedido.userChoice.finally(function(){ pedido=null; bi.classList.remove('on'); }); });
   window.addEventListener('appinstalled',function(){ bi.classList.remove('on'); });
-  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{scope:'/assistente/'}).catch(function(){});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 </script>
 </body>
 </html>

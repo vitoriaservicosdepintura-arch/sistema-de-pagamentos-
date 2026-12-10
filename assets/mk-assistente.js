@@ -270,7 +270,7 @@
   function notificar(txt){
     try{
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      var op = {body: txt, icon: '/assistente/icon-192.png', badge: '/assistente/icon-192.png', tag: 'mka-' + Date.now()};
+      var op = {body: txt, icon: new URL('../assistente/icon-192.png', location.href).href, badge: new URL('../assistente/icon-192.png', location.href).href, tag: 'mka-' + Date.now()};
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function(r){ if (r && r.showNotification) r.showNotification('Assistente MkonPay', op); else new Notification('Assistente MkonPay', op); });
       else new Notification('Assistente MkonPay', op);
     }catch(e){}

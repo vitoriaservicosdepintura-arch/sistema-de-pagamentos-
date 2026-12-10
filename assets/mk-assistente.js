@@ -282,7 +282,7 @@
   function frase(nome){
     if (cache[nome]) return cache[nome];
     // frase fixa com a voz Puck (gerada uma vez no servidor e guardada também neste navegador)
-    var k = 'mka_frase_v2_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    var k = 'mka_frase_v3_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
     cache[nome] = (guard && (guard.audio || guard.mp3) ? Promise.resolve(guard)
       : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome})})
           .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))

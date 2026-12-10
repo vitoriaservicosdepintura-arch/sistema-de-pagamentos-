@@ -259,7 +259,7 @@
   function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); iniciarAgenda(); iniciarPessoal(); vigiarAvisos(); }
 
   /* ---------- saudação com o nome do cadastro e a hora do aparelho ---------- */
-  var SAUDA_K = 'mka_sauda_v1', ultimaSauda = 0, saudando = false;
+  var SAUDA_K = 'mka_sauda_v2', ultimaSauda = 0, saudando = false;
   function nomeUser(){
     try { var n = String((CFG.nome && CFG.nome()) || '').trim().split(/\s+/)[0] || ''; n = n.replace(/[^\p{L}\p{M}'-]/gu, '').slice(0, 30);
       return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; } catch (e) { return ''; }
@@ -271,8 +271,9 @@
     return deNovo ? 'Olá de novo' + n + '! Bora continuar? O que quer que eu faça agora?'
       : {dia: 'Bom dia', tarde: 'Boa tarde', noite: 'Boa noite'}[p] + n + '! Que bom ter você por aqui. Bora trabalhar? O que quer que eu faça?';
   }
+  try{ if (!localStorage.getItem('mka_nuvem_v2')){ localStorage.removeItem('mka_nuvem_off'); localStorage.setItem('mka_nuvem_v2','1'); } }catch(e){}
   function nuvemOff(){ try{ return Date.now() < (+localStorage.getItem('mka_nuvem_off') || 0); }catch(e){ return false; } }
-  function marcaNuvemOff(){ try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 5 * 60000)); }catch(e){} }
+  function marcaNuvemOff(){ try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 60000)); }catch(e){} }
   function tocarGuardado(v, fim){
     if (!audioCtx()){ fim(); return; }
     var vai = function(){ paraBuffer(v).then(function(ab){ if (painel.hidden){ fim(); return; } tocar(ab, avAtivo(), fim); }).catch(fim); };
@@ -395,7 +396,7 @@
     if (c.fecha || !falarCurto(c.txt, depois)) { if (!c.fecha) depois(); else setTimeout(depois, 700); }
   }
   // frases curtas com a voz do assistente, guardadas no aparelho depois da 1.ª vez
-  var CURTAS_K = 'mka_curtas_v1';
+  var CURTAS_K = 'mka_curtas_v2';
   function falarCurto(t, fim){
     if (!falar && !modoVoz) return false;
     var g = {}; try { g = JSON.parse(localStorage.getItem(CURTAS_K) || '{}') || {}; } catch (e) {}
@@ -629,6 +630,8 @@
     if (!ac){ ac = new C(); an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .35; abuf = new Float32Array(an.fftSize); fbuf = new Float32Array(an.frequencyBinCount); an.connect(ac.destination); }
     if (ac.state === 'suspended') ac.resume(); return ac;
   }
+  (function(){ var desb = function(){ try{ audioCtx(); }catch(e){} if (ac && ac.state === 'running'){ ['pointerdown','keydown','touchend'].forEach(function(e){ document.removeEventListener(e, desb, true); }); } };
+    ['pointerdown','keydown','touchend'].forEach(function(e){ document.addEventListener(e, desb, true); }); })();
   function pararVoz(){
     if (fonte){ try{ fonte.onended = null; fonte.stop(); }catch(e){} fonte = null; }
     sint = 0; AVS.forEach(function(a){ a.fala = false; a.cv.parentNode.classList.remove('fala'); });
@@ -638,6 +641,7 @@
     pararVoz(); if (!ac) return;
     var s = ac.createBufferSource(); s.buffer = ab; s.connect(an); fonte = s; avFala = av; av.fala = true; av.cv.parentNode.classList.add('fala');
     s.onended = function(){ if (fonte === s){ fonte = null; av.fala = false; av.cv.parentNode.classList.remove('fala'); } if (fim) fim(); };
+    if (ac.state !== 'running'){ ac.resume().then(function(){ if (fonte === s) s.start(); }).catch(function(){ if (fim) fim(); }); return; }
     s.start();
   }
   function pcmBuffer(b64, rate){
@@ -655,7 +659,7 @@
     var lg = emPt() ? 'pt' : String(IDIOMA.code || 'pt').slice(0, 5); nome = nome + (lg === 'pt' ? '' : ':' + lg);
     if (cache[nome]) return cache[nome];
     // frase fixa com a voz Puck (gerada uma vez no servidor e guardada também neste navegador)
-    var k = 'mka_frase_v5_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    var k = 'mka_frase_v6_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
     cache[nome] = (guard && (guard.audio || guard.mp3) ? Promise.resolve(guard)
       : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome.split(':')[0], lang: lg})})
           .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))
@@ -668,11 +672,12 @@
   function vozAparelho(texto, av, lang, fim){
     if (!window.speechSynthesis){ if (fim) fim(); return false; }
     var vs = speechSynthesis.getVoices(), L = (lang || 'pt').slice(0, 2);
+    if (!vs.length && !vozAparelho._esperou){ vozAparelho._esperou = 1; var feito = 0, seg = function(){ if (feito) return; feito = 1; if (!vozAparelho(texto, av, lang, fim) && fim) fim(); };
+      try{ speechSynthesis.addEventListener('voiceschanged', seg, {once: true}); }catch(e){} setTimeout(seg, 1200); return true; }
     var daL = vs.filter(function(x){ return x.lang.replace('_', '-').slice(0, 2).toLowerCase() === L; });
     var pref = L === 'pt' ? daL.filter(function(x){ return /pt.PT/i.test(x.lang.replace('_', '-')); }).concat(daL) : daL;
     var v = pref.find(function(x){ return /duarte|daniel|ant[oó]nio|jorge|diogo|male|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric|pmj|jmn|ptd|-x-.*m.?-/i.test(x.name); }) || pref[0];
-    if (!v){ if (fim) fim(); return false; }
-    try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); u.voice = v; u.lang = v.lang; u.rate = 1.07; u.pitch = 1.05;
+    try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = L === 'pt' ? 'pt-PT' : (lang || 'en'); u.rate = 1.07; u.pitch = 1.05;
       u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; if (fim) fim(); }; speechSynthesis.speak(u); return true; }catch(e){ if (fim) fim(); return false; }
   }
   function dizer(nome, texto, av){
@@ -861,7 +866,7 @@
       .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; return d; }); })
       .then(paraBuffer)
       .then(function(ab){ clearTimeout(tempo); if (desistiu || meu !== pedidoVoz || painel.hidden){ return; } estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); tocar(ab, avAtivo(), acabou); })
-      .catch(function(){ clearTimeout(tempo); try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 5 * 60000)); }catch(e){} if (desistiu || meu !== pedidoVoz) return; aparelho(); });
+      .catch(function(){ clearTimeout(tempo); if (!desistiu){ try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 60000)); }catch(e){} } if (desistiu || meu !== pedidoVoz) return; aparelho(); });
   }
 
   /* ---------- conversa por voz (como no ChatGPT): ouve, responde em voz alta e volta a ouvir ---------- */

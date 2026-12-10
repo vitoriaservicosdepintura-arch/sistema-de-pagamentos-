@@ -273,14 +273,20 @@
     for (var i = 0; i < n; i++){ var v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v > 32767) v -= 65536; ch[i] = v / 32768; }
     return ab;
   }
+  // áudio do servidor: PCM 16-bit (audio + rate) ou MP3 (mp3) → AudioBuffer
+  function paraBuffer(d){
+    if (d.mp3){ var bin = atob(d.mp3), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return new Promise(function(ok, falha){ ac.decodeAudioData(u.buffer, ok, falha); }); }
+    return Promise.resolve(pcmBuffer(d.audio, d.rate));
+  }
   function frase(nome){
     if (cache[nome]) return cache[nome];
     // frase fixa com a voz Puck (gerada uma vez no servidor e guardada também neste navegador)
-    var k = 'mka_frase_v1_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
-    cache[nome] = (guard && guard.audio ? Promise.resolve(guard)
+    var k = 'mka_frase_v2_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    cache[nome] = (guard && (guard.audio || guard.mp3) ? Promise.resolve(guard)
       : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome})})
-          .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.audio) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))
-      .then(function(d){ return pcmBuffer(d.audio, d.rate); });
+          .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))
+      .then(paraBuffer);
     cache[nome].catch(function(){ delete cache[nome]; });
     return cache[nome];
   }
@@ -435,8 +441,9 @@
     if (!token){ vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); return; }
     estado.textContent = '🔊 A preparar a voz…';
     fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt()})})
-      .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d.audio) throw 0; return d; }); })
-      .then(function(d){ if (meu !== pedidoVoz || painel.hidden) return; estado.textContent = ''; tocar(pcmBuffer(d.audio, d.rate), robTopo); })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; return d; }); })
+      .then(paraBuffer)
+      .then(function(ab){ if (meu !== pedidoVoz || painel.hidden) return; estado.textContent = ''; tocar(ab, robTopo); })
       .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, robTopo, emPt() ? 'pt' : IDIOMA.code); });
   }
 

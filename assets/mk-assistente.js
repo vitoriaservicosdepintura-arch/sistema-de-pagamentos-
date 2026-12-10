@@ -335,6 +335,75 @@
       .catch(function(){ if (!vozAparelho(lista.join('. '), avAtivo(), emPt() ? 'pt' : IDIOMA.code, depois)) depois(); });
   }
 
+  /* ---------- ordens rápidas (abrir, fechar, encerrar…): feitas logo, sem esperar pela IA ---------- */
+  var ABAS_ORD = [
+    ['fin', 'o Painel', /\b(painel|inicio|principal|dashboard)\b/],
+    ['despesas', 'o Financeiro', /\b(financeiro|financas|despesas?|entradas?|saidas?|gastos?|caixa|movimentos?)\b/],
+    ['equipa', 'a Equipa', /\b(equipa|equipe|trabalhadores?|funcionarios?|colaboradores?|pessoal)\b/],
+    ['registo', 'os Pagamentos', /\b(pagamentos?|horas?|registos?|registro|ponto|salarios?)\b/],
+    ['relat', 'o Relatório total', /\brelatorios?\b/],
+    ['resumo', 'o Resumo', /\bresumos?\b/],
+    ['obras', 'as Obras', /\b(obras?|servicos?|projetos?|trabalhos)\b/],
+    ['carteira', 'as Metas', /\b(metas?|carteira|poupancas?|objetivos?)\b/],
+    ['pedidos', 'os Lembretes', /\b(lembretes?|pedidos?|agenda|tarefas?)\b/],
+    ['empresa', 'o Cadastro', /\b(cadastro|empresa|perfil|setor|dados)\b/],
+    ['clientes', 'a Central de clientes', /\b(clientes|central|crm|assinantes)\b/]
+  ];
+  function normaliza(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function comandoLocal(texto){
+    if (MODO === 'site') return null;
+    var t = normaliza(texto).replace(/^(por favor|assistente|ok|olha|ei|hey|entao|agora)\s+/, '').replace(/\s+(por favor|ai|agora|ja)$/, '');
+    if (!t || t.split(' ').length > 7) return null;
+    var fim = /^(fecha|fechar|feche|fecho|encerra|encerrar|encerre|termina|terminar|termine|sai|sair|tchau|adeus|ate ja|ate logo|desliga|desligar|chega|pode fechar)\b/;
+    if (fim.test(t)){
+      var resto = t.replace(fim, '').replace(/^\s*(o|a|os|as|esta|este|essa|esse|isto|isso)\s*/, '').trim();
+      if (/^(janela|formulario|ecra|popup|aviso)/.test(resto)){
+        var jan = Array.prototype.slice.call(document.querySelectorAll('[role=dialog],.modal,.folha,.sheet,.overlay,dialog')).filter(function(e){ return visivel(e) && !e.closest('#mka-painel'); }).pop();
+        var bf = jan && Array.prototype.slice.call(jan.querySelectorAll('button,[data-act]')).filter(function(b){ return visivel(b) && /^(fechar|cancelar|voltar|×|✕|x)$/i.test((b.innerText || b.getAttribute('aria-label') || '').trim()) || /fechar|cancel/i.test(b.dataset.act || ''); })[0];
+        if (bf){ bf.click(); return {txt: 'Fechei a janela.'}; }
+        return null;
+      }
+      if (/^(conversa por voz|voz|microfone|audio)$/.test(resto)) return {txt: 'Conversa por voz terminada.', faz: terminarModoVoz};
+      if (!resto || /^(assistente|chat|conversa|tudo|app)$/.test(resto)) return {txt: 'Até já! 👋', faz: function(){ fechar(); }, fecha: true};
+      return null;
+    }
+    if (/^(minimiza|minimizar|minimize|esconde|esconder|baixa)\b/.test(t)) return {txt: 'Fico aqui em baixo 😊', faz: minimizar};
+    var abre = /^(abre|abrir|abra|abri|vai (para|pra|ao|a|as|aos)|va (para|pra|ao|a)|ir (para|pra|ao|a)|mostra|mostrar|mostre|entra (em|no|na)|entrar (em|no|na)|leva me (ao|a|para)|quero ver|ver)\b/;
+    if (!abre.test(t)) return null;
+    var alvo = t.replace(abre, '').trim();
+    if (/\b(nova|novo|criar|cria|adicionar|lancar|registar|registrar)\b/.test(alvo)) return null;   // pedidos de criar algo seguem para o agente
+    for (var i = 0; i < ABAS_ORD.length; i++){
+      var a = ABAS_ORD[i]; if (!a[2].test(alvo)) continue;
+      if (!document.querySelector('main > section[data-tab="' + a[0] + '"]') && !document.querySelector('#tabbar [data-tab-btn="' + a[0] + '"]')) continue;
+      return {txt: 'Pronto, abri ' + a[1] + '.', aba: a[0]};
+    }
+    return null;
+  }
+  function fazerComando(c, aoFim){
+    if (c.aba){ var b2 = document.querySelector('#tabbar [data-tab-btn="' + c.aba + '"]');
+      if (typeof window.mostrarTab === 'function' && document.querySelector('main > section[data-tab="' + c.aba + '"]')) window.mostrarTab(c.aba); else if (b2) b2.click(); }
+    bolha('assistant', c.txt); hist.push({role: 'assistant', text: c.txt}); guarda();
+    var depois = function(){ if (c.faz) c.faz(); if (aoFim && !c.fecha) aoFim(); };
+    if (c.fecha || !falarCurto(c.txt, depois)) { if (!c.fecha) depois(); else setTimeout(depois, 700); }
+  }
+  // frases curtas com a voz do assistente, guardadas no aparelho depois da 1.ª vez
+  var CURTAS_K = 'mka_curtas_v1';
+  function falarCurto(t, fim){
+    if (!falar && !modoVoz) return false;
+    var g = {}; try { g = JSON.parse(localStorage.getItem(CURTAS_K) || '{}') || {}; } catch (e) {}
+    var k = (emPt() ? 'pt|' : IDIOMA.code + '|') + t;
+    if (g[k]){ tocarGuardado(g[k], fim); return true; }
+    fetch(URL_IA, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({confirma: t})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (!d || !d.voz_token) throw 0;
+        return fetch(URL_VOZ, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tts: d.reply, token: d.voz_token, pt: emPt(), lang: emPt() ? 'pt' : IDIOMA.code})}).then(function(r){ return r.json(); }); })
+      .then(function(v){ if (!v || !(v.audio || v.mp3)) throw 0; var it = {audio: v.audio, rate: v.rate, mp3: v.mp3, em: Date.now()};
+        try { var ks = Object.keys(g).sort(function(a, b){ return g[a].em - g[b].em; }); while (ks.length > 14) delete g[ks.shift()]; g[k] = it; localStorage.setItem(CURTAS_K, JSON.stringify(g)); } catch (e) {}
+        tocarGuardado(it, fim); })
+      .catch(function(){ fim(); });
+    return true;
+  }
+
   /* ---------- instalar o assistente no ecrã inicial (cartão no chat) ---------- */
   var INST_K = 'mka_inst_cartao';
   function instalado(){ try { return matchMedia('(display-mode: standalone)').matches || (window.top !== window && window.top.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
@@ -435,7 +504,7 @@
     fala.classList.remove('on', 'fixa'); msgs.scrollTop = msgs.scrollHeight;
   }
   var hist = [], imgDados = null, falar = false, ocupado = false, agente = false, ultimaImg = null;
-  try{ agente = MODO !== 'site' && localStorage.getItem('mka_agente') === '1'; }catch(e){}
+  try{ agente = MODO !== 'site' && localStorage.getItem('mka_agente') !== '0'; }catch(e){}
   try{ hist = JSON.parse(sessionStorage.getItem(CHAVE) || '[]'); }catch(e){}
   falar = true; try{ falar = localStorage.getItem('mka_voz2') !== '0'; }catch(e){}
   var guarda = function(){ try{ sessionStorage.setItem(CHAVE, JSON.stringify(hist.slice(-30))); }catch(e){} };
@@ -767,45 +836,82 @@
   function iniciarModoVoz(){
     if (modoVoz) return; if (!navigator.mediaDevices || !window.MediaRecorder){ estado.textContent = 'Este navegador não permite conversa por voz. Escreva a sua pergunta.'; return; }
     audioCtx();
-    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}).then(function(st){
-      micStream = st; var src = ac.createMediaStreamSource(st); micAn = ac.createAnalyser(); micAn.fftSize = 1024; micBuf = new Float32Array(micAn.fftSize); src.connect(micAn);
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true, channelCount:1}}).then(function(st){
+      micStream = st; var src = ac.createMediaStreamSource(st); micAn = ac.createAnalyser(); micAn.fftSize = 2048; micAn.smoothingTimeConstant = 0;
+      micBuf = new Float32Array(micAn.fftSize); micF = new Float32Array(micAn.frequencyBinCount); src.connect(micAn);
       modoVoz = true; document.getElementById('mka-vozbar').hidden = false; pararVoz(); ouvir();
     }).catch(function(){ estado.textContent = 'Sem acesso ao microfone. Autorize o microfone no navegador.'; });
   }
+  /* deteção de voz humana: tom de voz (70–400 Hz), energia na banda da fala e espectro não plano.
+     Vento e ruído (espectro plano ou só graves) e música contínua (sem as pausas entre sílabas) não contam. */
+  var micF = null, janelaV = [], picoV = 0, ultVale = 0, vozMs = 0, vales = 0, ultVoz = 0;
+  function vozHumana(rms, lim){
+    if (rms < lim) return false;
+    var sr = ac.sampleRate, n = micBuf.length, minL = Math.floor(sr / 400), maxL = Math.min(n >> 1, Math.floor(sr / 70)), e0 = 0, i, L;
+    for (i = 0; i < n; i++) e0 += micBuf[i] * micBuf[i];
+    var melhor = 0;
+    for (L = minL; L <= maxL; L++){ var soma = 0; for (i = 0; i < n - L; i += 2) soma += micBuf[i] * micBuf[i + L]; var r = soma / (e0 * (n - L) / (2 * n) + 1e-9); if (r > melhor) melhor = r; }
+    if (melhor < .38) return false;
+    micAn.getFloatFrequencyData(micF);
+    var hz = sr / micAn.fftSize, tot = 0, banda = 0, sl = 0, sp = 0, c = 0;
+    for (var k = 1; k < micF.length; k++){ var f = k * hz; if (f < 80 || f > 8000) continue; var pw = Math.pow(10, micF[k] / 10) + 1e-14; tot += pw;
+      if (f >= 250 && f <= 3800) banda += pw; if (f >= 300 && f <= 4000){ sl += Math.log(pw); sp += pw; c++; } }
+    var plano = c ? Math.exp(sl / c) / (sp / c) : 1;
+    return banda / (tot + 1e-14) > .5 && plano < .32;
+  }
+  function novoRec(){
+    var tipo = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(function(t){ return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); }) || '';
+    var r; try{ r = new MediaRecorder(micStream, tipo ? {mimeType: tipo, audioBitsPerSecond: 32000} : undefined); }catch(e){ return null; }
+    var partes = []; r.ondataavailable = function(e){ if (e.data && e.data.size) partes.push(e.data); }; r._partes = partes; r._t = Date.now(); r.start(); return r;
+  }
+  // grava sempre em fundo (para não cortar a primeira sílaba) e renova a gravação enquanto ninguém fala
   function ouvir(){
-    if (!modoVoz) return; vozEstado('ouve', 'A ouvir…'); gravaV = false; falaMs = 0; silMs = 0; calib = 0; clearInterval(vadT);
+    if (!modoVoz) return; vozEstado('ouve', 'A ouvir…'); gravaV = false; falaMs = 0; silMs = 0; calib = 0; janelaV = []; clearInterval(vadT);
+    try{ if (recV && recV.state !== 'inactive'){ recV.onstop = null; recV.stop(); } }catch(e){} recV = novoRec();
     vadT = setInterval(function(){
       if (!modoVoz || estadoV !== 'ouve') return;
       micAn.getFloatTimeDomainData(micBuf); var q = 0; for (var i = 0; i < micBuf.length; i++) q += micBuf[i] * micBuf[i]; var rms = Math.sqrt(q / micBuf.length);
       var orbe = document.getElementById('mka-orbe'); orbe.style.transform = 'scale(' + (1 + Math.min(.45, rms * 8)).toFixed(3) + ')';
       if (calib < 10){ ruido = calib ? ruido * .8 + rms * .2 : rms; calib++; return; }
-      var lim = Math.max(.018, ruido * 2.6);
+      var lim = Math.max(.012, ruido * 2.2), voz = vozHumana(rms, lim), agora = Date.now();
       if (!gravaV){
-        if (rms > lim){ falaMs += 50; if (falaMs >= 150) comecarGravar(); } else { falaMs = 0; ruido = ruido * .97 + rms * .03; }
+        if (!voz) ruido = ruido * .97 + Math.min(rms, ruido * 3) * .03;
+        janelaV.push(voz ? 1 : 0); if (janelaV.length > 8) janelaV.shift();
+        if (janelaV.reduce(function(a, b){ return a + b; }, 0) >= 4) comecarGravar();
+        else if (recV && agora - recV._t > 8000){ try{ recV.onstop = null; recV.stop(); }catch(e){} recV = novoRec(); }
       } else {
-        if (rms < lim){ silMs += 50; if (silMs >= 1200) acabarGravar(); } else silMs = 0;
-        if (Date.now() - inicioV > 30000) acabarGravar();
+        // envelope: as pausas entre sílabas (vales) distinguem a fala de música ou de um som contínuo
+        picoV = Math.max(rms, picoV * .93);
+        if (rms < picoV * .45){ if (agora - ultVale > 120){ vales++; } ultVale = agora; }
+        if (voz){ vozMs += 50; ultVoz = agora; }
+        var falou = agora - inicioV, pausa = 1500 + Math.min(700, vozMs * .08);
+        var continuo = voz && agora - ultVale > 2500;            // som sem pausas há 2,5 s: música ou ruído
+        if (agora - ultVoz > pausa || (continuo && agora - ultVoz > 400) || falou > 60000) acabarGravar(continuo);
       }
     }, 50);
   }
   function comecarGravar(){
-    var tipo = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(function(t){ return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); }) || '';
-    try{ recV = new MediaRecorder(micStream, tipo ? {mimeType: tipo} : undefined); }catch(e){ return; }
-    pedV = []; gravaV = true; silMs = 0; inicioV = Date.now();
-    recV.ondataavailable = function(e){ if (e.data && e.data.size) pedV.push(e.data); };
-    recV.onstop = function(){
-      var blob = new Blob(pedV, {type: recV.mimeType || 'audio/webm'}); recV = null;
+    if (!recV) recV = novoRec(); if (!recV) return;
+    gravaV = true; silMs = 0; inicioV = Date.now(); ultVoz = inicioV; ultVale = inicioV; vozMs = 200; vales = 0; picoV = 0;
+    vozEstado('ouve', 'A ouvir…', 'Fale à vontade — eu espero que faça uma pausa');
+  }
+  function acabarGravar(musica){
+    var r = recV, dur = Date.now() - inicioV; recV = null; gravaV = false; estadoV = 'pensa'; clearInterval(vadT);
+    var taxaVales = vales / Math.max(1, dur / 1000);
+    var descartar = musica && taxaVales < 1.2 || vozMs < 400 || (dur > 2500 && taxaVales < .8);
+    if (!r){ ouvir(); return; }
+    r.onstop = function(){
       if (!modoVoz) return;
-      if (blob.size < 2500 || Date.now() - inicioV < 500){ ouvir(); return; }
+      var blob = new Blob(r._partes, {type: r.mimeType || 'audio/webm'});
+      if (descartar || blob.size < 2500){ ouvir(); return; }          // ruído, música, tosse…: continua a ouvir sem responder
       vozEstado('pensa', 'A pensar…');
       var fr = new FileReader(); fr.onload = function(){ enviar('', {data: String(fr.result).split(',')[1], tipo: blob.type}, function(){ if (modoVoz) ouvir(); }); }; fr.readAsDataURL(blob);
     };
-    recV.start(); vozEstado('ouve', 'A ouvir…', 'Estou a ouvir — faça uma pausa quando terminar');
+    try{ r.stop(); }catch(e){ ouvir(); }
   }
-  function acabarGravar(){ gravaV = false; estadoV = 'pensa'; try{ recV && recV.stop(); }catch(e){} }
   function terminarModoVoz(){
     if (!modoVoz) return; modoVoz = false; clearInterval(vadT); gravaV = false;
-    try{ recV && recV.stop(); }catch(e){} try{ micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    try{ if (recV){ recV.onstop = null; recV.stop(); } }catch(e){} recV = null; try{ micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
     micStream = null; document.getElementById('mka-vozbar').hidden = true; pararVoz(); pedidoVoz++;
     bt.classList.remove('vivo', 'fala'); if (mini){ fala.classList.remove('fixa'); falaBalao('Conversa por voz terminada.', 2000); }
   }
@@ -924,15 +1030,17 @@
     return {feitas: feitas, parar: false};
   }
 
-  function enviar(texto, audio, aoFim, oculto){
-    if (ocupado && !oculto){ if (aoFim) aoFim(); return; }
+  function enviar(texto, audio, aoFim, oculto, semBolha){
+    if (ocupado && !oculto && !semBolha){ if (aoFim) aoFim(); return; }
     if (!texto && !imgDados && !audio){ if (aoFim) aoFim(); return; }
+    if (!oculto && !semBolha && texto && !audio && !imgDados){ var cl = comandoLocal(texto); if (cl){ txt.value = ''; if (window.__mkaEnv) __mkaEnv(); bolha('user', texto); hist.push({role: 'user', text: texto}); fazerComando(cl, aoFim); return; } }
     var img = oculto ? null : imgDados; if (!oculto){ imgDados = null; prev.hidden = true; txt.value = ''; if (window.__mkaEnv) __mkaEnv(); }
     if (img) ultimaImg = img;
     if (!oculto || /^\[(TAREFA|LEMBRETE)/.test(texto)) rondas = 0;
     if (!oculto && texto && MODO !== 'site' && PEDE_INST.test(texto) && !instalado()) setTimeout(function(){ cartaoInstalar(true); }, 2500);
     var bolhaEu = null;
     if (oculto) hist.push({role:'user', text: texto, oculto: true});
+    else if (semBolha) {}
     else if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }
     else { bolhaEu = bolha('user', '🎤 …'); estado.textContent = 'A ouvir o seu áudio…'; }
     pedidoVoz++; pararVoz();
@@ -943,7 +1051,7 @@
       total_user: hist.filter(function(m){ return m.role === 'user' && !m.oculto; }).length + (audio ? 1 : 0),
       idioma: (window.IDIOMA && IDIOMA.code !== 'pt') ? {code: IDIOMA.code, nome: IDIOMA.nome} : null };
     if (img) corpo.imagem = img;
-    if (audio) corpo.audio = audio;
+    if (audio){ corpo.audio = audio; corpo.rapido = true; }
     if (MODO !== 'site'){ var agora = new Date(); corpo.agora = isoLocal(agora); corpo.fuso = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '';
       corpo.agenda = lerAgenda().filter(function(x){ return !x.feito; }).map(function(x){ return {id: x.id, quando: isoLocal(new Date(x.quando)), texto: x.texto, tipo: x.tipo}; }).slice(0, 30); }
     if (agente && MODO !== 'site'){ try{ corpo.agente = ecra(); corpo.agente.imagem_no_chat = !!ultimaImg; corpo.agente.ronda = rondas; }catch(e){} }
@@ -952,7 +1060,13 @@
       .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
       .then(async function(x){
         esc.remove(); estado.textContent = '';
+        if (audio && x.d && x.d.vazio){ bolhaEu.remove(); if (aoFim){ var f0 = aoFim; aoFim = null; f0(); } return; }   // só ruído: continua a ouvir sem responder
         if (audio){ if (x.d && x.d.transcricao){ bolhaEu.textContent = '🎤 ' + x.d.transcricao; hist.push({role:'user', text: x.d.transcricao}); } else { bolhaEu.textContent = '🎤 (áudio)'; } }
+        if (audio && x.d && x.d.comando_rapido){
+          var cr = comandoLocal(x.d.transcricao);
+          if (cr){ fazerComando(cr, aoFim); aoFim = null; return; }
+          continuar = true; ocupado = false; enviar(x.d.transcricao, null, aoFim, false, true); aoFim = null; return;   // não era uma ordem simples: segue para a IA
+        }
         if (!x.ok || !x.d.reply) throw new Error();
         var resp = String(x.d.reply).replace(/\*\*/g, '');
         var imgs = Array.isArray(x.d.imagens) ? x.d.imagens.filter(function(m){ return m && /^\/assets\/[\w.-]+\.(jpg|png|webp)$/.test(m.url); }) : [];

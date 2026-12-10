@@ -199,6 +199,8 @@
 #mka-painel.full .mka-form{padding-bottom:calc(8px + env(safe-area-inset-bottom))}\
 #mka-painel.full .mka-vozbar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}\
 .mka-m.agenda{align-self:center;background:rgba(47,214,107,.12);border:1px solid rgba(47,214,107,.4);color:#bff5d2;font-size:13px}\
+#mka-bt[data-n]::after{content:attr(data-n);position:absolute;z-index:4;left:44px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff3b5c;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}\
+.mka-m.aviso{align-self:stretch;background:rgba(255,183,0,.12);border:1px solid rgba(255,183,0,.45);color:#ffe7ad;font-size:13.5px}\
 .mka-inst{align-self:stretch;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(123,92,255,.22),rgba(47,214,107,.10));border:1px solid rgba(176,150,255,.45)}\
 .mka-inst img{width:54px;height:54px;border-radius:14px;flex:none}\
 .mka-inst b{display:block;font-size:14px;color:#fff}.mka-inst small{display:block;font-size:12px;color:#c9c3ee;margin-top:2px}\
@@ -251,7 +253,87 @@
     + '<label class="mka-sr" for="mka-txt">Mensagem</label><input type="text" id="mka-txt" autocomplete="off" placeholder="Escreva a sua pergunta…">'
     + '<button type="submit" class="mka-env voz" id="mka-env" aria-label="Conversar por voz" title="Conversar por voz">' + ICON.onda + '</button></form>'
     + '<div class="mka-vozbar" id="mka-vozbar" hidden><span class="mka-orbe" id="mka-orbe"></span><b id="mka-vozest">A ouvir…<small>Fale à vontade, eu respondo em voz alta</small></b><button type="button" id="mka-vozfim">Terminar</button></div>';
-  function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); iniciarAgenda(); iniciarPessoal(); }
+  function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); iniciarAgenda(); iniciarPessoal(); vigiarAvisos(); }
+
+  /* ---------- saudação com o nome do cadastro e a hora do aparelho ---------- */
+  var SAUDA_K = 'mka_sauda_v1', ultimaSauda = 0, saudando = false;
+  function nomeUser(){
+    try { var n = String((CFG.nome && CFG.nome()) || '').trim().split(/\s+/)[0] || ''; n = n.replace(/[^\p{L}\p{M}'-]/gu, '').slice(0, 30);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; } catch (e) { return ''; }
+  }
+  function periodo(){ var h = new Date().getHours(); return h >= 5 && h < 12 ? 'dia' : h >= 12 && h < 20 ? 'tarde' : 'noite'; }
+  // o mesmo texto que o servidor monta (português)
+  function textoSauda(p, nome, deNovo){
+    var n = nome ? ', ' + nome : '';
+    return deNovo ? 'Olá de novo' + n + '! Bora continuar? O que quer que eu faça agora?'
+      : {dia: 'Bom dia', tarde: 'Boa tarde', noite: 'Boa noite'}[p] + n + '! Que bom ter você por aqui. Bora trabalhar? O que quer que eu faça?';
+  }
+  function tocarGuardado(v, fim){
+    if (!audioCtx()){ fim(); return; }
+    var vai = function(){ paraBuffer(v).then(function(ab){ if (painel.hidden){ fim(); return; } tocar(ab, avAtivo(), fim); }).catch(fim); };
+    if (ac.state === 'running') vai();
+    else { // o navegador só deixa tocar depois de um toque: fala assim que a pessoa tocar no ecrã
+      var um = function(){ document.removeEventListener('pointerdown', um, true); audioCtx(); vai(); };
+      document.addEventListener('pointerdown', um, true); setTimeout(function(){ ac && ac.state !== 'running' && fim(); }, 1500);
+    }
+  }
+  function saudar(deNovo, depois){
+    saudando = true; ultimaSauda = Date.now();
+    var fim = function(){ saudando = false; if (depois){ var f = depois; depois = null; f(); } };
+    var p = periodo(), nome = nomeUser(), pt = emPt(), lg = pt ? 'pt' : String(IDIOMA.code || 'en').slice(0, 5);
+    var local = pt ? textoSauda(p, nome, deNovo) : '', chave = lg + '|' + p + '|' + nome + '|' + (deNovo ? 1 : 0);
+    var mostra = function(t){ ola.textContent = t.split(/[!.?]/)[0] + '! 😊'; ola.classList.add('on'); clearTimeout(ola._t); ola._t = setTimeout(function(){ ola.classList.remove('on'); }, 3200); bolha('assistant', t); };
+    var g = {}; try { g = JSON.parse(localStorage.getItem(SAUDA_K) || '{}') || {}; } catch (e) {}
+    if (g[chave] && g[chave].t){ mostra(g[chave].t); tocarGuardado(g[chave], fim); return; }
+    if (local) mostra(local);
+    fetch(URL_IA, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({saudacao: {nome: nome, periodo: p, de_novo: !!deNovo}, idioma: pt ? null : {code: IDIOMA.code, nome: IDIOMA.nome}})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.reply || !d.voz_token) throw 0;
+        if (!local) mostra(d.reply);
+        return fetch(URL_VOZ, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tts: d.reply, token: d.voz_token, pt: pt, lang: lg})})
+          .then(function(r){ return r.json().then(function(v){ if (!r.ok || !(v.audio || v.mp3)) throw 0; return v; }); })
+          .then(function(v){
+            var item = {t: d.reply, audio: v.audio, rate: v.rate, mp3: v.mp3, em: Date.now()};
+            try { var ks = Object.keys(g).sort(function(a, b){ return (g[a].em || 0) - (g[b].em || 0); }); while (ks.length > 3) delete g[ks.shift()]; g[chave] = item; localStorage.setItem(SAUDA_K, JSON.stringify(g)); }
+            catch (e) { try { var s1 = {}; s1[chave] = item; localStorage.setItem(SAUDA_K, JSON.stringify(s1)); } catch (e2) {} }
+            tocarGuardado(item, fim);
+          });
+      })
+      .catch(function(){ if (!local) mostra(BOAS[MODO] || BOAS.site); if (local && !vozAparelho(local, avAtivo(), 'pt', fim)) fim(); else if (!local) fim(); });
+  }
+
+  /* ---------- notificações da app: o assistente lê-as na hora ---------- */
+  var avisosFila = [], avisosVistos = {};
+  function vigiarAvisos(){
+    if (MODO === 'site' || !window.MutationObserver) return;
+    new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){
+      if (n.nodeType !== 1 || !n.classList || !n.classList.contains('toast-lb')) return;
+      var c = n.cloneNode(true); c.querySelectorAll('button,.to-av').forEach(function(x){ x.remove(); });
+      c.querySelectorAll('br').forEach(function(x){ x.replaceWith('. '); }); c.querySelectorAll('b,span,small,div').forEach(function(x){ x.append(' '); });
+      var t = (c.textContent || '').replace(/\s+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().slice(0, 220);
+      if (!t || (avisosVistos[t] && Date.now() - avisosVistos[t] < 90000)) return;
+      avisosVistos[t] = Date.now(); avisosFila.push(t); avisoNovo();
+    }); }); }).observe(document.body, {childList: true});
+  }
+  function avisoNovo(){
+    if (!avisosFila.length) return;
+    if (painel.hidden){ bt.dataset.n = avisosFila.length; falaBalao('🔔 ' + avisosFila[avisosFila.length - 1].slice(0, 90), 6000); return; }
+    if (mini) falaBalao('🔔 ' + avisosFila[avisosFila.length - 1].slice(0, 90), 6000);
+    lerAvisos();
+  }
+  function lerAvisos(){
+    if (!avisosFila.length || painel.hidden) return;
+    if (saudando || ocupado || gravaV || fonte){ clearTimeout(lerAvisos._t); lerAvisos._t = setTimeout(lerAvisos, 2500); return; }
+    var lista = avisosFila.splice(0, 3); bt.removeAttribute('data-n');
+    lista.forEach(function(t){ var d = document.createElement('div'); d.className = 'mka-m aviso'; d.textContent = '🔔 ' + t; msgs.appendChild(d); });
+    msgs.scrollTop = msgs.scrollHeight;
+    var depois = function(){ if (modoVoz && !gravaV) ouvir(); if (avisosFila.length) setTimeout(lerAvisos, 600); };
+    fetch(URL_IA, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({avisos: lista, idioma: emPt() ? null : {code: IDIOMA.code, nome: IDIOMA.nome}})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (!d || !d.reply) throw 0; lerVoz(d.reply, d.voz_token, depois, true); })
+      .catch(function(){ if (!vozAparelho(lista.join('. '), avAtivo(), emPt() ? 'pt' : IDIOMA.code, depois)) depois(); });
+  }
 
   /* ---------- instalar o assistente no ecrã inicial (cartão no chat) ---------- */
   var INST_K = 'mka_inst_cartao';
@@ -588,12 +670,21 @@
     audioCtx();
     if (!reduzir){ classeTemp(painel, 'abre', 900); setTimeout(function(){ brilhos(painel.querySelector('.mka-av')); }, 300); classeTemp(bt.querySelector('.mka-fx'), 'on', 1600); }
     var deNovo = hist.length > 0;
+    if (MODO !== 'site'){
+      // painéis: "Bom dia, <nome>!" conforme a hora do aparelho, dito em voz alta; depois lê as notificações
+      if (!msgs.childElementCount) hist.forEach(function(m){ if (m.oculto) return; var b = bolha(m.role, m.text, m.img); juntarImagens(b, m.imgs); });
+      if (Date.now() - ultimaSauda > 20 * 60000){
+        var esc0 = digita();
+        setTimeout(function(){ esc0.remove(); saudar(deNovo, lerAvisos); if (!deNovo) cartaoInstalar(); }, reduzir ? 0 : 500);
+      } else setTimeout(lerAvisos, 400);
+    } else {
     ola.textContent = deNovo ? 'Olá de novo! Em que posso ajudar? 😊' : 'Olá! Em que posso ajudar? 😊';
     setTimeout(function(){ dizer(deNovo ? 'ola2' : 'ola', ola.textContent, robTopo); }, reduzir ? 0 : 350);
     ola.classList.add('on'); clearTimeout(ola._t); ola._t = setTimeout(function(){ ola.classList.remove('on'); }, 2600);
     if (!msgs.childElementCount){
       if (!hist.length){ var esc = digita(); setTimeout(function(){ esc.remove(); bolha('assistant', BOAS[MODO] || BOAS.site); cartaoInstalar(); }, reduzir ? 0 : 700); }
       else hist.forEach(function(m){ if (m.oculto) return; var b = bolha(m.role, m.text, m.img); juntarImagens(b, m.imgs); });
+    }
     }
     setTimeout(function(){ txt.focus(); }, 250);
   }
@@ -652,9 +743,9 @@
   function pararGravacao(cancela){ if (rec){ cancelar = !!cancela; try{ rec.stop(); }catch(e){} } }
 
   var pedidoVoz = 0;
-  function lerVoz(t, token, fim){
+  function lerVoz(t, token, fim, forcar){
     var acabou = function(){ if (fim){ var f = fim; fim = null; f(); } };
-    if ((!falar && !modoVoz) || !t){ acabou(); return; }
+    if ((!falar && !modoVoz && !forcar) || !t){ acabou(); return; }
     var meu = ++pedidoVoz; if (!audioCtx()){ acabou(); return; }
     var lg = emPt() ? 'pt' : IDIOMA.code;
     if (!token){ vozAparelho(t, avAtivo(), lg, acabou); return; }

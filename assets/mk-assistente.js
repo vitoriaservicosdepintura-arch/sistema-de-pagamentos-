@@ -201,6 +201,9 @@
 .mka-m.agenda{align-self:center;background:rgba(47,214,107,.12);border:1px solid rgba(47,214,107,.4);color:#bff5d2;font-size:13px}\
 #mka-bt[data-n]::after{content:attr(data-n);position:absolute;z-index:4;left:44px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff3b5c;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}\
 .mka-m.aviso{align-self:stretch;background:rgba(255,183,0,.12);border:1px solid rgba(255,183,0,.45);color:#ffe7ad;font-size:13.5px}\
+.mka-m.mka-op{align-self:stretch;background:rgba(47,214,107,.13);border:1px solid rgba(47,214,107,.45);color:#d7f8e3;font-size:13.5px}\
+.mka-m.mka-op.erro{background:rgba(255,183,0,.12);border-color:rgba(255,183,0,.45);color:#ffe7ad}\
+.mka-m.mka-op button{margin-top:6px;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}\
 .mka-inst{align-self:stretch;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(123,92,255,.22),rgba(47,214,107,.10));border:1px solid rgba(176,150,255,.45)}\
 .mka-inst img{width:54px;height:54px;border-radius:14px;flex:none}\
 .mka-inst b{display:block;font-size:14px;color:#fff}.mka-inst small{display:block;font-size:12px;color:#c9c3ee;margin-top:2px}\
@@ -410,6 +413,24 @@
         clearTimeout(tempoC); if (!feito){ feito = true; tocarGuardado(it, fim); } })
       .catch(function(){ clearTimeout(tempoC); marcaNuvemOff(); aparelho(); });
     return true;
+  }
+
+  /* ---------- operações diretas na app (registar horas, repetir semana), com desfazer ---------- */
+  function fazerOperacoes(ops){
+    var API = window.MK_API; if (!API || MODO === 'site') return;
+    if (!agente){ var b0 = bolha('assistant', 'Para eu fazer isto por si, ligue o modo ⚡ (agente) no topo do chat.'); return; }
+    ops.slice(0, 4).forEach(function(op){
+      var fn = op && op.tipo === 'registar_horas' ? API.registarHoras : op && op.tipo === 'repetir_semana' ? API.repetirSemana : null;
+      if (!fn) return;
+      var r; try{ r = fn(op); }catch(e){ r = {ok: false, msg: 'Não consegui fazer isso agora.'}; }
+      var d = document.createElement('div'); d.className = 'mka-m mka-op' + (r.ok ? '' : ' erro'); d.textContent = r.msg;
+      if (r.desfazer){ var bt2 = document.createElement('button'); bt2.type = 'button'; bt2.textContent = '↩️ Desfazer';
+        bt2.addEventListener('click', function(){ try{ r.desfazer(); }catch(e){} bt2.remove(); d.textContent = '↩️ Desfeito: voltei a pôr como estava.'; d.classList.add('erro'); });
+        d.appendChild(document.createElement('br')); d.appendChild(bt2); }
+      msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+      hist.push({role: 'user', text: '[resultado na app: ' + r.msg + ']', oculto: true});
+    });
+    guarda();
   }
 
   /* ---------- instalar o assistente no ecrã inicial (cartão no chat) ---------- */
@@ -1093,6 +1114,7 @@
         var interino = acoes.length && agente && x.d.continuar;
         hist.push({role:'assistant', text: resp, imgs: imgs.length ? imgs : undefined, oculto: interino || undefined}); guarda();
         if (interino) passo(resp); else { var bR = bolha('assistant', resp); juntarImagens(bR, imgs); }
+        if (Array.isArray(x.d.operacoes) && x.d.operacoes.length) fazerOperacoes(x.d.operacoes);
         if (acoes.length && agente){
           ocupado = true; if (modoVoz) vozEstado('pensa', 'A trabalhar na app…');
           var res = await executar(acoes);

@@ -174,7 +174,7 @@
 .mka-zoom button{border:0;border-radius:10px;padding:8px 14px;background:var(--r);color:#fff;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}\
 .mka-vozbar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(180deg,rgba(13,10,31,.9),#0d0a1f);border-top:1px solid var(--l)}\
 .mka-vozbar[hidden]{display:none}\
-.mka-orbe{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fd0ff,#3b82f6 45%,#6d5cff);box-shadow:0 0 20px rgba(80,130,255,.6);transition:transform .08s}\
+.mka-orbe{flex:none;width:46px;height:46px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#9fd0ff,#3b82f6 45%,#6d5cff);box-shadow:0 0 20px rgba(80,130,255,.6);transition:transform .08s}\
 .mka-vozbar.pensa .mka-orbe{animation:mkaPensa 1s ease-in-out infinite}\
 @keyframes mkaPensa{50%{transform:scale(.85);opacity:.7}}\
 .mka-vozbar b{flex:1;font-size:14px;color:#e9e4ff}\
@@ -731,6 +731,9 @@
     txt.addEventListener('input', atualizaEnv); window.__mkaEnv = atualizaEnv;
     form.addEventListener('submit', function(e){ e.preventDefault(); if (MODO !== 'site' && lerAgenda().length) pedirNotificacoes(); if (txt.value.trim() || imgDados){ enviar(txt.value.trim(), null); atualizaEnv(); } else if (modoVoz) terminarModoVoz(); else iniciarModoVoz(); });
     document.getElementById('mka-vozfim').addEventListener('click', terminarModoVoz);
+    // tocar na bola: começa a gravar já (ou envia já o que disse), mesmo que a deteção automática não tenha apanhado a voz
+    var orbeB = document.getElementById('mka-orbe'); orbeB.setAttribute('role', 'button'); orbeB.tabIndex = 0; orbeB.setAttribute('aria-label', 'Tocar para falar ou enviar');
+    orbeB.addEventListener('click', function(){ if (!modoVoz || estadoV !== 'ouve') return; if (gravaV) acabarGravar(false, true); else { comecarGravar(); vozMs = 400; } });
   }
 
   function abrir(){
@@ -831,7 +834,7 @@
   function vozEstado(tipo, txtE, sub){
     estadoV = tipo;
     if (mini){ bt.classList.add('vivo'); bt.classList.toggle('fala', tipo === 'fala'); fala.classList.add('on', 'fixa'); fala.textContent = tipo === 'ouve' ? '🎙️ Continuo a ouvir…' : tipo === 'fala' ? '🔊 A falar…' : '⏳ ' + txtE; } var bar = document.getElementById('mka-vozbar'); bar.classList.toggle('pensa', tipo === 'pensa');
-    document.getElementById('mka-vozest').innerHTML = txtE + '<small>' + (sub || (tipo === 'ouve' ? 'Fale à vontade, eu respondo em voz alta' : tipo === 'fala' ? 'Pode responder quando eu acabar' : 'Um momento…')) + '</small>';
+    document.getElementById('mka-vozest').innerHTML = txtE + '<small>' + (sub || (tipo === 'ouve' ? 'Fale à vontade (ou toque na bola para gravar)' : tipo === 'fala' ? 'Pode responder quando eu acabar' : 'Um momento…')) + '</small>';
   }
   function iniciarModoVoz(){
     if (modoVoz) return; if (!navigator.mediaDevices || !window.MediaRecorder){ estado.textContent = 'Este navegador não permite conversa por voz. Escreva a sua pergunta.'; return; }
@@ -844,20 +847,21 @@
   }
   /* deteção de voz humana: tom de voz (70–400 Hz), energia na banda da fala e espectro não plano.
      Vento e ruído (espectro plano ou só graves) e música contínua (sem as pausas entre sílabas) não contam. */
-  var micF = null, janelaV = [], picoV = 0, ultVale = 0, vozMs = 0, vales = 0, ultVoz = 0;
+  var micF = null, janelaV = [], picoV = 0, ultVale = 0, vozMs = 0, vales = 0, ultVoz = 0, ultSom = 0;
   function vozHumana(rms, lim){
     if (rms < lim) return false;
     var sr = ac.sampleRate, n = micBuf.length, minL = Math.floor(sr / 400), maxL = Math.min(n >> 1, Math.floor(sr / 70)), e0 = 0, i, L;
     for (i = 0; i < n; i++) e0 += micBuf[i] * micBuf[i];
     var melhor = 0;
     for (L = minL; L <= maxL; L++){ var soma = 0; for (i = 0; i < n - L; i += 2) soma += micBuf[i] * micBuf[i + L]; var r = soma / (e0 * (n - L) / (2 * n) + 1e-9); if (r > melhor) melhor = r; }
-    if (melhor < .38) return false;
     micAn.getFloatFrequencyData(micF);
     var hz = sr / micAn.fftSize, tot = 0, banda = 0, sl = 0, sp = 0, c = 0;
     for (var k = 1; k < micF.length; k++){ var f = k * hz; if (f < 80 || f > 8000) continue; var pw = Math.pow(10, micF[k] / 10) + 1e-14; tot += pw;
       if (f >= 250 && f <= 3800) banda += pw; if (f >= 300 && f <= 4000){ sl += Math.log(pw); sp += pw; c++; } }
     var plano = c ? Math.exp(sl / c) / (sp / c) : 1;
-    return banda / (tot + 1e-14) > .5 && plano < .32;
+    var bd = banda / (tot + 1e-14);
+    // tolerante: microfones de telemóvel (com redução de ruído) mudam o espectro; ruído e música são filtrados depois e no servidor
+    return (melhor > .3 && bd > .3) || (bd > .5 && plano < .5);
   }
   function novoRec(){
     var tipo = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(function(t){ return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); }) || '';
@@ -873,11 +877,11 @@
       micAn.getFloatTimeDomainData(micBuf); var q = 0; for (var i = 0; i < micBuf.length; i++) q += micBuf[i] * micBuf[i]; var rms = Math.sqrt(q / micBuf.length);
       var orbe = document.getElementById('mka-orbe'); orbe.style.transform = 'scale(' + (1 + Math.min(.45, rms * 8)).toFixed(3) + ')';
       if (calib < 10){ ruido = calib ? ruido * .8 + rms * .2 : rms; calib++; return; }
-      var lim = Math.max(.012, ruido * 2.2), voz = vozHumana(rms, lim), agora = Date.now();
+      var lim = Math.max(.008, ruido * 2), voz = vozHumana(rms, lim), agora = Date.now(); if (rms > lim) ultSom = agora;
       if (!gravaV){
         if (!voz) ruido = ruido * .97 + Math.min(rms, ruido * 3) * .03;
         janelaV.push(voz ? 1 : 0); if (janelaV.length > 8) janelaV.shift();
-        if (janelaV.reduce(function(a, b){ return a + b; }, 0) >= 4) comecarGravar();
+        if (janelaV.reduce(function(a, b){ return a + b; }, 0) >= 3) comecarGravar();
         else if (recV && agora - recV._t > 8000){ try{ recV.onstop = null; recV.stop(); }catch(e){} recV = novoRec(); }
       } else {
         // envelope: as pausas entre sílabas (vales) distinguem a fala de música ou de um som contínuo
@@ -886,19 +890,19 @@
         if (voz){ vozMs += 50; ultVoz = agora; }
         var falou = agora - inicioV, pausa = 1500 + Math.min(700, vozMs * .08);
         var continuo = voz && agora - ultVale > 2500;            // som sem pausas há 2,5 s: música ou ruído
-        if (agora - ultVoz > pausa || (continuo && agora - ultVoz > 400) || falou > 60000) acabarGravar(continuo);
+        if ((agora - ultVoz > pausa && agora - ultSom > 600) || agora - ultVoz > pausa + 2000 || (continuo && falou > 8000) || falou > 60000) acabarGravar(continuo && falou > 8000);
       }
     }, 50);
   }
   function comecarGravar(){
     if (!recV) recV = novoRec(); if (!recV) return;
-    gravaV = true; silMs = 0; inicioV = Date.now(); ultVoz = inicioV; ultVale = inicioV; vozMs = 200; vales = 0; picoV = 0;
-    vozEstado('ouve', 'A ouvir…', 'Fale à vontade — eu espero que faça uma pausa');
+    gravaV = true; silMs = 0; inicioV = Date.now(); ultVoz = inicioV; ultSom = inicioV; ultVale = inicioV; vozMs = 200; vales = 0; picoV = 0;
+    vozEstado('ouve', '🎙️ A gravar…', 'Faça uma pausa quando terminar (ou toque na bola para enviar)');
   }
-  function acabarGravar(musica){
+  function acabarGravar(musica, forcar){
     var r = recV, dur = Date.now() - inicioV; recV = null; gravaV = false; estadoV = 'pensa'; clearInterval(vadT);
     var taxaVales = vales / Math.max(1, dur / 1000);
-    var descartar = musica && taxaVales < 1.2 || vozMs < 400 || (dur > 2500 && taxaVales < .8);
+    var descartar = !forcar && ((musica && taxaVales < .8) || vozMs < 250 || (dur > 1200 && taxaVales < .7));
     if (!r){ ouvir(); return; }
     r.onstop = function(){
       if (!modoVoz) return;

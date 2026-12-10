@@ -199,6 +199,12 @@
 #mka-painel.full .mka-form{padding-bottom:calc(8px + env(safe-area-inset-bottom))}\
 #mka-painel.full .mka-vozbar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}\
 .mka-m.agenda{align-self:center;background:rgba(47,214,107,.12);border:1px solid rgba(47,214,107,.4);color:#bff5d2;font-size:13px}\
+.mka-inst{align-self:stretch;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(123,92,255,.22),rgba(47,214,107,.10));border:1px solid rgba(176,150,255,.45)}\
+.mka-inst img{width:54px;height:54px;border-radius:14px;flex:none}\
+.mka-inst b{display:block;font-size:14px;color:#fff}.mka-inst small{display:block;font-size:12px;color:#c9c3ee;margin-top:2px}\
+.mka-inst .bt{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}\
+.mka-inst button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#7b5cff,#5b3fe0);color:#fff}\
+.mka-inst button.n{background:transparent;color:#aaa4cc;font-weight:600;padding:8px 6px}\
 .mka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\
 @media (prefers-reduced-motion:reduce){.mka-rob,.mka-rob *,.mka-mao,#mka-painel,#mka-painel *,.mka-m,.mka-fala,.mka-brilho,.mka-onda{animation:none !important;transition:none !important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -246,6 +252,28 @@
     + '<button type="submit" class="mka-env voz" id="mka-env" aria-label="Conversar por voz" title="Conversar por voz">' + ICON.onda + '</button></form>'
     + '<div class="mka-vozbar" id="mka-vozbar" hidden><span class="mka-orbe" id="mka-orbe"></span><b id="mka-vozest">A ouvir…<small>Fale à vontade, eu respondo em voz alta</small></b><button type="button" id="mka-vozfim">Terminar</button></div>';
   function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); iniciarAgenda(); iniciarPessoal(); }
+
+  /* ---------- instalar o assistente no ecrã inicial (cartão no chat) ---------- */
+  var INST_K = 'mka_inst_cartao';
+  function instalado(){ try { return matchMedia('(display-mode: standalone)').matches || (window.top !== window && window.top.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
+  function instalarAssistente(){
+    if (PESSOAL && window.parent !== window){ try { window.parent.postMessage({mka: 'instalar'}, location.origin); return; } catch (e) {} }
+    var u = new URL('../assistente/?instalar=1', location.href).href;
+    var w = window.open(u, '_blank'); if (!w) location.href = u;
+  }
+  function cartaoInstalar(forcar){
+    if (MODO === 'site' || !msgs) return;
+    if (!forcar && (instalado() || localStorage.getItem(INST_K))) return;
+    var velho = msgs.querySelector('.mka-inst'); if (velho) velho.remove();
+    var d = document.createElement('div'); d.className = 'mka-m mka-inst';
+    d.innerHTML = '<img src="' + new URL('../assistente/icon-192.png?v=2', location.href).href + '" alt="">'
+      + '<div><b>Ter o assistente no ecrã inicial</b><small>Um ícone só do assistente no seu telemóvel: toca e fala comigo logo, e eu lembro-o das coisas na hora.</small>'
+      + '<div class="bt"><button type="button" class="s">📲 Instalar no ecrã inicial</button><button type="button" class="n">Agora não</button></div></div>';
+    d.querySelector('.s').addEventListener('click', instalarAssistente);
+    d.querySelector('.n').addEventListener('click', function(){ localStorage.setItem(INST_K, '1'); d.remove(); });
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+  }
+  var PEDE_INST = /(instal|atalho|baixar|descarregar|ecr[ãa] (inicial|principal)|tela inicial)/i;
 
   /* ---------- assistente pessoal (ecrã inicial): abre em ecrã inteiro ---------- */
   var PESSOAL = /(^|[?&])assistente=1(&|$)/.test(location.search);
@@ -564,7 +592,7 @@
     setTimeout(function(){ dizer(deNovo ? 'ola2' : 'ola', ola.textContent, robTopo); }, reduzir ? 0 : 350);
     ola.classList.add('on'); clearTimeout(ola._t); ola._t = setTimeout(function(){ ola.classList.remove('on'); }, 2600);
     if (!msgs.childElementCount){
-      if (!hist.length){ var esc = digita(); setTimeout(function(){ esc.remove(); bolha('assistant', BOAS[MODO] || BOAS.site); }, reduzir ? 0 : 700); }
+      if (!hist.length){ var esc = digita(); setTimeout(function(){ esc.remove(); bolha('assistant', BOAS[MODO] || BOAS.site); cartaoInstalar(); }, reduzir ? 0 : 700); }
       else hist.forEach(function(m){ if (m.oculto) return; var b = bolha(m.role, m.text, m.img); juntarImagens(b, m.imgs); });
     }
     setTimeout(function(){ txt.focus(); }, 250);
@@ -811,6 +839,7 @@
     var img = oculto ? null : imgDados; if (!oculto){ imgDados = null; prev.hidden = true; txt.value = ''; if (window.__mkaEnv) __mkaEnv(); }
     if (img) ultimaImg = img;
     if (!oculto || /^\[(TAREFA|LEMBRETE)/.test(texto)) rondas = 0;
+    if (!oculto && texto && MODO !== 'site' && PEDE_INST.test(texto) && !instalado()) setTimeout(function(){ cartaoInstalar(true); }, 2500);
     var bolhaEu = null;
     if (oculto) hist.push({role:'user', text: texto, oculto: true});
     else if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }

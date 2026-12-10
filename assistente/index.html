@@ -22,20 +22,72 @@
   @media (prefers-reduced-motion:reduce){.abre img{animation:none}}
   #inst{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);color:#fff;font:inherit;font-weight:800;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.45);cursor:pointer}
   #inst.on{display:inline-flex}
+  #guia{position:fixed;inset:0;z-index:10;display:none;overflow:auto;background:rgba(8,6,20,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+  #guia.on{display:block}
+  .gc{max-width:440px;margin:0 auto;background:linear-gradient(180deg,#1d1648,#120d30);border:1px solid rgba(176,150,255,.35);border-radius:22px;padding:22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .gc .top{display:flex;gap:14px;align-items:center}
+  .gc .top img{width:72px;height:72px;border-radius:20px;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .gc h2{margin:0;font-size:19px;line-height:1.25}.gc .top p{margin:4px 0 0;color:#c9c3ee;font-size:13.5px;line-height:1.4}
+  .gc .ja{display:none;width:100%;margin:18px 0 4px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#7b5cff,#5b3fe0);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(91,63,224,.45)}
+  .gc .ja.on{display:block}
+  .gc h3{margin:18px 0 8px;font-size:14px;color:#d9d3ff}
+  .gc ol{margin:0;padding:0;list-style:none;counter-reset:p}
+  .gc li{counter-increment:p;position:relative;padding:10px 10px 10px 46px;margin-bottom:8px;background:rgba(255,255,255,.05);border-radius:12px;font-size:14px;line-height:1.45}
+  .gc li::before{content:counter(p);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:#7b5cff;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .gc kbd{display:inline-block;padding:1px 7px;border-radius:6px;background:rgba(255,255,255,.14);font:inherit;font-weight:700;white-space:nowrap}
+  .gc .nota{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(245,180,0,.12);border:1px solid rgba(245,180,0,.35);color:#ffe2a8;font-size:13px;line-height:1.45}
+  .gc .ok{display:none;margin-top:16px;padding:12px;border-radius:12px;background:rgba(47,214,107,.14);border:1px solid rgba(47,214,107,.45);color:#c8f7da;font-size:14px;font-weight:700}
+  .gc .ok.on{display:block}
+  .gc .sai{display:block;width:100%;margin-top:14px;padding:12px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:transparent;color:#f4f2ff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .gc .outros{margin-top:12px;font-size:12.5px;color:#aaa4cc}.gc .outros a{color:#c9b8ff}
 </style>
 </head>
 <body>
 <div class="abre" id="abre"><img src="icon-192.png" alt=""><b>Assistente MkonPay</b><small>A preparar…</small></div>
+<div id="guia" role="dialog" aria-modal="true" aria-labelledby="g-tit">
+  <div class="gc">
+    <div class="top"><img src="icon-192.png?v=2" alt=""><div><h2 id="g-tit">Pôr o assistente no ecrã inicial</h2><p>Fica um ícone próprio no seu telemóvel. Toca nele e fala logo com o assistente.</p></div></div>
+    <button type="button" class="ja" id="g-ja">📲 Instalar agora</button>
+    <div id="g-passos"></div>
+    <div class="ok" id="g-ok">✅ Pronto! O ícone do assistente já está no seu ecrã inicial.</div>
+    <button type="button" class="sai" id="g-sai">Continuar para o assistente</button>
+    <div class="outros" id="g-outros"></div>
+  </div>
+</div>
 <button id="inst" type="button">📲 Pôr o assistente no ecrã inicial</button>
 <iframe id="app" title="MkonPay com o assistente" src="../app/?assistente=1" allow="microphone; autoplay; clipboard-write"></iframe>
 <script>
   // abre a app com o assistente em ecrã inteiro (a sessão é a mesma da app MkonPay neste aparelho)
   document.getElementById('app').addEventListener('load',function(){ setTimeout(function(){ var a=document.getElementById('abre'); a.style.opacity=0; setTimeout(function(){ a.remove(); },450); },500); });
   // instalar como app própria (ícone do assistente no ecrã inicial)
-  var pedido=null, bi=document.getElementById('inst');
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pedido=e; bi.classList.add('on'); });
-  bi.addEventListener('click',function(){ if(!pedido) return; pedido.prompt(); pedido.userChoice.finally(function(){ pedido=null; bi.classList.remove('on'); }); });
-  window.addEventListener('appinstalled',function(){ bi.classList.remove('on'); });
+  var pedido=null, bi=document.getElementById('inst'), guia=document.getElementById('guia'), ja=document.getElementById('g-ja');
+  var ua=navigator.userAgent, IOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), AND=/Android/.test(ua);
+  var DENTRO=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(ua), SAFARI=IOS&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua), SAMSUNG=/SamsungBrowser/.test(ua);
+  var STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var PASSOS={
+    android:'<h3>No Android (Chrome)</h3><ol><li>Toque no menu <kbd>⋮</kbd> no canto de cima, à direita.</li><li>Toque em <kbd>Adicionar ao ecrã principal</kbd> (pode aparecer como <kbd>Instalar app</kbd>).</li><li>Toque em <kbd>Instalar</kbd>. Se aparecer "Não é possível instalar esta app", escolha <kbd>Criar atalho</kbd> e depois <kbd>Adicionar</kbd>.</li><li>Confirme <kbd>Adicionar ao ecrã principal</kbd>. O ícone com o logótipo e o assistente aparece no ecrã.</li></ol>',
+    samsung:'<h3>No Samsung Internet</h3><ol><li>Toque no menu <kbd>☰</kbd> em baixo, à direita.</li><li>Toque em <kbd>Adicionar página a</kbd> → <kbd>Ecrã principal</kbd>.</li><li>Toque em <kbd>Adicionar</kbd>.</li></ol>',
+    ios:'<h3>No iPhone (Safari)</h3><ol><li>Toque no botão <kbd>Partilhar</kbd> (o quadrado com a seta para cima), em baixo.</li><li>Deslize e toque em <kbd>Adicionar ao ecrã principal</kbd>.</li><li>Toque em <kbd>Adicionar</kbd>, em cima à direita.</li></ol>',
+    pc:'<h3>No computador (Chrome ou Edge)</h3><ol><li>Na barra de endereço, clique no ícone <kbd>⊕ Instalar</kbd> à direita.</li><li>Ou no menu <kbd>⋮</kbd> → <kbd>Transmitir, guardar e partilhar</kbd> → <kbd>Instalar página como app</kbd>.</li><li>Clique em <kbd>Instalar</kbd>.</li></ol>'
+  };
+  function mostraPassos(){
+    var h='', qual=IOS?'ios':SAMSUNG?'samsung':AND?'android':'pc';
+    if(DENTRO) h+='<div class="nota">Está a abrir dentro de outra app (WhatsApp, Facebook…). Toque nos <kbd>⋮</kbd> e escolha <kbd>Abrir no Chrome</kbd>'+(IOS?' / <kbd>Abrir no Safari</kbd>':'')+'; depois siga os passos.</div>';
+    else if(IOS&&!SAFARI) h+='<div class="nota">No iPhone só dá para pôr no ecrã inicial a partir do <b>Safari</b>. Copie o endereço <b>mkonpay.vercel.app/assistente/</b> e abra-o no Safari.</div>';
+    h+=(pedido?'<h3>Ou faça à mão</h3>':'')+PASSOS[qual].replace(/^<h3>[^<]*<\/h3>/,pedido?'':'$&');
+    document.getElementById('g-passos').innerHTML=h;
+    var o=['android','samsung','ios','pc'].filter(function(k){return k!==qual;});
+    document.getElementById('g-outros').innerHTML='Outro aparelho? '+o.map(function(k){return '<a href="#" data-k="'+k+'">'+({android:'Android',samsung:'Samsung',ios:'iPhone',pc:'Computador'})[k]+'</a>';}).join(' · ');
+    document.querySelectorAll('#g-outros a').forEach(function(a){ a.onclick=function(e){ e.preventDefault(); document.getElementById('g-passos').innerHTML=PASSOS[a.dataset.k]; }; });
+  }
+  function abrirGuia(){ ja.classList.toggle('on',!!pedido); mostraPassos(); if(STANDALONE) document.getElementById('g-ok').classList.add('on'); guia.classList.add('on'); }
+  document.getElementById('g-sai').onclick=function(){ guia.classList.remove('on'); if(/[?&]instalar=1/.test(location.search)) history.replaceState(null,'',location.pathname); };
+  ja.onclick=function(){ if(!pedido) return; pedido.prompt(); pedido.userChoice.then(function(r){ if(r&&r.outcome==='accepted') document.getElementById('g-ok').classList.add('on'); }).finally(function(){ pedido=null; ja.classList.remove('on'); bi.classList.remove('on'); mostraPassos(); }); };
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pedido=e; if(!guia.classList.contains('on')) bi.classList.add('on'); ja.classList.add('on'); mostraPassos(); });
+  bi.addEventListener('click',abrirGuia);
+  window.addEventListener('appinstalled',function(){ bi.classList.remove('on'); ja.classList.remove('on'); document.getElementById('g-ok').classList.add('on'); });
+  window.addEventListener('message',function(e){ if(e.origin===location.origin&&e.data&&e.data.mka==='instalar') abrirGuia(); });
+  if(/[?&]instalar=1/.test(location.search)) abrirGuia();
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 </script>
 </body>

@@ -39,6 +39,13 @@
 @keyframes mkaFx{to{opacity:.2;height:5px}}\
 #mka-pilha.so-icone #mka-bt .mka-rot,#mka-pilha.so-icone #mka-bt .mka-fx{display:none}\
 #mka-pilha.so-icone #mka-bt .mka-pes{margin:0;width:70px;height:78px}\
+#mka-esc{display:none;position:absolute;z-index:5;left:-6px;top:0;width:24px;height:24px;padding:0;border-radius:50%;border:1.5px solid rgba(165,140,255,.8);background:#1b1540;color:#d9d0ff;font:800 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}\
+#mka-esc::before{content:"";position:absolute;inset:-10px}\
+#mka-volta{display:none;position:fixed;right:0;bottom:calc(150px + env(safe-area-inset-bottom));z-index:9980;width:30px;height:58px;padding:0 0 0 3px;border:1.5px solid rgba(165,140,255,.75);border-right:0;border-radius:16px 0 0 16px;background:linear-gradient(160deg,#2c2070,#120d30);color:#cdbfff;cursor:pointer;box-shadow:0 0 18px rgba(123,92,255,.45),0 8px 20px rgba(0,0,0,.35);opacity:.9;-webkit-tap-highlight-color:transparent}\
+#mka-volta svg{width:18px;height:18px}\
+#mka-volta.aviso::after{content:"";position:absolute;left:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #fff}\
+#mka-volta:focus-visible,#mka-esc:focus-visible{outline:3px solid #9d86ff;outline-offset:2px}\
+@media (max-width:899px){#mka-esc{display:block}#mka-volta.on{display:grid;place-items:center}#mka-pilha.oculto #mka-robo{display:none}}\
 @media (max-width:560px){#mka-bt .mka-rot{display:none}#mka-bt .mka-pes{margin:0;width:70px;height:78px}.mka-fx{display:none}}\
 .mka-pes.salta,.mka-av.salta{animation:mkaSalta .9s cubic-bezier(.3,1.6,.5,1)}\
 .mka-av.pop{animation:mkaPopAv .8s cubic-bezier(.2,1.5,.4,1)}\
@@ -231,10 +238,12 @@
   };
 
   /* ---------- DOM ---------- */
+  var PESSOAL0 = /(^|[?&])assistente=1(&|$)/.test(location.search);
   var pilha = document.createElement('div'); pilha.id = 'mka-pilha'; pilha.className = 'mka' + (MODO !== 'site' ? ' mka-app so-icone' : '');
   var linkW = function(t){ return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t); };
   pilha.innerHTML = (MODO === 'app' ? '<a class="mka-whats" href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">' + ICON.whats + '</a>' : '')
-    + '<div style="position:relative"><div class="mka-fala" id="mka-fala" role="status" aria-live="polite"></div>'
+    + '<div id="mka-robo" style="position:relative"><div class="mka-fala" id="mka-fala" role="status" aria-live="polite"></div>'
+    + (PESSOAL0 ? '' : '<button type="button" id="mka-esc" aria-label="Esconder o assistente" title="Esconder o assistente">✕</button>')
     + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir o assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '<i class="mka-on" title="Online"></i></span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
   var painel = document.createElement('div'); painel.id = 'mka-painel'; painel.className = 'mka' + (MODO !== 'site' ? ' mka-app-p' : '');
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente MkonPay'); painel.hidden = true;
@@ -376,6 +385,7 @@
       if (!resto || /^(assistente|chat|conversa|tudo|app)$/.test(resto)) return {txt: 'Até já! 👋', faz: function(){ fechar(); }, fecha: true};
       return null;
     }
+    if (/^(esconde|esconder|esconda|oculta|ocultar|some|tira)( (o|me|te|voce))? ?(assistente|robo|boneco|bonequinho|voce|te|daqui|da tela|do ecra)\b/.test(t)) return {txt: 'Fico escondido aqui ao lado 😊 Toque na aba para me chamar.', faz: function(){ setTimeout(esconder, 1200); }, fecha: true};
     if (/^(minimiza|minimizar|minimize|esconde|esconder|baixa)\b/.test(t)) return {txt: 'Fico aqui em baixo 😊', faz: minimizar};
     var abre = /^(abre|abrir|abra|abri|vai (para|pra|ao|a|as|aos)|va (para|pra|ao|a)|ir (para|pra|ao|a)|mostra|mostrar|mostre|entra (em|no|na)|entrar (em|no|na)|leva me (ao|a|para)|quero ver|ver)\b/;
     if (!abre.test(t)) return null;
@@ -528,6 +538,25 @@
     bt.classList.toggle('vivo', !!modoVoz);
     if (modoVoz){ fala.classList.add('on', 'fixa'); fala.textContent = estadoV === 'ouve' ? '🎙️ Continuo a ouvir…' : estadoV === 'fala' ? '🔊 A falar…' : '⏳ A pensar…'; }
     else falaBalao('Estou aqui em baixo 😊 Toque para voltar.', 2500);
+  }
+  // esconder o assistente no telemóvel: some o boneco e fica só uma aba pequena na borda direita para o trazer de volta
+  var volta = null;
+  function esconder(){
+    if (!painel.hidden) fechar();
+    pilha.classList.add('oculto'); try{ localStorage.setItem('mka_oculto', '1'); }catch(e){}
+    if (!volta){
+      volta = document.createElement('button'); volta.type = 'button'; volta.id = 'mka-volta'; volta.className = 'mka';
+      volta.setAttribute('aria-label', 'Mostrar o assistente'); volta.title = 'Mostrar o assistente'; volta.innerHTML = ICON.chat;
+      volta.addEventListener('click', function(){ mostrarAssistente(true); });
+      document.body.appendChild(volta);
+    }
+    volta.classList.toggle('aviso', bt.hasAttribute('data-n'));
+    volta.classList.add('on');
+  }
+  function mostrarAssistente(abrirJa){
+    pilha.classList.remove('oculto'); try{ localStorage.removeItem('mka_oculto'); }catch(e){}
+    if (volta) volta.classList.remove('on', 'aviso');
+    if (abrirJa) falaBalao('Voltei! 😊 Toque em mim quando precisar.', 2600);
   }
   function restaurar(){
     mini = false; painel.classList.remove('mini'); bt.setAttribute('aria-expanded', 'true'); bt.classList.remove('vivo', 'fala');
@@ -743,6 +772,11 @@
 
     bt.addEventListener('click', function(){ if (mini) restaurar(); else painel.hidden ? abrir() : fechar(); });
     document.getElementById('mka-min').addEventListener('click', minimizar);
+    var escBt = document.getElementById('mka-esc');
+    if (escBt) escBt.addEventListener('click', function(e){ e.stopPropagation(); esconder(); });
+    try{ if (!PESSOAL0 && localStorage.getItem('mka_oculto') === '1' && matchMedia('(max-width:899px)').matches) esconder(); }catch(e){}
+    // um aviso novo com o assistente escondido acende um ponto vermelho na aba
+    new MutationObserver(function(){ if (volta) volta.classList.toggle('aviso', bt.hasAttribute('data-n')); }).observe(bt, {attributes: true, attributeFilter: ['data-n']});
     document.getElementById('mka-fechar').addEventListener('click', fechar);
     addEventListener('keydown', function(e){ if (e.key === 'Escape' && !painel.hidden) fechar(); });
     var agBt = document.getElementById('mka-ag');

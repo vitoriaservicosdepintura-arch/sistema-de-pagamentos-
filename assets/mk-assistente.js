@@ -152,7 +152,9 @@
 @media (max-width:560px){#mka-painel{left:12px;right:12px;width:auto;height:min(60vh,500px)}}\
 .mka-topo{padding:10px 10px 10px 12px;gap:10px}\
 .mka-topo .mka-av{width:46px;height:46px}\
-.mka-topo b{font-size:15.5px;white-space:nowrap}\
+.mka-topo b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
+.mka-topo>div:nth-child(2){min-width:0;flex:1}\
+.mka-topo .mka-acoes{flex:none}\
 .mka-topo small{font-size:11.5px;white-space:nowrap}\
 .mka-topo .mka-acoes a,.mka-topo .mka-acoes button{width:34px;height:34px;border-radius:11px}\
 #mka-msgs{padding:12px 10px;gap:8px}\
@@ -214,7 +216,7 @@
   var painel = document.createElement('div'); painel.id = 'mka-painel'; painel.className = 'mka' + (MODO !== 'site' ? ' mka-app-p' : '');
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente MkonPay'); painel.hidden = true;
   painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '<i class="mka-on"></i></div>'
-    + '<div><b>Assistente MkonPay</b><small><i></i>Online · responde em segundos</small></div>'
+    + '<div><b>Assistente MkonPay</b><small><i></i>Online</small></div>'
     + '<div class="mka-acoes">' + (MODO === 'app' ? '<a href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar com uma pessoa no WhatsApp" title="Falar com uma pessoa">' + ICON.whats + '</a>' : '')
     + (MODO !== 'site' ? '<button type="button" id="mka-ag" aria-pressed="false" aria-label="Modo agente: o assistente usa a app por si" title="Modo agente: o assistente usa a app por si">' + ICON.raio + '</button>' : '')
     + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Responder em voz alta" title="Responder em voz alta">' + ICON.som + '</button>'
@@ -742,7 +744,9 @@
         var resp = String(x.d.reply).replace(/\*\*/g, '');
         var imgs = Array.isArray(x.d.imagens) ? x.d.imagens.filter(function(m){ return m && /^\/assets\/[\w.-]+\.(jpg|png|webp)$/.test(m.url); }) : [];
         var acoes = Array.isArray(x.d.acoes) ? x.d.acoes : [];
-        hist.push({role:'assistant', text: resp, imgs: imgs.length ? imgs : undefined}); guarda(); var bR = bolha('assistant', resp); juntarImagens(bR, imgs);
+        var interino = acoes.length && agente && x.d.continuar;
+        hist.push({role:'assistant', text: resp, imgs: imgs.length ? imgs : undefined, oculto: interino || undefined}); guarda();
+        if (interino) passo(resp); else { var bR = bolha('assistant', resp); juntarImagens(bR, imgs); }
         if (acoes.length && agente){
           ocupado = true; if (modoVoz) vozEstado('pensa', 'A trabalhar na app…');
           var res = await executar(acoes);

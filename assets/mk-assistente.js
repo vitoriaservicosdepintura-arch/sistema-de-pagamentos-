@@ -268,6 +268,8 @@
     return deNovo ? 'Olá de novo' + n + '! Bora continuar? O que quer que eu faça agora?'
       : {dia: 'Bom dia', tarde: 'Boa tarde', noite: 'Boa noite'}[p] + n + '! Que bom ter você por aqui. Bora trabalhar? O que quer que eu faça?';
   }
+  function nuvemOff(){ try{ return Date.now() < (+localStorage.getItem('mka_nuvem_off') || 0); }catch(e){ return false; } }
+  function marcaNuvemOff(){ try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 5 * 60000)); }catch(e){} }
   function tocarGuardado(v, fim){
     if (!audioCtx()){ fim(); return; }
     var vai = function(){ paraBuffer(v).then(function(ab){ if (painel.hidden){ fim(); return; } tocar(ab, avAtivo(), fim); }).catch(fim); };
@@ -286,21 +288,24 @@
     var g = {}; try { g = JSON.parse(localStorage.getItem(SAUDA_K) || '{}') || {}; } catch (e) {}
     if (g[chave] && g[chave].t){ mostra(g[chave].t); tocarGuardado(g[chave], fim); return; }
     if (local) mostra(local);
+    var desistiu = false, aparelho = function(){ if (desistiu) return; desistiu = true; if (!local) mostra(BOAS[MODO] || BOAS.site); if (!vozAparelho(local || BOAS[MODO] || BOAS.site, avAtivo(), lg, fim)) fim(); };
+    if (local && nuvemOff()){ aparelho(); return; }
+    var tempoS = setTimeout(aparelho, 3500);
     fetch(URL_IA, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({saudacao: {nome: nome, periodo: p, de_novo: !!deNovo}, idioma: pt ? null : {code: IDIOMA.code, nome: IDIOMA.nome}})})
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (!d || !d.reply || !d.voz_token) throw 0;
-        if (!local) mostra(d.reply);
+        if (!local && !desistiu) mostra(d.reply);
         return fetch(URL_VOZ, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tts: d.reply, token: d.voz_token, pt: pt, lang: lg})})
           .then(function(r){ return r.json().then(function(v){ if (!r.ok || !(v.audio || v.mp3)) throw 0; return v; }); })
           .then(function(v){
             var item = {t: d.reply, audio: v.audio, rate: v.rate, mp3: v.mp3, em: Date.now()};
             try { var ks = Object.keys(g).sort(function(a, b){ return (g[a].em || 0) - (g[b].em || 0); }); while (ks.length > 3) delete g[ks.shift()]; g[chave] = item; localStorage.setItem(SAUDA_K, JSON.stringify(g)); }
             catch (e) { try { var s1 = {}; s1[chave] = item; localStorage.setItem(SAUDA_K, JSON.stringify(s1)); } catch (e2) {} }
-            tocarGuardado(item, fim);
+            clearTimeout(tempoS); if (!desistiu){ desistiu = true; tocarGuardado(item, fim); }
           });
       })
-      .catch(function(){ if (!local) mostra(BOAS[MODO] || BOAS.site); if (local && !vozAparelho(local, avAtivo(), 'pt', fim)) fim(); else if (!local) fim(); });
+      .catch(function(){ clearTimeout(tempoS); marcaNuvemOff(); aparelho(); });
   }
 
   /* ---------- notificações da app: o assistente lê-as na hora ---------- */
@@ -393,14 +398,17 @@
     var g = {}; try { g = JSON.parse(localStorage.getItem(CURTAS_K) || '{}') || {}; } catch (e) {}
     var k = (emPt() ? 'pt|' : IDIOMA.code + '|') + t;
     if (g[k]){ tocarGuardado(g[k], fim); return true; }
+    var feito = false, aparelho = function(){ if (feito) return; feito = true; if (!vozAparelho(t, avAtivo(), emPt() ? 'pt' : IDIOMA.code, fim)) fim(); };
+    if (nuvemOff()){ aparelho(); return true; }
+    var tempoC = setTimeout(aparelho, 2500);
     fetch(URL_IA, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({confirma: t})})
       .then(function(r){ return r.json(); })
       .then(function(d){ if (!d || !d.voz_token) throw 0;
         return fetch(URL_VOZ, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tts: d.reply, token: d.voz_token, pt: emPt(), lang: emPt() ? 'pt' : IDIOMA.code})}).then(function(r){ return r.json(); }); })
       .then(function(v){ if (!v || !(v.audio || v.mp3)) throw 0; var it = {audio: v.audio, rate: v.rate, mp3: v.mp3, em: Date.now()};
         try { var ks = Object.keys(g).sort(function(a, b){ return g[a].em - g[b].em; }); while (ks.length > 14) delete g[ks.shift()]; g[k] = it; localStorage.setItem(CURTAS_K, JSON.stringify(g)); } catch (e) {}
-        tocarGuardado(it, fim); })
-      .catch(function(){ fim(); });
+        clearTimeout(tempoC); if (!feito){ feito = true; tocarGuardado(it, fim); } })
+      .catch(function(){ clearTimeout(tempoC); marcaNuvemOff(); aparelho(); });
     return true;
   }
 
@@ -639,7 +647,9 @@
   function vozAparelho(texto, av, lang, fim){
     if (!window.speechSynthesis){ if (fim) fim(); return false; }
     var vs = speechSynthesis.getVoices(), L = (lang || 'pt').slice(0, 2);
-    var v = vs.find(function(x){ return x.lang.slice(0, 2) === L && /duarte|daniel|ant[oó]nio|jorge|diogo|male|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric/i.test(x.name); });
+    var daL = vs.filter(function(x){ return x.lang.replace('_', '-').slice(0, 2).toLowerCase() === L; });
+    var pref = L === 'pt' ? daL.filter(function(x){ return /pt.PT/i.test(x.lang.replace('_', '-')); }).concat(daL) : daL;
+    var v = pref.find(function(x){ return /duarte|daniel|ant[oó]nio|jorge|diogo|male|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric|pmj|jmn|ptd|-x-.*m.?-/i.test(x.name); }) || pref[0];
     if (!v){ if (fim) fim(); return false; }
     try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); u.voice = v; u.lang = v.lang; u.rate = 1.07; u.pitch = 1.05;
       u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; if (fim) fim(); }; speechSynthesis.speak(u); return true; }catch(e){ if (fim) fim(); return false; }
@@ -820,13 +830,17 @@
     if ((!falar && !modoVoz && !forcar) || !t){ acabou(); return; }
     var meu = ++pedidoVoz; if (!audioCtx()){ acabou(); return; }
     var lg = emPt() ? 'pt' : IDIOMA.code;
-    if (!token){ vozAparelho(t, avAtivo(), lg, acabou); return; }
+    var nuvemOff = 0; try{ nuvemOff = +localStorage.getItem('mka_nuvem_off') || 0; }catch(e){}
+    var aparelho = function(){ estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); if (!vozAparelho(t, avAtivo(), lg, acabou)) acabou(); };
+    if (!token || Date.now() < nuvemOff){ aparelho(); return; }
     if (!modoVoz) estado.textContent = '🔊 A preparar a voz…'; else vozEstado('pensa', 'A preparar a resposta…');
+    // a voz da nuvem tem 3 s para chegar; se não chegar, fala logo com a voz do telemóvel (sem esperar)
+    var desistiu = false, tempo = setTimeout(function(){ if (meu !== pedidoVoz) return; desistiu = true; aparelho(); }, 3000);
     fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt(), lang: lg})})
       .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; return d; }); })
       .then(paraBuffer)
-      .then(function(ab){ if (meu !== pedidoVoz || painel.hidden){ return; } estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); tocar(ab, avAtivo(), acabou); })
-      .catch(function(){ if (meu !== pedidoVoz) return; estado.textContent = ''; vozAparelho(t, avAtivo(), lg, acabou); });
+      .then(function(ab){ clearTimeout(tempo); if (desistiu || meu !== pedidoVoz || painel.hidden){ return; } estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); tocar(ab, avAtivo(), acabou); })
+      .catch(function(){ clearTimeout(tempo); try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 5 * 60000)); }catch(e){} if (desistiu || meu !== pedidoVoz) return; aparelho(); });
   }
 
   /* ---------- conversa por voz (como no ChatGPT): ouve, responde em voz alta e volta a ouvir ---------- */
@@ -888,9 +902,9 @@
         picoV = Math.max(rms, picoV * .93);
         if (rms < picoV * .45){ if (agora - ultVale > 120){ vales++; } ultVale = agora; }
         if (voz){ vozMs += 50; ultVoz = agora; }
-        var falou = agora - inicioV, pausa = 1500 + Math.min(700, vozMs * .08);
+        var falou = agora - inicioV, pausa = 1150 + Math.min(550, vozMs * .06);
         var continuo = voz && agora - ultVale > 2500;            // som sem pausas há 2,5 s: música ou ruído
-        if ((agora - ultVoz > pausa && agora - ultSom > 600) || agora - ultVoz > pausa + 2000 || (continuo && falou > 8000) || falou > 60000) acabarGravar(continuo && falou > 8000);
+        if ((agora - ultVoz > pausa && agora - ultSom > 450) || agora - ultVoz > pausa + 2000 || (continuo && falou > 8000) || falou > 60000) acabarGravar(continuo && falou > 8000);
       }
     }, 50);
   }

@@ -200,7 +200,10 @@
     {cx:148.5, cy:108, rx:13.5, ry:4.6, ix:148.5, iy:107.6, r:4.9, mx:3.4, my:.9},
     {cx:198.2, cy:116.6, rx:10.4, ry:3.6, ix:199.4, iy:116.3, r:3.9, mx:2.8, my:.7}
   ];
-  var BOCA = {cx:165.5, meia:26, y0:170.6, curva:3.4, y1:207, x0:120, x1:212, max:6.5};
+  var BOCA = {cx:165.5, meia:26, y0:170.6, curva:3.4, y1:207, x0:120, x1:212, max:4.6};
+  // zona da boca trabalhada à parte e fundida com bordas suaves (sem cortes nem 'boca de fantoche')
+  var BZ = {x:122, y:150, w:88, h:62, cy:175, rx:40, ry:22}, bocaCv = document.createElement('canvas'), bocaG = null;
+  bocaCv.width = BZ.w; bocaCv.height = BZ.h;
   AV_IMG.onload = function(){ avPronto = true; amostrarCores(); };
   AV_IMG.src = '/assets/assistente-avatar.png?v=1';
   function amostrarCores(){
@@ -221,17 +224,40 @@
     var g = this.g, rc = this.rc, self = this;
     this.ox += (this.tx - this.ox) * .2; this.oy += (this.ty - this.oy) * .2;
     var pb = 0; if (this.pisT){ var e = (agora - this.pisT) / 85; if (e >= 2) this.pisT = 0; else pb = e < 1 ? e : 2 - e; }
-    var alvo = this.fala ? amp : 0; this.boca += (alvo - this.boca) * (alvo > this.boca ? .6 : .35);
+    // sincronização labial: abertura (a), boca larga (w: e/i), boca redonda (r: o/u), sibilantes (s)
+    var F = this.fala && amp ? amp : {a:0, w:0, r:0, s:0};
+    var aA = F.a * (1 - .45 * F.s), aW = F.w, aR = F.r;
+    this.boca += (aA - this.boca) * (aA > this.boca ? .55 : .3);
+    this.larg = (this.larg || 0) + (aW - (this.larg || 0)) * .35;
+    this.red = (this.red || 0) + (aR - (this.red || 0)) * .35;
     g.setTransform(1, 0, 0, 1, -rc[0], -rc[1]); g.clearRect(rc[0], rc[1], rc[2], rc[3]);
     g.drawImage(AV_IMG, 0, 0);
-    // boca: o queixo desce e abre a boca ao ritmo da voz
-    var d = this.boca * BOCA.max, x;
-    if (d > .2){
-      g.beginPath();
-      for (x = BOCA.cx - BOCA.meia; x <= BOCA.cx + BOCA.meia; x += 2) g.lineTo(x, topoBoca(x) - .3);
-      for (x = BOCA.cx + BOCA.meia; x >= BOCA.cx - BOCA.meia; x -= 2) g.lineTo(x, topoBoca(x) + d * pesoBoca(x) + .8);
-      g.closePath(); var gr = g.createLinearGradient(0, BOCA.y0, 0, BOCA.y0 + d); gr.addColorStop(0, '#2a0c0f'); gr.addColorStop(.7, '#4a171b'); gr.addColorStop(1, '#7a3a3a'); g.fillStyle = gr; g.fill();
-      for (x = BOCA.x0; x < BOCA.x1; x += 2){ var dd = d * pesoBoca(x); if (dd < .2) continue; var ys = topoBoca(x), h = BOCA.y1 - ys; g.drawImage(AV_IMG, x, ys, 2, h, x, ys + dd, 2.4, h - dd); }
+    var d = this.boca * BOCA.max * (1 - .35 * this.larg), sx = 1 + .07 * this.larg - .16 * this.red, x;
+    if (d > .15 || Math.abs(sx - 1) > .01){
+      if (!bocaG) bocaG = bocaCv.getContext('2d');
+      var o = bocaG; o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, BZ.w, BZ.h);
+      o.setTransform(sx, 0, 0, 1, (1 - sx) * BOCA.cx - BZ.x, -BZ.y);
+      // lábio de cima e dentes ficam; só o lábio de baixo e o queixo descem, com mais força ao centro
+      o.drawImage(AV_IMG, BZ.x, BZ.y, BZ.w, BOCA.y0 - BZ.y + 1, BZ.x, BZ.y, BZ.w, BOCA.y0 - BZ.y + 1);
+      var meia = BOCA.meia * (1 - .25 * this.red);
+      if (d > .15){
+        o.beginPath();
+        for (x = BOCA.cx - meia; x <= BOCA.cx + meia; x += 1.5){ var u = (x - BOCA.cx) / meia; o.lineTo(x, BOCA.y0 - BOCA.curva * u * u - .4); }
+        for (x = BOCA.cx + meia; x >= BOCA.cx - meia; x -= 1.5){ var u2 = (x - BOCA.cx) / meia, f = Math.pow(Math.max(0, 1 - u2 * u2), .8); o.lineTo(x, BOCA.y0 - BOCA.curva * u2 * u2 + d * f + .4); }
+        o.closePath(); var gr = o.createLinearGradient(0, BOCA.y0, 0, BOCA.y0 + d + 1); gr.addColorStop(0, '#1e0709'); gr.addColorStop(.65, '#3d1114'); gr.addColorStop(1, '#6b2a2c'); o.fillStyle = gr; o.fill();
+      }
+      var fim = BZ.y + BZ.h;
+      for (x = BZ.x; x < BZ.x + BZ.w; x += 1.5){
+        var w = pesoBoca(x), dd = d * w, ys = topoBoca(x), h = fim - ys;
+        o.drawImage(AV_IMG, x, ys, 1.5, h, x, ys + dd, 1.9, h - dd);
+      }
+      // bordas suaves: máscara oval com degradê
+      o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in';
+      o.save(); o.translate(BZ.w / 2 + (BOCA.cx - BZ.x - BZ.w / 2), BZ.cy - BZ.y); o.scale(1, BZ.ry / BZ.rx);
+      var mg = o.createRadialGradient(0, 0, BZ.rx * .5, 0, 0, BZ.rx); mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
+      o.fillStyle = mg; o.fillRect(-BZ.rx, -BZ.rx, BZ.rx * 2, BZ.rx * 2); o.restore();
+      o.globalCompositeOperation = 'source-over';
+      g.drawImage(bocaCv, BZ.x, BZ.y);
     }
     // olhos: a íris mexe-se (segue o rato) e as pálpebras piscam
     OLHOS.forEach(function(o){
@@ -251,10 +277,10 @@
     });
   };
   /* som: Web Audio com analisador para sincronizar a boca */
-  var ac = null, an = null, abuf = null, fonte = null, avFala = null, sint = 0, ultQ = 0, cache = {};
+  var ac = null, an = null, abuf = null, fbuf = null, fonte = null, avFala = null, sint = 0, ultQ = 0, cache = {};
   function audioCtx(){
     var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-    if (!ac){ ac = new C(); an = ac.createAnalyser(); an.fftSize = 1024; abuf = new Float32Array(an.fftSize); an.connect(ac.destination); }
+    if (!ac){ ac = new C(); an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .35; abuf = new Float32Array(an.fftSize); fbuf = new Float32Array(an.frequencyBinCount); an.connect(ac.destination); }
     if (ac.state === 'suspended') ac.resume(); return ac;
   }
   function pararVoz(){
@@ -282,7 +308,7 @@
   function frase(nome){
     if (cache[nome]) return cache[nome];
     // frase fixa com a voz Puck (gerada uma vez no servidor e guardada também neste navegador)
-    var k = 'mka_frase_v3_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    var k = 'mka_frase_v4_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
     cache[nome] = (guard && (guard.audio || guard.mp3) ? Promise.resolve(guard)
       : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome})})
           .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))
@@ -309,9 +335,20 @@
     requestAnimationFrame(quadro);
     if (document.hidden || t - ultQ < 30) return; ultQ = t;
     var amp = 0;
-    if (fonte && an){ an.getFloatTimeDomainData(abuf); var q = 0; for (var i = 0; i < abuf.length; i++) q += abuf[i] * abuf[i]; amp = Math.min(1, Math.sqrt(q / abuf.length) * 6.5); amp = amp < .06 ? 0 : amp; }
-    else if (sint) amp = .25 + .55 * Math.abs(Math.sin(t / 90)) * Math.abs(Math.sin(t / 41 + 1));
-    for (var k = 0; k < AVS.length; k++){ var a = AVS[k]; if (a.cv.offsetParent !== null || a === avFala) a.desenhar(t, a === avFala ? amp : 0); }
+    if (fonte && an){
+      an.getFloatTimeDomainData(abuf); var q = 0; for (var i = 0; i < abuf.length; i++) q += abuf[i] * abuf[i];
+      var aa = Math.min(1, Math.sqrt(q / abuf.length) * 7); aa = aa < .05 ? 0 : aa;
+      an.getFloatFrequencyData(fbuf); var hz = ac.sampleRate / an.fftSize;
+      var banda = function(a, b){ var e = 0; for (var k = Math.floor(a / hz); k <= Math.ceil(b / hz) && k < fbuf.length; k++) e += Math.pow(10, fbuf[k] / 10); return e; };
+      var b1 = banda(250, 900), b2 = banda(900, 1700), b3 = banda(1800, 3200), b4 = banda(4000, 9000), tot = b1 + b2 + b3 + 1e-12;
+      amp = { a: aa,
+        w: Math.max(0, Math.min(1, (b3 / tot - .12) * 4)),
+        r: Math.max(0, Math.min(1, (b2 / (b2 + b3 + 1e-12) - .6) * 3)) * (b1 / tot > .3 ? 1 : .4),
+        s: Math.max(0, Math.min(1, (b4 / (tot + b4) - .35) * 3)) };
+    }
+    else if (sint){ var fase = t / 110; amp = { a: .2 + .6 * Math.abs(Math.sin(fase * 2.1)) * Math.abs(Math.sin(fase * .9 + 1)), w: (Math.sin(fase * 1.3) + 1) / 3, r: Math.max(0, Math.sin(fase * .7)) * .6, s: 0 }; }
+    if (avFala){ var mv = avFala.fala && amp ? amp.a : 0; avFala.cv.style.transform = mv ? 'rotate(' + (Math.sin(t / 380) * 1.1 * mv).toFixed(2) + 'deg) translateY(' + (-mv * .8).toFixed(2) + 'px)' : ''; }
+    for (var k = 0; k < AVS.length; k++){ var a = AVS[k]; if (a.cv.offsetParent !== null || a === avFala) a.desenhar(t, a === avFala ? amp : null); }
   }
   function brilhos(av){
     if (reduzir) return;

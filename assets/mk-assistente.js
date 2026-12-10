@@ -178,6 +178,14 @@
 .mka-vozbar b{flex:1;font-size:14px;color:#e9e4ff}\
 .mka-vozbar b small{display:block;font-weight:500;font-size:12px;color:var(--s)}\
 .mka-vozbar button{border:0;border-radius:999px;padding:10px 16px;background:#e5484d;color:#fff;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}\
+.mka-topo .mka-acoes button#mka-ag[aria-pressed=true]{background:linear-gradient(135deg,#f5b400,#ff7a00);color:#1b1300}\
+.mka-agbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:linear-gradient(90deg,rgba(245,180,0,.18),rgba(255,122,0,.12));border-bottom:1px solid rgba(245,180,0,.35);color:#ffd88a;font-size:12px;font-weight:700}\
+.mka-agbar[hidden]{display:none}\
+.mka-m.passo{align-self:flex-start;max-width:92%;background:none;border:1px dashed rgba(245,180,0,.45);color:#ffd88a;font-size:12.5px;padding:6px 10px;border-radius:12px}\
+.mka-sim{display:flex;gap:8px;margin-top:8px}\
+.mka-sim button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;background:#2fd66b;color:#06210f}\
+.mka-sim button+button{background:rgba(255,255,255,.12);color:#fff}\
+.mka-alvo{outline:3px solid #f5b400 !important;outline-offset:3px !important;box-shadow:0 0 0 8px rgba(245,180,0,.25) !important;transition:outline-color .2s}\
 .mka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\
 @media (prefers-reduced-motion:reduce){.mka-rob,.mka-rob *,.mka-mao,#mka-painel,#mka-painel *,.mka-m,.mka-fala,.mka-brilho,.mka-onda{animation:none !important;transition:none !important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -193,6 +201,7 @@
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v7a3.5 3.5 0 0 1-3.5 3.5H10l-4.6 3.6c-.6.5-1.4 0-1.4-.7V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.5" cy="9.2" r="1.2" fill="currentColor"/><circle cx="12" cy="9.2" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.2" r="1.2" fill="currentColor"/></svg>',
     onda: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v4M10 7v10M14 5v14M18 9v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
     seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+    raio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/></svg>',
     som: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
@@ -207,9 +216,11 @@
   painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '<i class="mka-on"></i></div>'
     + '<div><b>Assistente MkonPay</b><small><i></i>Online · responde em segundos</small></div>'
     + '<div class="mka-acoes">' + (MODO === 'app' ? '<a href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar com uma pessoa no WhatsApp" title="Falar com uma pessoa">' + ICON.whats + '</a>' : '')
+    + (MODO !== 'site' ? '<button type="button" id="mka-ag" aria-pressed="false" aria-label="Modo agente: o assistente usa a app por si" title="Modo agente: o assistente usa a app por si">' + ICON.raio + '</button>' : '')
     + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Responder em voz alta" title="Responder em voz alta">' + ICON.som + '</button>'
     + '<button type="button" id="mka-fechar" aria-label="Fechar o assistente">✕</button></div>'
     + '<div class="mka-ola" id="mka-ola">Olá! Em que posso ajudar? 😊</div></div>'
+    + '<div class="mka-agbar" id="mka-agbar" hidden>⚡ Modo agente ligado — peça e eu faço na app por si</div>'
     + '<div id="mka-msgs" aria-live="polite"></div>'
     + '<div class="mka-prev" id="mka-prev" hidden><img alt="Imagem a enviar"><span style="flex:1;font-size:13px;color:#aaa4cc">Imagem pronta a enviar</span><button type="button" id="mka-tirar">Tirar</button></div>'
     + '<div class="mka-estado" id="mka-estado"></div>'
@@ -223,7 +234,8 @@
 
   /* ---------- lógica ---------- */
   var bt, robBt, robTopo, fala, msgs, form, txt, ola, mao, prev, estado, somBt;
-  var hist = [], imgDados = null, falar = false, ocupado = false;
+  var hist = [], imgDados = null, falar = false, ocupado = false, agente = false, ultimaImg = null;
+  try{ agente = MODO !== 'site' && localStorage.getItem('mka_agente') === '1'; }catch(e){}
   try{ hist = JSON.parse(sessionStorage.getItem(CHAVE) || '[]'); }catch(e){}
   falar = true; try{ falar = localStorage.getItem('mka_voz2') !== '0'; }catch(e){}
   var guarda = function(){ try{ sessionStorage.setItem(CHAVE, JSON.stringify(hist.slice(-30))); }catch(e){} };
@@ -427,6 +439,13 @@
     bt.addEventListener('click', function(){ painel.hidden ? abrir() : fechar(); });
     document.getElementById('mka-fechar').addEventListener('click', fechar);
     addEventListener('keydown', function(e){ if (e.key === 'Escape' && !painel.hidden) fechar(); });
+    var agBt = document.getElementById('mka-ag');
+    if (agBt){
+      var mostraAg = function(){ agBt.setAttribute('aria-pressed', String(agente)); document.getElementById('mka-agbar').hidden = !agente; };
+      mostraAg();
+      agBt.addEventListener('click', function(){ agente = !agente; try{ localStorage.setItem('mka_agente', agente ? '1' : '0'); }catch(e){} mostraAg();
+        bolha('assistant', agente ? 'Modo agente ligado ⚡ Agora posso usar a app por si: abrir menus, registar horas, lançar entradas e saídas, criar obras, ver resumos… É só pedir, por escrito ou por voz. Para apagar ou pagar, peço sempre a sua confirmação. Enquanto estiver ligado, eu vejo o ecrã da app para saber o que fazer.' : 'Modo agente desligado. Continuo aqui para explicar e ajudar.'); });
+    }
     somBt.addEventListener('click', function(){ falar = !falar; somBt.setAttribute('aria-pressed', String(falar)); try{ localStorage.setItem('mka_voz2', falar ? '1' : '0'); }catch(e){} if (!falar) pararVoz(); });
 
     // imagem
@@ -455,7 +474,7 @@
     ola.classList.add('on'); clearTimeout(ola._t); ola._t = setTimeout(function(){ ola.classList.remove('on'); }, 2600);
     if (!msgs.childElementCount){
       if (!hist.length){ var esc = digita(); setTimeout(function(){ esc.remove(); bolha('assistant', BOAS[MODO] || BOAS.site); }, reduzir ? 0 : 700); }
-      else hist.forEach(function(m){ var b = bolha(m.role, m.text, m.img); juntarImagens(b, m.imgs); });
+      else hist.forEach(function(m){ if (m.oculto) return; var b = bolha(m.role, m.text, m.img); juntarImagens(b, m.imgs); });
     }
     setTimeout(function(){ txt.focus(); }, 250);
   }
@@ -593,31 +612,146 @@
     el.appendChild(w); msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function enviar(texto, audio, aoFim){
-    if (ocupado){ if (aoFim) aoFim(); return; }
+  /* ---------- modo agente: o assistente usa a app pelo utilizador ---------- */
+  var REFS = [], rondas = 0;
+  var PERIGO = /apagar|eliminar|excluir|remover|limpar tudo|repor|pagar|pago|marcar como pago|j[áa] paguei|aprovar|suspender|sair|terminar sess|cancelar (a )?conta|substituir|enviar ao cliente|enviar no whatsapp/i;
+  function visivel(el){
+    if (el.closest('#mka-painel,#mka-pilha')) return false;
+    var r = el.getBoundingClientRect(); if (!r.width || !r.height) return false;
+    var cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return false;
+    return el.offsetParent !== null || cs.position === 'fixed';
+  }
+  var limpa = function(t, n){ return String(t || '').replace(/\s+/g, ' ').trim().slice(0, n); };
+  function rotulo(el){
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)){
+      var lb = el.id && document.querySelector('label[for="' + el.id + '"]'), pai = el.closest('label');
+      var t = (lb && lb.innerText) || (pai && pai.innerText) || el.getAttribute('aria-label') || el.placeholder || el.name || '';
+      if (!t){ var p = el.previousElementSibling; if (p && p.innerText) t = p.innerText; }
+      return limpa(t, 50);
+    }
+    var t2 = limpa(el.innerText || el.getAttribute('aria-label') || el.title || el.value || '', 60);
+    if (!/[\p{L}\p{N}]{3,}/u.test(t2)){ // ícone sem texto: junta o contexto da linha/cartão
+      var linha = el.parentElement, k = 0; while (linha && k < 6 && !/[\p{L}]{4,}/u.test(linha.innerText || '')){ linha = linha.parentElement; k++; }
+      var tt = limpa(el.getAttribute('aria-label') || el.title || '', 50); if (tt) return limpa(t2 + ' ' + tt, 60);
+      var ic = /✏|📝|editar/i.test(t2) ? 'editar' : /🗑|❌|✕|×|apagar/i.test(t2) ? 'apagar' : t2;
+      if (linha) t2 = ic + ' — ' + limpa(linha.innerText.replace(t2, ''), 45);
+    }
+    return t2;
+  }
+  function ecra(){
+    REFS = [];
+    var todos = Array.prototype.slice.call(document.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[data-act],[role=button],[onclick]')).filter(visivel);
+    var sec = document.querySelector('main > section.ativa');
+    var nivel = function(el){ var cs = getComputedStyle(el.closest('[role=dialog],.modal,.folha,.sheet,.overlay,dialog') || document.body); return el.closest('[role=dialog],.modal,.folha,.sheet,.overlay,dialog') ? 0 : (sec && sec.contains(el)) ? 1 : el.closest('#tabbar,nav') ? 3 : 2; };
+    todos.sort(function(a, b){ return nivel(a) - nivel(b); });
+    var vistos = new Set(), linhas = [];
+    todos.forEach(function(el){
+      if (REFS.length >= 150 || vistos.has(el)) return; if (el.parentElement && el.parentElement.closest('button,a') && el.tagName !== 'INPUT') return;
+      vistos.add(el);
+      var tipo = el.tagName === 'SELECT' ? 'lista' : el.tagName === 'INPUT' ? (/checkbox|radio/.test(el.type) ? el.type : el.type === 'file' ? 'ficheiro' : 'campo') : el.tagName === 'TEXTAREA' ? 'texto' : 'botão';
+      var r = rotulo(el); if (!r && tipo === 'botão') return;
+      var extra = '';
+      if (tipo === 'lista') extra = ' opções: ' + Array.prototype.slice.call(el.options, 0, 30).map(function(o){ return limpa(o.text, 30); }).join(' | ') + ' (atual: ' + limpa((el.selectedOptions[0] || {}).text, 30) + ')';
+      else if (tipo === 'campo' || tipo === 'texto') extra = ' [' + el.type + ']' + (el.value ? ' valor="' + limpa(el.value, 40) + '"' : '');
+      else if (tipo === 'checkbox' || tipo === 'radio') extra = el.checked ? ' (marcado)' : ' (não marcado)';
+      var id = REFS.length; REFS.push(el);
+      linhas.push('[' + id + '] ' + tipo + ': ' + (r || '(sem nome)') + extra + (nivel(el) === 0 ? ' (janela aberta)' : nivel(el) === 3 ? ' (menu)' : ''));
+    });
+    var janela = Array.prototype.slice.call(document.querySelectorAll('[role=dialog],.modal,.folha,.sheet,.overlay,dialog')).filter(function(e){ return visivel(e) && !e.closest('#mka-painel'); })[0];
+    var visto = {}, abas = [];
+    Array.prototype.slice.call(document.querySelectorAll('#tabbar [data-tab-btn],#tabbar [data-t]')).forEach(function(b){ var k = b.dataset.tabBtn || b.dataset.t; if (!k || visto[k] || k === 'mais') return; visto[k] = 1; abas.push(k + '=' + limpa((b.innerText || b.title).replace(/[^\p{L}\p{N} ]/gu, ''), 25)); });
+    return { aba: sec ? sec.dataset.tab : '', abas: abas.join(', '), elementos: linhas.join('\n'), texto: limpa((janela ? 'JANELA ABERTA: ' + janela.innerText + '\n\n' : '') + (sec ? sec.innerText : document.body.innerText), 3500) };
+  }
+  var espera = function(ms){ return new Promise(function(ok){ setTimeout(ok, ms); }); };
+  function perguntar(pergunta){
+    return new Promise(function(ok){
+      var d = bolha('assistant', pergunta); var w = document.createElement('div'); w.className = 'mka-sim';
+      var s1 = document.createElement('button'); s1.type = 'button'; s1.textContent = 'Sim, pode fazer'; var s2 = document.createElement('button'); s2.type = 'button'; s2.textContent = 'Não';
+      s1.onclick = function(){ w.remove(); ok(true); }; s2.onclick = function(){ w.remove(); ok(false); };
+      w.appendChild(s1); w.appendChild(s2); d.appendChild(w); msgs.scrollTop = msgs.scrollHeight;
+      if (modoVoz) lerVoz(pergunta, null);
+    });
+  }
+  function mudarValor(el, v){
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    var set = Object.getOwnPropertyDescriptor(proto, 'value').set; set.call(el, v);
+    el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  function passo(t){ var d = document.createElement('div'); d.className = 'mka-m passo'; d.textContent = '⚡ ' + t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
+  async function executar(acoes){
+    var feitas = [];
+    for (var k = 0; k < acoes.length && k < 6; k++){
+      var a = acoes[k] || {}, el = typeof a.id === 'number' ? REFS[a.id] : null;
+      try{
+        if (a.tipo === 'ir_para'){
+          var bt2 = document.querySelector('#tabbar [data-tab-btn="' + a.aba + '"]');
+          if (typeof window.mostrarTab === 'function' && document.querySelector('main > section[data-tab="' + a.aba + '"]')) window.mostrarTab(a.aba); else if (bt2) bt2.click();
+          passo('Abri ' + (a.nome || a.aba)); feitas.push('abriu ' + a.aba); await espera(600); continue;
+        }
+        if (!el || !document.contains(el)){ feitas.push('elemento ' + a.id + ' já não existe'); continue; }
+        el.scrollIntoView({block:'center', behavior: reduzir ? 'auto' : 'smooth'}); el.classList.add('mka-alvo'); await espera(reduzir ? 50 : 420);
+        var nome = rotulo(el) || 'botão';
+        if (a.tipo === 'clicar'){
+          if (PERIGO.test(nome) && !(await perguntar('Posso tocar em "' + nome + '"? Esta ação pode apagar, pagar ou enviar algo.'))){ el.classList.remove('mka-alvo'); feitas.push('o utilizador NÃO autorizou tocar em "' + nome + '"'); passo('Cancelado: ' + nome); return {feitas: feitas, parar: true}; }
+          el.click(); passo('Toquei em "' + nome + '"'); feitas.push('tocou em "' + nome + '"');
+        } else if (a.tipo === 'escrever'){
+          el.focus(); mudarValor(el, String(a.texto == null ? '' : a.texto)); passo('Escrevi "' + limpa(a.texto, 40) + '" em ' + nome); feitas.push('escreveu em ' + nome);
+        } else if (a.tipo === 'escolher'){
+          var alvo = String(a.opcao || '').toLowerCase(), op = Array.prototype.find.call(el.options || [], function(o){ return o.value.toLowerCase() === alvo || o.text.trim().toLowerCase() === alvo; }) || Array.prototype.find.call(el.options || [], function(o){ return o.text.toLowerCase().indexOf(alvo) >= 0; });
+          if (op){ mudarValor(el, op.value); passo('Escolhi "' + limpa(op.text, 30) + '" em ' + nome); feitas.push('escolheu ' + op.text); } else feitas.push('opção "' + a.opcao + '" não existe em ' + nome);
+        } else if (a.tipo === 'marcar'){
+          if (!!el.checked !== !!a.valor) el.click(); passo((a.valor ? 'Marquei ' : 'Desmarquei ') + nome); feitas.push('marcou ' + nome);
+        } else if (a.tipo === 'anexar_imagem'){
+          if (!ultimaImg){ feitas.push('não há imagem enviada no chat para anexar'); }
+          else { var bin = atob(ultimaImg.split(',')[1]), u8 = new Uint8Array(bin.length); for (var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q);
+            var dt = new DataTransfer(); dt.items.add(new File([u8], 'foto.jpg', {type:'image/jpeg'})); el.files = dt.files; el.dispatchEvent(new Event('change', {bubbles:true})); passo('Anexei a imagem em ' + nome); feitas.push('anexou a imagem'); }
+        }
+        await espera(reduzir ? 80 : 380); el.classList.remove('mka-alvo'); await espera(250);
+      }catch(e){ feitas.push('erro ao executar: ' + String(e).slice(0, 80)); }
+    }
+    return {feitas: feitas, parar: false};
+  }
+
+  function enviar(texto, audio, aoFim, oculto){
+    if (ocupado && !oculto){ if (aoFim) aoFim(); return; }
     if (!texto && !imgDados && !audio){ if (aoFim) aoFim(); return; }
-    var img = imgDados; imgDados = null; prev.hidden = true; txt.value = '';
+    var img = oculto ? null : imgDados; if (!oculto){ imgDados = null; prev.hidden = true; txt.value = ''; if (window.__mkaEnv) __mkaEnv(); }
+    if (img) ultimaImg = img;
+    if (!oculto) rondas = 0;
     var bolhaEu = null;
-    if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }
+    if (oculto) hist.push({role:'user', text: texto, oculto: true});
+    else if (!audio){ bolhaEu = bolha('user', texto || (img ? '' : ''), img); hist.push({role:'user', text: texto || '(imagem)', img: img && img.length < 180000 ? img : null}); }
     else { bolhaEu = bolha('user', '🎤 …'); estado.textContent = 'A ouvir o seu áudio…'; }
     pedidoVoz++; pararVoz();
     var esc = digita(); ocupado = true; document.getElementById('mka-env').disabled = true;
     var ctx = {}; try{ ctx = (CFG.contexto && CFG.contexto()) || {}; }catch(e){}
     var corpo = { modo: MODO, sessao: sessao, contexto: ctx,
-      messages: hist.filter(function(m){ return m.text; }).map(function(m){ return {role:m.role, text:m.text}; }).slice(-20),
-      total_user: hist.filter(function(m){ return m.role === 'user'; }).length + (audio ? 1 : 0),
+      messages: hist.filter(function(m){ return m.text; }).map(function(m){ return {role:m.role, text:m.text}; }).slice(-24),
+      total_user: hist.filter(function(m){ return m.role === 'user' && !m.oculto; }).length + (audio ? 1 : 0),
       idioma: (window.IDIOMA && IDIOMA.code !== 'pt') ? {code: IDIOMA.code, nome: IDIOMA.nome} : null };
     if (img) corpo.imagem = img;
     if (audio) corpo.audio = audio;
+    if (agente && MODO !== 'site'){ try{ corpo.agente = ecra(); corpo.agente.imagem_no_chat = !!ultimaImg; corpo.agente.ronda = rondas; }catch(e){} }
+    var continuar = false;
     fetch(URL_IA, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(corpo)})
       .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
-      .then(function(x){
+      .then(async function(x){
         esc.remove(); estado.textContent = '';
         if (audio){ if (x.d && x.d.transcricao){ bolhaEu.textContent = '🎤 ' + x.d.transcricao; hist.push({role:'user', text: x.d.transcricao}); } else { bolhaEu.textContent = '🎤 (áudio)'; } }
         if (!x.ok || !x.d.reply) throw new Error();
         var resp = String(x.d.reply).replace(/\*\*/g, '');
         var imgs = Array.isArray(x.d.imagens) ? x.d.imagens.filter(function(m){ return m && /^\/assets\/[\w.-]+\.(jpg|png|webp)$/.test(m.url); }) : [];
+        var acoes = Array.isArray(x.d.acoes) ? x.d.acoes : [];
         hist.push({role:'assistant', text: resp, imgs: imgs.length ? imgs : undefined}); guarda(); var bR = bolha('assistant', resp); juntarImagens(bR, imgs);
+        if (acoes.length && agente){
+          ocupado = true; if (modoVoz) vozEstado('pensa', 'A trabalhar na app…');
+          var res = await executar(acoes);
+          rondas++;
+          if (!res.parar && x.d.continuar && rondas < 10){ continuar = true;
+            await espera(700); ocupado = false;
+            enviar('[resultado das ações: ' + res.feitas.join('; ') + '. Ecrã atualizado — continua a tarefa ou conclui.]', null, aoFim, true); aoFim = null; return; }
+          if (res.parar){ hist.push({role:'user', text: '[' + res.feitas.join('; ') + ']', oculto: true}); }
+        }
         lerVoz(x.d.reply, x.d.voz_token, aoFim); aoFim = null;
         var a = x.d.acao;
         if (a && !(CFG.onAcao && CFG.onAcao(a, fechar))){
@@ -629,7 +763,7 @@
         bolha('assistant', 'Não consegui responder agora. Tente outra vez daqui a pouco' + (MODO === 'site' ? '.' : ', ou fale connosco no WhatsApp.'));
         if (aoFim){ var f = aoFim; aoFim = null; setTimeout(f, 800); }
       })
-      .then(function(){ ocupado = false; document.getElementById('mka-env').disabled = false; guarda(); });
+      .then(function(){ if (continuar) return; ocupado = false; document.getElementById('mka-env').disabled = false; guarda(); });
   }
 
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);

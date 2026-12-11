@@ -3212,7 +3212,7 @@ function snapshotPortal(o){
   const p=portalDe(o), e=EMP(), t=tipoObra(o.tipo), est=ESTADOS_OBRA[o.estado]||ESTADOS_OBRA.curso;
   return {v:1,atualizado:new Date().toISOString(),
     obra:{nome:o.nome,tipo:t[1],icone:icoPortal(t[2]),morada:o.morada||'',cliente:o.cliente||'',inicio:o.inicio||'',fim:o.fim||'',estado:o.estado||'curso',estadoNome:est[1]},
-    empresa:{nome:e.nome||nomeMarca(),logo:e.logo&&e.logo.length<250000?e.logo:'',whats:numWhats(e.whatsapp)||'',tel:e.telefone||'',email:e.email||''},
+    empresa:{nome:e.nome||nomeMarca(),logo:e.logo&&e.logo.length<250000?e.logo:'',whats:numWhats(e.whatsapp)||numWhats(e.telefone)||'',tel:e.telefone||'',email:e.email||''},
     mostrarValores:!!p.mostrarValores, orcamento:p.mostrarValores?(Number(o.orcamento)||0):null,
     recado:p.recado||'', progresso:andamento(o), tempo:tempoObra(o),
     fases:preparaObra(o).trabalhos.map(f=>({id:f.id,nome:f.nome,pct:Number(f.pct)||0,cat:icoPortal(f.cat),resp:respsDe(f).join(', ')})),

@@ -480,7 +480,7 @@ html.mkp .crm-onl-p small{color:#22336B !important}
 html.mkp #tabbar button.ativo{background:#EEF1F8 !important}
 }
 html.mkp .sem-chip:hover{box-shadow:none !important}
-html.mkp .sem-chip.on{background:#000 !important;box-shadow:none !important}
+html.mkp .sem-chip.on{background:var(--acc) !important;box-shadow:none !important}
 html.mkp .bt-vivo::after{background:transparent !important}
 html.mkp .bt-vivo .bv-ic{box-shadow:none !important}
 html.mkp .bt-reg{background:#16224D !important;box-shadow:none !important}

@@ -115,6 +115,9 @@ def declaracao(nome, valor, te=None):
         cs = cores_em(v)
         if not cs:
             return None
+        var_ = re.search(r'var\(--(acc|ink|ok|bad)[^)]*\)', v)
+        if var_ and nome in ('background', 'background-color'):
+            return f'background:{var_.group(0)}'   # gradiente feito a partir da cor do tema: fica a cor, lisa
         opacas = [c for c in cs if parse(c) and parse(c)[3] >= .5]
         if not opacas:
             solida = 'transparent'   # brilho decorativo

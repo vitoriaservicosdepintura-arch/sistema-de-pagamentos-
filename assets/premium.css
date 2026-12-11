@@ -278,3 +278,52 @@ html.mkp .mkp-so-ico{display:inline-flex;align-items:center;justify-content:cent
 html.mkp .mkp-so-ico .mkp-i{width:18px;height:18px}
 html.mkp .obi.mkp-obi{width:var(--t,44px) !important;height:var(--t,44px) !important;display:inline-grid !important;place-items:center;background:var(--pm-navy-tint) !important;border-radius:var(--pm-r-sm) !important;color:var(--pm-navy);box-shadow:none !important;flex:none}
 html.mkp .obi.mkp-obi .mkp-i{width:52%;height:52%}
+
+/* =====================================================================
+   ETAPA 4 — painel, listas e gráficos
+   ===================================================================== */
+/* paleta dos gráficos: 4 tons sóbrios, sempre na mesma ordem */
+html.mkp{--g1:#22336B;--g2:#7186C2;--g3:#B8923A;--g4:#0E7A4B;--g5:#A8B3CC}
+html.mkp .g3d .seg,html.mkp .seg{background:var(--g1) !important;background-image:none !important}
+html.mkp .g3d .seg.c-azul,html.mkp .seg.c-azul{background:var(--g1) !important}
+html.mkp .g3d .seg.c-roxo,html.mkp .seg.c-roxo{background:var(--g2) !important}
+html.mkp .g3d .seg.c-laranja,html.mkp .seg.c-laranja{background:var(--g3) !important}
+html.mkp .g3d .seg.c-verde,html.mkp .seg.c-verde{background:var(--g4) !important}
+html.mkp .g3d .seg::before,html.mkp .g3d .seg::after,html.mkp .g3d .pilar::before,html.mkp .g3d .pilar::after{display:none !important}
+html.mkp .g3d .seg:first-child{border-radius:0 !important}
+html.mkp .g3d .seg:last-child{border-radius:4px 4px 0 0 !important}
+html.mkp .g3d .seg+.seg{border-bottom:1px solid #fff !important}
+html.mkp .g3d .pilar{width:58% !important;max-width:28px;box-shadow:none !important;background:none !important}
+html.mkp .g3d .val{color:var(--pm-ink-2) !important;font-weight:600;font-size:10.5px}
+html.mkp .g3d .rot{color:var(--pm-ink-3) !important;font-size:10.5px}
+html.mkp .g3d{border-bottom:1px solid var(--pm-line);background-image:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#EEF0F4 calc(25% - 1px) 25%) !important}
+html.mkp .leg i{background:var(--g1) !important;border-radius:2px !important}
+html.mkp .leg i.c-roxo{background:var(--g2) !important}
+html.mkp .leg i.c-laranja{background:var(--g3) !important}
+html.mkp .leg i.c-verde{background:var(--g4) !important}
+html.mkp .leg{color:var(--pm-ink-3);font-weight:500;font-size:12px}
+
+/* botões só com ícone (editar, apagar, abrir…): quadrados e discretos */
+html.mkp button.mkp-so-ico,html.mkp .dp-acoes button{width:36px !important;height:36px !important;min-height:36px !important;padding:0 !important;display:inline-grid !important;place-items:center;border-radius:var(--pm-r-sm) !important}
+html.mkp .dp-acoes{display:flex;gap:6px;flex:none}
+
+/* movimentos: nome numa linha, obra por baixo, valor alinhado à direita */
+html.mkp .dp-mov{gap:12px !important;padding:12px 0 !important;border-bottom:1px solid var(--pm-line) !important}
+html.mkp .dp-mov-txt b{font-size:14px !important;font-weight:600;display:flex !important;flex-direction:column;gap:3px;align-items:flex-start;line-height:1.3}
+html.mkp .tag-ob{background:var(--pm-navy-tint) !important;color:var(--pm-navy) !important;border:0 !important;font-size:11.5px !important;font-weight:500 !important;border-radius:6px !important;padding:2px 7px !important;margin:0 !important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.mkp .dp-v{font-weight:650 !important;font-size:14.5px !important;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.mkp .dp-v.entrada{color:var(--pm-ok) !important}html.mkp .dp-v.saida{color:var(--pm-bad) !important}
+html.mkp .dp-dia{color:var(--pm-ink-3) !important;font-size:12px !important;font-weight:600 !important;letter-spacing:.02em;padding-top:14px !important}
+@media (max-width:560px){
+  html.mkp .dp-mov{flex-wrap:wrap}
+  html.mkp .dp-mov-txt{flex:1 1 calc(100% - 160px) !important}
+}
+
+/* barras de progresso e de categorias: finas e planas */
+html.mkp .dp-barra,html.mkp .fx-sai-b,html.mkp .ob-barra,html.mkp .rc-barra,html.mkp .ro-barra,html.mkp .fx-ob-bar,html.mkp .ob-rec-bar,html.mkp .pl-bar,html.mkp .in-barra{background:#EDF0F5 !important;box-shadow:none !important;border:0 !important}
+html.mkp .dp-barra i,html.mkp .fx-sai-b i,html.mkp .rc-barra i,html.mkp .ro-barra i,html.mkp .pl-bar i,html.mkp .in-barra i{background:var(--g1) !important;box-shadow:none !important}
+html.mkp .ob-barra i,html.mkp .fx-ob-bar i,html.mkp .ob-rec-bar i{background:var(--pm-ok) !important;box-shadow:none !important}
+
+/* quadros de indicadores do painel: menos peso */
+html.mkp .kpi,html.mkp .dp-k{padding:14px 16px !important}
+html.mkp .kpi b,html.mkp .dp-k b{font-weight:650 !important;font-variant-numeric:tabular-nums}

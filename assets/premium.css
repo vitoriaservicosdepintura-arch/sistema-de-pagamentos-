@@ -6,7 +6,7 @@
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 /* ---------- 1. Tokens ---------- */
-html.pm{
+html.mkp{
   --pm-navy:#16224D; --pm-navy-2:#22336B; --pm-navy-3:#0E1734; --pm-navy-tint:#EEF1F8;
   --pm-gold:#B8923A; --pm-gold-tint:#F7F1E3;
   --pm-bg:#F4F6F9; --pm-surface:#FFFFFF; --pm-sunken:#F8F9FB;
@@ -20,156 +20,251 @@ html.pm{
   color-scheme:light;
 }
 /* as variáveis antigas (e as dos temas) passam a apontar para a paleta nova */
-html.pm body,html.pm body[data-tema]{
+html.mkp body,html.mkp body[data-tema]{
   --bg:var(--pm-bg); --card:var(--pm-surface); --card2:var(--pm-surface); --ink:var(--pm-ink); --acc:var(--pm-navy);
   --line:var(--pm-line); --ok:var(--pm-ok); --bad:var(--pm-bad); --topo:var(--pm-surface); --th:var(--pm-sunken);
   --suave:var(--pm-ink-3); --campo:var(--pm-surface);
   background:var(--pm-bg) !important; color:var(--pm-ink); font-family:var(--pm-font); font-size:14px;
   -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01"; letter-spacing:-.003em;
 }
-html.pm body *{font-family:inherit}
-html.pm #preview-doc,html.pm #preview-doc *{font-family:var(--pm-font)}
+html.mkp body *{font-family:inherit}
+html.mkp #preview-doc,html.mkp #preview-doc *{font-family:var(--pm-font)}
 
 /* ---------- 2. Calma: sem animações contínuas, sem fundos decorativos ---------- */
-html.pm body *:not(.mka):not(.mka *):not(#mka-volta),html.pm body *:not(.mka):not(.mka *)::before,html.pm body *:not(.mka):not(.mka *)::after{
+html.mkp body *:not(.mka):not(.mka *):not(#mka-volta),html.mkp body *:not(.mka):not(.mka *)::before,html.mkp body *:not(.mka):not(.mka *)::after{
   animation:none !important;
 }
-html.pm body *:not(.mka):not(.mka *){transition-duration:.15s !important;transition-timing-function:ease !important}
-html.pm #fundo-tema,html.pm .lg-moedas,html.pm .festa,html.pm .av-acess,html.pm .av-brilha{display:none !important}
-html.pm body[data-tema] main>section{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-@media (prefers-reduced-motion:reduce){html.pm .mka *{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+html.mkp body *:not(.mka):not(.mka *){transition-duration:.15s !important;transition-timing-function:ease !important}
+html.mkp #fundo-tema,html.mkp .lg-moedas,html.mkp .festa,html.mkp .av-acess,html.mkp .av-brilha{display:none !important}
+html.mkp body[data-tema] main>section{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+@media (prefers-reduced-motion:reduce){html.mkp .mka *{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
 
 /* ---------- 3. Tipografia ---------- */
-html.pm h1{font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--pm-ink)}
-html.pm h2,html.pm body[data-tema] h2{font-size:20px;font-weight:650;letter-spacing:-.015em;color:var(--pm-ink) !important;margin:0 0 16px;text-shadow:none !important}
-html.pm h3,html.pm body[data-tema] h3{font-size:15px;font-weight:600;color:var(--pm-ink) !important;margin:20px 0 10px;text-shadow:none !important}
-html.pm label,html.pm body[data-tema] label{font-size:12.5px;font-weight:500;color:var(--pm-ink-2) !important}
-html.pm .muted,html.pm body[data-tema] .muted{color:var(--pm-ink-3) !important;font-size:13px}
-html.pm .pos{color:var(--pm-ok) !important}
-html.pm .neg{color:var(--pm-bad) !important}
-html.pm .big,html.pm .total{color:var(--pm-ink)}
-html.pm table,html.pm .kpi,html.pm .r,html.pm [class*=valor],html.pm [class*=-val],html.pm .total,html.pm .big{font-variant-numeric:tabular-nums}
+html.mkp h1{font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--pm-ink)}
+html.mkp h2,html.mkp body[data-tema] h2{font-size:20px;font-weight:650;letter-spacing:-.015em;color:var(--pm-ink) !important;margin:0 0 16px;text-shadow:none !important}
+html.mkp h3,html.mkp body[data-tema] h3{font-size:15px;font-weight:600;color:var(--pm-ink) !important;margin:20px 0 10px;text-shadow:none !important}
+html.mkp label,html.mkp body[data-tema] label{font-size:12.5px;font-weight:500;color:var(--pm-ink-2) !important}
+html.mkp .muted,html.mkp body[data-tema] .muted{color:var(--pm-ink-3) !important;font-size:13px}
+html.mkp .pos{color:var(--pm-ok) !important}
+html.mkp .neg{color:var(--pm-bad) !important}
+html.mkp .big,html.mkp .total{color:var(--pm-ink)}
+html.mkp table,html.mkp .kpi,html.mkp .r,html.mkp [class*=valor],html.mkp [class*=-val],html.mkp .total,html.mkp .big{font-variant-numeric:tabular-nums}
 
 /* ---------- 4. Estrutura ---------- */
-html.pm main{gap:20px}
-html.pm main>section,html.pm body[data-tema] main>section,html.pm body[data-tema] main>section:not([data-tab=fin]){
+html.mkp main{gap:20px}
+html.mkp main>section,html.mkp body[data-tema] main>section,html.mkp body[data-tema] main>section:not([data-tab=fin]){
   background:var(--pm-surface) !important; border:1px solid var(--pm-line) !important; border-radius:var(--pm-r-lg) !important;
   box-shadow:var(--pm-sh) !important; padding:24px; color:var(--pm-ink) !important;
 }
-html.pm .card,html.pm body[data-tema] .card,html.pm .pa-item,html.pm .kpi,html.pm .trab-res,
-html.pm body[data-tema] .pa-item,html.pm body[data-tema] .kpi,html.pm body[data-tema] .trab-res{
+html.mkp .card,html.mkp body[data-tema] .card,html.mkp .pa-item,html.mkp .kpi,html.mkp .trab-res,
+html.mkp body[data-tema] .pa-item,html.mkp body[data-tema] .kpi,html.mkp body[data-tema] .trab-res{
   background:var(--pm-surface) !important; border:1px solid var(--pm-line) !important; border-radius:var(--pm-r) !important;
   box-shadow:none !important; background-image:none !important;
 }
 
 /* ---------- 5. Campos ---------- */
-html.pm input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html.pm select,html.pm textarea,
-html.pm body[data-tema] input,html.pm body[data-tema] select{
+html.mkp input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html.mkp select,html.mkp textarea,
+html.mkp body[data-tema] input,html.mkp body[data-tema] select{
   background:var(--pm-surface) !important; border:1px solid var(--pm-line-2) !important; border-radius:var(--pm-r-sm) !important;
   color:var(--pm-ink) !important; font-size:14px; min-height:40px; padding:8px 12px; box-shadow:none !important; background-image:none;
 }
-html.pm select{appearance:none;-webkit-appearance:none;padding-right:34px !important;
+html.mkp select{appearance:none;-webkit-appearance:none;padding-right:34px !important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234A5568' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
   background-repeat:no-repeat !important; background-position:right 10px center !important}
-html.pm input:focus,html.pm select:focus,html.pm textarea:focus{outline:none;border-color:var(--pm-navy-2) !important;box-shadow:var(--pm-foco) !important}
-html.pm input::placeholder,html.pm textarea::placeholder{color:#98A1B0}
-html.pm input[type=checkbox],html.pm input[type=radio]{accent-color:var(--pm-navy)}
-@media (max-width:899px){html.pm input:not([type=checkbox]):not([type=radio]):not([type=range]),html.pm select,html.pm textarea{font-size:16px;min-height:44px}}
+html.mkp input:focus,html.mkp select:focus,html.mkp textarea:focus{outline:none;border-color:var(--pm-navy-2) !important;box-shadow:var(--pm-foco) !important}
+html.mkp input::placeholder,html.mkp textarea::placeholder{color:#98A1B0}
+html.mkp input[type=checkbox],html.mkp input[type=radio]{accent-color:var(--pm-navy)}
+@media (max-width:899px){html.mkp input:not([type=checkbox]):not([type=radio]):not([type=range]),html.mkp select,html.mkp textarea{font-size:16px;min-height:44px}}
 
 /* ---------- 6. Botões ---------- */
 /* primário: o botão base do sistema usa var(--acc), que agora é azul-marinho; aqui só acertamos o acabamento */
-html.pm button{box-shadow:none;text-shadow:none;letter-spacing:0;font-weight:550}
-html.pm main button:not([class]),html.pm .modal-card button:not([class]),html.pm header button:not([class]),html.pm form button[type=submit]:not(.nb){
+html.mkp button{box-shadow:none;text-shadow:none;letter-spacing:0;font-weight:550}
+html.mkp main button:not([class]),html.mkp .modal-card button:not([class]),html.mkp header button:not([class]),html.mkp form button[type=submit]:not(.nb){
   background:var(--pm-navy) !important;color:#fff !important;border:1px solid var(--pm-navy) !important;border-radius:var(--pm-r-sm) !important;
   background-image:none !important;min-height:40px;padding:9px 16px;transform:none !important;filter:none !important}
-html.pm main button:not([class]):hover,html.pm .modal-card button:not([class]):hover,html.pm form button[type=submit]:not(.nb):hover{background:var(--pm-navy-2) !important}
+html.mkp main button:not([class]):hover,html.mkp .modal-card button:not([class]):hover,html.mkp form button[type=submit]:not(.nb):hover{background:var(--pm-navy-2) !important}
 /* secundário */
-html.pm button.sec,html.pm body[data-tema] button.sec{
+html.mkp button.sec,html.mkp body[data-tema] button.sec{
   background:var(--pm-surface) !important; color:var(--pm-ink) !important; border:1px solid var(--pm-line-2) !important;
   border-radius:var(--pm-r-sm) !important; box-shadow:none !important; text-shadow:none !important; font-weight:550; min-height:40px;
 }
-html.pm button.sec:hover{background:var(--pm-sunken) !important;border-color:#B8C0CC !important}
+html.mkp button.sec:hover{background:var(--pm-sunken) !important;border-color:#B8C0CC !important}
 /* destrutivo: discreto (contorno), fica cheio só ao passar o rato */
-html.pm button.del,html.pm body[data-tema] button.del{
+html.mkp button.del,html.mkp body[data-tema] button.del{
   background:var(--pm-surface) !important; color:var(--pm-bad) !important; border:1px solid #E6B8B2 !important;
   border-radius:var(--pm-r-sm) !important; box-shadow:none !important; text-shadow:none !important;
 }
-html.pm button.del:hover{background:var(--pm-bad-tint) !important}
-html.pm button:focus-visible,html.pm a:focus-visible{outline:none !important;box-shadow:var(--pm-foco) !important}
-html.pm button:disabled{opacity:.5;cursor:not-allowed}
-@media (max-width:899px){html.pm button{min-height:44px}}
+html.mkp button.del:hover{background:var(--pm-bad-tint) !important}
+html.mkp button:focus-visible,html.mkp a:focus-visible{outline:none !important;box-shadow:var(--pm-foco) !important}
+html.mkp button:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:899px){html.mkp button{min-height:44px}}
 
 /* ---------- 7. Tabelas ---------- */
-html.pm table{font-size:13.5px}
-html.pm th,html.pm body[data-tema] th{background:var(--pm-sunken) !important;color:var(--pm-ink-2);font-weight:600;font-size:12px;text-transform:none;letter-spacing:.01em;border-bottom:1px solid var(--pm-line) !important;padding:10px 12px}
-html.pm td{border-bottom:1px solid var(--pm-line) !important;padding:10px 12px;color:var(--pm-ink)}
-html.pm tr.we td{background:#FAFBFC}
-html.pm tr.sab td{background:#F6F8FC}
-html.pm tr.final td,html.pm .tot-box tr.final td{background:var(--pm-navy-tint) !important;color:var(--pm-navy)}
-html.pm tr.sub td{background:var(--pm-sunken) !important}
-html.pm tr.cat td{color:var(--pm-navy) !important}
+html.mkp table{font-size:13.5px}
+html.mkp th,html.mkp body[data-tema] th{background:var(--pm-sunken) !important;color:var(--pm-ink-2);font-weight:600;font-size:12px;text-transform:none;letter-spacing:.01em;border-bottom:1px solid var(--pm-line) !important;padding:10px 12px}
+html.mkp td{border-bottom:1px solid var(--pm-line) !important;padding:10px 12px;color:var(--pm-ink)}
+html.mkp tr.we td{background:#FAFBFC}
+html.mkp tr.sab td{background:#F6F8FC}
+html.mkp tr.final td,html.mkp .tot-box tr.final td{background:var(--pm-navy-tint) !important;color:var(--pm-navy)}
+html.mkp tr.sub td{background:var(--pm-sunken) !important}
+html.mkp tr.cat td{color:var(--pm-navy) !important}
 
 /* ---------- 8. Ícones: sem 3D, traço simples ---------- */
-html.pm .ic3d{
+html.mkp .ic3d{
   --a:transparent; --b:transparent; --s:transparent;
   background:var(--pm-navy-tint) !important; border:0 !important; box-shadow:none !important; border-radius:var(--pm-r-sm) !important;
   filter:none !important; transform:none !important; color:var(--pm-navy); background-image:none !important;
 }
-html.pm .ic3d::before,html.pm .ic3d::after{display:none !important}
-html.pm .ic3d svg{fill:none !important;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:none !important;width:52% !important;height:52% !important}
-html.pm .ic3d .emo{filter:grayscale(1) contrast(.9);opacity:.75;text-shadow:none !important;font-size:calc(var(--t,44px)*.42)}
-html.pm .ic3d.ic-url{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important}
-html.pm h2 .ic3d{width:36px;height:36px;margin-right:12px;vertical-align:middle}
+html.mkp .ic3d::before,html.mkp .ic3d::after{display:none !important}
+html.mkp .ic3d svg{fill:none !important;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:none !important;width:52% !important;height:52% !important}
+html.mkp .ic3d .emo{filter:grayscale(1) contrast(.9);opacity:.75;text-shadow:none !important;font-size:calc(var(--t,44px)*.42)}
+html.mkp .ic3d.ic-url{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important}
+html.mkp h2 .ic3d{width:36px;height:36px;margin-right:12px;vertical-align:middle}
 /* cores de significado nos ícones que as têm */
-html.pm .ic3d.c-verde{background:var(--pm-ok-tint) !important;color:var(--pm-ok)}
-html.pm .ic3d.c-vermelho{background:var(--pm-bad-tint) !important;color:var(--pm-bad)}
+html.mkp .ic3d.c-verde{background:var(--pm-ok-tint) !important;color:var(--pm-ok)}
+html.mkp .ic3d.c-vermelho{background:var(--pm-bad-tint) !important;color:var(--pm-bad)}
 
 /* ---------- 9. Avatares: iniciais ---------- */
-html.pm .pm-ini{flex:none;width:var(--s,40px);height:var(--s,40px);border-radius:50%;display:inline-grid;place-items:center;
+html.mkp .pm-ini{flex:none;width:var(--s,40px);height:var(--s,40px);border-radius:50%;display:inline-grid;place-items:center;
   background:var(--pm-navy-tint);color:var(--pm-navy);font-weight:650;font-size:calc(var(--s,40px)*.36);letter-spacing:.02em;border:1px solid #DCE2EE}
 
 /* ---------- 10. Janelas e mensagens ---------- */
-html.pm .modal{background:rgba(14,23,52,.45) !important;backdrop-filter:blur(2px)}
-html.pm .modal-card{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important;border-radius:var(--pm-r-lg) !important;box-shadow:var(--pm-sh-3) !important;color:var(--pm-ink)}
-html.pm .toast-lb,html.pm [class*=toast]{border-radius:var(--pm-r) !important;box-shadow:var(--pm-sh-2) !important}
+html.mkp .modal{background:rgba(14,23,52,.45) !important;backdrop-filter:blur(2px)}
+html.mkp .modal-card{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important;border-radius:var(--pm-r-lg) !important;box-shadow:var(--pm-sh-3) !important;color:var(--pm-ink)}
+html.mkp .toast-lb,html.mkp [class*=toast]{border-radius:var(--pm-r) !important;box-shadow:var(--pm-sh-2) !important}
 
 /* ---------- 11. Cabeçalho ---------- */
-html.pm header,html.pm body[data-tema] header{
+html.mkp header,html.mkp body[data-tema] header{
   background:rgba(255,255,255,.96) !important; border-bottom:1px solid var(--pm-line) !important; box-shadow:none !important;
   backdrop-filter:saturate(1.2) blur(8px); padding:10px 24px;
 }
-html.pm header h1 small{color:var(--pm-ink-3) !important}
-html.pm header .row label{flex-direction:row;align-items:center;gap:8px}
+html.mkp header h1 small{color:var(--pm-ink-3) !important}
+html.mkp header .row label{flex-direction:row;align-items:center;gap:8px}
 
 /* ---------- 12. Navegação ---------- */
-html.pm #tabbar,html.pm body[data-tema] #tabbar{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important;box-shadow:var(--pm-sh-2) !important}
-html.pm #tabbar button,html.pm body[data-tema] #tabbar button{color:var(--pm-ink-3) !important;background:none !important}
-html.pm #tabbar button b{font-weight:550}
-html.pm #tabbar .ic3d{background:transparent !important;opacity:1 !important;color:inherit}
-html.pm #tabbar button.ativo,html.pm body[data-tema] #tabbar button.ativo,html.pm #tabbar#tabbar button.tb-fx.ativo{color:var(--pm-navy) !important}
-html.pm #tabbar button.ativo .ic3d{background:var(--pm-navy-tint) !important}
+html.mkp #tabbar,html.mkp body[data-tema] #tabbar{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important;box-shadow:var(--pm-sh-2) !important}
+html.mkp #tabbar button,html.mkp body[data-tema] #tabbar button{color:var(--pm-ink-3) !important;background:none !important}
+html.mkp #tabbar button b{font-weight:550}
+html.mkp #tabbar .ic3d{background:transparent !important;opacity:1 !important;color:inherit}
+html.mkp #tabbar button.ativo,html.mkp body[data-tema] #tabbar button.ativo,html.mkp #tabbar#tabbar button.tb-fx.ativo{color:var(--pm-navy) !important}
+html.mkp #tabbar button.ativo .ic3d{background:var(--pm-navy-tint) !important}
 
 /* computador: barra lateral azul-marinho */
 @media (min-width:900px){
-  html.pm #tabbar,html.pm body[data-tema] #tabbar{background:var(--pm-navy) !important;border:0 !important;box-shadow:none !important;border-radius:var(--pm-r-lg) !important}
-  html.pm #tabbar button,html.pm body[data-tema] #tabbar button,html.pm #tabbar#tabbar button.tb-fx{color:#B9C3DA !important;border-radius:var(--pm-r-sm) !important}
-  html.pm #tabbar button b{color:inherit !important;font-size:13.5px !important;font-weight:500}
-  html.pm #tabbar button:hover{background:rgba(255,255,255,.06) !important;color:#fff !important}
-  html.pm #tabbar button.ativo,html.pm body[data-tema] #tabbar button.ativo,html.pm #tabbar#tabbar button.tb-fx.ativo,
-  html.pm body[data-tema] #tabbar#tabbar button.tb-fx.ativo,html.pm #tabbar .tb-si.ativo{background:rgba(255,255,255,.10) !important;color:#fff !important;box-shadow:inset 3px 0 0 var(--pm-gold) !important}
-  html.pm #tabbar button.ativo .ic3d,html.pm #tabbar .ic3d{background:transparent !important}
-  html.pm #tabbar .tb-logo{border-bottom:1px solid rgba(255,255,255,.08) !important}
-  html.pm #tabbar .tb-sub{border-left-color:rgba(255,255,255,.12) !important}
-  html.pm #tabbar .tb-rec{border-top-color:rgba(255,255,255,.08) !important}
+  html.mkp #tabbar,html.mkp body[data-tema] #tabbar{background:var(--pm-navy) !important;border:0 !important;box-shadow:none !important;border-radius:var(--pm-r-lg) !important}
+  html.mkp #tabbar button,html.mkp body[data-tema] #tabbar button,html.mkp #tabbar#tabbar button.tb-fx{color:#B9C3DA !important;border-radius:var(--pm-r-sm) !important}
+  html.mkp #tabbar button b{color:inherit !important;font-size:13.5px !important;font-weight:500}
+  html.mkp #tabbar button:hover{background:rgba(255,255,255,.06) !important;color:#fff !important}
+  html.mkp #tabbar button.ativo,html.mkp body[data-tema] #tabbar button.ativo,html.mkp #tabbar#tabbar button.tb-fx.ativo,
+  html.mkp body[data-tema] #tabbar#tabbar button.tb-fx.ativo,html.mkp #tabbar .tb-si.ativo{background:rgba(255,255,255,.10) !important;color:#fff !important;box-shadow:inset 3px 0 0 var(--pm-gold) !important}
+  html.mkp #tabbar button.ativo .ic3d,html.mkp #tabbar .ic3d{background:transparent !important}
+  html.mkp #tabbar .tb-logo{border-bottom:1px solid rgba(255,255,255,.08) !important}
+  html.mkp #tabbar .tb-sub{border-left-color:rgba(255,255,255,.12) !important}
+  html.mkp #tabbar .tb-rec{border-top-color:rgba(255,255,255,.08) !important}
 }
 
 /* ---------- 13. Assistente (botão flutuante discreto) ---------- */
-html.pm #mka-pilha .mka-fx{display:none}
+html.mkp #mka-pilha .mka-fx{display:none}
 
 /* ---------- 14. Aparência (menu de temas) ---------- */
 .so-pm{display:none}
-html.pm .so-pm{display:inline}html.pm small.so-pm{display:block}
-html.pm .so-ant{display:none}
-html.pm #tema-menu .tema-lista{display:none}
+html.mkp .so-pm{display:inline}html.mkp small.so-pm{display:block}
+html.mkp .so-ant{display:none}
+html.mkp #tema-menu .tema-lista{display:none}
 .pm-vis{display:grid;gap:6px}
 .pm-vis small{color:#6B7484;font-size:12px}
+
+/* =====================================================================
+   ETAPA 2 — navegação e cabeçalho
+   ===================================================================== */
+/* ícones de traço para os botões do cabeçalho (o texto/emoji fica escondido mas continua lá para o leitor de ecrã) */
+html.mkp [data-act=som-toggle]#som-topo,html.mkp [data-act=tema-abrir],html.mkp header [data-act=pdf]{position:relative}
+html.mkp #som-topo,html.mkp header [data-act=tema-abrir]{font-size:0 !important;width:38px;padding:0 !important;display:inline-grid;place-items:center}
+html.mkp #som-topo::before,html.mkp header [data-act=tema-abrir]::before,html.mkp header [data-act=pdf]::before,html.mkp header [data-act=sair]::before,html.mkp header .crm-entrar::before{
+  content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}
+html.mkp #som-topo{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+html.mkp header [data-act=tema-abrir]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E")}
+html.mkp header [data-act=pdf]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2.5V8h5.5M12 12v6M9 15l3 3 3-3'/%3E%3C/svg%3E")}
+html.mkp header [data-act=sair]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E")}
+html.mkp header .crm-entrar{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18'/%3E%3C/svg%3E")}
+html.mkp header [data-act=pdf],html.mkp header [data-act=sair],html.mkp header .crm-entrar{display:inline-flex !important;align-items:center;gap:8px}
+html.mkp header .crm-entrar{font-size:0 !important}
+html.mkp header .crm-entrar span{font-size:13.5px}
+html.mkp header .sec{min-height:38px !important;height:38px;padding:0 12px !important;font-size:13.5px !important;border-radius:var(--pm-r-sm) !important}
+html.mkp header [data-act=pdf]{background:var(--pm-navy) !important;color:#fff !important;border:0 !important;height:40px;min-height:40px !important;padding:0 16px !important;font-size:13.5px !important;border-radius:var(--pm-r-sm) !important}
+html.mkp header h1 .hd-marca small{font-size:12px !important}
+html.mkp header #marca-nome{color:var(--pm-ink) !important;font-weight:600;font-size:13.5px !important}
+html.mkp header h1>.hd-marca>small[style]{display:none}         /* número da versão: só no menu de aparência */
+html.mkp header .row label{font-size:0 !important;gap:0}
+html.mkp header .row select{font-size:14px;height:40px;min-height:40px}
+
+@media (min-width:900px){
+  html.mkp header{display:flex;flex-wrap:nowrap;gap:16px;padding:12px 28px}
+  html.mkp header h1{width:auto !important;flex:1 1 auto;min-width:0}
+  html.mkp header .row{flex:none;display:flex !important;gap:8px;align-items:center;width:auto}
+  html.mkp header .row label{width:auto}
+  html.mkp header .row label:first-child select{width:150px}
+  html.mkp header .row label:nth-child(2) select{width:100px}
+  html.mkp main{max-width:1240px}
+}
+
+/* telemóvel: cabeçalho compacto (marca + ações numa linha; mês, ano e relatório noutra) */
+@media (max-width:899px){
+  html.mkp header{padding:8px 12px !important;gap:8px !important;position:sticky;top:0}
+  html.mkp header h1{gap:6px !important}
+  html.mkp header h1 .hd-marca{min-width:0;flex:1 1 auto;overflow:hidden;white-space:nowrap}
+  html.mkp header h1 .hd-marca #marca-nome{overflow:hidden;text-overflow:ellipsis;max-width:42vw;display:inline-block;vertical-align:middle}
+  html.mkp header h1>span:last-child{gap:4px !important;flex:none}
+  html.mkp header h1>span:last-child .sec{width:36px;height:36px;min-height:36px !important;padding:0 !important;justify-content:center}
+  html.mkp header [data-act=sair]{font-size:0 !important}
+  html.mkp header .crm-entrar span{display:none}
+  html.mkp header .row{display:grid !important;grid-template-columns:1fr 92px 44px !important;gap:8px !important;width:100%}
+  html.mkp header .row button[data-act=pdf]{grid-column:auto !important;font-size:0 !important;width:44px;height:44px;min-height:44px !important;padding:0 !important;justify-content:center}
+  html.mkp header .row select{height:44px;min-height:44px}
+  html.mkp main{padding:12px 12px 96px !important}
+  html.mkp main>section{padding:16px !important;border-radius:12px !important}
+  html.mkp h2{font-size:18px}
+
+  /* barra do fundo: plana, presa ao fundo, 5 destinos (Resumo passa para "Mais") */
+  html.mkp #tabbar{left:0 !important;right:0 !important;bottom:0 !important;border-radius:0 !important;border:0 !important;border-top:1px solid var(--pm-line) !important;
+    box-shadow:0 -1px 0 rgba(16,24,40,.02) !important;padding:6px 4px calc(6px + env(safe-area-inset-bottom)) !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;background:rgba(255,255,255,.98) !important}
+  html.mkp #tabbar [data-tab-btn=resumo]{display:none !important}
+  html.mkp #tabbar button{gap:3px !important;padding:4px 0 !important;min-height:52px}
+  html.mkp #tabbar button b{font-size:11px !important;font-weight:550 !important;color:inherit !important}
+  html.mkp #tabbar .ic3d{width:28px !important;height:28px !important;border-radius:8px !important}
+  html.mkp #tabbar .ic3d svg{width:22px !important;height:22px !important}
+  html.mkp #tabbar button.ativo .ic3d{background:var(--pm-navy-tint) !important;transform:none !important}
+  /* assistente acima da barra, sem tapar o conteúdo */
+  html.mkp #mka-pilha.mka-app{bottom:calc(76px + env(safe-area-inset-bottom)) !important;right:12px !important}
+  html.mkp #mka-bt .mka-pes{width:52px !important;height:58px !important}
+}
+/* "Mais": o Resumo só aparece aqui no telemóvel (no computador está na barra lateral) */
+html.mkp .mais-t.so-movel{display:none}
+@media (max-width:899px){html.mkp .mais-t.so-movel{display:flex}}
+.mais-t.so-movel{display:none}
+/* (correções da etapa 2) */
+html.mkp header h1 button#som-topo,html.mkp header h1 button[data-act=tema-abrir],html.mkp header h1 button.crm-entrar{font-size:0 !important}
+html.mkp header h1 button.crm-entrar span{font-size:13.5px !important}
+@media (max-width:899px){
+  html.mkp header h1{flex-wrap:nowrap !important}
+  html.mkp header h1 .mk-logo{display:none !important}
+  html.mkp header h1 .hd-marca{display:flex !important;align-items:center;gap:6px}
+  html.mkp header h1 .hd-marca #marca-nome{max-width:34vw}
+  html.mkp header h1 .nuvem{font-size:0 !important}
+  html.mkp header h1 .nuvem::first-letter{font-size:13px}
+  html.mkp header h1 button.crm-entrar span{display:none !important}
+  html.mkp header h1 button[data-act=sair]{font-size:0 !important}
+}
+/* relatório total: escolha de categorias em lista limpa */
+html.mkp .rt-chk{display:grid !important;gap:0 !important;border:1px solid var(--pm-line);border-radius:var(--pm-r);overflow:hidden}
+html.mkp .rt-chk label{flex-direction:row !important;align-items:center !important;gap:12px !important;border:0 !important;border-bottom:1px solid var(--pm-line) !important;border-radius:0 !important;padding:12px 14px !important;margin:0 !important;background:var(--pm-surface) !important;box-shadow:none !important;min-height:52px}
+html.mkp .rt-chk label:last-child{border-bottom:0 !important}
+html.mkp .rt-chk label span:not(.pm-ini){display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:10px;font-size:14px;font-weight:500;color:var(--pm-ink);text-align:left !important;flex:1;padding:0 !important}
+html.mkp .rt-chk label span:not(.pm-ini):has(>small){flex-direction:column !important;align-items:flex-start !important;gap:2px}
+html.mkp .rt-chk label small{display:block !important;font-size:12.5px !important;font-weight:400;color:var(--pm-ink-3) !important;margin:0 !important}
+html.mkp .rt-chk input{width:18px !important;height:18px !important;min-height:0 !important;flex:none}
+@media (max-width:899px){html.mkp header h1 .hd-marca{flex-wrap:nowrap !important;flex-direction:row !important}html.mkp header h1 .hd-marca>*{flex:none}html.mkp header h1 .hd-marca #marca-nome{flex:0 1 auto}}
+
+@media (max-width:899px){html.mkp header h1 button#som-topo{display:none !important}}
+html.mkp .rt-chk .pm-ini{flex:none !important}
+html.mkp .rt-chk label:has(input:checked),html.mkp .rt-chk label{border-color:var(--pm-line) !important}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.mkPedidoInstalar=e;document.dispatchEvent(new Event("mk-instalavel"));});</script>
 
-<script>try{if(localStorage.getItem("mk_visual")!=="anterior")document.documentElement.classList.add("pm")}catch(e){document.documentElement.classList.add("pm")}</script>
+<script>try{if(localStorage.getItem("mk_visual")!=="anterior")document.documentElement.classList.add("mkp")}catch(e){document.documentElement.classList.add("mkp")}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff3c4">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2064,8 +2064,8 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 .ob-relbt{width:100%;min-height:50px;margin:0 0 10px;font-weight:800;font-size:15px;border-radius:14px;background:linear-gradient(135deg,#1c2434,#3a4766) !important;color:#fff !important}
 @media (max-width:640px){.or-bts{width:100%}.or-bts button{flex:1 1 45%}.or-folha{padding:0;margin:10px auto 30px}}
 </style>
-<link rel="stylesheet" href="/assets/premium-map.css?v=1">
-<link rel="stylesheet" href="/assets/premium.css?v=1">
+<link rel="stylesheet" href="/assets/premium-map.css?v=2">
+<link rel="stylesheet" href="/assets/premium.css?v=7">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="/assets/obra-icones.js?v=97"></script>
@@ -2102,9 +2102,9 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   <symbol id="i-relatorio" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path fill="#000" opacity=".22" d="M14.5 2.5v5h5z"/><rect x="7.5" y="10.5" width="9" height="1.5" rx=".75" fill="#fff" opacity=".85"/><rect x="7.5" y="13.5" width="9" height="1.5" rx=".75" fill="#fff" opacity=".85"/><rect x="7.5" y="16.5" width="6" height="1.5" rx=".75" fill="#fff" opacity=".85"/></symbol>
   <symbol id="i-grafico" viewBox="0 0 24 24"><rect x="3" y="12" width="4.2" height="9" rx="1.4"/><rect x="9.9" y="7" width="4.2" height="14" rx="1.4"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.4"/></symbol>
 </svg>
-<script>function mkVisual(){try{localStorage.setItem("mk_visual",document.documentElement.classList.contains("pm")?"anterior":"premium")}catch(e){} location.reload();}</script>
+<script>function mkVisual(){try{localStorage.setItem("mk_visual",document.documentElement.classList.contains("mkp")?"anterior":"premium")}catch(e){} location.reload();}</script>
 <script>/* visual premium: os mesmos ícones, desenhados a traço */
-(function(){ if(!document.documentElement.classList.contains('pm')) return;
+(function(){ if(!document.documentElement.classList.contains('mkp')) return;
   var L={
     carteira:'<path d="M19 7V5.5A2.5 2.5 0 0 0 16.5 3H6a3 3 0 0 0 0 6h13a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5V6"/><path d="M16.5 14.5h.01"/>',
     despesas:'<path d="M5 2.5h14v19l-2.4-1.6-2.3 1.6-2.3-1.6-2.3 1.6-2.3-1.6L5 21.5z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3.5"/>',
@@ -5257,7 +5257,8 @@ function renderMais(){
   const nAt=(S.obras||[]).filter(o=>o.estado!=='concluida').length;
   t.unshift(['obras',TERMO[1],(window.SETORES&&SETORES[SETOR]||{}).emo||'🏗️','c-laranja',`${nAt} ${nAt===1?'obra ativa':'obras ativas'} · custos e margem`,true]);
   t.push(['empresa','Cadastro','⚙️','c-ciano',EMP().nome?esc(EMP().nome):'Pessoal ou empresarial',true]);
-  el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'} ${k==='obras'||k==='clientes'?'no-lateral':''}" data-act="ir-tab" data-t="${k}">${k==='obras'?icoObraS(58,'mt-flut'):k==='clientes'?icoLogo(58,'mt-flut'):ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
+  if(document.documentElement.classList.contains('mkp')) t.splice(1,0,['resumo','Resumo','📊','c-roxo','Ganhos por trabalhador',true]);
+  el.innerHTML=`<div class="mais-grade">${t.map(([k,n,e,c,sub,ok])=>`<button type="button" class="nb mais-t ${ok?'':'trancado'} ${k==='obras'||k==='clientes'?'no-lateral':''} ${k==='resumo'?'so-movel':''}" data-act="ir-tab" data-t="${k}">${k==='obras'?icoObraS(58,'mt-flut'):k==='clientes'?icoLogo(58,'mt-flut'):ic3dEmo(e,c,58,'mt-flut')}<b>${n}</b><small>${ok?sub:'🔒 '+sub}</small></button>`).join('')}</div>`;
 }
 
 setTimeout(()=>{ try{ if(document.body.classList.contains('logado')) avisarLembretes(); }catch(e){} },6500);
@@ -6073,7 +6074,7 @@ const AV_TEMA={
 const CABELOS=[['#5a3d2b','#2e1d13'],['#3a2e29','#141010'],['#8a5a32','#4e2f17'],['#b07a3e','#6b4521']];
 let avN=0;
 function avatar(w,tam){
-  if(document.documentElement.classList.contains('pm')){ const ini=String(w.nome||'?').trim().split(/\s+/).filter(Boolean); return `<span class="pm-ini" style="--s:${tam||40}px" title="${esc(w.nome||'')}" aria-hidden="true">${esc(((ini[0]||'?')[0]+(ini.length>1?ini[ini.length-1][0]:'')).toUpperCase())}</span>`; }
+  if(document.documentElement.classList.contains('mkp')){ const ini=String(w.nome||'?').trim().split(/\s+/).filter(Boolean); return `<span class="pm-ini" style="--s:${tam||40}px" title="${esc(w.nome||'')}" aria-hidden="true">${esc(((ini[0]||'?')[0]+(ini.length>1?ini[ini.length-1][0]:'')).toUpperCase())}</span>`; }
   const t=AV_TEMA[document.body.dataset.tema]?document.body.dataset.tema:'classico', c=AV_TEMA[t], f=feminino(w);
   const h=hashN(w.nome), cab=CABELOS[h%CABELOS.length], P='av'+(++avN), atraso=((h%17)/10).toFixed(1);
   const cabeloAtras=f?`<path d="M21 52C18 27 33 17 50 17s32 10 29 35l2 32c-8 5-17 3-19-3H38c-2 6-11 8-19 3z" fill="url(#${P}c)"/>`:'';
@@ -6226,7 +6227,7 @@ function historiaNova(t){
   return HISTORIAS[t][idx];
 }
 let introT=[];
-function mostrarIntro(t){ if(document.documentElement.classList.contains("pm")) return;
+function mostrarIntro(t){ if(document.documentElement.classList.contains("mkp")) return;
   t=HISTORIAS[t]?t:'classico';
   introT.forEach(clearTimeout); introT=[];
   const velho=document.getElementById('intro'); if(velho) velho.remove();
@@ -6252,19 +6253,19 @@ function mostrarIntro(t){ if(document.documentElement.classList.contains("pm")) 
 function aplicarTema(t){
   t=t||'classico'; const tGuardado=t;
   // visual premium: a aparência é sempre a sóbria (o tema escolhido fica guardado para o visual anterior)
-  if(document.documentElement.classList.contains('pm')) t='classico';
+  if(document.documentElement.classList.contains('mkp')) t='classico';
   if(t==='setor'){ TEMA_SETOR_K=null; prepararTemaSetor(setorAtual()); }
   document.body.dataset.tema=t;
   iconesTema(t);
   try{ if(typeof renderAll==='function'&&typeof S!=='undefined') renderAll(); else if(document.getElementById('fin')) renderFin(); }catch(e){}
   const ui=SETOR_UI[setorAtual()]||SETOR_UI.construcao, cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#eaf3fc',prosperidade:'#f8f2ff',setor:hsl2hex(ui.h,60*ui.s,93)}[t]||'#fff3c4';
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.classList.contains('pm')?'#ffffff':cor);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.classList.contains('mkp')?'#ffffff':cor);
   document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===tGuardado));
   try{ localStorage.setItem('pagamentos_tema',tGuardado); }catch(e){}
 }
 document.body.appendChild(document.getElementById('tema-menu'));
 (()=>{ let t='classico'; try{ t=localStorage.getItem('pagamentos_tema')||t; const k=setorAtual(), vis=localStorage.getItem('pagamentos_tema_setor');
-    if(vis!==k){ if(vis!==null||k!=='construcao') t=temaDoSetor(k); localStorage.setItem('pagamentos_tema_setor',k); } }catch(e){} aplicarTema(t); if(sessaoAtiva()&&!document.documentElement.classList.contains('pm')) mostrarIntro(t); })();
+    if(vis!==k){ if(vis!==null||k!=='construcao') t=temaDoSetor(k); localStorage.setItem('pagamentos_tema_setor',k); } }catch(e){} aplicarTema(t); if(sessaoAtiva()&&!document.documentElement.classList.contains('mkp')) mostrarIntro(t); })();
 
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){

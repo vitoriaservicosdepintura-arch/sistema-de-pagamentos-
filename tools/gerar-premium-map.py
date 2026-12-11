@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera assets/premium-map.css a partir do CSS original da app (app/index.html).
 
-Para cada regra do CSS antigo que define cores, cria a mesma regra prefixada com `html.pm`
+Para cada regra do CSS antigo que define cores, cria a mesma regra prefixada com `html.mkp`
 e com as cores trocadas pela paleta premium (azul-marinho, neutros, verde/vermelho só com significado).
 Remove gradientes, sombras coloridas e brilhos. Não mexe em tamanhos, posições nem em nada que não seja cor.
 
@@ -148,11 +148,11 @@ def prefixar(sel):
         if IGNORAR.search(s):
             continue
         if s.startswith(':root'):
-            s = 'html.pm' + s[5:]
+            s = 'html.mkp' + s[5:]
         elif s.startswith('html'):
-            s = 'html.pm' + s[4:]
+            s = 'html.mkp' + s[4:]
         else:
-            s = 'html.pm ' + s
+            s = 'html.mkp ' + s
         partes.append(s)
     return ',\n'.join(partes)
 
@@ -193,8 +193,9 @@ def processar(regras, nivel=0):
                         and 'gradient(' not in tinycss2.serialize(d.value):
                     # cor neutra (branco, preto, cinza) da mesma regra: repete-a, para que a regra continue coerente
                     mantidas.append(f'{nome}:{tinycss2.serialize(d.value).replace("!important", "").strip()} !important')
+            if novas and any(n.startswith('background') and re.search('#16224D|#0E7A4B|#C0392B', n) for n in novas):
+                novas += [m for m in mantidas if m.startswith('color')]
             if novas:
-                novas += mantidas
                 out.append(f'{psel}{{{";".join(novas)}}}')
         elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content:
             dentro = processar(tinycss2.parse_rule_list(r.content, skip_whitespace=True, skip_comments=True), nivel + 1)
@@ -206,7 +207,7 @@ def processar(regras, nivel=0):
 regras = tinycss2.parse_stylesheet(CSS, skip_whitespace=True, skip_comments=True)
 linhas = processar(regras)
 cab = ('/* GERADO por tools/gerar-premium-map.py — não editar à mão.\n'
-       '   Cores do CSS original trocadas pela paleta premium (só quando <html class="pm">). */\n')
+       '   Cores do CSS original trocadas pela paleta premium (só quando <html class="mkp">). */\n')
 destino = RAIZ / 'assets/premium-map.css'
 destino.write_text(cab + '\n'.join(linhas) + '\n', encoding='utf-8')
 print(f'{len(linhas)} regras → {destino.relative_to(RAIZ)} ({destino.stat().st_size // 1024} KB)')

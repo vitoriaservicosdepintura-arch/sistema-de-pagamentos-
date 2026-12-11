@@ -341,3 +341,9 @@ html.mkp #mka-esc{background:var(--pm-surface) !important;color:var(--pm-ink-2) 
 html.mkp #mka-volta{background:var(--pm-navy) !important;border-color:var(--pm-navy) !important;color:#fff !important;box-shadow:var(--pm-sh-2) !important}
 html.mkp #mka-bt[data-n]::after{background:var(--pm-bad) !important}
 html.mkp #mka-ag[aria-pressed=true]{background:var(--pm-gold) !important;color:#fff !important}
+/* botão de esconder o assistente: círculo pequeno no canto (não herda a altura mínima dos botões) */
+html.mkp #mka-pilha #mka-esc{width:22px !important;height:22px !important;min-height:0 !important;min-width:0 !important;padding:0 !important;
+  left:-2px !important;top:2px !important;border-radius:50% !important;display:none;place-items:center;line-height:1 !important;font-size:11px !important;
+  background:#fff !important;color:var(--pm-ink-2) !important;border:1px solid var(--pm-line-2) !important;box-shadow:0 1px 3px rgba(16,24,40,.18) !important}
+@media (max-width:899px){html.mkp #mka-pilha #mka-esc{display:grid !important}}
+html.mkp #mka-pilha #mka-esc::before{inset:-10px}

@@ -2063,10 +2063,14 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 .ro-rod{text-align:center;font-size:11px;color:#6b7280;border-top:1px solid #ece6dc;padding-top:10px}
 .ob-relbt{width:100%;min-height:50px;margin:0 0 10px;font-weight:800;font-size:15px;border-radius:14px;background:linear-gradient(135deg,#1c2434,#3a4766) !important;color:#fff !important}
 @media (max-width:640px){.or-bts{width:100%}.or-bts button{flex:1 1 45%}.or-folha{padding:0;margin:10px auto 30px}}
+.toast-lb.ta{pointer-events:auto}
+.ta-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ta-bts button{min-height:38px;padding:6px 14px;font-size:14px;border-radius:10px}
+.pp-selo{display:inline-block;margin-left:8px;font-style:normal;font-size:11.5px;font-weight:700;background:#fff4e0;color:#a15c00;border:1px solid #f1d4a6;border-radius:20px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/assets/premium-map.css?v=3">
+<link rel="stylesheet" href="/assets/premium-map.css?v=4">
 <link rel="stylesheet" href="/assets/premium-mka.css?v=1">
-<link rel="stylesheet" href="/assets/premium.css?v=19">
+<link rel="stylesheet" href="/assets/premium.css?v=20">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="/assets/obra-icones.js?v=97"></script>
@@ -2166,7 +2170,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v161</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v163</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -2477,7 +2481,8 @@ const PEND_KEY=KEY+'|pendente', VER_KEY=KEY+'|versao';
 const marcarPendente=v=>{ try{ v?localStorage.setItem(PEND_KEY,'1'):localStorage.removeItem(PEND_KEY); }catch(e){} };
 const temPendente=()=>{ try{ return localStorage.getItem(PEND_KEY)==='1'; }catch(e){ return false; } };
 function save(semMarcar){
-  if(!semMarcar){ S.atualizado=Date.now(); carimbar(); marcarPendente(true); }
+  if(!semMarcar){ S.atualizado=Date.now(); carimbar(); marcarPendente(true); clearTimeout(save._pg); save._pg=setTimeout(()=>{ try{ avisoPorPagar(); }catch(e){} },500); }
+  else { clearTimeout(save._pg); save._pg=setTimeout(()=>{ try{ PORPAGAR_ANT=null; avisoPorPagar(); }catch(e){} },500); }   // dados vindos da nuvem: só atualiza a referência
   try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
   if(!semMarcar) agendarEnvio();
 }
@@ -3606,7 +3611,7 @@ function salvosHTML(app,wids,semAvulsos){
     const recebido=(S.fin||[]).filter(f=>f.wid===w.id).reduce((s,f)=>s+(Number(f.valor)||0),0);
     geralRec+=recebido; lista.push({w,t,recebido,dias:dias.filter(x=>x.r.h>0).length,descH});
     const aberto=!app||salvoAberto[w.id];
-    const cab=app?`<div class="sv-linha"><button type="button" class="sv-cab" data-act="sv-abrir" data-wid="${w.id}"><b>${avatar(w,36)}${esc(w.nome)}</b><span>${eur(t.total)} <i>${aberto?'▴':'▾'}</i></span></button>${whatsW(w,true)}</div>`:`<b style="display:inline-flex;align-items:center">${avatar(w,34)}${esc(w.nome)}${w.funcao?`<small class="muted" style="font-weight:400;margin-left:6px">${esc(w.funcao)}</small>`:''}</b>`;
+    const cab=app?`<div class="sv-linha"><button type="button" class="sv-cab" data-act="sv-abrir" data-wid="${w.id}"><b>${avatar(w,36)}${esc(w.nome)}${(()=>{ const n=porPagar().filter(x=>x.w.id===w.id).length; return n?`<em class="pp-selo">${n===1?'1 semana':n+' semanas'} por pagar</em>`:''; })()}</b><span>${eur(t.total)} <i>${aberto?'▴':'▾'}</i></span></button>${whatsW(w,true)}</div>`:`<b style="display:inline-flex;align-items:center">${avatar(w,34)}${esc(w.nome)}${w.funcao?`<small class="muted" style="font-weight:400;margin-left:6px">${esc(w.funcao)}</small>`:''}</b>`;
     if(!aberto) return `<div class="card sv-card fechado" style="margin-bottom:12px">${cab}</div>`;
     return `<div class="card sv-card" style="margin-bottom:12px">${cab}
       ${semHTML||`<p class="muted">${SEM?'Sem horas nesta semana.':'Sem horas salvas.'}</p>`}
@@ -5009,6 +5014,44 @@ function avisarLembretes(){
   try{ if(PODE.notif&&mts.length&&'Notification' in window&&Notification.permission==='granted') new Notification('Hora de juntar para as suas metas',{body:mts.map(m=>m.desc+': '+eur(lembMeta(m).valor)).join('\n'),icon:'icon-192.png'}); }catch(e){}
   try{ localStorage.setItem('pagamentos_lb_dia',hoje); }catch(e){}
   toast([aniv.length?`🎂 Hoje faz anos: ${aniv.map(w=>w.nome.split(' ')[0]).join(', ')}`:'',ped.length?`📋 ${ped.length} ${ped.length===1?'pedido para hoje ou atrasado':'pedidos para hoje ou atrasados'}`:'',mts.length?`🎯 Hoje é dia de juntar: ${mts.map(m=>esc(m.desc)+' ('+eur(lembMeta(m).valor)+')').join(', ')}`:''].filter(Boolean).join('<br>'));
+}
+/* ----- semanas com horas registadas que ainda não foram marcadas como pagas ----- */
+function porPagar(){ const out=[];
+  (S.workers||[]).forEach(w=>{ const lanc=new Set((S.fin||[]).filter(f=>f.wid===w.id&&f.semana).map(f=>f.semana));
+    try{ semanasDe(w).forEach(x=>{ if(x.v>0&&!lanc.has(x.seg)) out.push({w,seg:x.seg,v:x.v,h:x.h,e:x.e}); }); }catch(e){} });
+  return out; }
+let PORPAGAR_ANT=null;
+function avisoPorPagar(){
+  const l=porPagar(), agora=new Map(l.map(x=>[x.w.id+'|'+x.seg,Math.round(x.v*100)]));
+  if(PORPAGAR_ANT){
+    // só avisa quando aparece uma semana nova por pagar ou quando o valor de uma semana por pagar sobe
+    const novos=l.filter(x=>{ const k=x.w.id+'|'+x.seg, a=PORPAGAR_ANT.get(k); return a==null||a<Math.round(x.v*100); });
+    if(novos.length){
+      const dm=iso=>iso.slice(8)+'/'+iso.slice(5,7), x=novos[0], nWs=new Set(novos.map(y=>y.w.id)).size;
+      toastAcao(novos.length===1
+        ?`🔔 <b>Registo por pagar</b><br>${esc(x.w.nome)} · semana ${dm(x.seg)} a ${dm(somaDias(x.seg,6))} · <b>${eur(x.v)}</b><br><small>Se já pagou, marque como pago para ficar lançado no Financeiro.</small><div class="ta-bts"><button type="button" data-act="pp-marcar" data-wid="${x.w.id}" data-s="${x.seg}">Marcar como pago</button><button type="button" class="sec" data-act="pp-depois">Depois</button></div>`
+        :`🔔 <b>${novos.length} registos por pagar</b><br>${nWs===1?esc(x.w.nome):nWs+' trabalhadores'} · <b>${eur(novos.reduce((s,y)=>s+y.v,0))}</b><br><small>Se já pagou, marque como pago para ficar lançado no Financeiro.</small><div class="ta-bts"><button type="button" data-act="pp-marcar" data-wid="${x.w.id}" data-s="${x.seg}">Marcar como pago</button><button type="button" class="sec" data-act="pp-depois">Depois</button></div>`);
+    }
+  }
+  PORPAGAR_ANT=agora;
+}
+// ao abrir a app: referência inicial e, uma vez por dia, lembrete das semanas já terminadas que estão por pagar
+setTimeout(()=>{ try{ if(PORPAGAR_ANT===null) avisoPorPagar(); }catch(e){} },300);
+setTimeout(()=>{ try{
+  if(PORPAGAR_ANT===null) avisoPorPagar();
+  if(!document.body.classList.contains('logado')) return;
+  const hoje=isoDe(new Date()), k='mk_pp_dia'; if(localStorage.getItem(k)===hoje) return;
+  const l=porPagar().filter(x=>somaDias(x.seg,6)<hoje); if(!l.length) return;
+  localStorage.setItem(k,hoje); const x=l[l.length-1];
+  toastAcao(`🔔 <b>${l.length===1?'1 semana por pagar':l.length+' semanas por pagar'}</b> · <b>${eur(l.reduce((s,y)=>s+y.v,0))}</b><br><small>Se já pagou à equipa, marque como pago para ficar lançado no Financeiro.</small><div class="ta-bts"><button type="button" data-act="pp-marcar" data-wid="${x.w.id}" data-s="${x.seg}">Marcar como pago</button><button type="button" class="sec" data-act="pp-depois">Depois</button></div>`);
+}catch(e){} },9000);
+/* aviso com botões: fica mais tempo e fecha ao tocar num botão */
+function toastAcao(html){
+  document.querySelectorAll('.toast-lb.ta').forEach(t=>t.remove());
+  const t=document.createElement('div'); t.className='toast-lb ta'; t.setAttribute('role','alert'); t.innerHTML=html; document.body.appendChild(t);
+  try{ som('lembrete'); }catch(e){}
+  t.addEventListener('click',e=>{ if(e.target.closest('button')) setTimeout(()=>t.remove(),50); });
+  setTimeout(()=>t.classList.add('sai'),14000); setTimeout(()=>t.remove(),14600);
 }
 function toast(html){
   const t=document.createElement('div'); t.className='toast-lb'; t.innerHTML=html; document.body.appendChild(t);
@@ -6700,6 +6743,9 @@ document.addEventListener('click',e=>{
       S.fin=S.fin||[]; S.fin.push({id:uid(),wid:b.dataset.wid,data,valor:v,forma:document.getElementById('svf-forma').value,nota:document.getElementById('svf-nota').value.trim()});
       save(); svForm=null; renderSalvos(); break; }
     case 'lc-abrir': abrirLancar(b.dataset.wid); break;
+    case 'pp-depois': break;
+    case 'pp-marcar': { mostrarTab('registo'); abrirLancar(b.dataset.wid);
+      setTimeout(()=>{ const sl=document.getElementById('ff-sem'); if(sl&&b.dataset.s&&[...sl.options].some(o=>o.value===b.dataset.s)){ sl.value=b.dataset.s; try{ aplicarSemana(); }catch(e){} } },150); break; }
     case 'lc-fechar': finForm=false; renderSalvos(); break;
     case 'fin-novo': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores recebidos em Pagamentos.'; break; } mostrarTab('registo'); abrirLancar(trabSel().id); break;
     case 'ir-lancar': if(!S.workers.length){ mostrarTab('equipa'); abrirFormW(); document.getElementById('msg-w').textContent='Adicione primeiro um trabalhador; depois já pode lançar valores recebidos em Pagamentos.'; break; } mostrarTab('registo'); abrirLancar(trabSel().id); break;

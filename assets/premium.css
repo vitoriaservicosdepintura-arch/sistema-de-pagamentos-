@@ -382,3 +382,12 @@ html.mkp .ob-portal .ic3d svg{stroke:#fff !important}
 html.mkp .ob-portal .pt-on{font-style:normal;flex:none;background:var(--pm-gold);color:#fff;font-size:11.5px;font-weight:650;border-radius:20px;padding:3px 10px}
 html.mkp .ob-portal i{background:#fff !important;color:var(--pm-navy) !important}
 html.mkp .ob-portal.on{box-shadow:inset 0 0 0 2px var(--pm-gold),0 6px 16px rgba(22,34,77,.18) !important}
+/* barra do relatório para o cliente (fundo azul-marinho): textos claros e botões visíveis */
+html.mkp body .or-bar .or-tit b{color:#fff !important}
+html.mkp body .or-bar .or-tit small{color:#C9D2E6 !important}
+html.mkp body[data-tema] .or-bar .or-opc label,html.mkp body .or-bar .or-opc label{color:#fff !important;font-size:14px !important;font-weight:500}
+html.mkp body .or-bar .or-opc input{accent-color:var(--pm-gold) !important}
+html.mkp body .or-bar #or-msg{color:#C9D2E6 !important}
+html.mkp body .or-bar .or-part{background:#2F4A8F !important;color:#fff !important;border:1px solid rgba(255,255,255,.25) !important}
+html.mkp body .or-bar .or-bts .sec{background:transparent !important;color:#fff !important;border:1px solid rgba(255,255,255,.45) !important}
+html.mkp body .or-bar .or-opc .mkp-so-ico,html.mkp body .or-bar .or-opc svg{color:#fff}

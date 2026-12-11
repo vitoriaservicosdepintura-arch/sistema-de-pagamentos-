@@ -2066,7 +2066,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 </style>
 <link rel="stylesheet" href="/assets/premium-map.css?v=3">
 <link rel="stylesheet" href="/assets/premium-mka.css?v=1">
-<link rel="stylesheet" href="/assets/premium.css?v=13">
+<link rel="stylesheet" href="/assets/premium.css?v=17">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="/assets/obra-icones.js?v=97"></script>
@@ -3577,13 +3577,13 @@ function salvosHTML(app,wids,semAvulsos){
     const t={horas:0,extras:0,vN:0,vE:0,vO:0,total:0};
     const grupos={}, avs=[];
     const linha=({iso,r})=>{
-      const data=dmy(iso), dia=DIAS_C[diaSemana(iso)], tags=`${pagoNoutra(iso,r)?`<span class="tag-pg">da semana ${nomeSem(segundaDe(iso))}</span>`:''}${r.a?'<span class="tag-av">à parte</span>':''}${r.o&&nomeObra(r.o)?`<span class="tag-ob">${esc(nomeObra(r.o))}</span>`:''}${r.n?`<br><small class="${pagoNoutra(iso,r)?'obs-pg':'muted'}">${pagoNoutra(iso,r)?'📝 ':''}${esc(r.n)}</small>`:''}`;
+      const data=dmy(iso), dataC=`${data.slice(0,5)}<span class="sv-ano">${data.slice(5)}</span>`, dia=DIAS_C[diaSemana(iso)], tags=`${pagoNoutra(iso,r)?`<span class="tag-pg">da semana ${nomeSem(segundaDe(iso))}</span>`:''}${r.a?'<span class="tag-av">à parte</span>':''}${r.o&&nomeObra(r.o)?`<span class="tag-ob">${esc(nomeObra(r.o))}</span>`:''}${r.n?`<br><small class="${pagoNoutra(iso,r)?'obs-pg':'muted'}">${pagoNoutra(iso,r)?'📝 ':''}${esc(r.n)}</small>`:''}`;
       if(app&&salvoEdit&&salvoEdit.wid===w.id&&salvoEdit.iso===iso)
-        return `<tr class="edit-row"><td>${data}</td><td>${dia}</td>
+        return `<tr class="edit-row"><td>${dataC}<small class="sv-dsem">${dia}</small></td><td class="sv-dcol">${dia}</td>
           <td class="r"><input class="num ed" type="number" inputmode="decimal" min="0" step="any" value="${r.h||''}" id="ed-h"></td>
           <td class="r"><input class="num ed" type="number" inputmode="decimal" min="0" step="any" value="${r.e||''}" id="ed-e"></td>
           <td class="acoes"><button type="button" data-act="sv-guardar" title="Guardar">✔</button><button type="button" class="sec" data-act="sv-cancelar" title="Cancelar">✕</button></td></tr>`;
-      return `<tr><td>${data}${tags}</td><td>${dia}</td><td class="r">${hh(r.h)}</td><td class="r">${hh(r.e)}</td>${app?`<td class="acoes"><button type="button" class="sec" data-act="sv-editar" data-wid="${w.id}" data-iso="${iso}" title="Editar">✏️</button><button type="button" class="del" data-act="sv-excluir" data-wid="${w.id}" data-iso="${iso}" title="Excluir">🗑</button></td>`:''}</tr>`;
+      return `<tr><td>${dataC}<small class="sv-dsem">${dia}</small>${tags}</td><td class="sv-dcol">${dia}</td><td class="r">${hh(r.h)}</td><td class="r">${hh(r.e)}</td>${app?`<td class="acoes"><button type="button" class="sec" data-act="sv-editar" data-wid="${w.id}" data-iso="${iso}" title="Editar">✏️</button><button type="button" class="del" data-act="sv-excluir" data-wid="${w.id}" data-iso="${iso}" title="Excluir">🗑</button></td>`:''}</tr>`;
     };
     dias.forEach(x=>{
       const v=valoresReg(w,x.r);

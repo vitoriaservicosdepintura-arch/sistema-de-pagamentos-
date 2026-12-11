@@ -347,3 +347,27 @@ html.mkp #mka-pilha #mka-esc{width:22px !important;height:22px !important;min-he
   background:#fff !important;color:var(--pm-ink-2) !important;border:1px solid var(--pm-line-2) !important;box-shadow:0 1px 3px rgba(16,24,40,.18) !important}
 @media (max-width:899px){html.mkp #mka-pilha #mka-esc{display:grid !important}}
 html.mkp #mka-pilha #mka-esc::before{inset:-10px}
+/* registos salvos (Pagamentos): a tabela cabe no telemóvel, com a coluna Extra e os botões à vista */
+html.mkp .sv-tab{width:100%;table-layout:auto}
+html.mkp .sv-tab th,html.mkp .sv-tab td{padding:8px 6px !important;white-space:nowrap}
+html.mkp .sv-tab td:first-child{white-space:normal;min-width:84px}
+html.mkp .sv-tab td:first-child span[class^=tag],html.mkp .sv-tab td:first-child small:not(.sv-dsem){font-size:11.5px !important;line-height:1.3;display:block;max-width:150px;padding:2px 6px !important;margin-top:4px}
+html.mkp .sv-tab input.ed{width:58px !important;min-height:38px !important;height:38px;padding:4px 8px !important;font-size:16px !important;text-align:right}
+html.mkp .sv-tab td.acoes button{width:34px !important;height:34px !important;min-height:34px !important;padding:0 !important;margin-left:4px}
+html.mkp .sv-tab tr.edit-row td{background:var(--pm-navy-tint) !important}
+@media (max-width:420px){html.mkp .sv-tab td:nth-child(2),html.mkp .sv-tab th:nth-child(2){padding-left:2px !important;padding-right:2px !important}}
+.sv-dsem{display:none}
+@media (max-width:560px){
+  html.mkp .sv-tab td .sv-ano{display:none !important}
+  html.mkp .sv-tab .sv-dsem{display:block;font-size:11.5px;color:var(--pm-ink-3);font-weight:500}
+  html.mkp .sv-tab td.sv-dcol,html.mkp .sv-tab th:nth-child(2){display:none}
+  html.mkp .sv-tab td:first-child{min-width:0}
+}
+@media (max-width:560px){html.mkp .sv-tab td:first-child span[class^=tag]{max-width:110px}html.mkp .sv-tab td.acoes button{width:32px !important;height:32px !important;min-height:32px !important;margin-left:2px}html.mkp .sv-tab input.ed{width:52px !important}}
+@media (max-width:560px){
+  html.mkp .sv-tab th,html.mkp .sv-tab td{padding:8px 4px !important}
+  html.mkp .sv-tab td:first-child span[class^=tag]{max-width:84px}
+  html.mkp .sv-tab input.ed{width:48px !important;padding:4px 6px !important}
+  html.mkp .sv-tab td.acoes button{width:30px !important;height:30px !important;min-height:30px !important}
+  html.mkp .sv-tab td.acoes button .mkp-i{width:16px;height:16px}
+}

@@ -15,7 +15,7 @@ HTML = (RAIZ / 'app/index.html').read_text(encoding='utf-8')
 CSS = HTML[HTML.index('<style>') + 7: HTML.index('</style>')]
 
 IGNORAR = re.compile(r'mka|#fundo-tema|tema-amostra|\.t-(classico|dinheiro|pintura|prosperidade|setor)\b|\.av\b|\.av-|'
-                     r'data-tema=(dinheiro|pintura|prosperidade|setor)|lg-moedas|\.festa|#intro|\.intro')
+                     r'data-tema=(dinheiro|pintura|prosperidade|setor)|lg-moedas|\.festa|#intro|\.intro|pp-selo|ta-bts')
 PROPS_COR = {'color', 'background', 'background-color', 'background-image', 'border', 'border-color', 'border-top',
              'border-bottom', 'border-left', 'border-right', 'border-top-color', 'border-bottom-color',
              'border-left-color', 'border-right-color', 'outline', 'outline-color', 'fill', 'stroke', 'box-shadow',

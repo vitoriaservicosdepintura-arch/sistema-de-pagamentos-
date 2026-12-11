@@ -91,6 +91,7 @@ h2 .n{margin-left:auto;font-size:12px;font-weight:700;background:var(--laranja);
 textarea{width:100%;min-height:96px;padding:12px;border:1.5px solid var(--linha);border-radius:14px;resize:vertical;background:#fff;color:var(--tinta);font-size:16px}
 .falar .bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1fa855;color:#fff;text-decoration:none;border-radius:14px;min-height:48px;font-weight:700}
+.wa.ligar{background:#fff;color:#1f2a44;border:1px solid #d5dae3}
 .msg{font-size:14px;margin:8px 0 0;min-height:1em}.msg.ok{color:var(--verde)}.msg.erro{color:var(--vermelho)}
 .priv{font-size:12.5px;color:var(--tinta2);text-align:center;margin:6px 0 0}
 footer{text-align:center;font-size:12.5px;color:var(--tinta2);padding:10px 14px 30px}
@@ -200,12 +201,20 @@ function desenhar(){
   h.push(`<section class="cartao falar" aria-labelledby="t-fa2"><h2 id="t-fa2">💬 Falar com a empresa</h2><label for="m-txt" style="font-size:14px;color:var(--tinta2)">Tem uma dúvida ou um pedido? Escreva aqui: a empresa recebe na app.</label>
     <textarea id="m-txt" maxlength="1000" placeholder="ex: Podem passar amanhã de manhã? Vou estar em casa."></textarea>
     <div class="m-fotos"><label class="bt sec m-foto-bt">📷 Juntar fotografias<input type="file" id="m-file" accept="image/*" multiple hidden></label><div id="m-prev" class="m-prev">${MFOTOS.map((f,i)=>`<span><img src="${f.url}" alt=""><button type="button" data-mrem="${i}" aria-label="Tirar esta fotografia">✕</button></span>`).join('')}</div></div>
-    <div class="bts"><button class="bt prim" id="m-env">Enviar mensagem</button>${e.whats?`<a class="wa" href="https://wa.me/${esc(e.whats)}?text=${encodeURIComponent('Olá! Sobre a obra '+(o.nome||'')+': ')}" target="_blank" rel="noopener">WhatsApp</a>`:e.tel?`<a class="wa" href="tel:${esc(e.tel)}">Ligar</a>`:''}</div><p class="msg" id="m-msg" role="status"></p></section>`);
+    <div class="bts"><button class="bt prim" id="m-env">Enviar mensagem</button>${waNum(e)?`<a class="wa" id="m-wa" data-num="${esc(waNum(e))}" data-obra="${esc(o.nome||'')}" href="https://wa.me/${esc(waNum(e))}?text=${encodeURIComponent('Olá! Sobre a obra '+(o.nome||'')+': ')}" target="_blank" rel="noopener">WhatsApp</a>`:''}${e.tel?`<a class="wa ligar" href="tel:${esc(e.tel)}">Ligar</a>`:''}</div><p class="msg" id="m-msg" role="status"></p></section>`);
   if(PREVIA) h.push(`<p class="priv">👁 Pré-visualização com as alterações ainda por publicar.</p>`);
   h.push(`<p class="priv">🔒 Link privado desta obra. Atualizado em ${D.atualizado?new Date(D.atualizado).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):''}.</p>`);
   $('#conteudo').innerHTML=h.join('');
   requestAnimationFrame(()=>setTimeout(()=>{ const v=$('.anel .val'); if(v) v.style.strokeDashoffset=v.dataset.alvo; document.querySelectorAll('.barra i').forEach(i=>i.style.width=i.dataset.w); },60));
 }
+/* número de WhatsApp da empresa: o campo WhatsApp ou, se faltar, o telefone (funciona com WhatsApp normal e Business) */
+function waNum(e){ let d=String(e.whats||e.tel||'').replace(/\D/g,''); if(d.startsWith('00')) d=d.slice(2); if(d.length===9&&/^[29]/.test(d)) d='351'+d; return d.length>=9?d:''; }
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('#m-wa'); if(!a) return;
+  const t=(document.getElementById('m-txt')||{}).value||'';
+  const txt='Olá! Sobre a obra '+(a.dataset.obra||'')+': '+t.trim();
+  a.href='https://wa.me/'+a.dataset.num+'?text='+encodeURIComponent(txt);
+},true);
 document.addEventListener('click',async ev=>{
   const f=ev.target.closest('[data-foto]'); if(f){ const v=$('#ver'); v.querySelector('img').src=f.dataset.foto; v.classList.add('on'); v.querySelector('button').focus(); return; }
   if(ev.target.closest('#ver')){ $('#ver').classList.remove('on'); return; }

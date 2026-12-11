@@ -268,3 +268,13 @@ html.mkp .rt-chk input{width:18px !important;height:18px !important;min-height:0
 @media (max-width:899px){html.mkp header h1 button#som-topo{display:none !important}}
 html.mkp .rt-chk .pm-ini{flex:none !important}
 html.mkp .rt-chk label:has(input:checked),html.mkp .rt-chk label{border-color:var(--pm-line) !important}
+
+/* =====================================================================
+   ETAPA 3 — ícones a traço (emojis e ícones 3D)
+   ===================================================================== */
+html.mkp .mkp-i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex:none}
+html.mkp .ic3d .mkp-i{width:52%;height:52%}
+html.mkp .mkp-so-ico{display:inline-flex;align-items:center;justify-content:center}
+html.mkp .mkp-so-ico .mkp-i{width:18px;height:18px}
+html.mkp .obi.mkp-obi{width:var(--t,44px) !important;height:var(--t,44px) !important;display:inline-grid !important;place-items:center;background:var(--pm-navy-tint) !important;border-radius:var(--pm-r-sm) !important;color:var(--pm-navy);box-shadow:none !important;flex:none}
+html.mkp .obi.mkp-obi .mkp-i{width:52%;height:52%}

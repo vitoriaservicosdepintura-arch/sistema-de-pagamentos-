@@ -1,0 +1,40 @@
+/* GERADO por tools/gerar-premium-mka.py — não editar à mão. Assistente em azul-marinho (html.mkp). */
+html.mkp .mka{--r:#8095DA !important;--r2:#A1B0E3 !important;--f:#0A0E1E !important;--f2:#11172E !important;--t:#F4F6FC !important;--s:#A4ADCC !important}
+html.mkp #mka-bt:focus-visible{outline:3px solid #A1B0E3 !important}
+html.mkp #mka-bt .mka-pes{filter:none !important}
+html.mkp #mka-bt .mka-rot{background:linear-gradient(135deg,rgba(22,33,72,.94),rgba(9,13,30,.94)) !important;border:1.5px solid rgba(165,180,229,.8) !important;box-shadow:none !important}
+html.mkp #mka-bt:hover .mka-rot{box-shadow:none !important}
+html.mkp #mka-bt .mka-rot svg{color:#CDD5F0 !important;filter:none !important}
+html.mkp .mka-fx i{background:linear-gradient(#BAC5EA,#8095DA) !important;box-shadow:none !important}
+html.mkp #mka-esc{border:1.5px solid rgba(165,180,229,.8) !important;background:#141F40 !important;color:#DAE0F4 !important}
+html.mkp #mka-volta{border:1.5px solid rgba(165,180,229,.75) !important;background:linear-gradient(160deg,#203270,#0D152F) !important;color:#CDD5F0 !important;box-shadow:none !important}
+html.mkp #mka-volta:focus-visible,
+html.mkp #mka-esc:focus-visible{outline:3px solid #A1B0E3 !important}
+html.mkp .mka-whats:focus-visible{outline:3px solid #A1B0E3 !important}
+html.mkp .mka-fala{background:linear-gradient(135deg,#8095DA,#4C6BD2) !important;border:1px solid rgba(193,203,236,.45) !important;box-shadow:none !important}
+html.mkp #mka-painel{box-shadow:none !important}
+html.mkp .mka-topo{background:radial-gradient(120% 140% at 10% 0%,rgba(128,149,218,.55),transparent 60%),linear-gradient(135deg,#141F40,#0C1327) !important}
+html.mkp .mka-topo .mka-av{background:radial-gradient(circle at 40% 35%,#6F87D5,#111D44) !important;border:2px solid rgba(173,187,231,.85) !important;box-shadow:none !important}
+html.mkp .mka-topo .mka-av.fala{box-shadow:none !important}
+html.mkp .mka-topo small{color:#C7D0EE !important}
+html.mkp #mka-msgs{background:linear-gradient(180deg,#0A0E1E,#080B18) !important}
+html.mkp .mka-m.eu{background:linear-gradient(135deg,#8095DA,#647ED2) !important}
+html.mkp .mka-form{background:#0A0E1E !important}
+html.mkp .mka-form input[type=text]{border:1.5px solid #242E50 !important;background:#101830 !important}
+html.mkp .mka-ib{color:#EAEDF8 !important}
+html.mkp .mka-ib:focus-visible,
+html.mkp .mka-env:focus-visible{outline:3px solid #A1B0E3 !important}
+html.mkp .mka-on{border:2.5px solid #0D142B !important}
+html.mkp .mka-env.voz{background:linear-gradient(135deg,#5B77D5,#8095DA) !important}
+html.mkp .mka-imgs button{color:#CAD3EF !important}
+html.mkp .mka-imgs span{background:#11172E !important}
+html.mkp .mka-zoom{background:rgba(4,6,16,.92) !important}
+html.mkp .mka-vozbar{background:linear-gradient(180deg,rgba(10,14,30,.9),#0A0E1E) !important}
+html.mkp .mka-orbe{background:radial-gradient(circle at 35% 30%,#9fd0ff,#5B77D5 45%,#8095DA) !important;box-shadow:none !important}
+html.mkp .mka-vozbar b{color:#EAEDF8 !important}
+html.mkp #mka-bt.vivo .mka-pes::before{box-shadow:none !important}
+html.mkp #mka-bt.vivo.fala .mka-pes::before{box-shadow:none !important}
+html.mkp .mka-inst{background:linear-gradient(135deg,rgba(128,149,218,.22),rgba(47,214,107,.10)) !important;border:1px solid rgba(173,187,231,.45) !important}
+html.mkp .mka-inst small{color:#C3CDED !important}
+html.mkp .mka-inst button{background:linear-gradient(135deg,#8095DA,#4C6BD2) !important}
+html.mkp .mka-inst button.n{color:#A4ADCC !important}

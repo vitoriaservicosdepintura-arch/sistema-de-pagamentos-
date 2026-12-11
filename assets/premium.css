@@ -327,3 +327,17 @@ html.mkp .ob-barra i,html.mkp .fx-ob-bar i,html.mkp .ob-rec-bar i{background:var
 /* quadros de indicadores do painel: menos peso */
 html.mkp .kpi,html.mkp .dp-k{padding:14px 16px !important}
 html.mkp .kpi b,html.mkp .dp-k b{font-weight:650 !important;font-variant-numeric:tabular-nums}
+
+/* =====================================================================
+   ETAPA 6 — assistente (cores em assets/premium-mka.css; aqui os acertos)
+   ===================================================================== */
+html.mkp .mka{--r:#3D5AA8 !important;--r2:#9DB0E6 !important;--f:#0E1734 !important;--f2:#16224D !important;--l:rgba(255,255,255,.09) !important;font-family:var(--pm-font) !important}
+html.mkp .mka *{font-family:inherit}
+/* botão flutuante: só a cara, num círculo limpo */
+html.mkp #mka-bt .mka-pes{filter:drop-shadow(0 4px 10px rgba(14,23,52,.25)) !important}
+html.mkp .mka-fala{background:var(--pm-navy) !important;color:#fff !important;border:0 !important;box-shadow:var(--pm-sh-2) !important;border-radius:10px !important;font-weight:500 !important}
+html.mkp .mka-fala::after{border-top-color:var(--pm-navy) !important}
+html.mkp #mka-esc{background:var(--pm-surface) !important;color:var(--pm-ink-2) !important;border:1px solid var(--pm-line-2) !important}
+html.mkp #mka-volta{background:var(--pm-navy) !important;border-color:var(--pm-navy) !important;color:#fff !important;box-shadow:var(--pm-sh-2) !important}
+html.mkp #mka-bt[data-n]::after{background:var(--pm-bad) !important}
+html.mkp #mka-ag[aria-pressed=true]{background:var(--pm-gold) !important;color:#fff !important}

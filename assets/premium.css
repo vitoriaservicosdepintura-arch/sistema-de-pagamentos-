@@ -1,0 +1,175 @@
+/* MkonPay — visual premium (camada por cima do CSS original).
+   Ativa quando <html> tem a classe "pm". O visual anterior continua intacto: basta tirar a classe
+   (menu de temas → "Visual anterior"). Esta folha só muda aparência: nenhum dado nem regra de negócio. */
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- 1. Tokens ---------- */
+html.pm{
+  --pm-navy:#16224D; --pm-navy-2:#22336B; --pm-navy-3:#0E1734; --pm-navy-tint:#EEF1F8;
+  --pm-gold:#B8923A; --pm-gold-tint:#F7F1E3;
+  --pm-bg:#F4F6F9; --pm-surface:#FFFFFF; --pm-sunken:#F8F9FB;
+  --pm-line:#E3E7ED; --pm-line-2:#CDD3DD;
+  --pm-ink:#141A26; --pm-ink-2:#4A5568; --pm-ink-3:#6B7484;
+  --pm-ok:#0E7A4B; --pm-ok-tint:#E8F5EE; --pm-bad:#C0392B; --pm-bad-tint:#FCECEA; --pm-warn:#A15C00; --pm-warn-tint:#FFF4E0;
+  --pm-r:10px; --pm-r-sm:8px; --pm-r-lg:14px;
+  --pm-sh:0 1px 2px rgba(16,24,40,.05); --pm-sh-2:0 4px 14px rgba(16,24,40,.08); --pm-sh-3:0 16px 40px rgba(16,24,40,.16);
+  --pm-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --pm-foco:0 0 0 3px rgba(34,51,107,.28);
+  color-scheme:light;
+}
+/* as variáveis antigas (e as dos temas) passam a apontar para a paleta nova */
+html.pm body,html.pm body[data-tema]{
+  --bg:var(--pm-bg); --card:var(--pm-surface); --card2:var(--pm-surface); --ink:var(--pm-ink); --acc:var(--pm-navy);
+  --line:var(--pm-line); --ok:var(--pm-ok); --bad:var(--pm-bad); --topo:var(--pm-surface); --th:var(--pm-sunken);
+  --suave:var(--pm-ink-3); --campo:var(--pm-surface);
+  background:var(--pm-bg) !important; color:var(--pm-ink); font-family:var(--pm-font); font-size:14px;
+  -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01"; letter-spacing:-.003em;
+}
+html.pm body *{font-family:inherit}
+html.pm #preview-doc,html.pm #preview-doc *{font-family:var(--pm-font)}
+
+/* ---------- 2. Calma: sem animações contínuas, sem fundos decorativos ---------- */
+html.pm body *:not(.mka):not(.mka *):not(#mka-volta),html.pm body *:not(.mka):not(.mka *)::before,html.pm body *:not(.mka):not(.mka *)::after{
+  animation:none !important;
+}
+html.pm body *:not(.mka):not(.mka *){transition-duration:.15s !important;transition-timing-function:ease !important}
+html.pm #fundo-tema,html.pm .lg-moedas,html.pm .festa,html.pm .av-acess,html.pm .av-brilha{display:none !important}
+html.pm body[data-tema] main>section{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+@media (prefers-reduced-motion:reduce){html.pm .mka *{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+/* ---------- 3. Tipografia ---------- */
+html.pm h1{font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--pm-ink)}
+html.pm h2,html.pm body[data-tema] h2{font-size:20px;font-weight:650;letter-spacing:-.015em;color:var(--pm-ink) !important;margin:0 0 16px;text-shadow:none !important}
+html.pm h3,html.pm body[data-tema] h3{font-size:15px;font-weight:600;color:var(--pm-ink) !important;margin:20px 0 10px;text-shadow:none !important}
+html.pm label,html.pm body[data-tema] label{font-size:12.5px;font-weight:500;color:var(--pm-ink-2) !important}
+html.pm .muted,html.pm body[data-tema] .muted{color:var(--pm-ink-3) !important;font-size:13px}
+html.pm .pos{color:var(--pm-ok) !important}
+html.pm .neg{color:var(--pm-bad) !important}
+html.pm .big,html.pm .total{color:var(--pm-ink)}
+html.pm table,html.pm .kpi,html.pm .r,html.pm [class*=valor],html.pm [class*=-val],html.pm .total,html.pm .big{font-variant-numeric:tabular-nums}
+
+/* ---------- 4. Estrutura ---------- */
+html.pm main{gap:20px}
+html.pm main>section,html.pm body[data-tema] main>section,html.pm body[data-tema] main>section:not([data-tab=fin]){
+  background:var(--pm-surface) !important; border:1px solid var(--pm-line) !important; border-radius:var(--pm-r-lg) !important;
+  box-shadow:var(--pm-sh) !important; padding:24px; color:var(--pm-ink) !important;
+}
+html.pm .card,html.pm body[data-tema] .card,html.pm .pa-item,html.pm .kpi,html.pm .trab-res,
+html.pm body[data-tema] .pa-item,html.pm body[data-tema] .kpi,html.pm body[data-tema] .trab-res{
+  background:var(--pm-surface) !important; border:1px solid var(--pm-line) !important; border-radius:var(--pm-r) !important;
+  box-shadow:none !important; background-image:none !important;
+}
+
+/* ---------- 5. Campos ---------- */
+html.pm input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html.pm select,html.pm textarea,
+html.pm body[data-tema] input,html.pm body[data-tema] select{
+  background:var(--pm-surface) !important; border:1px solid var(--pm-line-2) !important; border-radius:var(--pm-r-sm) !important;
+  color:var(--pm-ink) !important; font-size:14px; min-height:40px; padding:8px 12px; box-shadow:none !important; background-image:none;
+}
+html.pm select{appearance:none;-webkit-appearance:none;padding-right:34px !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234A5568' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important; background-position:right 10px center !important}
+html.pm input:focus,html.pm select:focus,html.pm textarea:focus{outline:none;border-color:var(--pm-navy-2) !important;box-shadow:var(--pm-foco) !important}
+html.pm input::placeholder,html.pm textarea::placeholder{color:#98A1B0}
+html.pm input[type=checkbox],html.pm input[type=radio]{accent-color:var(--pm-navy)}
+@media (max-width:899px){html.pm input:not([type=checkbox]):not([type=radio]):not([type=range]),html.pm select,html.pm textarea{font-size:16px;min-height:44px}}
+
+/* ---------- 6. Botões ---------- */
+/* primário: o botão base do sistema usa var(--acc), que agora é azul-marinho; aqui só acertamos o acabamento */
+html.pm button{box-shadow:none;text-shadow:none;letter-spacing:0;font-weight:550}
+html.pm main button:not([class]),html.pm .modal-card button:not([class]),html.pm header button:not([class]),html.pm form button[type=submit]:not(.nb){
+  background:var(--pm-navy) !important;color:#fff !important;border:1px solid var(--pm-navy) !important;border-radius:var(--pm-r-sm) !important;
+  background-image:none !important;min-height:40px;padding:9px 16px;transform:none !important;filter:none !important}
+html.pm main button:not([class]):hover,html.pm .modal-card button:not([class]):hover,html.pm form button[type=submit]:not(.nb):hover{background:var(--pm-navy-2) !important}
+/* secundário */
+html.pm button.sec,html.pm body[data-tema] button.sec{
+  background:var(--pm-surface) !important; color:var(--pm-ink) !important; border:1px solid var(--pm-line-2) !important;
+  border-radius:var(--pm-r-sm) !important; box-shadow:none !important; text-shadow:none !important; font-weight:550; min-height:40px;
+}
+html.pm button.sec:hover{background:var(--pm-sunken) !important;border-color:#B8C0CC !important}
+/* destrutivo: discreto (contorno), fica cheio só ao passar o rato */
+html.pm button.del,html.pm body[data-tema] button.del{
+  background:var(--pm-surface) !important; color:var(--pm-bad) !important; border:1px solid #E6B8B2 !important;
+  border-radius:var(--pm-r-sm) !important; box-shadow:none !important; text-shadow:none !important;
+}
+html.pm button.del:hover{background:var(--pm-bad-tint) !important}
+html.pm button:focus-visible,html.pm a:focus-visible{outline:none !important;box-shadow:var(--pm-foco) !important}
+html.pm button:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:899px){html.pm button{min-height:44px}}
+
+/* ---------- 7. Tabelas ---------- */
+html.pm table{font-size:13.5px}
+html.pm th,html.pm body[data-tema] th{background:var(--pm-sunken) !important;color:var(--pm-ink-2);font-weight:600;font-size:12px;text-transform:none;letter-spacing:.01em;border-bottom:1px solid var(--pm-line) !important;padding:10px 12px}
+html.pm td{border-bottom:1px solid var(--pm-line) !important;padding:10px 12px;color:var(--pm-ink)}
+html.pm tr.we td{background:#FAFBFC}
+html.pm tr.sab td{background:#F6F8FC}
+html.pm tr.final td,html.pm .tot-box tr.final td{background:var(--pm-navy-tint) !important;color:var(--pm-navy)}
+html.pm tr.sub td{background:var(--pm-sunken) !important}
+html.pm tr.cat td{color:var(--pm-navy) !important}
+
+/* ---------- 8. Ícones: sem 3D, traço simples ---------- */
+html.pm .ic3d{
+  --a:transparent; --b:transparent; --s:transparent;
+  background:var(--pm-navy-tint) !important; border:0 !important; box-shadow:none !important; border-radius:var(--pm-r-sm) !important;
+  filter:none !important; transform:none !important; color:var(--pm-navy); background-image:none !important;
+}
+html.pm .ic3d::before,html.pm .ic3d::after{display:none !important}
+html.pm .ic3d svg{fill:none !important;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:none !important;width:52% !important;height:52% !important}
+html.pm .ic3d .emo{filter:grayscale(1) contrast(.9);opacity:.75;text-shadow:none !important;font-size:calc(var(--t,44px)*.42)}
+html.pm .ic3d.ic-url{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important}
+html.pm h2 .ic3d{width:36px;height:36px;margin-right:12px;vertical-align:middle}
+/* cores de significado nos ícones que as têm */
+html.pm .ic3d.c-verde{background:var(--pm-ok-tint) !important;color:var(--pm-ok)}
+html.pm .ic3d.c-vermelho{background:var(--pm-bad-tint) !important;color:var(--pm-bad)}
+
+/* ---------- 9. Avatares: iniciais ---------- */
+html.pm .pm-ini{flex:none;width:var(--s,40px);height:var(--s,40px);border-radius:50%;display:inline-grid;place-items:center;
+  background:var(--pm-navy-tint);color:var(--pm-navy);font-weight:650;font-size:calc(var(--s,40px)*.36);letter-spacing:.02em;border:1px solid #DCE2EE}
+
+/* ---------- 10. Janelas e mensagens ---------- */
+html.pm .modal{background:rgba(14,23,52,.45) !important;backdrop-filter:blur(2px)}
+html.pm .modal-card{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important;border-radius:var(--pm-r-lg) !important;box-shadow:var(--pm-sh-3) !important;color:var(--pm-ink)}
+html.pm .toast-lb,html.pm [class*=toast]{border-radius:var(--pm-r) !important;box-shadow:var(--pm-sh-2) !important}
+
+/* ---------- 11. Cabeçalho ---------- */
+html.pm header,html.pm body[data-tema] header{
+  background:rgba(255,255,255,.96) !important; border-bottom:1px solid var(--pm-line) !important; box-shadow:none !important;
+  backdrop-filter:saturate(1.2) blur(8px); padding:10px 24px;
+}
+html.pm header h1 small{color:var(--pm-ink-3) !important}
+html.pm header .row label{flex-direction:row;align-items:center;gap:8px}
+
+/* ---------- 12. Navegação ---------- */
+html.pm #tabbar,html.pm body[data-tema] #tabbar{background:var(--pm-surface) !important;border:1px solid var(--pm-line) !important;box-shadow:var(--pm-sh-2) !important}
+html.pm #tabbar button,html.pm body[data-tema] #tabbar button{color:var(--pm-ink-3) !important;background:none !important}
+html.pm #tabbar button b{font-weight:550}
+html.pm #tabbar .ic3d{background:transparent !important;opacity:1 !important;color:inherit}
+html.pm #tabbar button.ativo,html.pm body[data-tema] #tabbar button.ativo,html.pm #tabbar#tabbar button.tb-fx.ativo{color:var(--pm-navy) !important}
+html.pm #tabbar button.ativo .ic3d{background:var(--pm-navy-tint) !important}
+
+/* computador: barra lateral azul-marinho */
+@media (min-width:900px){
+  html.pm #tabbar,html.pm body[data-tema] #tabbar{background:var(--pm-navy) !important;border:0 !important;box-shadow:none !important;border-radius:var(--pm-r-lg) !important}
+  html.pm #tabbar button,html.pm body[data-tema] #tabbar button,html.pm #tabbar#tabbar button.tb-fx{color:#B9C3DA !important;border-radius:var(--pm-r-sm) !important}
+  html.pm #tabbar button b{color:inherit !important;font-size:13.5px !important;font-weight:500}
+  html.pm #tabbar button:hover{background:rgba(255,255,255,.06) !important;color:#fff !important}
+  html.pm #tabbar button.ativo,html.pm body[data-tema] #tabbar button.ativo,html.pm #tabbar#tabbar button.tb-fx.ativo,
+  html.pm body[data-tema] #tabbar#tabbar button.tb-fx.ativo,html.pm #tabbar .tb-si.ativo{background:rgba(255,255,255,.10) !important;color:#fff !important;box-shadow:inset 3px 0 0 var(--pm-gold) !important}
+  html.pm #tabbar button.ativo .ic3d,html.pm #tabbar .ic3d{background:transparent !important}
+  html.pm #tabbar .tb-logo{border-bottom:1px solid rgba(255,255,255,.08) !important}
+  html.pm #tabbar .tb-sub{border-left-color:rgba(255,255,255,.12) !important}
+  html.pm #tabbar .tb-rec{border-top-color:rgba(255,255,255,.08) !important}
+}
+
+/* ---------- 13. Assistente (botão flutuante discreto) ---------- */
+html.pm #mka-pilha .mka-fx{display:none}
+
+/* ---------- 14. Aparência (menu de temas) ---------- */
+.so-pm{display:none}
+html.pm .so-pm{display:inline}html.pm small.so-pm{display:block}
+html.pm .so-ant{display:none}
+html.pm #tema-menu .tema-lista{display:none}
+.pm-vis{display:grid;gap:6px}
+.pm-vis small{color:#6B7484;font-size:12px}

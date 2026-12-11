@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.mkPedidoInstalar=e;document.dispatchEvent(new Event("mk-instalavel"));});</script>
 
+<script>try{if(localStorage.getItem("mk_visual")!=="anterior")document.documentElement.classList.add("pm")}catch(e){document.documentElement.classList.add("pm")}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff3c4">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2063,6 +2064,8 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 .ob-relbt{width:100%;min-height:50px;margin:0 0 10px;font-weight:800;font-size:15px;border-radius:14px;background:linear-gradient(135deg,#1c2434,#3a4766) !important;color:#fff !important}
 @media (max-width:640px){.or-bts{width:100%}.or-bts button{flex:1 1 45%}.or-folha{padding:0;margin:10px auto 30px}}
 </style>
+<link rel="stylesheet" href="/assets/premium-map.css?v=1">
+<link rel="stylesheet" href="/assets/premium.css?v=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="/assets/obra-icones.js?v=97"></script>
@@ -2072,7 +2075,8 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 <div id="fundo-tema" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="tema-menu" class="modal" hidden>
   <div class="modal-card tema-card">
-    <b style="font-size:18px">🎨 Escolher tema</b>
+    <b style="font-size:18px"><span class="so-ant">🎨 Escolher tema</span><span class="so-pm">Aparência</span></b>
+    <div class="pm-vis"><button type="button" class="sec" onclick="mkVisual()"><span class="so-pm">Usar o visual anterior</span><span class="so-ant">Usar o visual premium (recomendado)</span></button><small class="so-pm">O visual premium é sóbrio e sem animações. Pode voltar ao anterior quando quiser.</small></div>
     <div class="tema-lista">
       <button type="button" data-act="tema" data-tema="setor"><span class="tema-amostra t-setor"></span><b>Do meu setor</b><small>Cores e ícones do seu trabalho</small></button>
       <button type="button" data-act="tema" data-tema="classico"><span class="tema-amostra t-classico"></span><b>Clássico</b><small>Dourado original</small></button>
@@ -2098,6 +2102,25 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   <symbol id="i-relatorio" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path fill="#000" opacity=".22" d="M14.5 2.5v5h5z"/><rect x="7.5" y="10.5" width="9" height="1.5" rx=".75" fill="#fff" opacity=".85"/><rect x="7.5" y="13.5" width="9" height="1.5" rx=".75" fill="#fff" opacity=".85"/><rect x="7.5" y="16.5" width="6" height="1.5" rx=".75" fill="#fff" opacity=".85"/></symbol>
   <symbol id="i-grafico" viewBox="0 0 24 24"><rect x="3" y="12" width="4.2" height="9" rx="1.4"/><rect x="9.9" y="7" width="4.2" height="14" rx="1.4"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.4"/></symbol>
 </svg>
+<script>function mkVisual(){try{localStorage.setItem("mk_visual",document.documentElement.classList.contains("pm")?"anterior":"premium")}catch(e){} location.reload();}</script>
+<script>/* visual premium: os mesmos ícones, desenhados a traço */
+(function(){ if(!document.documentElement.classList.contains('pm')) return;
+  var L={
+    carteira:'<path d="M19 7V5.5A2.5 2.5 0 0 0 16.5 3H6a3 3 0 0 0 0 6h13a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5V6"/><path d="M16.5 14.5h.01"/>',
+    despesas:'<path d="M5 2.5h14v19l-2.4-1.6-2.3 1.6-2.3-1.6-2.3 1.6-2.3-1.6L5 21.5z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3.5"/>',
+    equipa:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6M18 14.6c2.1.8 3.5 2.9 3.5 5.9"/>',
+    registo:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.3"/>',
+    grafico:'<path d="M3.5 20.5h17"/><path d="M7 16.5V11M12 16.5V6.5M17 16.5v-3.5"/>',
+    mais:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    obra:'<path d="M4.5 21V5a1 1 0 0 1 1-1h8.5a1 1 0 0 1 1 1v16M15 10h3.5a1 1 0 0 1 1 1v10M2.5 21h19"/><path d="M8 8h3.5M8 12h3.5M8 16h3.5"/>',
+    repetir:'<path d="M17 2.5L20.5 6 17 9.5"/><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/>',
+    moedas:'<ellipse cx="9" cy="6.5" rx="6" ry="3"/><path d="M3 6.5v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M3 11.5v5c0 1.7 2.7 3 6 3 1 0 2-.1 2.8-.4"/><path d="M15 13.5c1.2-.6 3-.9 3.5-.9 1.9 0 3 .9 3 2v4.4c0 1.1-1.6 2-3.5 2s-3.5-.9-3.5-2z"/>',
+    whats:'<path d="M7.9 20.1A9 9 0 1 0 3.9 16L2.5 21.5z"/>',
+    meta:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    relatorio:'<path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4.5"/>'
+  };
+  for (var k in L){ var el=document.getElementById('i-'+k); if (el) el.innerHTML=L[k]; }
+})();</script>
 <div id="login">
   <div id="idioma-login" style="position:absolute;top:14px;right:14px;z-index:5"></div>
   <div class="lg-moedas" aria-hidden="true"><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span><span>€</span></div>
@@ -2141,7 +2164,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v158</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v159</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -6050,6 +6073,7 @@ const AV_TEMA={
 const CABELOS=[['#5a3d2b','#2e1d13'],['#3a2e29','#141010'],['#8a5a32','#4e2f17'],['#b07a3e','#6b4521']];
 let avN=0;
 function avatar(w,tam){
+  if(document.documentElement.classList.contains('pm')){ const ini=String(w.nome||'?').trim().split(/\s+/).filter(Boolean); return `<span class="pm-ini" style="--s:${tam||40}px" title="${esc(w.nome||'')}" aria-hidden="true">${esc(((ini[0]||'?')[0]+(ini.length>1?ini[ini.length-1][0]:'')).toUpperCase())}</span>`; }
   const t=AV_TEMA[document.body.dataset.tema]?document.body.dataset.tema:'classico', c=AV_TEMA[t], f=feminino(w);
   const h=hashN(w.nome), cab=CABELOS[h%CABELOS.length], P='av'+(++avN), atraso=((h%17)/10).toFixed(1);
   const cabeloAtras=f?`<path d="M21 52C18 27 33 17 50 17s32 10 29 35l2 32c-8 5-17 3-19-3H38c-2 6-11 8-19 3z" fill="url(#${P}c)"/>`:'';
@@ -6202,7 +6226,7 @@ function historiaNova(t){
   return HISTORIAS[t][idx];
 }
 let introT=[];
-function mostrarIntro(t){
+function mostrarIntro(t){ if(document.documentElement.classList.contains("pm")) return;
   t=HISTORIAS[t]?t:'classico';
   introT.forEach(clearTimeout); introT=[];
   const velho=document.getElementById('intro'); if(velho) velho.remove();
@@ -6226,18 +6250,21 @@ function mostrarIntro(t){
 
 /* ---------- temas ---------- */
 function aplicarTema(t){
-  t=t||'classico'; if(t==='setor'){ TEMA_SETOR_K=null; prepararTemaSetor(setorAtual()); }
+  t=t||'classico'; const tGuardado=t;
+  // visual premium: a aparência é sempre a sóbria (o tema escolhido fica guardado para o visual anterior)
+  if(document.documentElement.classList.contains('pm')) t='classico';
+  if(t==='setor'){ TEMA_SETOR_K=null; prepararTemaSetor(setorAtual()); }
   document.body.dataset.tema=t;
   iconesTema(t);
   try{ if(typeof renderAll==='function'&&typeof S!=='undefined') renderAll(); else if(document.getElementById('fin')) renderFin(); }catch(e){}
   const ui=SETOR_UI[setorAtual()]||SETOR_UI.construcao, cor={classico:'#fff3c4',dinheiro:'#e6f6ec',pintura:'#eaf3fc',prosperidade:'#f8f2ff',setor:hsl2hex(ui.h,60*ui.s,93)}[t]||'#fff3c4';
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',cor);
-  document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===t));
-  try{ localStorage.setItem('pagamentos_tema',t); }catch(e){}
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.classList.contains('pm')?'#ffffff':cor);
+  document.querySelectorAll('[data-act=tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===tGuardado));
+  try{ localStorage.setItem('pagamentos_tema',tGuardado); }catch(e){}
 }
 document.body.appendChild(document.getElementById('tema-menu'));
 (()=>{ let t='classico'; try{ t=localStorage.getItem('pagamentos_tema')||t; const k=setorAtual(), vis=localStorage.getItem('pagamentos_tema_setor');
-    if(vis!==k){ if(vis!==null||k!=='construcao') t=temaDoSetor(k); localStorage.setItem('pagamentos_tema_setor',k); } }catch(e){} aplicarTema(t); if(sessaoAtiva()) mostrarIntro(t); })();
+    if(vis!==k){ if(vis!==null||k!=='construcao') t=temaDoSetor(k); localStorage.setItem('pagamentos_tema_setor',k); } }catch(e){} aplicarTema(t); if(sessaoAtiva()&&!document.documentElement.classList.contains('pm')) mostrarIntro(t); })();
 
 /* ---------- menu (separadores) ---------- */
 function mostrarTab(t){

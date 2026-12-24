@@ -3692,7 +3692,7 @@ function acoesCartao(w){
 
 function renderSalvos(){
   const so=soTrab(), temRegs=S.workers.some(w=>linhasDoTrab(w).length);
-  if(so){ const eb=document.getElementById('sv-eq-bt'); if(eb) eb.innerHTML=''; salvoAberto[so.id]=true; document.getElementById('salvos').innerHTML=`<p class="sv-so">👤 A mostrar só <b>${esc(so.nome)}</b>. Para ver todos, escolha <b>Toda a equipa</b> no seletor.</p>`+salvosHTML(true,[so.id]).html; posSalvos(); return; }
+  if(so){ const eb=document.getElementById('sv-eq-bt'); if(eb) eb.innerHTML=''; if(salvoAberto[so.id]===undefined) salvoAberto[so.id]=true; /* abre na 1.ª vez; depois respeita o recolher */ document.getElementById('salvos').innerHTML=`<p class="sv-so">👤 A mostrar só <b>${esc(so.nome)}</b>. Para ver todos, escolha <b>Toda a equipa</b> no seletor.</p>`+salvosHTML(true,[so.id]).html; posSalvos(); return; }
   const eqb=document.getElementById('sv-eq-bt'); if(eqb) eqb.innerHTML=S.workers.length>1&&temRegs?`<button type="button" class="sv-eq-x" data-act="sve-excluir" title="Excluir ${SEM?'a semana '+nomeSem(SEM):'todos os registos'} de toda a equipa">🗑 Excluir ${SEM?'semana':'tudo'} da equipa</button>`:'';
   const eq='';
   const sv=salvosHTML(true).html;

@@ -81,6 +81,7 @@
     seta_baixo:'<path d="M12 4v16M6 14l6 6 6-6"/>',
     seta_cima:'<path d="M12 20V4M6 10l6-6 6 6"/>',
     planta:'<path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>',
+    calculadora:'<rect x="5" y="2.5" width="14" height="19" rx="2.2"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>',
     globo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
   };
   var E = {
@@ -99,7 +100,7 @@
     '🏁':'bandeira','✉':'email','📧':'email','📨':'email','📩':'email','📤':'enviar','📥':'seta_baixo','👑':'coroa','🖼':'imagem','🚧':'cone',
     '🔁':'repetir','🔄':'repetir','🏦':'banco','💻':'ecra','📺':'ecra','🖥':'ecra','🛟':'escudo','🛡':'escudo','🔲':'quadrado','🟫':'quadrado','⬜':'quadrado',
     '⛽':'combustivel','🗄':'arquivo','🗂':'arquivo','📁':'arquivo','📂':'arquivo','👛':'carteira','👜':'carteira','⏱':'relogio','⏰':'relogio','🕐':'relogio','⌛':'relogio','⏳':'relogio',
-    '⬇':'seta_baixo','⬆':'seta_cima','🌿':'planta','🌱':'planta','🍀':'planta','🌐':'globo','🏳':'bandeira'
+    '⬇':'seta_baixo','⬆':'seta_cima','🌿':'planta','🌱':'planta','🍀':'planta','🌐':'globo','🧮':'calculadora','🏳':'bandeira'
   };
   var limpa = function(e){ return String(e||'').replace(/[️‍]|[\u{1F3FB}-\u{1F3FF}]/gu,''); };
   var svg = function(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true" class="mkp-i">' + P[k] + '</svg>'; };
@@ -121,7 +122,7 @@
   /* ---------- emojis no texto: tira-os do meio das palavras; um emoji sozinho num botão vira ícone ---------- */
   var RE = /(\p{Extended_Pictographic}|[✀-➿])(️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
   var SO_EMO = /^\s*(\p{Extended_Pictographic}|[✀-➿])(️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*\s*$/u;
-  var FORA = '#mka-pilha,#mka-painel,#mka-volta,#som-topo,[data-act=tema-abrir],script,style,textarea,[contenteditable],.mkp-keep,.emo,svg';
+  var FORA = '.calc-card,#mka-pilha,#mka-painel,#mka-volta,#som-topo,[data-act=tema-abrir],script,style,textarea,[contenteditable],.mkp-keep,.emo,svg';
   var temEmo = function(t){ RE.lastIndex = 0; return RE.test(t); };
   function tratarTexto(n){
     var t = n.nodeValue; if (!t || !temEmo(t)) return;

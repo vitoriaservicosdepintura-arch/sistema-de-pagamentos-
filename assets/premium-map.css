@@ -684,3 +684,12 @@ html.mkp .ro-cor{border:1px solid #E3E7ED !important}
 html.mkp .ro-recado{background:#FFFFFF !important;border-left:5px solid #22336B !important}
 html.mkp .ro-rod{border-top:1px solid #E3E7ED !important}
 html.mkp .ob-relbt{background:#16224D !important;color:#fff !important}
+html.mkp .cal-d{border:1px solid #E3E7ED !important}
+html.mkp .cal-d small{color:#0E7A4B !important}
+html.mkp .cal-d.tem{background:#E8F5EE !important;border-color:#B9E0CB !important}
+html.mkp .cal-d.hoje{box-shadow:none !important}
+html.mkp .calc-ecra{background:#FFFFFF !important;border:1px solid #E3E7ED !important}
+html.mkp .calc-teclas button{border:1px solid #E3E7ED !important;color:#141A26 !important}
+html.mkp .calc-teclas button.fn{background:#FFFFFF !important;color:#22336B !important}
+html.mkp .calc-teclas button.op{background:#FFFFFF !important;color:#141A26 !important}
+html.mkp .calc-teclas button.ig{background:#16224D !important;border-color:#22336B !important;color:#fff !important}

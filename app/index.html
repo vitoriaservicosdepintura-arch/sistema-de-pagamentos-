@@ -2073,6 +2073,13 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 .dp-dup{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff4e0;border:1px solid #f1d4a6;color:#5c3a00;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
 .dp-dup span{flex:1 1 200px}
 .sv-tudo{background:#e8f5ee;color:#0e5a37;border-radius:10px;padding:12px 14px;font-weight:600;margin:8px 0}
+.ob-pagbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ob-pg{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;min-height:64px;border:1px solid #e3e7ed;background:#fff;color:#141a26}
+.ob-pg span{font-weight:700;font-size:15px}
+.ob-pg small{font-size:12px;opacity:.8;font-weight:500}
+.ob-pg.ent{background:#e8f5ee;border-color:#b9e0cb;color:#0e5a37}
+.ob-pg.pag{background:#16224d;border-color:#16224d;color:#fff}
+.ob-pq .sec{margin-left:8px;min-height:30px;width:30px;padding:0}
 .ferr-card{max-width:400px;width:100%;display:grid;gap:12px}
 .cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cal-top b{font-size:16px}
@@ -2111,9 +2118,9 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
 .lk{background:none !important;border:0 !important;padding:0 !important;color:inherit !important;text-decoration:underline;font-weight:700;min-height:0 !important;cursor:pointer}
 .pp-selo{display:inline-block;margin-left:8px;font-style:normal;font-size:11.5px;font-weight:700;background:#fff4e0;color:#a15c00;border:1px solid #f1d4a6;border-radius:20px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/assets/premium-map.css?v=6">
+<link rel="stylesheet" href="/assets/premium-map.css?v=7">
 <link rel="stylesheet" href="/assets/premium-mka.css?v=1">
-<link rel="stylesheet" href="/assets/premium.css?v=25">
+<link rel="stylesheet" href="/assets/premium.css?v=26">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="/assets/obra-icones.js?v=97"></script>
@@ -2213,7 +2220,7 @@ button.ob-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,
   </form>
 </div>
 <header>
-  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v168</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec hd-ic" data-act="cal-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Calendário" aria-label="Calendário">📅</button><button type="button" class="sec hd-ic" data-act="calc-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Calculadora" aria-label="Calculadora">🧮</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
+  <h1 style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="hd-marca"><span class="mk-logo" role="img" aria-label="MkonPay" title="MkonPay"><svg viewBox="-4 2 108 100" aria-hidden="true"><defs><linearGradient id="hdnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4278"/><stop offset="1" stop-color="#16224D"/></linearGradient><radialGradient id="hdb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9CCBFF"/><stop offset="1" stop-color="#2F80ED"/></radialGradient><radialGradient id="hdg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8CF0B4"/><stop offset="1" stop-color="#1FA85C"/></radialGradient><radialGradient id="hdo" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".6" stop-color="#F5B82E"/><stop offset="1" stop-color="#D9950F"/></radialGradient><filter id="hdf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g filter="url(#hdf)" opacity=".28"><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 5)"/><circle cx="21.5" cy="32.5" r="11"/><circle cx="81.5" cy="32.5" r="11"/><circle cx="51.5" cy="54" r="14"/></g><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="#0B1430" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M20 86V50l30 22 30-22v36" fill="none" stroke="url(#hdnv)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84V51.5l30 22 30-22V84" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.6 -2.4)"/><circle cx="20" cy="30.1" r="11" fill="#1B57B0"/><circle cx="20" cy="27.5" r="11" fill="url(#hdb)"/><ellipse cx="16.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="80" cy="30.1" r="11" fill="#137A40"/><circle cx="80" cy="27.5" r="11" fill="url(#hdg)"/><ellipse cx="76.48" cy="23.1" rx="4.62" ry="2.8600000000000003" fill="#fff" opacity=".45"/><circle cx="50" cy="51.8" r="14" fill="#A86F06"/><circle cx="50" cy="49" r="14" fill="url(#hdo)"/><circle cx="50" cy="49" r="10.6" fill="none" stroke="#C4860C" stroke-width="1.6"/><path d="M55 44.5a6 6 0 1 0 0 9M43.5 47.5h7M43.5 51h7" fill="none" stroke="#7A5200" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="45" cy="42.5" rx="5.5" ry="3" fill="#fff" opacity=".5"/></svg></span><span id="logo-emoji" class="perfil"></span><small id="marca-nome" class="marca-nome"></small> <small style="font-size:11px;font-weight:500;color:#9c8340">v169</small> <small id="nuvem" class="nuvem"></small> <small id="plano-tag" class="plano-tag"></small></span><span style="display:flex;gap:6px;align-items:center"><span id="idioma-app"></span><button type="button" class="sec" data-act="instalar" id="btn-instalar" hidden style="min-height:0;padding:6px 10px;font-size:13px" title="Instalar a app neste aparelho">⬇ Instalar</button><button type="button" class="sec" data-act="som-toggle" id="som-topo" style="min-height:0;padding:6px 10px;font-size:13px" title="Ligar/desligar som" aria-label="Ligar ou desligar o som">🔊</button><button type="button" class="sec" data-act="tema-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Mudar tema" aria-label="Mudar tema">🎨</button><button type="button" class="sec hd-ic" data-act="cal-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Calendário" aria-label="Calendário">📅</button><button type="button" class="sec hd-ic" data-act="calc-abrir" style="min-height:0;padding:6px 10px;font-size:13px" title="Calculadora" aria-label="Calculadora">🧮</button><button type="button" class="sec so-dono crm-entrar" data-act="clientes" title="Central de clientes" aria-label="Central de clientes">👑 <span>Clientes</span><i id="crm-badge"></i></button><button type="button" class="sec" data-act="sair" style="min-height:0;padding:6px 12px;font-size:13px">Sair</button></span></h1>
   <div class="row">
     <label>Mês<select id="mes"></select></label>
     <label>Ano<select id="ano"></select></label>
@@ -3031,8 +3038,10 @@ function painelObra(o){
       ${c.orc?`<tr><td>Orçamento${extrasAprovados(o)?` (com ${eur(extrasAprovados(o))} de trabalhos a mais)`:''}</td><td class="r">${eur(c.orc)}</td></tr><tr class="final"><td><b>Margem</b></td><td class="r big ${c.margem<0?'neg':''}">${eur(c.margem)}</td></tr>`:''}
     </tbody></table>
     ${c.ws.length?`<h4 class="ob-h4">👷 Equipa nesta obra</h4>${c.ws.map(x=>`<div class="ob-prod">${avatar(x.w,30)}<div><b>${esc(x.w.nome)}</b><small>${x.w.funcao?esc(x.w.funcao):''}</small></div><span class="ob-pq">${hh(x.h)} h<small>${eur(x.v)}</small></span></div>`).join('')}`:'<p class="muted">Para a mão de obra aparecer aqui, escolha esta obra em Pagamentos › Abrir registo de horas.</p>'}
+    ${(()=>{ const fs=(S.fin||[]).filter(f=>f.obra===o.id).sort((a,b)=>b.data.localeCompare(a.data)); if(!fs.length) return ''; const dm=iso=>iso.slice(8)+'/'+iso.slice(5,7);
+      return `<h4 class="ob-h4">💶 Pagamentos à equipa nesta obra · ${eur(fs.reduce((a,f)=>a+(Number(f.valor)||0),0))}</h4>${fs.map(f=>{ const w=S.workers.find(x=>x.id===f.wid); return `<div class="ob-prod">${w?avatar(w,30):''}<div><b>${esc(w?w.nome:'—')}</b><small>${f.semana?`semana ${dm(f.semana)} a ${dm(somaDias(f.semana,6))} · `:''}${dmY(f.data)}${f.forma?' · '+esc(f.forma):''}</small></div><span class="ob-pq">${eur(f.valor)}<button type="button" class="sec" data-act="lf-abrir" data-id="${f.id}" title="Ver, editar ou excluir">✏️</button></span></div>`; }).join('')}`; })()}
     <h4 class="ob-h4">🧾 Movimentos desta obra</h4>${movsPorCat(c.movs)}
-    <div class="dp-bts" style="margin-top:12px"><button type="button" class="nb dp-bt ent" data-act="obra-mov" data-t="entrada">＋ Recebido</button><button type="button" class="nb dp-bt sai" data-act="obra-mov" data-t="saida">－ Despesa</button></div>`;
+    <div class="dp-bts" style="margin-top:12px"><button type="button" class="nb dp-bt ent" data-act="obra-mov" data-t="entrada">＋ Recebido</button><button type="button" class="nb dp-bt sai" data-act="obra-mov" data-t="saida">－ Despesa</button><button type="button" class="nb dp-bt" data-act="obra-pagar" data-id="${o.id}">💶 Pagar à equipa</button></div>`;
   if(OBRA_SEC==='cliente'){ const p=portalDe(o), ms=PORTAL_EV.filter(e=>e.obra_id===o.id&&e.tipo==='mensagem'&&(e.texto||e.ref)), novas=ms.filter(e=>!e.lido).length;
     const aqui=TERMO[3]==='obra'?'a obra':'o '+TERMO[3], desta=TERMO[3]==='obra'?'desta obra':'deste '+TERMO[3];
     const avisos=(p.pagamentos||[]).filter(x=>x.estado==='avisado').length;
@@ -3085,6 +3094,7 @@ function painelObra(o){
   <div class="ob-topo est-${o.estado||'curso'}">${ico(t[2],64)}<div class="ob-tit"><b>${esc(o.nome)}</b><small>${t[1]}${o.cliente?' · 👤 '+esc(o.cliente):''}</small>${o.morada?`<small>📍 ${esc(o.morada)}</small>`:''}<small>${o.inicio?'📅 '+dmy(o.inicio):''}${o.fim?' → 🏁 '+dmy(o.fim):''}</small></div><span class="ob-est">${e[0]} ${e[1]}${o.estado==='concluida'&&o.concluida_em?' · '+o.concluida_em.split('-').reverse().join('/'):''}</span></div>
   <div class="ob-acoes"><button type="button" class="sec" data-act="obra-editar" data-id="${o.id}">✏️ Editar</button><button type="button" class="sec ${o.estado!=='concluida'&&!(c.orc>0&&c.falta<=0.005)?'ob-bloq':''}" data-act="obra-estado" data-id="${o.id}" title="${o.estado!=='concluida'&&!(c.orc>0&&c.falta<=0.005)?'Só pode concluir depois de receber o valor todo':''}">${o.estado==='concluida'?'↩ Reabrir':(c.orc>0&&c.falta<=0.005?'✅ Concluir':`🔒 Concluir${c.orc>0?` · falta ${eur(c.falta)}`:''}`)}</button><button type="button" class="del" data-act="obra-apagar" data-id="${o.id}" title="Apagar obra">🗑</button></div>
   ${obraForm?formObraHTML():''}
+  <div class="ob-pagbar"><button type="button" class="ob-pg ent" data-act="obra-mov" data-t="entrada"><span>＋ Recebido do cliente</span><small>${c.rec?'recebido '+eur(c.rec):'registar o que o cliente pagou'}</small></button><button type="button" class="ob-pg pag" data-act="obra-pagar" data-id="${o.id}"><span>💶 Pagar à equipa</span><small>${(()=>{ const t=(S.fin||[]).filter(f=>f.obra===o.id).reduce((a,f)=>a+(Number(f.valor)||0),0); return t?'pago '+eur(t):'lançar a semana de um trabalhador'; })()}</small></button></div>
   <button type="button" class="nb ob-portal ${OBRA_SEC==='cliente'?'on':''} ${portalDe(o).ativo?'lig':''}" data-act="obra-sec" data-s="cliente"><span class="ic3d c-laranja">${(window.mkpIco&&mkpIco('🌐'))||GLOBO_SVG}</span><span class="ob-rec-t"><b>Portal do cliente</b><small>${portalDe(o).ativo?'Ligado · link, mensagens, envios e pré-visualização':'Desligado · toque para ligar'}</small></span>${portalDe(o).ativo?'<em class="pt-on">Ativo</em>':''}${naoLidos(o)?`<i class="ob-tab-n">${naoLidos(o)} ${naoLidos(o)===1?'nova':'novas'}</i>`:'<span class="ob-portal-s" aria-hidden="true">›</span>'}</button>
   <nav class="ob-tabs">${tabs.map(([k,em,n])=>`<button type="button" class="nb ${OBRA_SEC===k?'on':''}" data-act="obra-sec" data-s="${k}">${em} ${n}</button>`).join('')}</nav>
   <button type="button" class="nb ob-receber ${OBRA_SEC==='custos'?'on':''}" data-act="obra-sec" data-s="custos"><span class="ic3d c-verde"><span class="emo">💶</span></span><span class="ob-rec-t"><b>Valor a receber</b><small>${c.orc?(c.falta>0?`Falta receber ${eur(c.falta)} de ${eur(c.orc)}`:`Tudo recebido · ${eur(c.rec)}`):`Recebido ${eur(c.rec)} · escreva o orçamento para ver o que falta`}</small></span><span class="ob-rec-v">${c.orc?eur(c.falta):eur(c.rec)}</span></button>
@@ -4848,6 +4858,31 @@ function mostrarMarca(){
 }
 
 /* ----- lançar valor recebido (em Pagamentos) ----- */
+function selObraLanc(fixa){ const ob=(S.obras||[]); if(!ob.length) return '';
+  return `<label style="flex:1 1 100%">Obra<select id="ff-obra" ${fixa?'data-fixa="1"':''}><option value="">Sem obra</option>${ob.map(o=>`<option value="${o.id}" ${fixa===o.id?'selected':''}>${esc(o.nome||'Obra')}${o.estado==='concluida'?' (concluída)':''}</option>`).join('')}</select></label>`; }
+// obra com mais horas do trabalhador nessa semana (para sugerir no lançamento)
+function obraDaSemana(wid,seg){ const c={}; Object.values(S.regs).forEach(m=>Object.entries((m||{})[wid]||{}).forEach(([iso,r])=>{ if(r.o&&(r.h>0||r.e>0)&&semPag(iso,r)===seg) c[r.o]=(c[r.o]||0)+(r.h||0)+(r.e||0); }));
+  return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||''; }
+function abrirPagarObra(oid){
+  const o=(S.obras||[]).find(x=>x.id===oid); if(!o) return;
+  const comHoras=new Set(); Object.values(S.regs).forEach(m=>Object.entries(m||{}).forEach(([wid,ds])=>Object.values(ds).forEach(r=>{ if(r.o===oid&&(r.h>0||r.e>0)) comHoras.add(wid); })));
+  const ws=[...S.workers].sort((a,b)=>(comHoras.has(b.id)?1:0)-(comHoras.has(a.id)?1:0));
+  if(!ws.length){ alert('Ainda não há trabalhadores. Adicione-os primeiro em Equipa.'); return; }
+  const b=caixaFerr();
+  b.innerHTML=`<div class="modal-card ferr-card"><div class="fx-form lc-card" style="margin:0">
+    <b class="lc-tit">💶 Pagar à equipa · ${esc(o.nome||'Obra')}</b>
+    <label style="flex:1 1 100%">Trabalhador<select id="ff-w">${ws.map(w=>`<option value="${w.id}">${esc(w.nome)}${comHoras.has(w.id)?'':' (sem horas nesta obra)'}</option>`).join('')}</select></label>
+    <label style="flex:1 1 100%">Semana a lançar<select id="ff-sem"></select></label>
+    <label>Data<input type="date" id="ff-data" value="${isoDe(new Date())}"></label>
+    <label>Valor pago (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="ff-valor"></label>
+    <label>Forma<select id="ff-forma"><option>MBWAY</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></label>
+    ${selObraLanc(oid)}
+    <label style="flex:1 1 100%">Nota (opcional)<input id="ff-nota" placeholder="ex: semana 30/11"></label>
+    <p class="lc-info">O valor entra no <b>Financeiro</b>, fica ligado a esta obra e a semana sai da lista de Pagamentos.</p>
+    <div class="lc-bts"><button type="button" class="sec" data-act="ferr-fechar">Cancelar</button><button type="button" class="fx-btn" data-act="fin-lancar">Lançar</button></div>
+  </div></div>`;
+  b.hidden=false; document.body.classList.add('modal-aberto'); preencherSemanas();
+}
 function lancarFormHTML(w){
   return `<div class="fx-form lc-card">
       <b class="lc-tit">💶 Lançar no Financeiro · ${esc(w.nome.split(' ')[0])}</b>
@@ -4856,6 +4891,7 @@ function lancarFormHTML(w){
       <label>Data<input type="date" id="ff-data" value="${isoDe(new Date())}"></label>
       <label>Valor pago (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="ff-valor"></label>
       <label>Forma<select id="ff-forma"><option>MBWAY</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></label>
+      ${selObraLanc()}
       <label style="flex:1 1 100%">Nota (opcional)<input id="ff-nota" placeholder="ex: semana 30/11"></label>
       <p class="lc-info">Ao lançar, o valor entra no <b>Financeiro</b> e a semana sai da lista de Pagamentos (fica guardada para os relatórios).</p>
       <div class="lc-bts"><button type="button" class="sec" data-act="lc-fechar">Cancelar</button><button type="button" class="fx-btn" data-act="fin-lancar">Lançar</button></div>
@@ -5166,6 +5202,7 @@ function abrirLancada(fid){
       <td class="r"><input class="num ed lf-h" type="number" inputmode="decimal" min="0" step="any" value="${d.r.h||''}"></td><td class="r"><input class="num ed lf-e" type="number" inputmode="decimal" min="0" step="any" value="${d.r.e||''}"></td>
       <td class="acoes"><button type="button" class="del" data-act="lf-dia-x" data-iso="${d.iso}" title="Excluir este dia">🗑</button></td></tr>`).join('')}</tbody></table>`:`<p class="muted">Esta semana já não tem dias registados.</p>`):`<p class="muted">Lançamento sem semana associada (valor manual).</p>`}
     <label>Valor lançado (€)<input type="number" inputmode="decimal" step="0.01" min="0" id="lf-valor" value="${Number(f.valor)||0}"></label>
+    ${(S.obras||[]).length?`<label>Obra<select id="lf-obra"><option value="">Sem obra</option>${S.obras.map(o=>`<option value="${o.id}" ${f.obra===o.id?'selected':''}>${esc(o.nome||'Obra')}</option>`).join('')}</select></label>`:''}
     ${f.semana&&w?`<small class="muted">Valor calculado da semana: ${eur(valorSemana(w,f.semana))}</small>`:''}
     <div class="lf-bts"><button type="button" data-act="lf-guardar">Guardar alterações</button><button type="button" class="del" data-act="lf-excluir">Excluir lançamento</button><button type="button" class="sec" data-act="lf-fechar">Fechar</button></div>
     <p class="lf-info">Excluir o lançamento tira o valor do Financeiro e a semana volta a Pagamentos (os dias não se apagam).</p>
@@ -5183,7 +5220,7 @@ function guardarLancada(){
   let v=Number(document.getElementById('lf-valor').value)||0;
   // se o valor lançado era o da semana e as horas mudaram, acompanha o novo valor da semana
   if(f.semana&&w&&vAntes!=null&&Math.abs(v-(Number(f.valor)||0))<0.005&&Math.abs((Number(f.valor)||0)-vAntes)<0.005) v=valorSemana(w,f.semana);
-  f.valor=v; save(); fecharLancada(); renderFin(); renderSalvos(); renderCarteira(); try{ renderAll(); }catch(e){}
+  f.valor=v; { const so=document.getElementById('lf-obra'); if(so) f.obra=so.value||undefined; } save(); fecharLancada(); try{ renderObras(); }catch(e){} renderFin(); renderSalvos(); renderCarteira(); try{ renderAll(); }catch(e){}
   toastAcao(`✅ <b>Concluído</b><br>Alterações guardadas. Valor lançado: ${eur(v)}.<div class="ta-bts"><button type="button" class="sec" data-act="pp-depois">OK</button></div>`);
 }
 /* ----- semanas já lançadas no Financeiro (cada semana só se lança uma vez) ----- */
@@ -6168,7 +6205,8 @@ function preencherSemanas(){
 function aplicarSemana(){
   const selS=document.getElementById('ff-sem'), o=selS.selectedOptions[0];
   const dm=iso=>iso.slice(8)+'/'+iso.slice(5,7);
-  if(selS.value){ document.getElementById('ff-valor').value=o.dataset.v; document.getElementById('ff-nota').value=`Semana ${dm(selS.value)} a ${dm(somaDias(selS.value,6))}`; }
+  if(selS.value){ document.getElementById('ff-valor').value=o.dataset.v; document.getElementById('ff-nota').value=`Semana ${dm(selS.value)} a ${dm(somaDias(selS.value,6))}`;
+    const so=document.getElementById('ff-obra'), fw=document.getElementById('ff-w'); if(so&&!so.dataset.fixa&&fw){ const ob=obraDaSemana(fw.value,selS.value); if(ob&&[...so.options].some(x=>x.value===ob)) so.value=ob; } }
   else { document.getElementById('ff-valor').value=''; document.getElementById('ff-nota').value=''; }
 }
 document.addEventListener('change',e=>{
@@ -6906,6 +6944,7 @@ document.addEventListener('click',e=>{
     case 'cl-senha': novaSenhaCliente(b.dataset.id,b.dataset.n); break;
     case 'lead-remover': removerLead(b.dataset.id); break;
     case 'cal-abrir': abrirCalendario(); break;
+    case 'obra-pagar': abrirPagarObra(b.dataset.id||OBRA_AB); break;
     case 'cal-mes': calMover(+b.dataset.d); break;
     case 'cal-dia': calIrDia(b.dataset.iso); break;
     case 'calc-abrir': abrirCalc(); break;
@@ -6959,8 +6998,9 @@ document.addEventListener('click',e=>{
       const ja=semL&&S.fin.find(f=>f.wid===fw_&&f.semana===semL);
       if(ja){ alert(`Esta semana já foi lançada em ${dmY(ja.data)} (${eur(ja.valor)}). Não é lançada outra vez.`); break; }
       if(!semL&&S.fin.some(f=>f.wid===fw_&&!f.semana&&f.data===data&&Math.abs((Number(f.valor)||0)-v)<0.005)&&!confirm('Já existe um lançamento igual (mesmo dia e valor). Lançar outra vez?')) break;
-      S.fin.push({id:uid(),wid:fw_,data,valor:v,forma:document.getElementById('ff-forma').value,nota:document.getElementById('ff-nota').value.trim(),semana:semL});
-      save(); finForm=false; renderLancar(); renderFin(); renderSalvos(); renderCarteira(); som('linha');
+      const obL=(document.getElementById('ff-obra')||{}).value||undefined, naObra=!!document.querySelector('#ferr-box:not([hidden]) #ff-w');
+      S.fin.push({id:uid(),wid:fw_,data,valor:v,forma:document.getElementById('ff-forma').value,nota:document.getElementById('ff-nota').value.trim(),semana:semL,obra:obL});
+      save(); finForm=false; if(naObra) fecharFerr(); renderLancar(); renderFin(); renderSalvos(); renderCarteira(); try{ renderObras(); }catch(e){} som('linha');
       toastAcao(`✅ <b>Concluído</b><br>${eur(v)} de ${esc(wL?wL.nome:'')} lançado no Financeiro.${semL?' A semana saiu da lista de Pagamentos.':''}<div class="ta-bts"><button type="button" class="sec" data-act="pp-depois">OK</button></div>`);
       break; }
     case 'fin-excluir':

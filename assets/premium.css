@@ -410,3 +410,6 @@ html.mkp header h1 button.hd-ic .mkp-i{width:18px;height:18px}
   html.mkp header h1 .nuvem{overflow:hidden;line-height:0}
   html.mkp header h1 .hd-marca #marca-nome{max-width:30vw}
 }
+/* botão Lançar dos formulários de pagamento sempre legível; formulário dentro de janela sem moldura dupla */
+html.mkp .lc-card .fx-btn,html.mkp .fx-form .fx-btn{background:var(--pm-navy) !important;color:#fff !important;border-color:var(--pm-navy) !important}
+html.mkp #ferr-box .lc-card{border:0 !important;padding:0 !important;box-shadow:none !important;background:none !important}

@@ -314,10 +314,15 @@ html.mkp .tag-ob{background:var(--pm-navy-tint) !important;color:var(--pm-navy) 
 html.mkp .dp-v{font-weight:650 !important;font-size:14.5px !important;white-space:nowrap;font-variant-numeric:tabular-nums}
 html.mkp .dp-v.entrada{color:var(--pm-ok) !important}html.mkp .dp-v.saida{color:var(--pm-bad) !important}
 html.mkp .dp-dia{color:var(--pm-ink-3) !important;font-size:12px !important;font-weight:600 !important;letter-spacing:.02em;padding-top:14px !important}
-@media (max-width:560px){
-  html.mkp .dp-mov{flex-wrap:wrap}
-  html.mkp .dp-mov-txt{flex:1 1 calc(100% - 160px) !important}
-}
+html.mkp .dp-mov{flex-wrap:nowrap !important}
+html.mkp .dp-dir .dp-acoes button{width:32px !important;height:32px !important;min-height:32px !important}
+/* últimos lançamentos: cartões lado a lado, o mais recente em destaque */
+html.mkp .ul-card{background:var(--pm-card,#fff) !important;border:1px solid var(--pm-line) !important;border-radius:14px !important;box-shadow:none !important;color:var(--pm-ink) !important}
+html.mkp .ul-card.ul-novo{background:var(--pm-navy) !important;border-color:var(--pm-navy) !important;color:#fff !important}
+html.mkp .ul-card .ul-v{font-weight:700 !important;font-variant-numeric:tabular-nums}
+html.mkp .ul-card .ul-v.entrada{color:var(--pm-ok) !important}html.mkp .ul-card .ul-v.saida{color:var(--pm-bad) !important}
+html.mkp .ul-card.ul-novo .ul-v.entrada{color:#86e0ab !important}html.mkp .ul-card.ul-novo .ul-v.saida{color:#ffb4a3 !important}
+html.mkp .ul-cab small{color:var(--pm-ink-3) !important}
 
 /* barras de progresso e de categorias: finas e planas */
 html.mkp .dp-barra,html.mkp .fx-sai-b,html.mkp .ob-barra,html.mkp .rc-barra,html.mkp .ro-barra,html.mkp .fx-ob-bar,html.mkp .ob-rec-bar,html.mkp .pl-bar,html.mkp .in-barra{background:#EDF0F5 !important;box-shadow:none !important;border:0 !important}

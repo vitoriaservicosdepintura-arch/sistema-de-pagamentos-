@@ -104,7 +104,7 @@ begin new.updated_at = now(); return new; end $$;
 drop trigger if exists ia_projetos_upd on public.ia_projetos;
 create trigger ia_projetos_upd before update on public.ia_projetos for each row execute function public.ia_tocar_updated();
 
--- RLS: cada utilizador só vê e mexe no que é seu; o dono do sistema vê tudo (leitura) para suporte
+-- RLS: cada utilizador só vê e mexe no que é seu (o dono vê só a utilização agregada em ia_uso)
 alter table public.ia_config enable row level security;
 alter table public.ia_projetos enable row level security;
 alter table public.ia_imagens enable row level security;
@@ -117,7 +117,7 @@ alter table public.ia_uso enable row level security;
 create policy "ia_config: todos leem" on public.ia_config for select to authenticated using (true);
 create policy "ia_config: só o dono altera" on public.ia_config for update to authenticated using ((select public.is_dono())) with check ((select public.is_dono()));
 
-create policy "ia_projetos: ler os seus" on public.ia_projetos for select to authenticated using (user_id = (select auth.uid()) or (select public.is_dono()));
+create policy "ia_projetos: ler os seus" on public.ia_projetos for select to authenticated using (user_id = (select auth.uid()));
 create policy "ia_projetos: criar os seus" on public.ia_projetos for insert to authenticated with check (user_id = (select auth.uid()));
 create policy "ia_projetos: alterar os seus" on public.ia_projetos for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 create policy "ia_projetos: apagar os seus" on public.ia_projetos for delete to authenticated using (user_id = (select auth.uid()));

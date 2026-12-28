@@ -297,10 +297,11 @@
     var mats = P ? matsAtuais(P) : [];
     var res = '';
     if (L.aCarregar) res = '<div class="iap-vazio"><span class="iap-roda"></span><p>A procurar lojas…</p></div>';
+    else if (L.semGPS) res = ajudaGPS(L.semGPS);
     else if (L.erro) res = erroBox(L.erro);
     else if (L.dados){
       var D = L.dados;
-      res = '<p class="iap-mut">' + D.lojas.length + ' loja(s) até ' + L.raio + ' km' + (D.origem && D.origem.nome ? ' de ' + e(D.origem.nome.split(',').slice(0, 2).join(',')) : ' da sua localização') + '. Fonte: ' + e(D.fonte) + '. Distâncias em linha reta.</p>' +
+      res = '<p class="iap-mut">' + D.lojas.length + ' loja(s) até ' + L.raio + ' km' + (D.origem && D.origem.nome ? ' de ' + e(D.origem.nome.split(',').slice(0, 2).join(',')) : ' da sua localização atual (GPS)') + '. Fonte: ' + e(D.fonte) + '. Distâncias em linha reta.</p>' +
         '<p class="iap-aviso-l">' + ic('aviso') + 'Stock, preços e horários não são confirmados aqui: contacte a loja antes de se deslocar.</p>' +
         (D.lojas.length ? '<ul class="iap-lojas">' + D.lojas.map(function(l){ var rota = 'https://www.google.com/maps/dir/?api=1&destination=' + l.lat + ',' + l.lon, mapa = 'https://www.google.com/maps/search/?api=1&query=' + l.lat + ',' + l.lon, tel = l.telefone ? e(l.telefone.replace(/\s/g, '')) : '';
           return '<li><div><b>' + e(l.nome) + '</b><small>' + e(l.morada || 'Morada não indicada na fonte') + '</small>' + (l.telefone ? '<small>Tel.: ' + e(l.telefone) + '</small>' : '') + '</div><span class="iap-dist">' + n2(l.distancia_km, 1) + ' km</span><div class="iap-lj-a"><a class="iap-bt iap-mini" href="' + rota + '" target="_blank" rel="noopener">' + ic('rota') + 'Como chegar</a><a class="iap-bt iap-sec iap-mini" href="' + mapa + '" target="_blank" rel="noopener">' + ic('mapa') + 'Ver no mapa</a>' + (tel ? '<a class="iap-bt iap-sec iap-mini" href="tel:' + tel + '">Ligar</a>' : '') + (l.site ? '<a class="iap-bt iap-sec iap-mini" href="' + e(/^https?:/.test(l.site) ? l.site : 'https://' + l.site) + '" target="_blank" rel="noopener">' + ic('globo') + 'Site</a>' : '') + '</div></li>'; }).join('') + '</ul>' : '<p class="iap-mut">Não foram encontradas lojas nesta distância. Aumente a distância ou pesquise outra localidade.</p>');
@@ -316,18 +317,39 @@
     M.lojas = M.lojas || {tipo:'todas', raio:10, local:''};
     var L = M.lojas, pedido = {tipo: L.tipo, raio_km: L.raio};
     if (gps){
-      if (!navigator.geolocation){ L.erro = 'Este aparelho não permite obter a localização.'; return vProjeto(); }
+      L.semGPS = null;
+      if (!navigator.geolocation){ L.semGPS = 'sem'; L.erro = null; return vProjeto(); }
       L.aCarregar = true; L.erro = null; vProjeto();
-      try{ var pos = await new Promise(function(ok, ko){ navigator.geolocation.getCurrentPosition(ok, ko, {enableHighAccuracy: false, timeout: 15000, maximumAge: 300000}); }); pedido.lat = pos.coords.latitude; pedido.lon = pos.coords.longitude; }
-      catch(x){ L.aCarregar = false; L.erro = 'Não foi possível obter a localização (autorização recusada ou sem sinal). Pesquise por localidade.'; return vProjeto(); }
+      try{ var pos = await obterPosicao(); pedido.lat = pos.coords.latitude; pedido.lon = pos.coords.longitude; L.local = ''; }
+      catch(x){ L.aCarregar = false; L.semGPS = x && x.code === 1 ? 'negada' : x && x.code === 2 ? 'desligada' : 'tempo'; return vProjeto(); }
     } else {
       if (!String(L.local || '').trim()){ L.erro = 'Escreva uma localidade ou código postal.'; return vProjeto(); }
-      pedido.local = L.local; L.aCarregar = true; L.erro = null; vProjeto();
+      pedido.local = L.local; L.aCarregar = true; L.erro = null; L.semGPS = null; vProjeto();
     }
     // procura primeiro a partir do próprio telemóvel (os serviços de mapas recusam muitas vezes os servidores na nuvem); o servidor fica de reserva
     try{ L.dados = await lojasNoAparelho(pedido); }
     catch(x){ console.warn('lojas no aparelho', x); try{ L.dados = await chamar('lojas', pedido); }catch(y){ L.erro = (x && x.utilizador) ? x.message : y.message; L.dados = null; } }
     L.aCarregar = false; vProjeto();
+  }
+
+  // pede a posição ao aparelho: primeiro uma posição rápida (rede), se falhar tenta o GPS
+  function obterPosicao(){
+    return new Promise(function(ok, ko){
+      navigator.geolocation.getCurrentPosition(ok, function(e1){
+        if (e1 && e1.code === 1) return ko(e1); // autorização recusada: não vale a pena insistir
+        navigator.geolocation.getCurrentPosition(ok, ko, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
+      }, {enableHighAccuracy: false, timeout: 8000, maximumAge: 600000});
+    });
+  }
+  // a app Android (APK) é uma "webview": sem a autorização de localização no próprio APK, o Android nunca a dá à página
+  function naAppAndroid(){ return /; wv\)|\bwv\b/.test(navigator.userAgent) || !!(window.androidBridge || window.nativeBridge); }
+  function ajudaGPS(tipo){
+    var link = 'https://mkonpay.vercel.app/app/#ia-lojas';
+    if (naAppAndroid()) return '<div class="iap-alerta">' + ic('mapa') + '<div><b>A localização não está ativa na app instalada</b><p>A app MkonPay instalada no telemóvel ainda não tem autorização de localização do Android, por isso o telemóvel não a entrega à pesquisa. Enquanto isso não for corrigido na app, tem duas opções:</p><ul><li>Abrir esta página no navegador (Chrome), onde o telemóvel pede a localização e a pesquisa usa a sua posição real.</li><li>Escrever a cidade ou o código postal acima e tocar em "Pesquisar localidade".</li></ul><div class="iap-acoes"><a class="iap-bt" href="' + link + '" target="_blank" rel="noopener">' + ic('globo') + 'Abrir no navegador</a></div></div></div>';
+    if (tipo === 'negada') return '<div class="iap-alerta">' + ic('mapa') + '<div><b>A localização foi bloqueada para este site</b><p>Para ativar: toque no cadeado (ou no ícone de definições) ao lado do endereço mkonpay.vercel.app → Permissões → Localização → Permitir. Depois toque outra vez em "Usar a minha localização". Também pode escrever a cidade acima.</p></div></div>';
+    if (tipo === 'desligada') return '<div class="iap-alerta">' + ic('mapa') + '<div><b>A localização do telemóvel está desligada</b><p>Ligue a Localização nas definições rápidas do telemóvel (deslize do topo do ecrã para baixo) e toque outra vez em "Usar a minha localização".</p></div></div>';
+    if (tipo === 'sem') return '<div class="iap-alerta">' + ic('mapa') + '<div><b>Este aparelho não dá a localização ao navegador</b><p>Escreva a cidade ou o código postal acima e toque em "Pesquisar localidade".</p></div></div>';
+    return '<div class="iap-alerta">' + ic('mapa') + '<div><b>O telemóvel não respondeu com a localização</b><p>Verifique se a Localização está ligada e tente de novo num sítio com mais sinal, ou escreva a cidade acima.</p></div></div>';
   }
 
   /* lojas reais do OpenStreetMap, pedidas diretamente pelo aparelho */

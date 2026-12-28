@@ -14,7 +14,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 HTML = (RAIZ / 'app/index.html').read_text(encoding='utf-8')
 CSS = HTML[HTML.index('<style>') + 7: HTML.index('</style>')]
 
-IGNORAR = re.compile(r'mka|dp-novo|dp-ult|#fundo-tema|tema-amostra|\.t-(classico|dinheiro|pintura|prosperidade|setor)\b|\.av\b|\.av-|'
+IGNORAR = re.compile(r'mka|dp-novo|dp-ult|dp-ver-ant|#fundo-tema|tema-amostra|\.t-(classico|dinheiro|pintura|prosperidade|setor)\b|\.av\b|\.av-|'
                      r'data-tema=(dinheiro|pintura|prosperidade|setor)|lg-moedas|\.festa|#intro|\.intro|pp-selo|ta-bts|dp-dup|sv-tudo|ob-pg')
 PROPS_COR = {'color', 'background', 'background-color', 'background-image', 'border', 'border-color', 'border-top',
              'border-bottom', 'border-left', 'border-right', 'border-top-color', 'border-bottom-color',

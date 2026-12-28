@@ -123,8 +123,9 @@
   function moldura(corpo){
     var c = contadores();
     var nav = NAV.map(function(n){ var b = c[n[0]]; return '<button type="button" class="iap-nv' + (M.vista === n[0] ? ' on' : '') + '" data-iap="ir" data-v="' + n[0] + '">' + ic(n[2]) + '<span>' + n[1] + '</span>' + (b ? '<em class="iap-badge">' + b + '</em>' : '') + '</button>'; }).join('');
-    return '<div class="iap"><div class="iap-cab"><div class="iap-tit">' + ic('ia', 'grande') + '<div><h2>IA Projetos</h2><p>Localização, fotografias, análise da IA, plano, materiais e onde comprar</p></div></div>' +
-      (M.cfg && M.cfg.limite_dia != null ? '<span class="iap-quota" title="Análises por dia no seu plano">' + M.cfg.usados_hoje + ' / ' + M.cfg.limite_dia + ' análises hoje</span>' : '') +
+    var voltar = M.pid && M.vista !== 'novo' ? '<button type="button" class="iap-voltar" data-iap="voltar-lista">' + ic('voltar') + '<span class="iap-v-l">Voltar às análises</span><span class="iap-v-c">Voltar</span></button>' : '';
+    return '<div class="iap"><div class="iap-cab' + (voltar ? ' com-voltar' : '') + '"><div class="iap-tit">' + ic('ia', 'grande') + '<div><h2>IA Projetos</h2><p>Localização, fotografias, análise da IA, plano, materiais e onde comprar</p></div></div>' +
+      '<div class="iap-cab-d">' + voltar + (M.cfg && M.cfg.limite_dia != null ? '<span class="iap-quota" title="Análises por dia no seu plano">' + M.cfg.usados_hoje + ' / ' + M.cfg.limite_dia + ' análises hoje</span>' : '') + '</div>' +
       '</div><div class="iap-shell"><nav class="iap-nav" aria-label="IA Projetos">' + nav + '</nav><div class="iap-corpo">' + corpo + '</div>' + resumoLateral() + '</div></div>';
   }
   // painel lateral (computador) com o resumo da obra; no telemóvel aparece dobrado no topo de cada secção
@@ -310,7 +311,7 @@
     var cab = '<section class="iap-card iap-pcab"><div class="iap-pcab-t">' + seletor + (ob ? '<div class="iap-tags"><span class="iap-tag">Obra: ' + e(ob.nome) + '</span></div>' : '') + '</div>' +
       '<div class="iap-pcab-a"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="editar">' + ic('lapis') + 'Editar</button><button type="button" class="iap-bt iap-sec iap-mini iap-perigo" data-iap="eliminar">' + ic('lixo') + 'Eliminar</button></div></section>';
     var corpo = M.vista === 'plano' ? sPlano(P) : M.vista === 'materiais' ? sMat(P) : M.vista === 'lojas' ? painelLojas(P) : M.vista === 'relat' ? sRel(P) : sDiag(P);
-    pinta('<button type="button" class="iap-voltar" data-iap="voltar-lista">' + ic('voltar') + 'Voltar às análises</button>' + cab + '<div class="iap-sub">' + corpo + '</div>');
+    pinta(cab + '<div class="iap-sub">' + corpo + '</div>');
   }
   function semDiag(P){
     return '<div class="iap-vazio">' + ic('ia', 'grande') + '<p>Esta análise ainda não foi feita pela IA.</p>' + (P.imgs.length ? '<button type="button" class="iap-bt" data-iap="reanalisar">' + ic('ia') + 'Analisar as ' + P.imgs.length + ' fotografias</button>' : '<button type="button" class="iap-bt" data-iap="ir" data-v="novo">' + ic('camara') + 'Nova análise</button>') + '</div>';

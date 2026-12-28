@@ -5,6 +5,7 @@
 //   { acao: "estado" }                                                     → configuração, fornecedores disponíveis e uso de hoje
 //   { acao: "analisar", projeto_id, imagens[], tipo?, respostas?, observacoes? } → diagnóstico estruturado (validado e gravado)
 //   { acao: "lojas", lat?, lon?, local?, raio_km?, tipo? }                   → lojas reais perto (Google Places ou OpenStreetMap)
+//   { acao: "produtos", consultas: [{ id, q }] }                            → produtos reais à venda em Portugal (imagem, loja, preço)
 //
 // Fornecedores de IA (adaptadores; a ordem vem de ia_config.fornecedores; só entram os que têm chave):
 //   gemini      GEMINI_API_KEY        (modelo em ia_config.modelos.gemini, com reservas automáticas)
@@ -93,7 +94,8 @@ Regras obrigatórias:
 - Se a imagem não mostrar uma superfície de construção, diz isso no resumo, com confiança baixa, e não inventes problemas.
 - Analisa a imagem de forma real e completa: se for uma casa inteira ou uma fachada, observa todos os elementos visíveis (paredes, pinturas, rebocos, telhado, beirados, caleiras, caixilharia, varandas, muros, soleiras, sinais de humidade e fissuras) e indica em que zona da imagem está cada problema.
 - Se o profissional descrever o trabalho que vai fazer no imóvel, analisa essa descrição em "analise_trabalho": se é adequada ao que se vê, o que tem de ser feito antes, os riscos e as melhorias. O plano de execução e os materiais devem servir esse trabalho, sem deixar de tratar primeiro os problemas encontrados.
-- Se não houver descrição, usa "sem_descricao" em analise_trabalho.adequacao e propõe tu o trabalho mais adequado ao que se vê.`;
+- Se não houver descrição, usa "sem_descricao" em analise_trabalho.adequacao e propõe tu o trabalho mais adequado ao que se vê.
+- A lista de materiais deve cobrir TODA a análise e todo o plano: proteção, limpeza, reparação de cada problema encontrado, tratamento, primário, pintura e acabamento, e as ferramentas e EPI necessários. Cada nome de material deve ser o termo genérico com que o produto é vendido nas lojas portuguesas (ex.: "massa de reparação para fissuras", "solução anti-bolor", "tinta plástica mate interior", "rolo de pintura antigota 22 cm", "fita de pintor"), para que a app o possa pesquisar no mercado.`;
 
 /* ---------------- validação/normalização da resposta ---------------- */
 const txt = (v: unknown, n = 600) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -219,7 +221,7 @@ async function usoHoje(db: SupabaseClient, uid: string) {
   const { count } = await db.from("ia_uso").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("acao", "analisar").eq("ok", true).gte("created_at", ini.toISOString());
   return count || 0;
 }
-const disponiveis = (): Record<string, boolean> => ({ gemini: !!Deno.env.get("GEMINI_API_KEY"), openai: !!Deno.env.get("OPENAI_API_KEY"), openrouter: !!Deno.env.get("OPENROUTER_API_KEY"), google_places: !!Deno.env.get("GOOGLE_MAPS_API_KEY") });
+const disponiveis = (): Record<string, boolean> => ({ gemini: !!Deno.env.get("GEMINI_API_KEY"), openai: !!Deno.env.get("OPENAI_API_KEY"), openrouter: !!Deno.env.get("OPENROUTER_API_KEY"), google_places: !!Deno.env.get("GOOGLE_MAPS_API_KEY"), produtos_serpapi: !!Deno.env.get("SERPAPI_KEY") });
 const km = (a: number, b: number, c: number, d: number) => { const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
 /* ---------------- lojas ---------------- */
@@ -230,6 +232,37 @@ async function geocodificar(local: string) {
   if (!d[0]) return null;
   return { lat: Number(d[0].lat), lon: Number(d[0].lon), nome: String(d[0].display_name || local) };
 }
+const OVERPASS = ["https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+// Nominatim (OpenStreetMap): pesquisa por categoria dentro de uma caixa à volta do ponto; fiável a partir de servidores na nuvem
+const FRASES_LOJA: Record<string, string[]> = {
+  todas: ["hardware store", "paint shop", "DIY store", "building materials"],
+  tintas: ["paint shop", "hardware store"],
+  construcao: ["building materials", "DIY store", "hardware store"],
+  ferramentas: ["hardware store", "DIY store"],
+};
+const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+async function lojasNominatim(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
+  const dLat = raio / 111, dLon = raio / (111 * Math.max(0.2, Math.cos(lat * Math.PI / 180)));
+  const caixa = [lon - dLon, lat + dLat, lon + dLon, lat - dLat].map((x) => x.toFixed(5)).join(",");
+  const vistos = new Set<string>(), out: Loja[] = [];
+  const frases = FRASES_LOJA[tipo] || FRASES_LOJA.todas;
+  for (let i = 0; i < frases.length; i++) {
+    if (i) await espera(1100); // regra do Nominatim: no máximo 1 pedido por segundo
+    const r = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: frases[i], viewbox: caixa, bounded: "1", format: "jsonv2", limit: "40", addressdetails: "1", extratags: "1", "accept-language": "pt" }), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+    if (!r || !r.ok) continue;
+    // deno-lint-ignore no-explicit-any
+    for (const p of (await r.json().catch(() => [])) as any[]) {
+      if (p.category !== "shop" || !p.name || vistos.has(p.osm_type + p.osm_id)) continue;
+      vistos.add(p.osm_type + p.osm_id);
+      const a = p.address || {}, x = p.extratags || {}, la = Number(p.lat), lo = Number(p.lon);
+      const rua = a.road ? a.road + (a.house_number ? " " + a.house_number : "") : "";
+      const dist = Math.round(km(lat, lon, la, lo) * 10) / 10;
+      if (dist > raio) continue;
+      out.push({ nome: p.name, tipo: p.type || "", morada: [rua, a.postcode, a.city || a.town || a.village].filter(Boolean).join(", "), lat: la, lon: lo, distancia_km: dist, site: x.website || x["contact:website"] || "", telefone: x.phone || x["contact:phone"] || "", fonte: "OpenStreetMap" });
+    }
+  }
+  return out.sort((a, b) => a.distancia_km - b.distancia_km).slice(0, 40);
+}
 async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
   const filtros: Record<string, string[]> = {
     todas: ['shop~"^(doityourself|hardware|paint|trade|building_materials)$"'],
@@ -237,9 +270,17 @@ async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): P
   };
   const f = filtros[tipo] || filtros.todas, R = Math.round(raio * 1000);
   const q = `[out:json][timeout:20];(${f.map((x) => `nwr[${x}](around:${R},${lat},${lon});`).join("")});out center tags 80;`;
-  const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(25000) });
-  if (!r.ok) throw new Error("overpass " + r.status);
-  const d = await r.json();
+  // o servidor principal (overpass-api.de) recusa pedidos vindos de servidores na nuvem (406): usa espelhos públicos primeiro
+  // deno-lint-ignore no-explicit-any
+  let d: any = null, ultimo = "";
+  for (const base of OVERPASS) {
+    try {
+      const r = await fetch(base + "?data=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(9000) });
+      if (!r.ok) { ultimo = `${base} ${r.status}`; continue; }
+      d = await r.json(); break;
+    } catch (e) { ultimo = `${base} ${String(e).slice(0, 80)}`; }
+  }
+  if (!d) throw new Error("overpass " + ultimo);
   // deno-lint-ignore no-explicit-any
   return (d.elements || []).map((e: any) => {
     const t = e.tags || {}, la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon;
@@ -263,6 +304,18 @@ async function lojasGoogle(key: string, lat: number, lon: number, raio: number, 
     .filter((x: Loja) => x.nome).sort((a: Loja, b: Loja) => a.distancia_km - b.distancia_km);
 }
 
+/* ---------------- produtos reais à venda em Portugal (com imagem, marca, loja e preço da própria fonte) ---------------- */
+// SERPAPI_KEY: Google Shopping de Portugal (gl=pt, google.pt), com imagem, loja e preço de cada produto.
+// Sem esta chave não há imagens: a app mostra ligações de pesquisa nas lojas portuguesas (nada é inventado).
+type Produto = { titulo: string; imagem: string; loja: string; preco: string; link: string; fonte: string };
+async function produtosSerpapi(key: string, q: string): Promise<Produto[]> {
+  const r = await fetch("https://serpapi.com/search.json?" + new URLSearchParams({ engine: "google_shopping", q, gl: "pt", hl: "pt", google_domain: "google.pt", location: "Portugal", api_key: key }), { signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error("serpapi " + r.status);
+  const d = await r.json();
+  // deno-lint-ignore no-explicit-any
+  return (d.shopping_results || []).slice(0, 8).map((x: any) => ({ titulo: txt(x.title, 160), imagem: String(x.thumbnail || ""), loja: txt(x.source, 60), preco: txt(x.price, 30), link: String(x.product_link || x.link || ""), fonte: "Google Shopping" }))
+    .filter((x: Produto) => x.titulo && /^https:/.test(x.imagem));
+}
 /* ---------------- servidor ---------------- */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -296,9 +349,26 @@ Deno.serve(async (req) => {
       const gk = Deno.env.get("GOOGLE_MAPS_API_KEY");
       let lojas: Loja[] = [], fonte = "OpenStreetMap", aviso = "";
       if (gk) { try { lojas = await lojasGoogle(gk, lat, lon, raio, tipo); fonte = "Google Maps"; } catch (e) { aviso = String(e); } }
-      if (!lojas.length) { lojas = await lojasOSM(lat, lon, raio, tipo); fonte = "OpenStreetMap"; }
+      if (!lojas.length) {
+        try { lojas = await lojasNominatim(lat, lon, raio, tipo); fonte = "OpenStreetMap"; if (!lojas.length) lojas = await lojasOSM(lat, lon, raio, tipo).catch(() => []); }
+        catch (e) { console.error("lojas", String(e)); await db.from("ia_uso").insert({ user_id: uid, acao: "lojas", ok: false, erro: String(e).slice(0, 300) }); return json({ error: "lojas_indisponivel", mensagem: "O serviço de mapas não respondeu. Tente de novo dentro de um minuto." }, 503); }
+      }
       await db.from("ia_uso").insert({ user_id: uid, acao: "lojas", fornecedor: fonte, ok: true });
       return json({ origem: { lat, lon, nome: ref }, fonte, lojas, aviso });
+    }
+
+    if (acao === "produtos") {
+      const consultas = (Array.isArray(body.consultas) ? body.consultas : []).slice(0, 10)
+        .map((c: { id?: unknown; q?: unknown }) => ({ id: txt(c?.id, 60), q: txt(c?.q, 120) })).filter((c: { id: string; q: string }) => c.id && c.q.length > 2);
+      const sk = Deno.env.get("SERPAPI_KEY");
+      if (!sk) return json({ fornecedor: null, resultados: {} });
+      const resultados: Record<string, Produto[]> = {}, erros: string[] = [];
+      await Promise.all(consultas.map(async (c: { id: string; q: string }) => {
+        try { resultados[c.id] = await produtosSerpapi(sk, c.q); }
+        catch (e) { erros.push(String(e).slice(0, 120)); resultados[c.id] = []; }
+      }));
+      await db.from("ia_uso").insert({ user_id: uid, acao: "produtos", fornecedor: "serpapi", ok: !erros.length || Object.values(resultados).some((r) => r.length), erro: erros.join(" | ").slice(0, 500) || null });
+      return json({ fornecedor: "Google Shopping", resultados });
     }
 
     if (acao === "analisar") {

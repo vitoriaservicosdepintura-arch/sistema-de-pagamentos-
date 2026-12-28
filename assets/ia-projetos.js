@@ -18,7 +18,7 @@
   var GRAV = {baixa:'Baixa', media:'Média', alta:'Alta'};
 
   // estado do módulo (memória da página)
-  var M = {vista:'novo', pid:null, cfg:null, proj:[], cache:{}, novo:null, lojas:null, iniciado:false};
+  var M = {vista:'novo', pid:null, cfg:null, proj:[], cache:{}, novo:null, lojas:null, iniciado:false, prod:{}};
 
   /* ---------------- utilitários ---------------- */
   var e = function(s){ return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -154,8 +154,8 @@
     var N = M.novo, max = (M.cfg && M.cfg.max_imagens) || 6, semIA = M.cfg && M.cfg.fornecedores && !M.cfg.fornecedores.length;
     pinta('<section class="iap-card"><h4>' + ic('camara') + ' Fotografias do imóvel</h4>' +
       '<p class="iap-mut">Tire ou escolha até ' + max + ' fotografias: uma parede, uma divisão, a fachada ou a casa inteira. Com boa luz e de frente, a análise fica melhor.</p>' +
-      '<div class="iap-acoes"><label class="iap-bt">' + ic('camara') + 'Tirar fotografia<input type="file" accept="image/*" capture="environment" data-iap-foto hidden></label>' +
-      '<label class="iap-bt iap-sec">' + ic('galeria') + 'Escolher da galeria<input type="file" accept="image/*" multiple data-iap-foto hidden></label></div>' +
+      '<div class="iap-fotobts"><label class="iap-fotobt iap-fb-cam">' + ic('camara') + '<b>Tirar fotografia</b><small>Abre a câmara</small><input type="file" accept="image/*" capture="environment" data-iap-foto hidden></label>' +
+      '<label class="iap-fotobt iap-fb-gal">' + ic('galeria') + '<b>Escolher da galeria</b><small>Uma ou várias fotos</small><input type="file" accept="image/*" multiple data-iap-foto hidden></label></div>' +
       (N.fotos.length ? '<div class="iap-fotos">' + N.fotos.map(function(f, i){ return '<figure class="iap-foto"><img src="' + f.url + '" alt="Fotografia ' + (i + 1) + '"><button type="button" class="iap-x" data-iap="foto-x" data-i="' + i + '" aria-label="Retirar fotografia">' + ic('fechar') + '</button>' +
         '<select data-iap-ft="' + i + '" aria-label="O que mostra a fotografia ' + (i + 1) + '">' + FOTO_T.map(function(t){ return '<option value="' + t[0] + '"' + (f.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></figure>'; }).join('') + '</div>' : '') +
       '</section>' +
@@ -192,12 +192,15 @@
         f.id = im.id;
       }
       st.fotos = 'ok'; st.fotos_t = N.fotos.length + ' fotografia(s) guardadas'; st.ia = 'vai';
+      M.novo = null; // análise guardada: a próxima "Nova análise" começa vazia
+      N.fotos.forEach(function(f){ if (f.url) URL.revokeObjectURL(f.url); });
       await correrAnalise(N.pid, N.fotos.map(function(f){ return f.id; }), N.desc, st);
-      M.novo = null;
+      avisar('Análise guardada. Para outra pesquisa toque em "Nova análise".');
     }catch(x){
       console.error(x);
       ['fotos','ia','valid','fim'].forEach(function(k){ if (st[k] === 'vai') st[k] = 'erro'; });
-      pintaAnalise(st, erroBox((x.message || 'Erro') + (N.pid ? ' As fotografias e a descrição ficaram guardadas.' : ''), 'retry-novo'));
+      if (N.pid && st.fotos === 'ok'){ M.pid = N.pid; delete M.cache[N.pid]; pintaAnalise(st, erroBox((x.message || 'Erro') + ' As fotografias e a descrição ficaram guardadas nesta análise.', 'reanalisar-pid')); return; }
+      M.novo = N; pintaAnalise(st, erroBox(x.message || 'Erro', 'retry-novo'));
     }
   }
   async function correrAnalise(pid, ids, desc, st){
@@ -279,7 +282,8 @@
     var mats = matsAtuais(P); if (!P.diags[0] && !mats.length) return semDiag(P);
     var grupos = {};
     mats.forEach(function(m){ (grupos[m.etapa || 'ferramentas'] = grupos[m.etapa || 'ferramentas'] || []).push(m); });
-    return '<p class="iap-mut">Produtos com nomes genéricos, sem marcas: confirme a compatibilidade com o suporte e o rendimento na ficha técnica de cada produto. Pode indicar as quantidades.</p>' +
+    setTimeout(function(){ carregarProdutos(P); }, 0);
+    return '<p class="iap-mut">Materiais escolhidos pela IA para toda a análise. Em cada um vê produtos reais à venda em Portugal, de várias marcas, e pode procurar onde comprar perto de si. Confirme sempre a compatibilidade com o suporte na ficha técnica.</p>' + avisoProdutos(P) +
       ORDEM_ETAPAS.filter(function(k){ return grupos[k]; }).map(function(k){ return '<section class="iap-card"><div class="iap-res-cab"><h4>' + ETAPA_N[k] + '</h4><button type="button" class="iap-bt iap-sec iap-mini" data-iap="comprar" data-t="' + LOJA_DE[k] + '">' + ic('mapa') + 'Onde comprar</button></div><div class="iap-mats">' + grupos[k].map(cartaoMat).join('') + '</div></section>'; }).join('') +
       '<section class="iap-card"><h4>Acrescentar produto</h4><div class="iap-campos col3"><label>Nome<input data-iap-nm="nome" maxlength="200" placeholder="Ex.: fita de pintor 48 mm"></label><label>Etapa<select data-iap-nm="etapa">' + ORDEM_ETAPAS.map(function(k){ return '<option value="' + k + '">' + ETAPA_N[k] + '</option>'; }).join('') + '</select></label><label>Unidade<input data-iap-nm="unidade" value="un" maxlength="20"></label></div><div class="iap-acoes"><button type="button" class="iap-bt iap-sec" data-iap="mat-novo">' + ic('mais') + 'Acrescentar</button></div></section>';
   }
@@ -287,8 +291,53 @@
     return '<article class="iap-mat"><div class="iap-mat-t"><b>' + e(m.nome) + '</b><button type="button" class="iap-x s" data-iap="mat-x" data-id="' + m.id + '" aria-label="Retirar ' + e(m.nome) + '">' + ic('lixo') + '</button></div>' +
       (m.categoria ? '<span class="iap-tag">' + e(m.categoria) + '</span>' : '') + (m.finalidade ? '<p>' + e(m.finalidade) + '</p>' : '') +
       '<dl>' + (m.superficie ? '<dt>Superfície</dt><dd>' + e(m.superficie) + '</dd>' : '') + (m.rendimento ? '<dt>Rendimento</dt><dd>' + e(m.rendimento) + '</dd>' : '') + (m.alternativas ? '<dt>Alternativas</dt><dd>' + e(m.alternativas) + '</dd>' : '') + (m.observacoes ? '<dt>Notas</dt><dd>' + e(m.observacoes) + '</dd>' : '') + '</dl>' +
-      '<div class="iap-mat-q"><label>Quantidade<input type="number" inputmode="decimal" min="0" step="0.1" data-iap-mq="' + m.id + '" value="' + (m.quantidade == null ? '' : m.quantidade) + '" placeholder="opcional"></label><span>' + e(m.unidade || 'un') + '</span></div></article>';
+      '<div class="iap-mat-q"><label>Quantidade<input type="number" inputmode="decimal" min="0" step="0.1" data-iap-mq="' + m.id + '" value="' + (m.quantidade == null ? '' : m.quantidade) + '" placeholder="opcional"></label><span>' + e(m.unidade || 'un') + '</span></div>' +
+      blocoProdutos(m) + '</article>';
   }
+
+  /* ---------------- produtos reais à venda em Portugal ---------------- */
+  var LOJAS_PT = [['Leroy Merlin','leroymerlin.pt'],['AKI','aki.pt'],['Bricomarché','bricomarche.pt'],['Maxmat','maxmat.pt'],['Worten','worten.pt']];
+  function ligacoesPesquisa(q){
+    var g = 'https://www.google.com/search?tbm=shop&gl=pt&hl=pt-PT&q=' + encodeURIComponent(q);
+    return '<div class="iap-prod-links"><a class="iap-bt iap-mini" href="' + g + '" target="_blank" rel="noopener">' + ic('lupa') + 'Ver preços em Portugal</a>' +
+      LOJAS_PT.map(function(l){ return '<a class="iap-chip-l" href="https://www.google.com/search?hl=pt-PT&gl=pt&q=' + encodeURIComponent(q + ' site:' + l[1]) + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('') + '</div>';
+  }
+  function blocoProdutos(m){
+    var P = M.cache[M.pid] || {}, PR = M.prod[M.pid] || {}, lista = PR.res ? PR.res[m.id] : undefined;
+    var cab = '<div class="iap-prod-cab"><b>Produtos no mercado português</b><button type="button" class="iap-bt iap-sec iap-mini" data-iap="comprar" data-t="' + (LOJA_DE[m.etapa] || 'todas') + '">' + ic('mapa') + 'Onde comprar perto</button></div>';
+    var corpo;
+    if (PR.aCarregar && lista === undefined) corpo = '<div class="iap-prods">' + [1, 2, 3].map(function(){ return '<div class="iap-prod esq"><i></i><span></span><span></span></div>'; }).join('') + '</div>';
+    else if (lista && lista.length) corpo = '<div class="iap-prods">' + lista.map(function(x){ return '<a class="iap-prod" href="' + e(x.link) + '" target="_blank" rel="noopener"><img src="' + e(x.imagem) + '" alt="' + e(x.titulo) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="t">' + e(x.titulo) + '</span>' + (x.preco ? '<span class="p">' + e(x.preco) + '</span>' : '') + (x.loja ? '<span class="l">' + e(x.loja) + '</span>' : '') + '</a>'; }).join('') + '</div>' +
+      '<p class="iap-mut s">Imagens, preços e lojas tal como aparecem na fonte (' + e(PR.fonte || 'pesquisa') + ') no momento da pesquisa; confirme na loja.</p>';
+    else corpo = (PR.res && lista && !lista.length ? '<p class="iap-mut s">A pesquisa não devolveu produtos para este material.</p>' : '');
+    return '<div class="iap-prodbox">' + cab + corpo + ligacoesPesquisa(m.nome) + '</div>';
+  }
+  function avisoProdutos(P){
+    var PR = M.prod[P.p.id];
+    if (PR && PR.semFornecedor) return '<div class="iap-alerta suave">' + ic('lupa') + '<div><b>Imagens de produtos por ativar</b><p>Para mostrar aqui as fotografias, marcas e preços dos produtos à venda em Portugal, o servidor precisa de uma chave de pesquisa de produtos (Google Shopping). Enquanto isso, cada material tem ligações diretas para ver os produtos e preços nas lojas portuguesas.</p></div></div>';
+    if (PR && PR.erro) return erroBox('A pesquisa de produtos não respondeu: ' + PR.erro);
+    return '';
+  }
+  async function carregarProdutos(P){
+    var pid = P.p.id; M.prod[pid] = M.prod[pid] || {};
+    var PR = M.prod[pid]; if (PR.res || PR.aCarregar || PR.semFornecedor) return;
+    var guardado = (P.p.dados || {}).produtos;
+    if (guardado && guardado.diag === (P.diags[0] || {}).id){ PR.res = guardado.res; PR.fonte = guardado.fonte; return reMat(); }
+    var mats = matsAtuais(P).slice(0, 10);
+    if (!mats.length) return;
+    PR.aCarregar = true; reMat();
+    try{
+      var d = await chamar('produtos', {consultas: mats.map(function(m){ return {id: m.id, q: m.nome}; })});
+      if (!d.fornecedor){ PR.semFornecedor = true; }
+      else {
+        PR.res = d.resultados || {}; PR.fonte = d.fornecedor;
+        try{ var dados = Object.assign({}, P.p.dados || {}, {produtos: {diag: (P.diags[0] || {}).id, fonte: d.fornecedor, res: PR.res, em: new Date().toISOString()}});
+          P.p = await q(cliente().from('ia_projetos').update({dados: dados}).eq('id', pid).select().single()); }catch(x){ console.warn('guardar produtos', x); }
+      }
+    }catch(x){ PR.erro = x.message; }
+    PR.aCarregar = false; reMat();
+  }
+  function reMat(){ if (M.vista !== 'materiais') return; var y = window.scrollY; vProjeto().then(function(){ window.scrollTo(0, y); }); }
 
   /* ---------------- onde comprar: lojas reais perto ---------------- */
   var TIPO_LOJA = [['todas','Todas'],['construcao','Materiais de construção'],['tintas','Tintas'],['ferramentas','Ferramentas']];
@@ -501,6 +550,7 @@
     if (a === 'foto-x'){ var f = M.novo.fotos.splice(Number(b.dataset.i), 1)[0]; if (f && f.url) URL.revokeObjectURL(f.url); return vNovo(); }
     if (a === 'analisar-novo' || a === 'retry-novo') return analisarNovo();
     if (a === 'comprar'){ M.lojas = Object.assign({raio:10, local:''}, M.lojas || {}, {tipo: b.dataset.t || 'todas', dados: null, erro: null}); M.vista = 'lojas'; return vProjeto(); }
+    if (a === 'reanalisar-pid'){ M.vista = 'analise'; return vProjeto(); }
     if (a === 'lojas-gps') return procurarLojas(true);
     if (a === 'lojas-local') return procurarLojas(false);
     if (a === 'pdf-abrir') return abrirPDF(b.dataset.p, false);

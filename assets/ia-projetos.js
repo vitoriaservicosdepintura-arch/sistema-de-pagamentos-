@@ -111,7 +111,7 @@
   /* ---------------- moldura do módulo: só 6 secções ---------------- */
   var NAV = [
     ['novo','Nova análise','camara'], ['analise','Análise da IA','lupa'], ['plano','Plano de execução','plano'],
-    ['materiais','Materiais','balde'], ['lojas','Onde comprar','mapa'], ['relat','Relatório','doc']
+    ['materiais','Materiais','balde'], ['lojas','Onde comprar','mapa'], ['relat','Vídeo e relatório','doc']
   ];
   function contadores(){
     var P = M.pid ? M.cache[M.pid] : null, c = {};
@@ -332,7 +332,7 @@
     if (c === 'resumo') corpo = '<section class="iap-card destaque"><div class="iap-res-cab"><h4>Resumo da análise</h4><span class="iap-mut">' + horaPt(d.created_at) + '</span></div>' +
       '<div class="iap-sup"><span><small>Superfície</small><b>' + e(su.tipo) + '</b></span><span><small>Material provável</small><b>' + e(su.material_provavel) + '</b></span><span><small>Local</small><b>' + e(su.interior_exterior) + '</b></span><span><small>Estado aparente</small><b>' + e(String(su.estado_geral || '').replace('_', ' ')) + '</b></span><span><small>Área estimada</small><b>' + ((R.area_estimada_m2 || {}).valor ? '≈ ' + n2(R.area_estimada_m2.valor, 1) + ' m²' : '—') + '</b></span><span><small>Confiança</small><b>' + pct(R.confianca_geral) + '</b></span></div>' +
       '<p class="iap-resumo">' + e(R.resumo) + '</p>' + ((R.area_estimada_m2 || {}).nota ? '<p class="iap-mut s">Área: ' + e(R.area_estimada_m2.nota) + '</p>' : '') +
-      '<div class="iap-atalhos"><button type="button" class="iap-atalho" data-iap="cat" data-k="analise" data-c="problemas">' + ic('aviso') + '<b>' + probs.length + '</b><span>problemas visíveis</span></button><button type="button" class="iap-atalho" data-iap="cat" data-k="analise" data-c="trabalho">' + ic('plano') + '<b class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</b><span>o seu trabalho</span></button><button type="button" class="iap-atalho" data-iap="ir" data-v="materiais">' + ic('balde') + '<b>' + matsAtuais(P).length + '</b><span>materiais sugeridos</span></button></div></section>';
+      '<div class="iap-atalhos"><button type="button" class="iap-atalho" data-iap="cat" data-k="analise" data-c="problemas">' + ic('aviso') + '<b>' + probs.length + '</b><span>problemas visíveis</span></button><button type="button" class="iap-atalho" data-iap="cat" data-k="analise" data-c="trabalho">' + ic('plano') + '<b class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</b><span>o seu trabalho</span></button><button type="button" class="iap-atalho" data-iap="ir" data-v="materiais">' + ic('balde') + '<b>' + matsAtuais(P).length + '</b><span>materiais sugeridos</span></button><button type="button" class="iap-atalho" data-iap="video-ir">' + ic('camara') + '<b>Vídeo</b><span>tutorial da IA</span></button></div></section>';
     else if (c === 'trabalho') corpo = '<section class="iap-card iap-trab"><div class="iap-res-cab"><h4>Trabalho a fazer no imóvel</h4><span class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</span></div>' +
       (P.p.descricao ? '<p class="iap-desc"><small>O que descreveu</small>' + e(P.p.descricao) + '</p>' : '') + (T.entendimento ? '<p><b>A IA entendeu:</b> ' + e(T.entendimento) + '</p>' : '') + (T.avaliacao ? '<p>' + e(T.avaliacao) + '</p>' : '') +
       lst('Fazer antes', T.trabalhos_previos) + lst('Pontos de atenção', T.pontos_atencao) + lst('Sugestões', T.sugestoes) + '</section>';
@@ -562,10 +562,100 @@
   }
 
   /* ---------------- relatório ---------------- */
+  function eVideo(c){ return /\.(mp4|webm)$/i.test(c || ''); }
+  function podeGravar(){ var c = document.createElement('canvas'); return !!(c.captureStream && window.MediaRecorder && (window.AudioContext || window.webkitAudioContext)); }
   function sRel(P){
-    return '<section class="iap-card"><h4>Relatório completo (PDF)</h4><p class="iap-mut">Inclui as fotografias, o trabalho descrito e a análise da IA, os problemas visíveis, as causas possíveis, o plano de execução, os materiais e as limitações.</p>' +
+    var cat = M.cat.relat || 'video';
+    var vids = P.rels.filter(function(r){ return eVideo(r.storage_path); }), pdfs = P.rels.filter(function(r){ return !eVideo(r.storage_path); });
+    var sel = seletor('relat', [['video', 'Vídeo tutorial', vids.length], ['pdf', 'Relatório PDF', pdfs.length]], cat);
+    if (cat === 'pdf') return sel + '<section class="iap-card"><h4>Relatório completo (PDF)</h4><p class="iap-mut">Inclui as fotografias, o trabalho descrito e a análise da IA, os problemas visíveis, as causas possíveis, o plano de execução, os materiais e as limitações.</p>' +
       (P.diags[0] ? '<div class="iap-acoes"><button type="button" class="iap-bt" data-iap="pdf">' + ic('doc') + 'Gerar relatório PDF</button></div>' : semDiag(P)) + '</section>' +
-      '<section class="iap-card"><h4>Relatórios guardados</h4>' + (P.rels.length ? '<ul class="iap-rels">' + P.rels.map(function(r){ return '<li><span>' + ic('doc') + 'Relatório de ' + horaPt(r.created_at) + '</span><span class="iap-lj-a"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="pdf-abrir" data-p="' + e(r.storage_path) + '">' + ic('baixar') + 'Abrir</button><button type="button" class="iap-bt iap-sec iap-mini" data-iap="pdf-partilhar" data-p="' + e(r.storage_path) + '">' + ic('partilhar') + 'Partilhar</button></span></li>'; }).join('') + '</ul>' : '<p class="iap-mut">Ainda sem relatórios.</p>') + '</section>';
+      '<section class="iap-card"><h4>Relatórios guardados</h4>' + (pdfs.length ? '<ul class="iap-rels">' + pdfs.map(function(r){ return '<li><span>' + ic('doc') + 'Relatório de ' + horaPt(r.created_at) + '</span><span class="iap-lj-a"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="pdf-abrir" data-p="' + e(r.storage_path) + '">' + ic('baixar') + 'Abrir</button><button type="button" class="iap-bt iap-sec iap-mini" data-iap="pdf-partilhar" data-p="' + e(r.storage_path) + '">' + ic('partilhar') + 'Partilhar</button></span></li>'; }).join('') + '</ul>' : '<p class="iap-mut">Ainda sem relatórios.</p>') + '</section>';
+    var V = M.vid && M.vid.pid === P.p.id ? M.vid : null, corpo;
+    if (!P.diags[0]) corpo = semDiag(P);
+    else if (!podeGravar()) corpo = '<p class="iap-mut">Este navegador não consegue gravar vídeo. Abra o MkonPay no Google Chrome para criar o tutorial.</p>';
+    else if (V && V.url) corpo = '<video class="iap-video" controls playsinline preload="metadata" src="' + V.url + '#t=1.5"></video>' +
+      '<p class="iap-mut">' + (V.guardado ? 'Guardado nesta análise.' : 'Este vídeo ainda não ficou guardado na app' + (V.erroG ? ' (' + e(V.erroG) + ')' : '') + ': descarregue-o para não o perder.') + (V.semVoz ? ' ' + V.semVoz + ' cena(s) ficaram só com legendas porque a voz não respondeu.' : '') + '</p>' +
+      '<div class="iap-acoes"><button type="button" class="iap-bt" data-iap="video-baixar">' + ic('baixar') + 'Descarregar</button><button type="button" class="iap-bt iap-sec" data-iap="video">' + ic('ia') + 'Criar de novo</button></div>';
+    else corpo = '<ul class="iap-vid-lista"><li>' + ic('camara') + 'As suas fotografias reais</li><li>' + ic('aviso') + 'Os problemas que a IA encontrou</li><li>' + ic('plano') + 'O plano de execução, fase a fase</li><li>' + ic('balde') + 'Materiais e ferramentas com quantidades</li></ul>' +
+      '<p class="iap-mut">A IA escreve o guião a partir desta análise e explica tudo em voz alta. O vídeo é montado aqui no aparelho e demora o mesmo tempo que dura (1 a 2 minutos): mantenha este ecrã aberto.' + (M.cfg && M.cfg.videos_dia != null ? ' Hoje: ' + (M.cfg.videos_hoje || 0) + ' de ' + M.cfg.videos_dia + ' vídeos.' : '') + '</p>' +
+      (V && V.erro ? erroBox(V.erro) : '') + '<div class="iap-acoes"><button type="button" class="iap-bt iap-grande" data-iap="video">' + ic('ia') + 'Criar vídeo tutorial com IA</button></div>';
+    return sel + '<section class="iap-card iap-vid" id="iap-vid"><h4>' + ic('ia') + ' Vídeo tutorial da IA</h4>' + corpo + '</section>' +
+      '<section class="iap-card"><h4>Vídeos guardados</h4>' + (vids.length ? '<ul class="iap-rels">' + vids.map(function(r){ return '<li><span>' + ic('camara') + 'Tutorial de ' + horaPt(r.created_at) + '</span><span class="iap-lj-a"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="video-ver" data-p="' + e(r.storage_path) + '">' + ic('seta') + 'Ver</button><button type="button" class="iap-bt iap-sec iap-mini" data-iap="video-partilhar" data-p="' + e(r.storage_path) + '">' + ic('partilhar') + 'Partilhar</button></span></li>'; }).join('') + '</ul><div id="iap-vid-ver"></div>' : '<p class="iap-mut">Ainda sem vídeos guardados.</p>') + '</section>';
+  }
+  function carregarJS(src){ return new Promise(function(ok, ko){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function(){ ko(new Error('Não foi possível carregar o criador de vídeo. Verifique a ligação.')); }; document.head.appendChild(s); }); }
+  async function gerarVideo(P){
+    if (M.aGravar) return;
+    // o som tem de nascer do toque do utilizador
+    try{ M.actx = M.actx || new (window.AudioContext || window.webkitAudioContext)(); M.actx.resume(); }catch(x){}
+    var caixa = document.getElementById('iap-vid'); if (!caixa) return;
+    M.aGravar = true; M.vid = {pid: P.p.id};
+    var passos = [['guiao', 'A IA escreve o guião a partir da análise'], ['fotos', 'Fotografias reais'], ['voz', 'Voz de cada cena'], ['gravar', 'Montagem do vídeo'], ['guardar', 'Guardar na análise']];
+    caixa.innerHTML = '<h4>' + ic('ia') + ' A criar o vídeo tutorial…</h4><div class="iap-vid-palco"><canvas id="iap-vcanvas" width="720" height="1280"></canvas></div>' +
+      '<ol class="iap-etapas iap-vid-passos">' + passos.map(function(x){ return '<li data-vp="' + x[0] + '"><span class="iap-bola"></span><span>' + x[1] + '<small></small></span></li>'; }).join('') + '</ol><p class="iap-mut">Mantenha este ecrã aberto até terminar.</p>';
+    var marca = function(k, est, t){ var li = caixa.querySelector('[data-vp="' + k + '"]'); if (!li) return; if (li.className !== est){ li.className = est; li.querySelector('.iap-bola').innerHTML = est === 'ok' ? ic('certo') : est === 'vai' ? '<span class="iap-roda p"></span>' : ''; } if (t != null) li.querySelector('small').textContent = t; };
+    try{
+      marca('guiao', 'vai', '');
+      var r = await Promise.all([chamar('roteiro', {projeto_id: P.p.id}), window.IAPVideo ? null : carregarJS('/assets/ia-video.js?v=1')]);
+      var d = r[0], rot = d.video.roteiro;
+      P.p.dados = Object.assign({}, P.p.dados || {}, {video: d.video});
+      if (M.cfg) M.cfg.videos_hoje = (M.cfg.videos_hoje || 0) + 1;
+      marca('guiao', 'ok', rot.cenas.length + ' cenas' + (d.video.origem === 'ia' ? '' : ' (a partir da análise: a IA não respondeu)'));
+      var fotos = [];
+      for (var i = 0; i < d.video.imagens.length; i++){
+        var cam = d.video.imagens[i], u = P.urls[cam];
+        if (!u){ var su = await cliente().storage.from(BUCKET).createSignedUrl(cam, 3600); u = su.data && su.data.signedUrl; }
+        if (u) fotos.push(u);
+      }
+      var mats = matsAtuais(P).map(function(m){ var sg = sugestaoIA(P, m), q0 = m.quantidade != null ? m.quantidade : sg.quantidade_sugerida; return {nome: m.nome, etapa: m.etapa, qtd: q0 ? String(q0).replace('.', ',') + ' ' + (m.unidade || '') : '', embal: sg.embalagem_sugerida || ''}; });
+      var loc = (P.p.dados || {}).local;
+      var res = await window.IAPVideo.criar({
+        canvas: document.getElementById('iap-vcanvas'), audio: M.actx,
+        titulo: P.p.nome, local: loc && loc.nome ? String(loc.nome).split(',').slice(0, 2).join(',') : '', data: dataPt(P.p.created_at),
+        cenas: rot.cenas, fotos: fotos, materiais: mats,
+        voz: function(k){ return chamar('narrar', {projeto_id: P.p.id, cena: k}).catch(function(){ return null; }); },
+        progresso: function(f, a, n){
+          if (f === 'fotos'){ marca('fotos', a >= n ? 'ok' : 'vai', a + ' de ' + n); }
+          if (f === 'voz'){ marca('voz', a >= n ? 'ok' : 'vai', a >= n ? n + ' cenas' : 'cena ' + (a + 1) + ' de ' + n); }
+          if (f === 'gravar'){ marca('gravar', 'vai', Math.round(a) + ' s de ' + Math.round(n) + ' s'); }
+        }
+      });
+      marca('gravar', 'ok', Math.round(res.duracao) + ' s'); marca('guardar', 'vai', '');
+      M.vid = {pid: P.p.id, url: URL.createObjectURL(res.blob), blob: res.blob, ext: res.ext, semVoz: res.semVoz, guardado: false};
+      try{
+        var s = await sessao(), caminho = s.user.id + '/' + P.p.id + '/videos/tutorial-' + Date.now() + '.' + res.ext;
+        var up = await cliente().storage.from(BUCKET).upload(caminho, res.blob, {contentType: res.mime}); if (up.error) throw up.error;
+        await q(cliente().from('ia_relatorios').insert({projeto_id: P.p.id, storage_path: caminho}));
+        M.vid.guardado = true;
+      }catch(x){ console.warn('vídeo não guardado', x); M.vid.erroG = /mime|type|size|large/i.test(String(x.message || x)) ? 'o armazenamento ainda não aceita vídeos' : String(x.message || x).slice(0, 80); }
+      avisar(M.vid.guardado ? 'Vídeo tutorial criado e guardado.' : 'Vídeo tutorial criado.');
+    }catch(x){ console.error(x); M.vid = {pid: P.p.id, erro: x.message || 'Não foi possível criar o vídeo.'}; }
+    M.aGravar = false;
+    var url = M.vid.url; delete M.cache[P.p.id]; M.vista = 'relat'; M.cat.relat = 'video'; await vProjeto();
+    if (url){ var vEl = document.querySelector('#iap .iap-video'); if (vEl) vEl.scrollIntoView({block: 'center'}); }
+  }
+  function nomeVideo(P, ext){ return ('Tutorial ' + (P ? P.p.nome : 'IA Projetos')).replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 60) + '.' + (ext || 'mp4'); }
+  function baixarVideo(P){
+    var V = M.vid; if (!V || !V.blob) return;
+    var a = document.createElement('a'); a.href = V.url; a.download = nomeVideo(P, V.ext); document.body.appendChild(a); a.click(); a.remove();
+    if (naAppAndroid() && navigator.share){ var f = new File([V.blob], nomeVideo(P, V.ext), {type: V.blob.type}); if (navigator.canShare && navigator.canShare({files: [f]})) navigator.share({files: [f], title: 'Vídeo tutorial'}).catch(function(){}); }
+  }
+  async function verVideo(caminho){
+    var u = await cliente().storage.from(BUCKET).createSignedUrl(caminho, 3600);
+    if (u.error) return avisar('Não foi possível abrir o vídeo.');
+    var box = document.getElementById('iap-vid-ver'); if (!box) return window.open(u.data.signedUrl, '_blank', 'noopener');
+    box.innerHTML = '<video class="iap-video" controls playsinline autoplay src="' + u.data.signedUrl + '"></video>';
+    box.scrollIntoView({block: 'center'});
+  }
+  async function partilharVideo(caminho){
+    var u = await cliente().storage.from(BUCKET).createSignedUrl(caminho, 3600);
+    if (u.error) return avisar('Não foi possível abrir o vídeo.');
+    if (navigator.share){
+      try{ var b = await (await fetch(u.data.signedUrl)).blob(); var f = new File([b], 'Tutorial IA Projetos.' + (/webm/.test(b.type) ? 'webm' : 'mp4'), {type: b.type});
+        if (navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], title: 'Vídeo tutorial'}); return; } }catch(x){ if (x && x.name === 'AbortError') return; }
+      try{ await navigator.share({title: 'Vídeo tutorial', url: u.data.signedUrl}); return; }catch(x){ return; }
+    }
+    window.open(u.data.signedUrl, '_blank', 'noopener');
   }
 
   async function urlParaDataURL(u){ var r = await fetch(u); if (!r.ok) throw new Error('imagem'); var b = await r.blob(); if (!/^image\//.test(b.type)) throw new Error('imagem'); return await new Promise(function(ok){ var fr = new FileReader(); fr.onload = function(){ ok(fr.result); }; fr.readAsDataURL(b); }); }
@@ -640,7 +730,7 @@
       var nomeF = ('Relatorio ' + P.p.nome).replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 60) + '.pdf';
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nomeF; document.body.appendChild(a); a.click(); a.remove();
       avisar('Relatório PDF gerado e guardado no projeto.');
-      delete M.cache[P.p.id]; M.vista = 'relat'; await vProjeto();
+      delete M.cache[P.p.id]; M.vista = 'relat'; M.cat.relat = 'pdf'; await vProjeto();
     }catch(x){ console.error(x); avisar('Não foi possível gerar o PDF: ' + (x.message || x)); if (bt){ bt.disabled = false; bt.innerHTML = ic('doc') + 'Gerar relatório PDF'; } }
   }
   async function abrirPDF(caminho, partilhar){
@@ -664,6 +754,7 @@
     if (a === 'analisar-novo' || a === 'retry-novo') return analisarNovo();
     if (a === 'comprar'){ M.lojas = Object.assign({raio:10, local:''}, M.lojas || {}, {tipo: b.dataset.t || 'todas', dados: null, erro: null}); M.vista = 'lojas'; return vProjeto(); }
     if (a === 'cat'){ M.cat[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'lojatipo'){ M.lojas = M.lojas || {pid: M.pid, raio: 10, local: ''}; M.lojas.tipo = b.dataset.c; var Pl = M.cache[M.pid], lc = Pl && (Pl.p.dados || {}).local; if (M.lojas.dados || lc){ if (lc && (M.lojas.origemAnalise || !M.lojas.dados)) return procurarComLocal(lc); } } var y0 = window.scrollY; await vProjeto(); var cats = document.querySelector('#iap .iap-cats'); if (cats && y0 > cats.offsetTop) window.scrollTo(0, Math.max(0, cats.getBoundingClientRect().top + window.scrollY - 70)); return; }
+    if (a === 'video-ir'){ M.vista = 'relat'; M.cat.relat = 'video'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'abrir-p'){ M.pid = b.dataset.id; M.cat = {}; M.vista = 'analise'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'passo-n'){ M.novo.passo = Number(b.dataset.p); return vNovo(); }
     if (a === 'loc-gps') return locGps();
@@ -675,6 +766,8 @@
     if (a === 'lojas-local') return procurarLojas(false);
     if (a === 'pdf-abrir') return abrirPDF(b.dataset.p, false);
     if (a === 'pdf-partilhar') return abrirPDF(b.dataset.p, true);
+    if (a === 'video-ver') return verVideo(b.dataset.p);
+    if (a === 'video-partilhar') return partilharVideo(b.dataset.p);
     var P = M.pid ? M.cache[M.pid] : null; if (!P) return;
     if (a === 'reanalisar'){
       var extra = (document.querySelector('[data-iap-n="reobs"]') || {}).value || '';
@@ -686,6 +779,8 @@
     if (a === 'editar') return editarProjeto(P);
     if (a === 'eliminar') return eliminar(P);
     if (a === 'pdf') return gerarPDF(P);
+    if (a === 'video') return gerarVideo(P);
+    if (a === 'video-baixar') return baixarVideo(P);
     if (a === 'mat-x'){ if (!confirm('Retirar este produto da lista?')) return; await q(c.from('ia_materiais').delete().eq('id', b.dataset.id)); P.mats = P.mats.filter(function(m){ return m.id !== b.dataset.id; }); return vProjeto(); }
     if (a === 'mat-novo'){
       var g = function(k){ return (document.querySelector('[data-iap-nm="' + k + '"]') || {}).value || ''; };

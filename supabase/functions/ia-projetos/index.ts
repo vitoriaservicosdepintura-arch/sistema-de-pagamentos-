@@ -6,6 +6,8 @@
 //   { acao: "analisar", projeto_id, imagens[], tipo?, respostas?, observacoes? } → diagnóstico estruturado (validado e gravado)
 //   { acao: "lojas", lat?, lon?, local?, raio_km?, tipo? }                   → lojas reais perto (Google Places ou OpenStreetMap)
 //   { acao: "produtos", consultas: [{ id, q }] }                            → produtos reais à venda em Portugal (imagem, loja, preço)
+//   { acao: "roteiro", projeto_id }                                         → guião do vídeo tutorial escrito pela IA a partir da análise guardada
+//   { acao: "narrar", projeto_id, cena }                                    → voz (narração) de uma cena desse guião
 //
 // Fornecedores de IA (adaptadores; a ordem vem de ia_config.fornecedores; só entram os que têm chave):
 //   gemini      GEMINI_API_KEY        (modelo em ia_config.modelos.gemini, com reservas automáticas)
@@ -220,9 +222,9 @@ async function config(db: SupabaseClient) {
   const { data } = await db.from("ia_config").select("*").eq("id", 1).maybeSingle();
   return data || { ativo: true, fornecedores: ["gemini", "openai", "openrouter"], modelos: {}, limites: { teste: 3, bronze: 5, prata: 15, ouro: 40 }, max_imagens: 6 };
 }
-async function usoHoje(db: SupabaseClient, uid: string) {
+async function usoHoje(db: SupabaseClient, uid: string, acao = "analisar") {
   const ini = new Date(); ini.setUTCHours(0, 0, 0, 0);
-  const { count } = await db.from("ia_uso").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("acao", "analisar").eq("ok", true).gte("created_at", ini.toISOString());
+  const { count } = await db.from("ia_uso").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("acao", acao).eq("ok", true).gte("created_at", ini.toISOString());
   return count || 0;
 }
 const disponiveis = (): Record<string, boolean> => ({ gemini: !!Deno.env.get("GEMINI_API_KEY"), openai: !!Deno.env.get("OPENAI_API_KEY"), openrouter: !!Deno.env.get("OPENROUTER_API_KEY"), google_places: !!Deno.env.get("GOOGLE_MAPS_API_KEY"), produtos_serpapi: !!Deno.env.get("SERPAPI_KEY") });
@@ -320,6 +322,174 @@ async function produtosSerpapi(key: string, q: string): Promise<Produto[]> {
   return (d.shopping_results || []).slice(0, 8).map((x: any) => ({ titulo: txt(x.title, 160), imagem: String(x.thumbnail || ""), loja: txt(x.source, 60), preco: txt(x.price, 30), link: String(x.product_link || x.link || ""), fonte: "Google Shopping" }))
     .filter((x: Produto) => x.titulo && /^https:/.test(x.imagem));
 }
+/* ---------------- vídeo tutorial: guião escrito pela IA e narração ---------------- */
+// O vídeo é montado no aparelho do utilizador (fotografias reais + guião + voz). Aqui só se escreve o guião e se gera a voz.
+const TIPOS_CENA = ["abertura", "fotografia", "problemas", "trabalho", "preparacao", "tratamento", "primario", "pintura", "materiais", "ferramentas", "seguranca", "final"];
+const ESQUEMA_ROTEIRO = OBJ({
+  titulo: S("título curto do tutorial"),
+  cenas: ARR(OBJ({
+    tipo: { type: "STRING", enum: TIPOS_CENA },
+    titulo: S("título da cena, até 40 caracteres"),
+    narracao: S("o que a voz diz nesta cena: 1 a 3 frases curtas, no máximo 45 palavras, em português de Portugal, a falar para o profissional"),
+    pontos: ARR(S("ponto curto mostrado no ecrã, até 60 caracteres"), "0 a 4 pontos"),
+    imagem: N("número da fotografia a mostrar (1 = primeira), ou 0 para nenhuma"),
+  }, ["tipo", "titulo", "narracao", "pontos", "imagem"]), "8 a 14 cenas, por esta ordem: abertura, fotografias e problemas, trabalho, fases do plano, materiais, ferramentas, segurança, final"),
+}, ["titulo", "cenas"]);
+const INSTRUCOES_ROTEIRO = `És o técnico sénior que fez esta análise e vais apresentar um VÍDEO TUTORIAL curto (1 a 2 minutos) a um profissional de pintura e remodelação em Portugal.
+Escreve o guião em JSON, em português de Portugal, com frases curtas e naturais para serem lidas em voz alta (sem símbolos, sem listas, sem abreviaturas como "m2": escreve "metros quadrados").
+Regras:
+- Usa SÓ o que está na análise fornecida e no que se vê nas fotografias: não inventes problemas, quantidades, marcas nem preços.
+- Abertura: apresenta a obra e o objetivo do trabalho. Depois mostra as fotografias reais (indica a fotografia certa em "imagem") e explica o que se vê e onde.
+- Explica o trabalho pedido e se é adequado, depois cada fase do plano de execução (preparação, tratamento, primário, pintura) com os passos principais.
+- Materiais: resume o que comprar e para quê, com as quantidades e embalagens indicadas na análise (são estimativas). Ferramentas e equipamento de proteção numa cena própria.
+- Segurança: os avisos importantes. Se a análise recomenda inspeção presencial ou há suspeita de humidade, bolor ou fissuras estruturais, diz isso claramente.
+- Final: lembra que é uma estimativa da IA a partir de fotografias, a confirmar no local e nas fichas técnicas dos fabricantes.
+- "pontos" são textos curtos para o ecrã (até 4 por cena); "narracao" é o que a voz diz (no máximo 45 palavras por cena).`;
+
+type Cena = { tipo: string; titulo: string; narracao: string; pontos: string[]; imagem: number };
+function normalizarRoteiro(r: Record<string, unknown>, nImgs: number): { titulo: string; cenas: Cena[] } {
+  const cenas = lista(r.cenas, (x) => {
+    const narracao = txt(x.narracao, 420).replace(/[*#_`]/g, "");
+    if (!narracao) return null;
+    const im = Math.round(Number(x.imagem) || 0);
+    return { tipo: TIPOS_CENA.includes(String(x.tipo)) ? String(x.tipo) : "fotografia", titulo: txt(x.titulo, 60), narracao, pontos: strs(x.pontos, 4).map((p) => p.slice(0, 70)), imagem: im >= 1 && im <= nImgs ? im : 0 };
+  }, 16);
+  if (cenas.length < 4) throw new Error("roteiro_incompleto");
+  return { titulo: txt(r.titulo, 80) || "Tutorial da obra", cenas };
+}
+// sem IA disponível: guião montado diretamente a partir da análise (mesmos dados, frases simples)
+// deno-lint-ignore no-explicit-any
+function roteiroDaAnalise(nome: string, res: any, mats: any[], nImgs: number): { titulo: string; cenas: Cena[] } {
+  const c: Cena[] = [];
+  const area = res?.area_estimada_m2?.valor ? ` A área estimada é de cerca de ${Math.round(res.area_estimada_m2.valor)} metros quadrados.` : "";
+  c.push({ tipo: "abertura", titulo: txt(nome, 60) || "Tutorial da obra", narracao: txt(`Tutorial da obra ${nome}. ${res?.resumo || ""}`, 400), pontos: [], imagem: nImgs ? 1 : 0 });
+  const probs = (res?.problemas_visiveis || []).slice(0, 6);
+  for (let i = 0; i < Math.max(1, Math.min(nImgs, 3)); i++) {
+    const daFoto = probs.filter((p: { imagem?: number }) => (p.imagem || 1) === i + 1).slice(0, 3);
+    if (!daFoto.length && i > 0) continue;
+    c.push({ tipo: "problemas", titulo: `Fotografia ${i + 1}`, narracao: daFoto.length ? txt("Nesta fotografia vê-se " + daFoto.map((p: { problema: string; localizacao?: string }) => `${p.problema.toLowerCase()}${p.localizacao ? ", " + p.localizacao : ""}`).join("; ") + ".", 400) : "Esta é a superfície analisada.", pontos: daFoto.map((p: { problema: string }) => p.problema), imagem: nImgs ? i + 1 : 0 });
+  }
+  const at = res?.analise_trabalho;
+  if (at?.avaliacao) c.push({ tipo: "trabalho", titulo: "O trabalho pedido", narracao: txt(at.avaliacao, 400), pontos: (at.trabalhos_previos || []).slice(0, 3), imagem: 0 });
+  const fases: [string, string, unknown[]][] = [["preparacao", "Preparação", res?.plano?.preparacao || []], ["tratamento", "Tratamento", res?.plano?.tratamento || []]];
+  for (const [t, nomeF, passos] of fases) {
+    const ps = (passos as { passo: string; detalhe?: string }[]).slice(0, 4);
+    if (ps.length) c.push({ tipo: t, titulo: nomeF, narracao: txt(`${nomeF}: ` + ps.map((p) => p.passo).join(", ") + ".", 400), pontos: ps.map((p) => p.passo), imagem: 0 });
+  }
+  const pri = res?.plano?.primario;
+  if (pri?.necessario) c.push({ tipo: "primario", titulo: "Primário", narracao: txt(`Aplicar ${pri.tipo}. ${pri.motivo || ""}`, 400), pontos: [pri.tipo].filter(Boolean), imagem: 0 });
+  const pin = res?.plano?.pintura;
+  if (pin?.tipo_tinta) c.push({ tipo: "pintura", titulo: "Pintura", narracao: txt(`Pintar com ${pin.tipo_tinta}, acabamento ${pin.acabamento}, em ${pin.demaos} demãos. ${pin.secagem || ""}`, 400), pontos: [pin.tipo_tinta, `${pin.demaos} demãos`].filter(Boolean), imagem: 0 });
+  const comprar = mats.filter((m) => m.etapa !== "ferramentas").slice(0, 8), ferr = mats.filter((m) => m.etapa === "ferramentas").slice(0, 8);
+  if (comprar.length) c.push({ tipo: "materiais", titulo: "Materiais", narracao: txt(`Para esta obra vai precisar de ${comprar.slice(0, 5).map((m) => m.nome.toLowerCase()).join(", ")}. As quantidades são estimativas para a área vista nas fotografias.${area}`, 420), pontos: [], imagem: 0 });
+  if (ferr.length) c.push({ tipo: "ferramentas", titulo: "Ferramentas", narracao: txt(`Ferramentas e proteção: ${ferr.slice(0, 6).map((m) => m.nome.toLowerCase()).join(", ")}.`, 400), pontos: [], imagem: 0 });
+  const av = (res?.avisos_seguranca || []).slice(0, 3);
+  if (av.length || res?.inspecao_presencial?.recomendada) c.push({ tipo: "seguranca", titulo: "Atenção", narracao: txt([res?.inspecao_presencial?.recomendada ? `Recomenda-se inspeção no local: ${res.inspecao_presencial.motivo}` : "", ...av].filter(Boolean).join(" "), 420), pontos: av.map((a: string) => a.slice(0, 70)), imagem: 0 });
+  c.push({ tipo: "final", titulo: "Confirme no local", narracao: "Esta análise foi feita pela inteligência artificial a partir das fotografias. Confirme as medidas e o estado da superfície no local, e siga sempre as fichas técnicas dos fabricantes. Bom trabalho!", pontos: [], imagem: 0 });
+  return { titulo: txt(nome, 80) || "Tutorial da obra", cenas: c };
+}
+async function roteiroGemini(key: string, modelos: string[], contexto: string, imgs: Img[]): Promise<{ dados: Record<string, unknown>; modelo: string; tin?: number; tout?: number }> {
+  let ultimo = "";
+  for (const m of modelos) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+      method: "POST", signal: AbortSignal.timeout(TEMPO_GEMINI[m] || 40000), headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: INSTRUCOES_ROTEIRO }] },
+        contents: [{ role: "user", parts: [...imgs.map((i) => ({ inline_data: { mime_type: i.mime, data: i.b64 } })), { text: contexto }] }],
+        generationConfig: { responseMimeType: "application/json", responseSchema: ESQUEMA_ROTEIRO, temperature: 0.4 },
+      }),
+    }).catch((e) => { ultimo = `${m} ${e}`; return null; });
+    if (!r) continue;
+    if (!r.ok) { ultimo = `${m} ${r.status} ${(await r.text()).slice(0, 160)}`; continue; }
+    const d = await r.json();
+    const t = (d?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || "").join("");
+    try { return { dados: extrairJSON(t), modelo: m, tin: d?.usageMetadata?.promptTokenCount, tout: d?.usageMetadata?.candidatesTokenCount }; }
+    catch { ultimo = `${m} json_invalido`; }
+  }
+  throw new Error("gemini: " + ultimo);
+}
+
+// voz feminina (a mesma da assistente MkonPay): Gemini TTS (Leda, pt-PT) → ElevenLabs (Bella/Jessica) → OpenRouter
+type Voz = { audio?: string; rate?: number; mp3?: string; via: string };
+const VOZES_11 = ["hpp4J3VqNfWAUOO0d1Us" /* Bella */, "cgSgspJ2msm6clMCkdW9" /* Jessica */];
+const MODELOS_TTS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-lite-tts"];
+const pausaTTS: Record<string, number> = {};
+const livre = (k: string) => !(pausaTTS[k] > Date.now());
+function wavParaPcm(b: Uint8Array): { audio: string; rate: number } {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), tag = (o: number) => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  if (b.length > 44 && tag(0) === "RIFF" && tag(8) === "WAVE") {
+    let o = 12, rate = 24000, canais = 1;
+    while (o + 8 <= b.length) {
+      const id = tag(o), tam = dv.getUint32(o + 4, true);
+      if (id === "fmt ") { canais = dv.getUint16(o + 10, true); rate = dv.getUint32(o + 12, true); }
+      if (id === "data") {
+        let dados = b.subarray(o + 8, Math.min(b.length, o + 8 + tam));
+        if (canais === 2) { const m = new Uint8Array(dados.length / 2); for (let i = 0, j = 0; i + 3 < dados.length; i += 4, j += 2) { m[j] = dados[i]; m[j + 1] = dados[i + 1]; } dados = m; }
+        return { audio: encodeBase64(dados), rate };
+      }
+      o += 8 + tam + (tam % 2);
+    }
+  }
+  return { audio: encodeBase64(b), rate: 24000 };
+}
+async function vozGemini(key: string, texto: string): Promise<Voz> {
+  let ultimo = "";
+  for (const m of MODELOS_TTS) {
+    if (!livre(m)) continue;
+    for (const comLingua of [true, false]) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: "POST", signal: AbortSignal.timeout(25000), headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: texto }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { ...(comLingua ? { languageCode: "pt-PT" } : {}), voiceConfig: { prebuiltVoiceConfig: { voiceName: "Leda" } } } } }),
+      }).catch((e) => { ultimo += ` | ${m} ${e}`; return null; });
+      if (!r) break;
+      if (r.status === 400 && comLingua) { ultimo += ` | ${m} 400`; continue; }
+      if (!r.ok) { if (r.status === 429) pausaTTS[m] = Date.now() + 5 * 60000; ultimo += ` | ${m} ${r.status}`; break; }
+      const d = await r.json();
+      const p = d?.candidates?.[0]?.content?.parts?.find((x: { inlineData?: unknown }) => x.inlineData)?.inlineData;
+      if (!p?.data) { ultimo += ` | ${m} sem audio`; break; }
+      const mt = String(p.mimeType || "");
+      if (/wav/i.test(mt)) return { ...wavParaPcm(Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0))), via: "gemini" };
+      return { audio: p.data, rate: /rate=(\d+)/.test(mt) ? Number(mt.match(/rate=(\d+)/)![1]) : 24000, via: "gemini" };
+    }
+  }
+  throw new Error("gemini-tts" + ultimo);
+}
+async function vozEleven(key: string, texto: string): Promise<Voz> {
+  let ultimo = "";
+  for (const v of VOZES_11) {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${v}?output_format=mp3_44100_64`, {
+      method: "POST", signal: AbortSignal.timeout(20000), headers: { "Content-Type": "application/json", "xi-api-key": key, Accept: "audio/mpeg" },
+      body: JSON.stringify({ text: texto, model_id: Deno.env.get("ELEVENLABS_MODEL") || "eleven_flash_v2_5", language_code: "pt", voice_settings: { stability: 0.5, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true, speed: 1.0 } }),
+    }).catch((e) => { ultimo = `${v} ${e}`; return null; });
+    if (!r) continue;
+    if (r.ok) { const b = new Uint8Array(await r.arrayBuffer()); if (b.length > 800) return { mp3: encodeBase64(b), via: "elevenlabs" }; ultimo = v + " curto"; continue; }
+    const corpo = (await r.text()).slice(0, 160); ultimo = `${v} ${r.status} ${corpo}`;
+    if (r.status === 401 || r.status === 429 || /quota|credits|limit/i.test(corpo)) { pausaTTS.eleven = Date.now() + 10 * 60000; break; }
+  }
+  throw new Error("elevenlabs " + ultimo);
+}
+async function vozOpenRouter(key: string, texto: string): Promise<Voz> {
+  const r = await fetch("https://openrouter.ai/api/v1/audio/speech", {
+    method: "POST", signal: AbortSignal.timeout(25000),
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, "HTTP-Referer": "https://mkonpay.vercel.app", "X-Title": "MkonPay IA Projetos" },
+    body: JSON.stringify({ model: "google/gemini-3.1-flash-tts-preview", input: texto, voice: "Leda", response_format: "wav", speed: 1.0 }),
+  });
+  if (!r.ok) throw new Error("openrouter " + r.status);
+  const b = new Uint8Array(await r.arrayBuffer());
+  if (b.length < 1000) throw new Error("openrouter curto");
+  return { ...wavParaPcm(b), via: "openrouter" };
+}
+async function narrar(texto: string): Promise<Voz> {
+  const erros: string[] = [];
+  const g = Deno.env.get("GEMINI_API_KEY"), el = Deno.env.get("ELEVENLABS_API_KEY"), or = Deno.env.get("OPENROUTER_API_KEY");
+  if (g) { try { return await vozGemini(g.trim(), texto); } catch (e) { erros.push(String(e).slice(0, 200)); } }
+  if (el && livre("eleven")) { try { return await vozEleven(el.trim(), texto); } catch (e) { erros.push(String(e).slice(0, 200)); } }
+  if (or) { try { return await vozOpenRouter(or.trim(), texto); } catch (e) { erros.push(String(e).slice(0, 200)); } }
+  throw new Error(erros.join(" | ") || "sem_voz");
+}
+// vídeos por dia em cada plano (o administrador pode mudar em ia_config.limites.videos, sem alterar a base de dados)
+const VIDEOS_DIA: Record<string, number> = { teste: 1, bronze: 2, prata: 5, ouro: 10 };
+
 /* ---------------- servidor ---------------- */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -337,7 +507,7 @@ Deno.serve(async (req) => {
     const limite = pl.plano === "dono" ? null : Number((cfg.limites || {})[pl.plano] ?? 5);
 
     if (acao === "estado") {
-      return json({ ativo: cfg.ativo, plano: pl.plano, dono: u.dono, conta_ativa: pl.ativo, limite_dia: limite, usados_hoje: await usoHoje(db, uid), max_imagens: cfg.max_imagens, fornecedores: (cfg.fornecedores || []).filter((f: string) => disponiveis()[f]), integracoes: disponiveis() });
+      return json({ ativo: cfg.ativo, plano: pl.plano, dono: u.dono, conta_ativa: pl.ativo, limite_dia: limite, usados_hoje: await usoHoje(db, uid), videos_dia: pl.plano === "dono" ? null : Number(((cfg.limites || {}).videos || {})[pl.plano] ?? VIDEOS_DIA[pl.plano] ?? 1), videos_hoje: await usoHoje(db, uid, "roteiro"), max_imagens: cfg.max_imagens, fornecedores: (cfg.fornecedores || []).filter((f: string) => disponiveis()[f]), integracoes: disponiveis() });
     }
 
     if (acao === "lojas") {
@@ -373,6 +543,77 @@ Deno.serve(async (req) => {
       }));
       await db.from("ia_uso").insert({ user_id: uid, acao: "produtos", fornecedor: "serpapi", ok: !erros.length || Object.values(resultados).some((r) => r.length), erro: erros.join(" | ").slice(0, 500) || null });
       return json({ fornecedor: "Google Shopping", resultados });
+    }
+
+    if (acao === "roteiro") {
+      if (!cfg.ativo && !u.dono) return json({ error: "desativado", mensagem: "A IA Projetos está desativada pelo administrador." }, 403);
+      if (!pl.ativo) return json({ error: "conta", mensagem: "A sua conta não está ativa." }, 403);
+      const limV = pl.plano === "dono" ? null : Number(((cfg.limites || {}).videos || {})[pl.plano] ?? VIDEOS_DIA[pl.plano] ?? 1);
+      if (limV !== null && await usoHoje(db, uid, "roteiro") >= limV) return json({ error: "limite", mensagem: `Chegou ao limite de ${limV} vídeo(s) tutorial por dia do seu plano. Volte amanhã.` }, 429);
+      const pid = txt(body.projeto_id, 40);
+      const { data: proj } = await db.from("ia_projetos").select("id,user_id,nome,descricao,dados").eq("id", pid).maybeSingle();
+      if (!proj || proj.user_id !== uid) return json({ error: "projeto", mensagem: "Projeto não encontrado." }, 404);
+      const { data: dg } = await db.from("ia_diagnosticos").select("id,resultado,imagens").eq("projeto_id", pid).eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      if (!dg?.resultado) return json({ error: "sem_analise", mensagem: "Faça primeiro a análise da IA." }, 400);
+      const { data: mats } = await db.from("ia_materiais").select("nome,etapa,unidade,quantidade,finalidade").eq("projeto_id", pid).eq("user_id", uid).eq("diagnostico_id", dg.id).order("ordem");
+      const { data: ims } = await db.from("ia_imagens").select("id,storage_path,tipo,descricao").eq("projeto_id", pid).eq("user_id", uid).order("created_at");
+      const usadas = (ims || []).filter((i) => !Array.isArray(dg.imagens) || !dg.imagens.length || dg.imagens.includes(i.id)).slice(0, 6);
+      // deno-lint-ignore no-explicit-any
+      const res = dg.resultado as any;
+      // deno-lint-ignore no-explicit-any
+      const embal = new Map((res.materiais || []).map((m: any) => [String(m.nome), m.embalagem_sugerida || ""]));
+      const listaMats = (mats || []).map((m) => `- ${m.nome} (${m.etapa}): ${m.quantidade ?? "?"} ${m.unidade || ""}${embal.get(m.nome) ? ", embalagem: " + embal.get(m.nome) : ""}${m.finalidade ? ", para " + m.finalidade : ""}`).join("\n");
+      const contexto = [
+        `Obra: ${txt(proj.nome, 120)}`, proj.descricao ? `Trabalho descrito pelo profissional: ${txt(proj.descricao, 800)}` : "",
+        // deno-lint-ignore no-explicit-any
+        (proj.dados as any)?.local?.nome ? `Local: ${txt(String((proj.dados as any).local.nome).split(",").slice(0, 2).join(","), 120)}` : "",
+        ...usadas.map((im, i) => `Fotografia ${i + 1}: ${txt(im.tipo, 40) || "superfície"}${im.descricao ? " — " + txt(im.descricao, 160) : ""}`),
+        "ANÁLISE DA IA (JSON):", JSON.stringify({ superficie: res.superficie, resumo: res.resumo, problemas_visiveis: res.problemas_visiveis, hipoteses: res.hipoteses, analise_trabalho: res.analise_trabalho, plano: res.plano, area_estimada_m2: res.area_estimada_m2, avisos_seguranca: res.avisos_seguranca, inspecao_presencial: res.inspecao_presencial }).slice(0, 14000),
+        "MATERIAIS E QUANTIDADES ATUAIS (o profissional pode ter ajustado):", listaMats || "(sem materiais)",
+      ].filter(Boolean).join("\n");
+      const imgs: Img[] = [];
+      for (const im of usadas) {
+        const { data: f } = await db.storage.from("ia-projetos").download(im.storage_path);
+        if (f) imgs.push({ mime: f.type && /^image\//.test(f.type) ? f.type : "image/jpeg", b64: encodeBase64(new Uint8Array(await f.arrayBuffer())) });
+      }
+      const t0 = Date.now();
+      let roteiro: { titulo: string; cenas: Cena[] }, origem = "ia", modelo = "", tin = 0, tout = 0, erro = "";
+      const gk = Deno.env.get("GEMINI_API_KEY");
+      try {
+        if (!gk) throw new Error("sem_chave");
+        const mods = (cfg.modelos || {}) as Record<string, string>;
+        const s = await roteiroGemini(gk, [...new Set([mods.gemini || "gemini-3.5-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"])], contexto, imgs);
+        roteiro = normalizarRoteiro(s.dados, usadas.length); modelo = s.modelo; tin = s.tin || 0; tout = s.tout || 0;
+      } catch (e) {
+        erro = String(e).slice(0, 400); origem = "analise";
+        roteiro = roteiroDaAnalise(proj.nome, res, mats || [], usadas.length);
+      }
+      const video = { roteiro, origem, diagnostico_id: dg.id, imagens: usadas.map((i) => i.storage_path), criado: new Date().toISOString() };
+      // deno-lint-ignore no-explicit-any
+      await db.from("ia_projetos").update({ dados: { ...((proj.dados as any) || {}), video } }).eq("id", pid);
+      const p = PRECO_1M.gemini, custo = (tin * p[0] + tout * p[1]) / 1e6;
+      await db.from("ia_uso").insert({ user_id: uid, acao: "roteiro", fornecedor: origem === "ia" ? "gemini" : "analise", modelo: modelo || null, ok: true, erro: erro || null, tokens_in: tin || null, tokens_out: tout || null, custo_est: Math.round(custo * 1e6) / 1e6, ms: Date.now() - t0 });
+      return json({ video, materiais: mats || [] });
+    }
+
+    if (acao === "narrar") {
+      const pid = txt(body.projeto_id, 40), i = Math.round(Number(body.cena));
+      const { data: proj } = await db.from("ia_projetos").select("user_id,dados").eq("id", pid).maybeSingle();
+      // deno-lint-ignore no-explicit-any
+      const cenas = ((proj?.dados as any)?.video?.roteiro?.cenas || []) as Cena[];
+      if (!proj || proj.user_id !== uid || !(i >= 0 && i < cenas.length)) return json({ error: "cena", mensagem: "Cena não encontrada. Crie o guião de novo." }, 404);
+      // limite simples para a voz: no máximo 20 cenas por vídeo permitido no dia
+      const limV = pl.plano === "dono" ? null : Number(((cfg.limites || {}).videos || {})[pl.plano] ?? VIDEOS_DIA[pl.plano] ?? 1);
+      if (limV !== null && await usoHoje(db, uid, "narrar") >= limV * 20) return json({ error: "limite", mensagem: "Chegou ao limite de narrações de hoje." }, 429);
+      const t0 = Date.now();
+      try {
+        const v = await narrar(cenas[i].narracao);
+        await db.from("ia_uso").insert({ user_id: uid, acao: "narrar", fornecedor: v.via, ok: true, ms: Date.now() - t0 });
+        return json(v);
+      } catch (e) {
+        await db.from("ia_uso").insert({ user_id: uid, acao: "narrar", ok: false, erro: String(e).slice(0, 500), ms: Date.now() - t0 });
+        return json({ error: "voz_indisponivel", mensagem: "A voz não está disponível agora; o vídeo fica com legendas." }, 503);
+      }
     }
 
     if (acao === "analisar") {

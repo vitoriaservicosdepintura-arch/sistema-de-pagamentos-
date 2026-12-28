@@ -21,3 +21,10 @@ Módulo dentro da app (`app/index.html`, separador `iaproj`). O código do clien
 
 ## Regras de conteúdo
 A IA separa problemas visíveis, hipóteses com confiança, informação a confirmar e inspeção presencial. Materiais com nomes genéricos, sem marcas; preços nunca inventados (origem: confirmado, utilizador, estimativa, indisponível); lojas sem stock, preço ou horário inventados.
+
+## Vídeo tutorial (v184)
+- `roteiro`: a IA (Gemini) escreve o guião a partir da análise guardada, das fotografias e das quantidades atuais. Sem resposta da IA, o guião é montado diretamente a partir da análise (`origem: "analise"`). Fica em `ia_projetos.dados.video`.
+- `narrar`: voz de uma cena do guião (Gemini TTS Leda pt-PT → ElevenLabs → OpenRouter). Sem voz, a cena fica só com legendas.
+- O vídeo é montado no aparelho (canvas + MediaRecorder, 720x1280) em `assets/ia-video.js` e guardado em `ia-projetos/<uid>/<projeto>/videos/` com registo em `ia_relatorios`.
+- Limite por dia: `VIDEOS_DIA` (teste 1, bronze 2, prata 5, ouro 10), alterável em `ia_config.limites.videos`.
+- Migração `20261228_ia_projetos_videos.sql`: o bucket aceita `video/mp4` e `video/webm` até 50 MB.

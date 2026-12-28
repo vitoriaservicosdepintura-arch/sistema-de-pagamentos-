@@ -338,18 +338,20 @@
 #iap .iap-fb-cidade input{ width: 100%; box-sizing: border-box; border: 1px solid var(--iap-linha); border-radius: 9px; padding: 9px 10px; font: inherit; font-size: 15px; text-align: center; }
 #iap .iap-link{ background: none; border: 0; padding: 0; color: var(--iap-navy); text-decoration: underline; font: inherit; font-size: 13.5px; cursor: pointer; }
 .iap-vazio.pq{ padding: 14px; margin-top: 10px; }
-/* análises guardadas por baixo da Nova análise */
-.iap-guardadas ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.iap-guardadas button{ display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--iap-fundo); border: 1px solid var(--iap-linha); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-family: inherit; color: inherit; min-height: 56px; }
-.iap-guardadas button:focus-visible{ outline: 2px solid var(--iap-ouro); outline-offset: 2px; }
-.iap-g-ic{ width: 38px; height: 38px; border-radius: 10px; background: var(--iap-navy); display: grid; place-items: center; flex: none; }
+/* análises guardadas por baixo da Nova análise (com seletores fortes: os botões da app são azuis por omissão) */
+.iap-guardadas ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+#iap .iap-guardadas li > button{ display: flex; align-items: center; gap: 14px; width: 100%; margin: 0; text-align: left; background: #fff; color: var(--iap-txt); border: 1px solid var(--iap-linha); border-left: 4px solid var(--iap-ouro); border-radius: 14px; padding: 12px 14px; min-height: 68px; box-shadow: 0 1px 2px rgba(20, 33, 61, .06); font-family: inherit; font-size: 15px; font-weight: 400; cursor: pointer; }
+#iap .iap-guardadas li > button:active{ background: var(--iap-fundo); }
+#iap .iap-guardadas li > button:focus-visible{ outline: 2px solid var(--iap-ouro); outline-offset: 2px; }
+#iap .iap-guardadas li > button.nova{ background: #fffaf0; }
+.iap-g-ic{ width: 42px; height: 42px; border-radius: 12px; background: var(--iap-navy); display: grid; place-items: center; flex: none; }
 .iap-g-ic .iap-ic{ color: var(--iap-ouro); width: 20px; height: 20px; }
-.iap-g-t{ flex: 1; min-width: 0; display: grid; gap: 2px; }
-.iap-g-t b{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--iap-navy); }
-.iap-g-t small{ color: var(--iap-mut); font-size: 12.5px; }
-.iap-guardadas button > .iap-ic{ width: 16px; height: 16px; color: var(--iap-mut); }
-.iap-guardadas button.nova{ border-color: var(--iap-ouro); box-shadow: 0 0 0 2px color-mix(in srgb, var(--iap-ouro) 30%, transparent); }
-.iap-g-nova{ background: var(--iap-ouro); color: var(--iap-navy); font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 2px 8px; flex: none; }
+.iap-g-t{ flex: 1; min-width: 0; display: grid; gap: 3px; }
+#iap .iap-g-t b{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--iap-navy); font-size: 15.5px; font-weight: 700; }
+#iap .iap-g-t small{ color: var(--iap-mut); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#iap .iap-guardadas li > button > .iap-ic{ width: 18px; height: 18px; color: var(--iap-mut); flex: none; }
+.iap-g-nova{ background: var(--iap-ouro); color: var(--iap-navy); font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 3px 9px; flex: none; }
+#iap .iap-bt.iap-concluir{ background: var(--iap-ok); border-color: var(--iap-ok); }
 /* vídeo tutorial */
 .iap-vid h4{ display: flex; align-items: center; gap: 8px; }
 .iap-vid-lista{ list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }

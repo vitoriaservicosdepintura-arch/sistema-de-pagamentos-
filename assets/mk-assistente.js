@@ -286,6 +286,7 @@
   function nuvemOff(){ try{ return Date.now() < (+localStorage.getItem('mka_nuvem_off') || 0); }catch(e){ return false; } }
   function marcaNuvemOff(){ try{ localStorage.setItem('mka_nuvem_off', String(Date.now() + 60000)); }catch(e){} }
   function tocarGuardado(v, fim){
+    if (v && v.t) proxTexto = v.t;
     if (!audioCtx()){ fim(); return; }
     var vai = function(){ paraBuffer(v).then(function(ab){ if (painel.hidden){ fim(); return; } tocar(ab, avAtivo(), fim); }).catch(fim); };
     if (ac.state === 'running') vai();
@@ -410,6 +411,7 @@
   // frases curtas com a voz da assistente, guardadas no aparelho depois da 1.ª vez
   var CURTAS_K = 'mka_curtas_v3';
   function falarCurto(t, fim){
+    proxTexto = t;
     if (!falar && !modoVoz) return false;
     var g = {}; try { g = JSON.parse(localStorage.getItem(CURTAS_K) || '{}') || {}; } catch (e) {}
     var k = (emPt() ? 'pt|' : IDIOMA.code + '|') + t;
@@ -593,6 +595,74 @@
       OLHOS.forEach(function(o){ o.pele = px(o.cx + 3, o.cy + o.ry + 5); o.escl = px(o.ix + o.r + 2.4, o.iy + .6); });
     }catch(e){}
   }
+  /* ---------- sincronização labial com fotografias reais (visemas) e expressão conforme o texto ----------
+     As bocas e as expressões são recortes reais da assistente a falar (assets/assistente-visemas.png), alinhados à fotografia.
+     Pelo TEXTO: cada letra vira uma forma de boca (a, é, i, ó, u, m/b/p, f/v…) numa linha do tempo; essa linha só avança
+     enquanto há som (assim as pausas e vírgulas ficam no sítio certo). Pelo SOM: a força da voz decide quanto a boca abre.
+     A expressão (sorriso, dúvida, pena, riso) vem de cada frase do texto. */
+  var VIS_IMG = new Image(), visOk = false, falaTxt = null;
+  VIS_IMG.onload = function(){ visOk = true; }; VIS_IMG.src = '/assets/assistente-visemas.webp?v=1';
+  var VIS_MAPA = {"boca":{"x":102,"y":144,"w":90,"h":66,"q":{"R":[0,0],"M":[90,0],"A":[180,0],"E":[270,0],"I":[360,0],"O":[450,0],"U":[540,0],"F":[630,0]}},"rosto":{"x":78,"y":86,"w":132,"h":58,"q":{"sorriso":[0,66],"duvida":[132,66],"pena":[264,66],"riso":[396,66]}}}, proxTexto = null;
+  function visemaDe(c){
+    if ('aá'.indexOf(c) >= 0) return 'A'; if ('eé'.indexOf(c) >= 0) return 'E'; if ('iíy'.indexOf(c) >= 0) return 'I';
+    if ('oó'.indexOf(c) >= 0) return 'O'; if ('uú'.indexOf(c) >= 0) return 'U'; if ('mbp'.indexOf(c) >= 0) return 'M';
+    if ('fv'.indexOf(c) >= 0) return 'F'; if ('szcçxj'.indexOf(c) >= 0) return 'I'; if ('tdnlr'.indexOf(c) >= 0) return 'E';
+    if ('gkqh'.indexOf(c) >= 0) return 'A'; if (/[0-9]/.test(c)) return 'O'; return null;
+  }
+  function exprFrase(f){
+    if (/\?\s*$/.test(f)) return 'duvida';
+    if (/desculp|lament|infelizmente|n[aã]o consegui|n[aã]o foi poss|erro|problema|falhou|ups\b|sorry|unfortunately/i.test(f)) return 'pena';
+    if (/haha|😂|😄|fant[aá]stico|parab[eé]ns|excelente|incr[ií]vel|uau/i.test(f)) return 'riso';
+    return 'sorriso';
+  }
+  function prepararFala(texto){
+    texto = String(texto || '').replace(/https?:\/\/\S+/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '');
+    var frases = texto.match(/[^.!?…]+[.!?…]*/g) || [texto], seq = [], tot = 0;
+    frases.forEach(function(f, fi){
+      var ex = exprFrase(f), ant = null, s = f.toLowerCase();
+      for (var i = 0; i < s.length; i++){
+        var c = s[i], v = visemaDe(c), p;
+        if (v){ p = 'AEIOU'.indexOf(v) >= 0 ? 1 : .65; if (v === ant && p < 1) continue; ant = v; }
+        else if (/[,;:]/.test(c)){ v = 'R'; p = 2.2; ant = null; } else if (/[.!?…]/.test(c)){ v = 'R'; p = 3; ant = null; } else { v = 'R'; p = .35; ant = null; }
+        seq.push({v: v, ini: tot, p: p, ex: ex}); tot += p;
+      }
+    });
+    return {seq: seq, tot: tot, pos: 0, ult: 0, i: 0, ex: 0, exNome: seq.length ? seq[0].ex : 'sorriso'};
+  }
+  // avança a linha do tempo só enquanto há voz; devolve {v, prox, frac, ex}
+  function passoFala(F, agora, abertura){
+    if (!F || !F.seq.length) return null;
+    var dt = F.ult ? Math.min(80, agora - F.ult) : 0; F.ult = agora;
+    if (!F.vel){ var d = (F.dur || (F.tot * .075)) * .82; F.vel = F.tot / Math.max(.6, d) / 1000; }
+    if (abertura > .06) F.pos = Math.min(F.tot - .01, F.pos + dt * F.vel);
+    while (F.i < F.seq.length - 1 && F.seq[F.i + 1].ini <= F.pos) F.i++;
+    while (F.i > 0 && F.seq[F.i].ini > F.pos) F.i--;
+    var a = F.seq[F.i], b = F.seq[Math.min(F.seq.length - 1, F.i + 1)];
+    return {v: a.v, prox: b.v, frac: Math.max(0, Math.min(1, (F.pos - a.ini) / a.p)), ex: a.ex};
+  }
+  function desenharVisemas(g, av, agora, amp){
+    var M = VIS_MAPA, F = av.fala ? falaTxt : null, aa = amp ? amp.a : 0;
+    // expressão: entra devagar quando fala e sai devagar quando acaba
+    var alvoEx = F ? 1 : 0; av.exA = (av.exA || 0) + (alvoEx - (av.exA || 0)) * (alvoEx ? .08 : .04);
+    var p = F ? passoFala(F, agora, aa) : null;
+    if (p) av.exNome = p.ex;
+    if (av.exA > .02 && av.exNome && M.rosto.q[av.exNome]){
+      var q = M.rosto.q[av.exNome]; g.globalAlpha = Math.min(1, av.exA);
+      g.drawImage(VIS_IMG, q[0], q[1], M.rosto.w, M.rosto.h, M.rosto.x, M.rosto.y, M.rosto.w, M.rosto.h); g.globalAlpha = 1;
+    }
+    // boca: abre com a força da voz; a forma vem do texto (ou do som, se não houver texto)
+    av.ab = (av.ab || 0) + ((av.fala ? Math.min(1, aa * 1.5) : 0) - (av.ab || 0)) * .45;
+    if (av.ab < .02 && !av.fala) return false;
+    var forma = p ? p.v : (amp && amp.r > .45 ? 'O' : amp && amp.w > .45 ? 'E' : 'A'), prox = p ? p.prox : forma, fr = p ? p.frac : 0;
+    if (forma === 'R') { forma = prox === 'R' ? 'R' : prox; fr = 0; }
+    var B = M.boca, desenha = function(nome, al){ var qq = B.q[nome] || B.q.A; if (al <= .01) return; g.globalAlpha = al; g.drawImage(VIS_IMG, qq[0], qq[1], B.w, B.h, B.x, B.y, B.w, B.h); };
+    desenha('R', 1);                                     // lábios fechados por baixo
+    var abre = forma === 'M' ? 0 : av.ab;                // m/b/p fecham sempre
+    desenha(forma, abre * (1 - fr * .5));
+    if (prox !== forma && prox !== 'R' && prox !== 'M') desenha(prox, abre * fr * .5);
+    g.globalAlpha = 1;
+    return true;
+  }
   function Avatar(cv, rc){ this.cv = cv; this.g = cv.getContext('2d'); this.rc = rc; cv.width = rc[2]; cv.height = rc[3];
     this.ox = 0; this.oy = 0; this.tx = 0; this.ty = 0; this.pisT = 0; this.boca = 0; this.fala = false; AVS.push(this); }
   Avatar.prototype.olhar = function(x, y){ this.tx = Math.max(-1, Math.min(1, x)); this.ty = Math.max(-1, Math.min(1, y)); };
@@ -612,8 +682,9 @@
     this.red = (this.red || 0) + (aR - (this.red || 0)) * .35;
     g.setTransform(1, 0, 0, 1, -rc[0], -rc[1]); g.clearRect(rc[0], rc[1], rc[2], rc[3]);
     g.drawImage(AV_IMG, 0, 0);
+    var usouVis = visOk && desenharVisemas(g, this, agora, amp);
     var d = this.boca * BOCA.max * (1 - .35 * this.larg), sx = 1 + .07 * this.larg - .16 * this.red, x;
-    if (d > .15 || Math.abs(sx - 1) > .01){
+    if (!usouVis && (d > .15 || Math.abs(sx - 1) > .01)){
       if (!bocaG) bocaG = bocaCv.getContext('2d');
       var o = bocaG; o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, BZ.w, BZ.h);
       o.setTransform(sx, 0, 0, 1, (1 - sx) * BOCA.cx - BZ.x, -BZ.y);
@@ -642,7 +713,7 @@
     // olhos: a íris mexe-se (segue o rato) e as pálpebras piscam
     OLHOS.forEach(function(o){
       var dx = self.ox * o.mx, dy = self.oy * o.my;
-      if (Math.abs(dx) > .15 || Math.abs(dy) > .15){
+      if ((Math.abs(dx) > .15 || Math.abs(dy) > .15) && !(self.exA > .3)){
         g.save(); g.beginPath(); g.ellipse(o.cx, o.cy, o.rx, o.ry, 0, 0, Math.PI * 2); g.clip();
         g.fillStyle = '#d9cdc6'; g.beginPath(); g.arc(o.ix, o.iy, o.r + .9, 0, Math.PI * 2); g.fill();
         g.beginPath(); g.arc(o.ix + dx, o.iy + dy, o.r + .5, 0, Math.PI * 2); g.clip();
@@ -668,13 +739,14 @@
     ['pointerdown','keydown','touchend'].forEach(function(e){ document.addEventListener(e, desb, true); }); })();
   function pararVoz(){
     if (fonte){ try{ fonte.onended = null; fonte.stop(); }catch(e){} fonte = null; }
-    sint = 0; AVS.forEach(function(a){ a.fala = false; a.cv.parentNode.classList.remove('fala'); });
+    sint = 0; falaTxt = null; AVS.forEach(function(a){ a.fala = false; a.cv.parentNode.classList.remove('fala'); });
     try{ if (window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   }
   function tocar(ab, av, fim){
     pararVoz(); if (!ac) return;
     var s = ac.createBufferSource(); s.buffer = ab; s.connect(an); fonte = s; avFala = av; av.fala = true; av.cv.parentNode.classList.add('fala');
-    s.onended = function(){ if (fonte === s){ fonte = null; av.fala = false; av.cv.parentNode.classList.remove('fala'); } if (fim) fim(); };
+    falaTxt = proxTexto ? prepararFala(proxTexto) : null; if (falaTxt) falaTxt.dur = ab.duration * 1000; proxTexto = null;
+    s.onended = function(){ if (fonte === s){ fonte = null; av.fala = false; falaTxt = null; av.cv.parentNode.classList.remove('fala'); } if (fim) fim(); };
     if (ac.state !== 'running'){ ac.resume().then(function(){ if (fonte === s) s.start(); }).catch(function(){ if (fim) fim(); }); return; }
     s.start();
   }
@@ -713,9 +785,10 @@
     var masc = /duarte|daniel|ant[oó]nio|jorge|diogo|\bmale|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric|pmj|jmn|ptd/i;
     var v = pref.find(function(x){ return /joana|raquel|catarina|helena|in[eê]s|maria|luciana|francisca|fernanda|female|feminin|mulher|zira|samantha|sfs|jfb|afs/i.test(x.name); }) || pref.find(function(x){ return !masc.test(x.name); }) || pref[0];
     try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = L === 'pt' ? 'pt-PT' : (lang || 'en'); u.rate = 1.07; u.pitch = 1.05;
-      u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; if (fim) fim(); }; speechSynthesis.speak(u); return true; }catch(e){ if (fim) fim(); return false; }
+      u.onstart = function(){ avFala = av; av.fala = true; sint = 1; falaTxt = prepararFala(texto); falaTxt.dur = texto.length * 62; }; u.onend = function(){ av.fala = false; sint = 0; falaTxt = null; if (fim) fim(); }; speechSynthesis.speak(u); return true; }catch(e){ if (fim) fim(); return false; }
   }
   function dizer(nome, texto, av){
+    proxTexto = texto;
     if (!audioCtx()) return;
     frase(nome).then(function(ab){ tocar(ab, av); }).catch(function(){ if (!emPt()) vozAparelho(texto, av, IDIOMA.code); });
   }
@@ -892,6 +965,7 @@
 
   var pedidoVoz = 0;
   function lerVoz(t, token, fim, forcar){
+    proxTexto = t;
     var acabou = function(){ if (fim){ var f = fim; fim = null; f(); } };
     if ((!falar && !modoVoz && !forcar) || !t){ acabou(); return; }
     var meu = ++pedidoVoz; if (!audioCtx()){ acabou(); return; }
@@ -1184,5 +1258,5 @@
   }
 
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
-  window.mkAssistente = { abrir: function(){ if (painel.hidden) abrir(); }, fechar: function(){ if (!painel.hidden) fechar(); }, avatares: function(){ return [robBt, robTopo]; } };
+  window.mkAssistente = { falarGravado: function(v){ tocarGuardado(v, function(){}); }, simularFala: function(texto, ms){ var a = painel.hidden ? robBt : robTopo; avFala = a; a.fala = true; sint = 1; falaTxt = prepararFala(texto); falaTxt.dur = ms || texto.length * 62; setTimeout(function(){ a.fala = false; sint = 0; falaTxt = null; }, ms || texto.length * 62); }, abrir: function(){ if (painel.hidden) abrir(); }, fechar: function(){ if (!painel.hidden) fechar(); }, avatares: function(){ return [robBt, robTopo]; } };
 })();

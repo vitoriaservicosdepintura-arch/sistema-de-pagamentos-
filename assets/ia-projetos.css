@@ -221,3 +221,22 @@
   .iap-hero{ padding: 18px; }
 }
 @media (min-width: 900px){ .iap-nav{ flex-wrap: wrap; overflow: visible; } }
+/* trabalho descrito e avaliação da IA */
+.iap-trab .iap-desc{ background: var(--iap-fundo); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
+.iap-trab .iap-desc small{ display: block; color: var(--iap-mut); font-size: 12px; margin-bottom: 2px; }
+.iap-trab p{ margin: 6px 0; line-height: 1.5; }
+.iap-adeq{ font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.iap-adeq.a-ok{ background: #e6f5ec; color: var(--iap-ok); }
+.iap-adeq.a-cond{ background: #fff3d6; color: #8a5a00; }
+.iap-adeq.a-nao{ background: #fde5df; color: var(--iap-mal); }
+.iap-res-cab h4{ margin: 0; }
+.iap-res-cab{ margin-bottom: 10px; align-items: center; }
+.iap-compras{ list-style: none; margin: 0; padding: 0; columns: 2 240px; }
+.iap-compras li{ display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--iap-linha); break-inside: avoid; font-size: 14px; }
+.iap-compras small{ color: var(--iap-mut); white-space: nowrap; }
+.iap-sel-l{ display: grid; gap: 4px; font-size: 12px; color: var(--iap-mut); }
+/* telemóvel: as 6 secções sempre visíveis, em 2 linhas */
+@media (max-width: 560px){
+  .iap-nav{ display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .iap-nv{ flex-direction: column; justify-content: center; gap: 4px; white-space: normal; text-align: center; font-size: 12px; padding: 8px 4px; min-height: 58px; }
+}

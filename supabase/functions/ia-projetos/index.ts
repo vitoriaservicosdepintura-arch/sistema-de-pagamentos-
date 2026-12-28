@@ -68,7 +68,15 @@ const ESQUEMA = OBJ({
     observacoes: S("notas técnicas"), alternativas: S("alternativas compatíveis"),
   }, ["etapa", "categoria", "nome", "finalidade", "unidade"])),
   area_estimada_m2: OBJ({ valor: N("área visível aproximada, ou 0 se impossível"), confianca: N("0 a 1"), nota: S("como foi estimada") }, ["valor", "confianca", "nota"]),
-}, ["superficie", "resumo", "problemas_visiveis", "hipoteses", "confianca_geral", "informacao_a_confirmar", "perguntas", "inspecao_presencial", "avisos_seguranca", "plano", "materiais", "area_estimada_m2"]);
+  analise_trabalho: OBJ({
+    entendimento: S("o trabalho pretendido, resumido pelas tuas palavras (vazio se não foi descrito)"),
+    adequacao: { type: "STRING", enum: ["adequado", "adequado_com_condicoes", "nao_recomendado", "sem_descricao"] },
+    avaliacao: S("se o trabalho descrito resolve o que se vê nas fotografias, e porquê"),
+    trabalhos_previos: ARR(S("o que tem de ser feito antes do trabalho descrito")),
+    pontos_atencao: ARR(S("risco, limitação ou cuidado específico deste trabalho")),
+    sugestoes: ARR(S("melhoria ou alternativa ao trabalho descrito")),
+  }, ["entendimento", "adequacao", "avaliacao", "trabalhos_previos", "pontos_atencao", "sugestoes"]),
+}, ["superficie", "resumo", "problemas_visiveis", "hipoteses", "confianca_geral", "informacao_a_confirmar", "perguntas", "inspecao_presencial", "avisos_seguranca", "plano", "materiais", "area_estimada_m2", "analise_trabalho"]);
 
 const INSTRUCOES = `És um técnico sénior de pintura, remodelação e manutenção de edifícios em Portugal, a apoiar um profissional.
 Analisa as fotografias e responde APENAS com o JSON pedido, em português de Portugal, com unidades métricas.
@@ -82,7 +90,10 @@ Regras obrigatórias:
 - Não indiques um produto só pelo aspeto visual: diz que a compatibilidade com o suporte deve ser confirmada.
 - Se faltarem dados importantes (material do suporte, interior/exterior, área), coloca perguntas curtas e diz que fotografias adicionais ajudariam.
 - Não calcules quantidades: a app calcula a partir da área e do rendimento confirmados pelo profissional.
-- Se a imagem não mostrar uma superfície de construção, diz isso no resumo, com confiança baixa, e não inventes problemas.`;
+- Se a imagem não mostrar uma superfície de construção, diz isso no resumo, com confiança baixa, e não inventes problemas.
+- Analisa a imagem de forma real e completa: se for uma casa inteira ou uma fachada, observa todos os elementos visíveis (paredes, pinturas, rebocos, telhado, beirados, caleiras, caixilharia, varandas, muros, soleiras, sinais de humidade e fissuras) e indica em que zona da imagem está cada problema.
+- Se o profissional descrever o trabalho que vai fazer no imóvel, analisa essa descrição em "analise_trabalho": se é adequada ao que se vê, o que tem de ser feito antes, os riscos e as melhorias. O plano de execução e os materiais devem servir esse trabalho, sem deixar de tratar primeiro os problemas encontrados.
+- Se não houver descrição, usa "sem_descricao" em analise_trabalho.adequacao e propõe tu o trabalho mais adequado ao que se vê.`;
 
 /* ---------------- validação/normalização da resposta ---------------- */
 const txt = (v: unknown, n = 600) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -97,6 +108,7 @@ function normalizar(r: Record<string, unknown>) {
   const passos = (v: unknown) => lista(v, (x) => { const p = txt(x.passo || x._, 160); return p ? { passo: p, detalhe: txt(x.detalhe, 600) } : null; }, 14);
   const insp = (r.inspecao_presencial || {}) as Record<string, unknown>;
   const area = (r.area_estimada_m2 || {}) as Record<string, unknown>;
+  const at = (r.analise_trabalho || {}) as Record<string, unknown>;
   const out = {
     superficie: {
       tipo: txt(sup.tipo, 60) || "indeterminado", material_provavel: txt(sup.material_provavel, 60) || "indeterminado",
@@ -119,6 +131,11 @@ function normalizar(r: Record<string, unknown>) {
     },
     materiais: lista(r.materiais, (x) => { const n = txt(x.nome || x._, 200); return n ? { etapa: ETAPAS.includes(String(x.etapa)) ? String(x.etapa) : "ferramentas", categoria: txt(x.categoria, 60), nome: n, finalidade: txt(x.finalidade, 200), superficie: txt(x.superficie, 120), unidade: txt(x.unidade, 20) || "un", rendimento_tipico: txt(x.rendimento_tipico, 120), observacoes: txt(x.observacoes, 300), alternativas: txt(x.alternativas, 200) } : null; }, 40),
     area_estimada_m2: { valor: Math.max(0, Number(area.valor) || 0), confianca: num01(area.confianca), nota: txt(area.nota, 200) },
+    analise_trabalho: {
+      entendimento: txt(at.entendimento, 500),
+      adequacao: ["adequado", "adequado_com_condicoes", "nao_recomendado", "sem_descricao"].includes(String(at.adequacao)) ? String(at.adequacao) : "sem_descricao",
+      avaliacao: txt(at.avaliacao, 900), trabalhos_previos: strs(at.trabalhos_previos, 10), pontos_atencao: strs(at.pontos_atencao, 10), sugestoes: strs(at.sugestoes, 8),
+    },
   };
   if (!out.resumo || (!out.problemas_visiveis.length && !out.plano.preparacao.length && !out.materiais.length)) throw new Error("resposta_incompleta");
   return out;
@@ -309,6 +326,7 @@ Deno.serve(async (req) => {
         `Projeto: ${txt(proj.nome, 120)}`, `Tipo de intervenção: ${txt(body.tipo || proj.tipo, 60) || "não indicado"}`,
         ...ims.map((im, i) => `Fotografia ${i + 1}: ${txt(im.tipo, 40) || "superfície"}${im.descricao ? " — " + txt(im.descricao, 200) : ""}`),
         ...Object.entries(resp).filter(([, v]) => v !== "" && v != null).slice(0, 12).map(([k, v]) => `${txt(k, 40)}: ${txt(String(v), 200)}`),
+        txt(body.descricao_trabalho, 1500) ? `TRABALHO QUE VAI SER FEITO NO IMÓVEL (descrito pelo profissional): ${txt(body.descricao_trabalho, 1500)}` : "Trabalho pretendido: não descrito.",
         body.observacoes ? `Observações do profissional: ${txt(body.observacoes, 1500)}` : "",
       ].filter(Boolean).join("\n");
       const ordem: string[] = (cfg.fornecedores || ["gemini", "openai", "openrouter"]).filter((f: string) => disponiveis()[f]);
@@ -332,7 +350,7 @@ Deno.serve(async (req) => {
       const p = PRECO_1M[forn] || [0, 0], custo = ((saida.tin || 0) * p[0] + (saida.tout || 0) * p[1]) / 1e6;
       const { data: dg, error: e1 } = await db.from("ia_diagnosticos").insert({
         projeto_id: pid, user_id: uid, resultado: norm, problemas_visiveis: norm.problemas_visiveis, hipoteses: norm.hipoteses,
-        confianca: norm.confianca_geral, observacoes: txt(body.observacoes, 1500), modelo_utilizado: saida.modelo, fornecedor: forn, imagens: ims.map((i) => i.id),
+        confianca: norm.confianca_geral, observacoes: txt(body.descricao_trabalho || body.observacoes, 1500), modelo_utilizado: saida.modelo, fornecedor: forn, imagens: ims.map((i) => i.id),
       }).select("id,created_at").single();
       if (e1) throw e1;
       await db.from("ia_planos_execucao").insert({ projeto_id: pid, diagnostico_id: dg.id, user_id: uid, etapas: norm.plano, recomendacoes: { avisos: norm.avisos_seguranca, inspecao: norm.inspecao_presencial } });

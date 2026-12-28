@@ -45,7 +45,7 @@
     defin:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
     painel:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
     mais:'<path d="M12 5v14M5 12h14"/>', fechar:'<path d="M6 6l12 12M18 6L6 18"/>', aviso:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
-    certo:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', seta:'<path d="M9 6l6 6-6 6"/>', lixo:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
+    certo:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', seta:'<path d="M9 6l6 6-6 6"/>', voltar:'<path d="M15 6l-6 6 6 6"/>', lixo:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
     copia:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
     arquivo:'<rect x="3.5" y="4" width="17" height="5" rx="1"/><path d="M5 9v10.5h14V9M10 13h4"/>', lapis:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
     plano:'<path d="M5 4h14v16H5z"/><path d="M8.5 8.5l1.5 1.5 3-3M8.5 14.5l1.5 1.5 3-3"/>', euro:'<path d="M17 6.5a6.5 6.5 0 1 0 0 11M4.5 10.5h9M4.5 13.5h9"/>',
@@ -215,7 +215,7 @@
   function listaGuardadas(){
     if (!M.proj.length) return '';
     return '<section class="iap-card iap-guardadas"><div class="iap-res-cab"><h4>' + ic('pasta') + ' Análises guardadas</h4><span class="iap-mut">' + M.proj.length + '</span></div><ul>' +
-      M.proj.map(function(p){ var loc = (p.dados || {}).local; return '<li><button type="button" data-iap="abrir-p" data-id="' + p.id + '"' + (p.id === M.recente ? ' class="nova"' : '') + '><span class="iap-g-ic">' + ic('ia') + '</span><span class="iap-g-t"><b>' + e(p.nome) + '</b><small>' + dataPt(p.created_at) + (loc && loc.nome ? ' · ' + e(String(loc.nome).split(',')[0]) : '') + '</small></span>' + (p.id === M.recente ? '<span class="iap-g-nova">Nova</span>' : '') + ic('seta') + '</button></li>'; }).join('') + '</ul></section>';
+      M.proj.map(function(p){ var loc = (p.dados || {}).local; return '<li><button type="button" class="iap-g-bt' + (p.id === M.recente ? ' nova' : '') + '" data-iap="abrir-p" data-id="' + p.id + '"><span class="iap-g-ic">' + ic('ia') + '</span><span class="iap-g-t"><b>' + e(p.nome || ('Análise de ' + dataPt(p.created_at))) + '</b><small>' + dataPt(p.created_at) + (loc && loc.nome ? ' · ' + e(String(loc.nome).split(',')[0]) : '') + '</small></span>' + (p.id === M.recente ? '<span class="iap-g-nova">Nova</span>' : '') + ic('seta') + '</button></li>'; }).join('') + '</ul></section>';
   }
   // localização da obra (passo 1): GPS do aparelho ou cidade escrita; o nome vem do OpenStreetMap
   async function locGps(){
@@ -310,7 +310,7 @@
     var cab = '<section class="iap-card iap-pcab"><div class="iap-pcab-t">' + seletor + (ob ? '<div class="iap-tags"><span class="iap-tag">Obra: ' + e(ob.nome) + '</span></div>' : '') + '</div>' +
       '<div class="iap-pcab-a"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="editar">' + ic('lapis') + 'Editar</button><button type="button" class="iap-bt iap-sec iap-mini iap-perigo" data-iap="eliminar">' + ic('lixo') + 'Eliminar</button></div></section>';
     var corpo = M.vista === 'plano' ? sPlano(P) : M.vista === 'materiais' ? sMat(P) : M.vista === 'lojas' ? painelLojas(P) : M.vista === 'relat' ? sRel(P) : sDiag(P);
-    pinta(cab + '<div class="iap-sub">' + corpo + '</div>');
+    pinta('<button type="button" class="iap-voltar" data-iap="voltar-lista">' + ic('voltar') + 'Voltar às análises</button>' + cab + '<div class="iap-sub">' + corpo + '</div>');
   }
   function semDiag(P){
     return '<div class="iap-vazio">' + ic('ia', 'grande') + '<p>Esta análise ainda não foi feita pela IA.</p>' + (P.imgs.length ? '<button type="button" class="iap-bt" data-iap="reanalisar">' + ic('ia') + 'Analisar as ' + P.imgs.length + ' fotografias</button>' : '<button type="button" class="iap-bt" data-iap="ir" data-v="novo">' + ic('camara') + 'Nova análise</button>') + '</div>';
@@ -756,6 +756,7 @@
     if (a === 'analisar-novo' || a === 'retry-novo') return analisarNovo();
     if (a === 'comprar'){ M.lojas = Object.assign({raio:10, local:''}, M.lojas || {}, {tipo: b.dataset.t || 'todas', dados: null, erro: null}); M.vista = 'lojas'; return vProjeto(); }
     if (a === 'cat'){ M.cat[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'lojatipo'){ M.lojas = M.lojas || {pid: M.pid, raio: 10, local: ''}; M.lojas.tipo = b.dataset.c; var Pl = M.cache[M.pid], lc = Pl && (Pl.p.dados || {}).local; if (M.lojas.dados || lc){ if (lc && (M.lojas.origemAnalise || !M.lojas.dados)) return procurarComLocal(lc); } } var y0 = window.scrollY; await vProjeto(); var cats = document.querySelector('#iap .iap-cats'); if (cats && y0 > cats.offsetTop) window.scrollTo(0, Math.max(0, cats.getBoundingClientRect().top + window.scrollY - 70)); return; }
+    if (a === 'voltar-lista'){ M.pid = null; M.cat = {}; M.vista = 'novo'; await abrir(); var gl = document.querySelector('#iap .iap-guardadas'); if (gl) gl.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
     if (a === 'concluir'){ avisar(b.dataset.v === 'lojas' ? 'Lista de materiais concluída. Veja onde comprar perto da obra.' : 'Plano concluído. Confirme agora os materiais.'); M.vista = b.dataset.v; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'video-ir'){ M.vista = 'relat'; M.cat.relat = 'video'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'abrir-p'){ M.pid = b.dataset.id; M.cat = {}; M.vista = 'analise'; window.scrollTo(0, 0); return vProjeto(); }

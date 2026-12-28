@@ -46,26 +46,26 @@
 <div class="abre" id="abre"><img src="icon-192.png" alt=""><b>Assistente MkonPay</b><small>A preparar…</small></div>
 <div id="guia" role="dialog" aria-modal="true" aria-labelledby="g-tit">
   <div class="gc">
-    <div class="top"><img src="icon-192.png?v=2" alt=""><div><h2 id="g-tit">Pôr o assistente no ecrã inicial</h2><p>Fica um ícone próprio no seu telemóvel. Toca nele e fala logo com o assistente.</p></div></div>
+    <div class="top"><img src="icon-192.png?v=3" alt=""><div><h2 id="g-tit">Pôr a assistente no ecrã inicial</h2><p>Fica um ícone próprio no seu telemóvel. Toca nele e fala logo com a assistente.</p></div></div>
     <button type="button" class="ja" id="g-ja">📲 Instalar agora</button>
     <div id="g-passos"></div>
-    <div class="ok" id="g-ok">✅ Pronto! O ícone do assistente já está no seu ecrã inicial.</div>
-    <button type="button" class="sai" id="g-sai">Continuar para o assistente</button>
+    <div class="ok" id="g-ok">✅ Pronto! O ícone da assistente já está no seu ecrã inicial.</div>
+    <button type="button" class="sai" id="g-sai">Continuar para a assistente</button>
     <div class="outros" id="g-outros"></div>
   </div>
 </div>
-<button id="inst" type="button">📲 Pôr o assistente no ecrã inicial</button>
-<iframe id="app" title="MkonPay com o assistente" src="../app/?assistente=1" allow="microphone; autoplay; clipboard-write"></iframe>
+<button id="inst" type="button">📲 Pôr a assistente no ecrã inicial</button>
+<iframe id="app" title="MkonPay com a assistente" src="../app/?assistente=1" allow="microphone; autoplay; clipboard-write"></iframe>
 <script>
-  // abre a app com o assistente em ecrã inteiro (a sessão é a mesma da app MkonPay neste aparelho)
+  // abre a app com a assistente em ecrã inteiro (a sessão é a mesma da app MkonPay neste aparelho)
   document.getElementById('app').addEventListener('load',function(){ setTimeout(function(){ var a=document.getElementById('abre'); a.style.opacity=0; setTimeout(function(){ a.remove(); },450); },500); });
-  // instalar como app própria (ícone do assistente no ecrã inicial)
+  // instalar como app própria (ícone da assistente no ecrã inicial)
   var pedido=null, bi=document.getElementById('inst'), guia=document.getElementById('guia'), ja=document.getElementById('g-ja');
   var ua=navigator.userAgent, IOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), AND=/Android/.test(ua);
   var DENTRO=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(ua), SAFARI=IOS&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua), SAMSUNG=/SamsungBrowser/.test(ua);
   var STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   var PASSOS={
-    android:'<h3>No Android (Chrome)</h3><ol><li>Toque no menu <kbd>⋮</kbd> no canto de cima, à direita.</li><li>Toque em <kbd>Adicionar ao ecrã principal</kbd> (pode aparecer como <kbd>Instalar app</kbd>).</li><li>Toque em <kbd>Instalar</kbd>. Se aparecer "Não é possível instalar esta app", escolha <kbd>Criar atalho</kbd> e depois <kbd>Adicionar</kbd>.</li><li>Confirme <kbd>Adicionar ao ecrã principal</kbd>. O ícone com o logótipo e o assistente aparece no ecrã.</li></ol>',
+    android:'<h3>No Android (Chrome)</h3><ol><li>Toque no menu <kbd>⋮</kbd> no canto de cima, à direita.</li><li>Toque em <kbd>Adicionar ao ecrã principal</kbd> (pode aparecer como <kbd>Instalar app</kbd>).</li><li>Toque em <kbd>Instalar</kbd>. Se aparecer "Não é possível instalar esta app", escolha <kbd>Criar atalho</kbd> e depois <kbd>Adicionar</kbd>.</li><li>Confirme <kbd>Adicionar ao ecrã principal</kbd>. O ícone com o logótipo e a assistente aparece no ecrã.</li></ol>',
     samsung:'<h3>No Samsung Internet</h3><ol><li>Toque no menu <kbd>☰</kbd> em baixo, à direita.</li><li>Toque em <kbd>Adicionar página a</kbd> → <kbd>Ecrã principal</kbd>.</li><li>Toque em <kbd>Adicionar</kbd>.</li></ol>',
     ios:'<h3>No iPhone (Safari)</h3><ol><li>Toque no botão <kbd>Partilhar</kbd> (o quadrado com a seta para cima), em baixo.</li><li>Deslize e toque em <kbd>Adicionar ao ecrã principal</kbd>.</li><li>Toque em <kbd>Adicionar</kbd>, em cima à direita.</li></ol>',
     pc:'<h3>No computador (Chrome ou Edge)</h3><ol><li>Na barra de endereço, clique no ícone <kbd>⊕ Instalar</kbd> à direita.</li><li>Ou no menu <kbd>⋮</kbd> → <kbd>Transmitir, guardar e partilhar</kbd> → <kbd>Instalar página como app</kbd>.</li><li>Clique em <kbd>Instalar</kbd>.</li></ol>'

@@ -5,6 +5,7 @@
 //   { acao: "estado" }                                                     → configuração, fornecedores disponíveis e uso de hoje
 //   { acao: "analisar", projeto_id, imagens[], tipo?, respostas?, observacoes? } → diagnóstico estruturado (validado e gravado)
 //   { acao: "lojas", lat?, lon?, local?, raio_km?, tipo? }                   → lojas reais perto (Google Places ou OpenStreetMap)
+//   { acao: "produtos", consultas: [{ id, q }] }                            → produtos reais à venda em Portugal (imagem, loja, preço)
 //
 // Fornecedores de IA (adaptadores; a ordem vem de ia_config.fornecedores; só entram os que têm chave):
 //   gemini      GEMINI_API_KEY        (modelo em ia_config.modelos.gemini, com reservas automáticas)
@@ -93,7 +94,8 @@ Regras obrigatórias:
 - Se a imagem não mostrar uma superfície de construção, diz isso no resumo, com confiança baixa, e não inventes problemas.
 - Analisa a imagem de forma real e completa: se for uma casa inteira ou uma fachada, observa todos os elementos visíveis (paredes, pinturas, rebocos, telhado, beirados, caleiras, caixilharia, varandas, muros, soleiras, sinais de humidade e fissuras) e indica em que zona da imagem está cada problema.
 - Se o profissional descrever o trabalho que vai fazer no imóvel, analisa essa descrição em "analise_trabalho": se é adequada ao que se vê, o que tem de ser feito antes, os riscos e as melhorias. O plano de execução e os materiais devem servir esse trabalho, sem deixar de tratar primeiro os problemas encontrados.
-- Se não houver descrição, usa "sem_descricao" em analise_trabalho.adequacao e propõe tu o trabalho mais adequado ao que se vê.`;
+- Se não houver descrição, usa "sem_descricao" em analise_trabalho.adequacao e propõe tu o trabalho mais adequado ao que se vê.
+- A lista de materiais deve cobrir TODA a análise e todo o plano: proteção, limpeza, reparação de cada problema encontrado, tratamento, primário, pintura e acabamento, e as ferramentas e EPI necessários. Cada nome de material deve ser o termo genérico com que o produto é vendido nas lojas portuguesas (ex.: "massa de reparação para fissuras", "solução anti-bolor", "tinta plástica mate interior", "rolo de pintura antigota 22 cm", "fita de pintor"), para que a app o possa pesquisar no mercado.`;
 
 /* ---------------- validação/normalização da resposta ---------------- */
 const txt = (v: unknown, n = 600) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -219,7 +221,7 @@ async function usoHoje(db: SupabaseClient, uid: string) {
   const { count } = await db.from("ia_uso").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("acao", "analisar").eq("ok", true).gte("created_at", ini.toISOString());
   return count || 0;
 }
-const disponiveis = (): Record<string, boolean> => ({ gemini: !!Deno.env.get("GEMINI_API_KEY"), openai: !!Deno.env.get("OPENAI_API_KEY"), openrouter: !!Deno.env.get("OPENROUTER_API_KEY"), google_places: !!Deno.env.get("GOOGLE_MAPS_API_KEY") });
+const disponiveis = (): Record<string, boolean> => ({ gemini: !!Deno.env.get("GEMINI_API_KEY"), openai: !!Deno.env.get("OPENAI_API_KEY"), openrouter: !!Deno.env.get("OPENROUTER_API_KEY"), google_places: !!Deno.env.get("GOOGLE_MAPS_API_KEY"), produtos_serpapi: !!Deno.env.get("SERPAPI_KEY") });
 const km = (a: number, b: number, c: number, d: number) => { const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
 /* ---------------- lojas ---------------- */
@@ -263,6 +265,18 @@ async function lojasGoogle(key: string, lat: number, lon: number, raio: number, 
     .filter((x: Loja) => x.nome).sort((a: Loja, b: Loja) => a.distancia_km - b.distancia_km);
 }
 
+/* ---------------- produtos reais à venda em Portugal (com imagem, marca, loja e preço da própria fonte) ---------------- */
+// SERPAPI_KEY: Google Shopping de Portugal (gl=pt, google.pt), com imagem, loja e preço de cada produto.
+// Sem esta chave não há imagens: a app mostra ligações de pesquisa nas lojas portuguesas (nada é inventado).
+type Produto = { titulo: string; imagem: string; loja: string; preco: string; link: string; fonte: string };
+async function produtosSerpapi(key: string, q: string): Promise<Produto[]> {
+  const r = await fetch("https://serpapi.com/search.json?" + new URLSearchParams({ engine: "google_shopping", q, gl: "pt", hl: "pt", google_domain: "google.pt", location: "Portugal", api_key: key }), { signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error("serpapi " + r.status);
+  const d = await r.json();
+  // deno-lint-ignore no-explicit-any
+  return (d.shopping_results || []).slice(0, 8).map((x: any) => ({ titulo: txt(x.title, 160), imagem: String(x.thumbnail || ""), loja: txt(x.source, 60), preco: txt(x.price, 30), link: String(x.product_link || x.link || ""), fonte: "Google Shopping" }))
+    .filter((x: Produto) => x.titulo && /^https:/.test(x.imagem));
+}
 /* ---------------- servidor ---------------- */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -299,6 +313,20 @@ Deno.serve(async (req) => {
       if (!lojas.length) { lojas = await lojasOSM(lat, lon, raio, tipo); fonte = "OpenStreetMap"; }
       await db.from("ia_uso").insert({ user_id: uid, acao: "lojas", fornecedor: fonte, ok: true });
       return json({ origem: { lat, lon, nome: ref }, fonte, lojas, aviso });
+    }
+
+    if (acao === "produtos") {
+      const consultas = (Array.isArray(body.consultas) ? body.consultas : []).slice(0, 10)
+        .map((c: { id?: unknown; q?: unknown }) => ({ id: txt(c?.id, 60), q: txt(c?.q, 120) })).filter((c: { id: string; q: string }) => c.id && c.q.length > 2);
+      const sk = Deno.env.get("SERPAPI_KEY");
+      if (!sk) return json({ fornecedor: null, resultados: {} });
+      const resultados: Record<string, Produto[]> = {}, erros: string[] = [];
+      await Promise.all(consultas.map(async (c: { id: string; q: string }) => {
+        try { resultados[c.id] = await produtosSerpapi(sk, c.q); }
+        catch (e) { erros.push(String(e).slice(0, 120)); resultados[c.id] = []; }
+      }));
+      await db.from("ia_uso").insert({ user_id: uid, acao: "produtos", fornecedor: "serpapi", ok: !erros.length || Object.values(resultados).some((r) => r.length), erro: erros.join(" | ").slice(0, 500) || null });
+      return json({ fornecedor: "Google Shopping", resultados });
     }
 
     if (acao === "analisar") {

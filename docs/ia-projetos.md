@@ -14,6 +14,7 @@ Módulo dentro da app (`app/index.html`, separador `iaproj`). O código do clien
 | `OPENAI_API_KEY` | alternativa de visão | opcional |
 | `OPENROUTER_API_KEY` | alternativa | opcional (sem créditos) |
 | `GOOGLE_MAPS_API_KEY` | lojas pelo Google Places | opcional; sem ela usa OpenStreetMap |
+| `SERPAPI_KEY` | imagens, marcas, lojas e preços de produtos reais à venda em Portugal (Google Shopping, gl=pt) | opcional; sem ela a app mostra ligações de pesquisa nas lojas portuguesas |
 
 ## Limites
 `ia_config.limites` define análises por dia por plano (teste 3, bronze 5, prata 15, ouro 40). O dono não tem limite. Só o dono altera `ia_config` (ecrã Configurações → Administração).

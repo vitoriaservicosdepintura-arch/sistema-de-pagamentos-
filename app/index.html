@@ -5975,7 +5975,7 @@ function crmLeadsHTML(){
     </div>
     <div class="crm-lista">${CRM.leads.map(l=>`<article class="crm-c est-lead-${l.estado||'novo'}">
       <div class="crm-c-top"><span class="crm-av lead">${esc((l.nome||'?').charAt(0).toUpperCase())}</span>
-        <div class="crm-c-n"><b>${esc(l.nome)}</b><small>${esc(l.contacto)} · ${l.origem==='chat'?'veio do assistente do site':esc(l.origem||'manual')} · ${crmDt(l.criado_em)}</small>${l.interesse?`<small>“${esc(l.interesse)}”</small>`:''}</div>
+        <div class="crm-c-n"><b>${esc(l.nome)}</b><small>${esc(l.contacto)} · ${l.origem==='chat'?'veio da assistente do site':esc(l.origem||'manual')} · ${crmDt(l.criado_em)}</small>${l.interesse?`<small>“${esc(l.interesse)}”</small>`:''}</div>
         <select data-lead-estado="${l.id}">${EST.map(([k,t])=>`<option value="${k}" ${(l.estado||'novo')===k?'selected':''}>${t}</option>`).join('')}</select></div>
       <div class="crm-c-acoes">${numWhats(l.contacto)?`<button type="button" class="nb crm-wa" data-act="crm-wa" data-lead="${l.id}">💬 WhatsApp</button>`:''}${/@/.test(l.contacto||'')?`<a class="nb" href="mailto:${esc(l.contacto)}?subject=${encodeURIComponent('MkonPay')}">✉️ Email</a>`:''}<button type="button" class="nb a-mal" data-act="lead-remover" data-id="${l.id}">🗑</button></div>
       <textarea class="crm-nota-in" data-lead-nota="${l.id}" rows="1" placeholder="📝 Nota">${esc(l.nota||'')}</textarea>
@@ -7242,7 +7242,7 @@ window.MK_API=(function(){
   }
   return {registarHoras, repetirSemana};
 })();
-(function(){ var s=document.createElement('script'); s.src='/assets/mk-assistente.js?v=23'; s.dataset.modo=E_DONO?'admin':'app'; document.body.appendChild(s); })();
+(function(){ var s=document.createElement('script'); s.src='/assets/mk-assistente.js?v=24'; s.dataset.modo=E_DONO?'admin':'app'; document.body.appendChild(s); })();
 </script>
 <script src="/assets/instalar.js?v=4" data-local="app" data-atraso="8000"></script>
 </body>

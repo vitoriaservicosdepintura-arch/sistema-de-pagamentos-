@@ -13,7 +13,7 @@
   var reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var BOAS = {
-    site: 'Olá! 😊 Sou o assistente do MkonPay. Em que posso ajudar? Posso explicar a app ou ajudar a escolher o plano certo.',
+    site: 'Olá! 😊 Sou a assistente do MkonPay. Em que posso ajudar? Posso explicar a app ou ajudar a escolher o plano certo.',
     app: 'Olá! 😊 Em que posso ajudar? Pergunte-me como fazer qualquer coisa no MkonPay. Também pode enviar uma fotografia do ecrã ou falar comigo por áudio.',
     admin: 'Olá! 😊 Em que posso ajudar? Posso explicar a Central de clientes, os planos, os pagamentos ou qualquer parte do sistema.'
   };
@@ -243,17 +243,17 @@
   var linkW = function(t){ return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t); };
   pilha.innerHTML = (MODO === 'app' ? '<a class="mka-whats" href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">' + ICON.whats + '</a>' : '')
     + '<div id="mka-robo" style="position:relative"><div class="mka-fala" id="mka-fala" role="status" aria-live="polite"></div>'
-    + (PESSOAL0 ? '' : '<button type="button" id="mka-esc" aria-label="Esconder o assistente" title="Esconder o assistente">✕</button>')
-    + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir o assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '<i class="mka-on" title="Online"></i></span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
+    + (PESSOAL0 ? '' : '<button type="button" id="mka-esc" aria-label="Esconder a assistente" title="Esconder a assistente">✕</button>')
+    + '<button type="button" id="mka-bt" aria-expanded="false" aria-controls="mka-painel" aria-label="Abrir a assistente"><span class="mka-fx" aria-hidden="true"><i></i><i></i><i></i></span><span class="mka-pes">' + robo() + '<i class="mka-on" title="Online"></i></span><span class="mka-rot">' + ICON.chat + 'Assistente</span></button></div>';
   var painel = document.createElement('div'); painel.id = 'mka-painel'; painel.className = 'mka' + (MODO !== 'site' ? ' mka-app-p' : '');
   painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente MkonPay'); painel.hidden = true;
   painel.innerHTML = '<div class="mka-topo"><div class="mka-av">' + robo() + '</div>'
     + '<div><b>Assistente MkonPay</b><small><i></i>Online</small></div>'
     + '<div class="mka-acoes">' + (MODO === 'app' ? '<a href="' + linkW('Olá! Sou cliente MkonPay e preciso de ajuda.') + '" target="_blank" rel="noopener" aria-label="Falar com uma pessoa no WhatsApp" title="Falar com uma pessoa">' + ICON.whats + '</a>' : '')
-    + (MODO !== 'site' ? '<button type="button" id="mka-ag" aria-pressed="false" aria-label="Modo agente: o assistente usa a app por si" title="Modo agente: o assistente usa a app por si">' + ICON.raio + '</button>' : '')
+    + (MODO !== 'site' ? '<button type="button" id="mka-ag" aria-pressed="false" aria-label="Modo agente: a assistente usa a app por si" title="Modo agente: a assistente usa a app por si">' + ICON.raio + '</button>' : '')
     + '<button type="button" id="mka-som" aria-pressed="false" aria-label="Responder em voz alta" title="Responder em voz alta">' + ICON.som + '</button>'
     + '<button type="button" id="mka-min" aria-label="Minimizar (continua a ouvir)" title="Minimizar — continua a ouvir">' + ICON.min + '</button>'
-    + '<button type="button" id="mka-fechar" aria-label="Fechar o assistente">✕</button></div>'
+    + '<button type="button" id="mka-fechar" aria-label="Fechar a assistente">✕</button></div>'
     + '<div class="mka-ola" id="mka-ola">Olá! Em que posso ajudar? 😊</div></div>'
     + '<div class="mka-agbar" id="mka-agbar" hidden>⚡ Modo agente ligado — peça e eu faço na app por si</div>'
     + '<div id="mka-msgs" aria-live="polite"></div>'
@@ -303,7 +303,7 @@
     if (local) mostra(local);
     var desistiu = false, aparelho = function(){ if (desistiu) return; desistiu = true; if (!local) mostra(BOAS[MODO] || BOAS.site); if (!vozAparelho(local || BOAS[MODO] || BOAS.site, avAtivo(), lg, fim)) fim(); };
     if (local && nuvemOff()){ aparelho(); return; }
-    var tempoS = setTimeout(aparelho, 3500);
+    var tempoS = setTimeout(aparelho, 7000);
     fetch(URL_IA, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({saudacao: {nome: nome, periodo: p, de_novo: !!deNovo}, idioma: pt ? null : {code: IDIOMA.code, nome: IDIOMA.nome}})})
       .then(function(r){ return r.json(); })
       .then(function(d){
@@ -321,7 +321,7 @@
       .catch(function(){ clearTimeout(tempoS); marcaNuvemOff(); aparelho(); });
   }
 
-  /* ---------- notificações da app: o assistente lê-as na hora ---------- */
+  /* ---------- notificações da app: a assistente lê-as na hora ---------- */
   var avisosFila = [], avisosVistos = {};
   function vigiarAvisos(){
     if (MODO === 'site' || !window.MutationObserver) return;
@@ -405,7 +405,7 @@
     var depois = function(){ if (c.faz) c.faz(); if (aoFim && !c.fecha) aoFim(); };
     if (c.fecha || !falarCurto(c.txt, depois)) { if (!c.fecha) depois(); else setTimeout(depois, 700); }
   }
-  // frases curtas com a voz do assistente, guardadas no aparelho depois da 1.ª vez
+  // frases curtas com a voz da assistente, guardadas no aparelho depois da 1.ª vez
   var CURTAS_K = 'mka_curtas_v2';
   function falarCurto(t, fim){
     if (!falar && !modoVoz) return false;
@@ -444,7 +444,7 @@
     guarda();
   }
 
-  /* ---------- instalar o assistente no ecrã inicial (cartão no chat) ---------- */
+  /* ---------- instalar a assistente no ecrã inicial (cartão no chat) ---------- */
   var INST_K = 'mka_inst_cartao';
   function instalado(){ try { return matchMedia('(display-mode: standalone)').matches || (window.top !== window && window.top.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
   function instalarAssistente(){
@@ -458,7 +458,7 @@
     var velho = msgs.querySelector('.mka-inst'); if (velho) velho.remove();
     var d = document.createElement('div'); d.className = 'mka-m mka-inst';
     d.innerHTML = '<img src="' + new URL('../assistente/icon-192.png?v=2', location.href).href + '" alt="">'
-      + '<div><b>Ter o assistente no ecrã inicial</b><small>Um ícone só do assistente no seu telemóvel: toca e fala comigo logo, e eu lembro-o das coisas na hora.</small>'
+      + '<div><b>Ter a assistente no ecrã inicial</b><small>Um ícone só da assistente no seu telemóvel: toca e fala comigo logo, e eu lembro-o das coisas na hora.</small>'
       + '<div class="bt"><button type="button" class="s">📲 Instalar no ecrã inicial</button><button type="button" class="n">Agora não</button></div></div>';
     d.querySelector('.s').addEventListener('click', instalarAssistente);
     d.querySelector('.n').addEventListener('click', function(){ localStorage.setItem(INST_K, '1'); d.remove(); });
@@ -539,14 +539,14 @@
     if (modoVoz){ fala.classList.add('on', 'fixa'); fala.textContent = estadoV === 'ouve' ? '🎙️ Continuo a ouvir…' : estadoV === 'fala' ? '🔊 A falar…' : '⏳ A pensar…'; }
     else falaBalao('Estou aqui em baixo 😊 Toque para voltar.', 2500);
   }
-  // esconder o assistente no telemóvel: some o boneco e fica só uma aba pequena na borda direita para o trazer de volta
+  // esconder a assistente no telemóvel: some o boneco e fica só uma aba pequena na borda direita para o trazer de volta
   var volta = null;
   function esconder(){
     if (!painel.hidden) fechar();
     pilha.classList.add('oculto'); try{ localStorage.setItem('mka_oculto', '1'); }catch(e){}
     if (!volta){
       volta = document.createElement('button'); volta.type = 'button'; volta.id = 'mka-volta'; volta.className = 'mka';
-      volta.setAttribute('aria-label', 'Mostrar o assistente'); volta.title = 'Mostrar o assistente'; volta.innerHTML = ICON.chat;
+      volta.setAttribute('aria-label', 'Mostrar a assistente'); volta.title = 'Mostrar a assistente'; volta.innerHTML = ICON.chat;
       volta.addEventListener('click', function(){ mostrarAssistente(true); });
       document.body.appendChild(volta);
     }
@@ -697,7 +697,7 @@
     return cache[nome];
   }
   function emPt(){ return !(window.IDIOMA && IDIOMA.code && IDIOMA.code !== 'pt'); }
-  // voz do aparelho só como recurso e só masculina (nunca a voz feminina por omissão)
+  // voz do aparelho só como recurso; a assistente é mulher: prefere sempre uma voz feminina
   function vozAparelho(texto, av, lang, fim){
     if (!window.speechSynthesis){ if (fim) fim(); return false; }
     var vs = speechSynthesis.getVoices(), L = (lang || 'pt').slice(0, 2);
@@ -705,7 +705,8 @@
       try{ speechSynthesis.addEventListener('voiceschanged', seg, {once: true}); }catch(e){} setTimeout(seg, 1200); return true; }
     var daL = vs.filter(function(x){ return x.lang.replace('_', '-').slice(0, 2).toLowerCase() === L; });
     var pref = L === 'pt' ? daL.filter(function(x){ return /pt.PT/i.test(x.lang.replace('_', '-')); }).concat(daL) : daL;
-    var v = pref.find(function(x){ return /duarte|daniel|ant[oó]nio|jorge|diogo|male|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric|pmj|jmn|ptd|-x-.*m.?-/i.test(x.name); }) || pref[0];
+    var masc = /duarte|daniel|ant[oó]nio|jorge|diogo|\bmale|mascul|homem|thiago|fabio|felipe|ricardo|joão|joao|guy|davis|ryan|eric|pmj|jmn|ptd/i;
+    var v = pref.find(function(x){ return /joana|raquel|catarina|helena|in[eê]s|maria|luciana|francisca|fernanda|female|feminin|mulher|zira|samantha|sfs|jfb|afs/i.test(x.name); }) || pref.find(function(x){ return !masc.test(x.name); }) || pref[0];
     try{ pararVoz(); var u = new SpeechSynthesisUtterance(texto.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\*/g, '')); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = L === 'pt' ? 'pt-PT' : (lang || 'en'); u.rate = 1.07; u.pitch = 1.05;
       u.onstart = function(){ avFala = av; av.fala = true; sint = 1; }; u.onend = function(){ av.fala = false; sint = 0; if (fim) fim(); }; speechSynthesis.speak(u); return true; }catch(e){ if (fim) fim(); return false; }
   }
@@ -775,7 +776,7 @@
     var escBt = document.getElementById('mka-esc');
     if (escBt) escBt.addEventListener('click', function(e){ e.stopPropagation(); esconder(); });
     try{ if (!PESSOAL0 && localStorage.getItem('mka_oculto') === '1' && matchMedia('(max-width:899px)').matches) esconder(); }catch(e){}
-    // um aviso novo com o assistente escondido acende um ponto vermelho na aba
+    // um aviso novo com a assistente escondida acende um ponto vermelho na aba
     new MutationObserver(function(){ if (volta) volta.classList.toggle('aviso', bt.hasAttribute('data-n')); }).observe(bt, {attributes: true, attributeFilter: ['data-n']});
     document.getElementById('mka-fechar').addEventListener('click', fechar);
     addEventListener('keydown', function(e){ if (e.key === 'Escape' && !painel.hidden) fechar(); });
@@ -837,8 +838,8 @@
     // animação de despedida: o avatar salta, as faíscas piscam e agradece em voz alta
     pararVoz(); audioCtx();
     if (!reduzir){ classeTemp(bt.querySelector('.mka-pes'), 'salta', 900); classeTemp(bt.querySelector('.mka-fx'), 'on', 1600); }
-    falaBalao('Obrigado! Estou sempre à disposição 😊', 3600);
-    dizer('obg', 'Obrigado! Estou sempre à disposição', robBt);
+    falaBalao('Obrigada! Estou sempre à disposição 😊', 3600);
+    dizer('obg', 'Obrigada! Estou sempre à disposição', robBt);
   }
 
   function bolha(role, texto, img){
@@ -894,8 +895,8 @@
     var aparelho = function(){ estado.textContent = ''; if (modoVoz) vozEstado('fala', 'A falar…'); if (!vozAparelho(t, avAtivo(), lg, acabou)) acabou(); };
     if (!token || Date.now() < nuvemOff){ aparelho(); return; }
     if (!modoVoz) estado.textContent = '🔊 A preparar a voz…'; else vozEstado('pensa', 'A preparar a resposta…');
-    // a voz da nuvem tem 3 s para chegar; se não chegar, fala logo com a voz do telemóvel (sem esperar)
-    var desistiu = false, tempo = setTimeout(function(){ if (meu !== pedidoVoz) return; desistiu = true; aparelho(); }, 3000);
+    // a voz da nuvem (Gemini, voz Leda) tem 9 s para chegar; se não chegar, fala com a voz do telemóvel
+    var desistiu = false, tempo = setTimeout(function(){ if (meu !== pedidoVoz) return; desistiu = true; aparelho(); }, 9000);
     fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tts: t, token: token, pt: emPt(), lang: lg})})
       .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; return d; }); })
       .then(paraBuffer)
@@ -994,7 +995,7 @@
     bt.classList.remove('vivo', 'fala'); if (mini){ fala.classList.remove('fixa'); falaBalao('Conversa por voz terminada.', 2000); }
   }
 
-  /* imagens do ecrã que o assistente mostra */
+  /* imagens do ecrã que a assistente mostra */
   function zoom(src, leg){
     var z = document.createElement('div'); z.className = 'mka-zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', leg || 'Imagem');
     var im = document.createElement('img'); im.src = src; im.alt = leg || ''; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Fechar';
@@ -1008,7 +1009,7 @@
     el.appendChild(w); msgs.scrollTop = msgs.scrollHeight;
   }
 
-  /* ---------- modo agente: o assistente usa a app pelo utilizador ---------- */
+  /* ---------- modo agente: a assistente usa a app pelo utilizador ---------- */
   var REFS = [], rondas = 0;
   var PERIGO = /apagar|eliminar|excluir|remover|limpar tudo|repor|pagar|pago|marcar como pago|j[áa] paguei|aprovar|suspender|sair|terminar sess|cancelar (a )?conta|substituir|enviar ao cliente|enviar no whatsapp/i;
   function visivel(el){

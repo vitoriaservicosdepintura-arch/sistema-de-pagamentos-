@@ -18,7 +18,7 @@
   var GRAV = {baixa:'Baixa', media:'Média', alta:'Alta'};
 
   // estado do módulo (memória da página)
-  var M = {vista:'novo', pid:null, cfg:null, proj:[], cache:{}, novo:null, lojas:null, iniciado:false, prod:{}};
+  var M = {vista:'novo', pid:null, cfg:null, proj:[], cache:{}, novo:null, lojas:null, iniciado:false, prod:{}, cat:{}};
 
   /* ---------------- utilitários ---------------- */
   var e = function(s){ return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -113,11 +113,39 @@
     ['novo','Nova análise','camara'], ['analise','Análise da IA','lupa'], ['plano','Plano de execução','plano'],
     ['materiais','Materiais','balde'], ['lojas','Onde comprar','mapa'], ['relat','Relatório','doc']
   ];
+  function contadores(){
+    var P = M.pid ? M.cache[M.pid] : null, c = {};
+    if (P && P.diags[0]){ var R = P.diags[0].resultado || {}; c.analise = (R.problemas_visiveis || []).length; c.plano = ((R.plano || {}).preparacao || []).length + ((R.plano || {}).tratamento || []).length + ((R.analise_trabalho || {}).trabalhos_previos || []).length + 3; c.materiais = matsAtuais(P).length; }
+    if (M.lojas && M.lojas.dados && M.lojas.pid === M.pid) c.lojas = M.lojas.dados.lojas.length;
+    if (P && P.rels) c.relat = P.rels.length || null;
+    return c;
+  }
   function moldura(corpo){
-    var nav = NAV.map(function(n){ return '<button type="button" class="iap-nv' + (M.vista === n[0] ? ' on' : '') + '" data-iap="ir" data-v="' + n[0] + '">' + ic(n[2]) + '<span>' + n[1] + '</span></button>'; }).join('');
-    return '<div class="iap"><div class="iap-cab"><div class="iap-tit">' + ic('ia', 'grande') + '<div><h2>IA Projetos</h2><p>Fotografe o imóvel, descreva o trabalho e receba a análise, o plano, os materiais e onde comprar</p></div></div>' +
+    var c = contadores();
+    var nav = NAV.map(function(n){ var b = c[n[0]]; return '<button type="button" class="iap-nv' + (M.vista === n[0] ? ' on' : '') + '" data-iap="ir" data-v="' + n[0] + '">' + ic(n[2]) + '<span>' + n[1] + '</span>' + (b ? '<em class="iap-badge">' + b + '</em>' : '') + '</button>'; }).join('');
+    return '<div class="iap"><div class="iap-cab"><div class="iap-tit">' + ic('ia', 'grande') + '<div><h2>IA Projetos</h2><p>Localização, fotografias, análise da IA, plano, materiais e onde comprar</p></div></div>' +
       (M.cfg && M.cfg.limite_dia != null ? '<span class="iap-quota" title="Análises por dia no seu plano">' + M.cfg.usados_hoje + ' / ' + M.cfg.limite_dia + ' análises hoje</span>' : '') +
-      '</div><nav class="iap-nav" aria-label="IA Projetos">' + nav + '</nav><div class="iap-corpo">' + corpo + '</div></div>';
+      '</div><div class="iap-shell"><nav class="iap-nav" aria-label="IA Projetos">' + nav + '</nav><div class="iap-corpo">' + corpo + '</div>' + resumoLateral() + '</div></div>';
+  }
+  // painel lateral (computador) com o resumo da obra; no telemóvel aparece dobrado no topo de cada secção
+  function resumoLateral(){
+    var P = M.pid && M.vista !== 'novo' ? M.cache[M.pid] : null;
+    if (!P || !P.diags[0]) return '';
+    var R = P.diags[0].resultado || {}, su = R.superficie || {}, T = R.analise_trabalho || {}, ad = ADEQ[T.adequacao] || ADEQ.sem_descricao, loc = (P.p.dados || {}).local;
+    var altas = (R.problemas_visiveis || []).filter(function(x){ return x.gravidade === 'alta'; }).length, area = R.area_estimada_m2 || {};
+    var linhas = '<dl class="iap-rl">' +
+      '<dt>' + ic('mapa') + 'Local</dt><dd>' + (loc && loc.nome ? e(loc.nome) : '<span class="iap-mut">sem localização</span>') + '</dd>' +
+      '<dt>' + ic('alvo') + 'Área estimada</dt><dd>' + (area.valor ? '≈ ' + n2(area.valor, 1) + ' m² <small>(' + pct(area.confianca) + ')</small>' : '—') + '</dd>' +
+      '<dt>' + ic('lupa') + 'Estado</dt><dd>' + e(String(su.estado_geral || '—').replace('_', ' ')) + '</dd>' +
+      '<dt>' + ic('aviso') + 'Problemas</dt><dd>' + (R.problemas_visiveis || []).length + (altas ? ' <span class="iap-grav g-alta">' + altas + ' alta</span>' : '') + '</dd>' +
+      '<dt>' + ic('plano') + 'Trabalho</dt><dd><span class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</span></dd>' +
+      '<dt>' + ic('balde') + 'Materiais</dt><dd>' + matsAtuais(P).length + ' itens</dd></dl>';
+    return '<aside class="iap-lat" aria-label="Resumo da obra"><details' + (window.innerWidth >= 1000 ? ' open' : '') + '><summary>' + ic('painel') + 'Resumo da obra</summary>' + linhas +
+      '<div class="iap-acoes"><button type="button" class="iap-bt iap-mini" data-iap="ir" data-v="materiais">' + ic('balde') + 'Ver materiais</button><button type="button" class="iap-bt iap-sec iap-mini" data-iap="ir" data-v="lojas">' + ic('mapa') + 'Onde comprar</button></div></details></aside>';
+  }
+  // seletor de categorias (chips) — só a categoria escolhida aparece
+  function seletor(chave, itens, atual){
+    return '<div class="iap-cats" role="tablist">' + itens.map(function(i){ return '<button type="button" role="tab" aria-selected="' + (i[0] === atual) + '" class="iap-cat' + (i[0] === atual ? ' on' : '') + (i[3] ? ' destaque-' + i[3] : '') + '" data-iap="cat" data-k="' + chave + '" data-c="' + i[0] + '">' + e(i[1]) + (i[2] != null && i[2] !== '' ? '<em>' + i[2] + '</em>' : '') + '</button>'; }).join('') + '</div>';
   }
   // redesenha o módulo; tira primeiro o foco de um campo (o "blur" dispararia outro "change" a meio da troca)
   var aPintar = false;
@@ -150,21 +178,64 @@
   /* ---------------- 1. Nova análise: fotografias + descrição do trabalho ---------------- */
   function obrasApp(){ try{ return (S.obras || []).map(function(o){ return {id: o.id, nome: o.nome || 'Obra', cliente: o.cliente || '', estado: o.estado}; }); }catch(x){ return []; } }
   function vNovo(){
-    if (!M.novo) M.novo = {fotos:[], desc:'', nome:'', obra:''};
+    if (!M.novo) M.novo = {passo: 1, loc: null, fotos: [], desc: '', nome: '', obra: ''};
     var N = M.novo, max = (M.cfg && M.cfg.max_imagens) || 6, semIA = M.cfg && M.cfg.fornecedores && !M.cfg.fornecedores.length;
-    pinta('<section class="iap-card"><h4>' + ic('camara') + ' Fotografias do imóvel</h4>' +
-      '<p class="iap-mut">Tire ou escolha até ' + max + ' fotografias: uma parede, uma divisão, a fachada ou a casa inteira. Com boa luz e de frente, a análise fica melhor.</p>' +
-      '<div class="iap-fotobts"><label class="iap-fotobt iap-fb-cam">' + ic('camara') + '<b>Tirar fotografia</b><small>Abre a câmara</small><input type="file" accept="image/*" capture="environment" data-iap-foto hidden></label>' +
-      '<label class="iap-fotobt iap-fb-gal">' + ic('galeria') + '<b>Escolher da galeria</b><small>Uma ou várias fotos</small><input type="file" accept="image/*" multiple data-iap-foto hidden></label></div>' +
-      (N.fotos.length ? '<div class="iap-fotos">' + N.fotos.map(function(f, i){ return '<figure class="iap-foto"><img src="' + f.url + '" alt="Fotografia ' + (i + 1) + '"><button type="button" class="iap-x" data-iap="foto-x" data-i="' + i + '" aria-label="Retirar fotografia">' + ic('fechar') + '</button>' +
-        '<select data-iap-ft="' + i + '" aria-label="O que mostra a fotografia ' + (i + 1) + '">' + FOTO_T.map(function(t){ return '<option value="' + t[0] + '"' + (f.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></figure>'; }).join('') + '</div>' : '') +
-      '</section>' +
-      '<section class="iap-card"><h4>' + ic('lapis') + ' O que vai ser feito no imóvel</h4>' +
-      '<label class="iap-larga">Descrição breve do trabalho<textarea data-iap-n="desc" rows="4" maxlength="1500" placeholder="Ex.: Pintar a fachada de branco e as janelas de cinzento, reparar as fissuras e tratar a humidade junto ao chão.">' + e(N.desc) + '</textarea></label>' +
-      '<p class="iap-mut s">A IA analisa as fotografias e também esta descrição: diz se o trabalho é adequado ao que vê, o que tem de ser feito antes e os cuidados a ter.</p>' +
-      '<div class="iap-campos col2"><label>Nome (opcional)<input data-iap-n="nome" value="' + e(N.nome) + '" placeholder="Ex.: Moradia Rua das Flores" maxlength="120"></label>' +
-      '<label>Associar a uma obra (opcional)<select data-iap-n="obra"><option value="">Sem obra</option>' + obrasApp().filter(function(o){ return o.estado !== 'concluida' || o.id === N.obra; }).map(function(o){ return '<option value="' + e(o.id) + '"' + (N.obra === o.id ? ' selected' : '') + '>' + e(o.nome) + (o.cliente ? ' · ' + e(o.cliente) : '') + '</option>'; }).join('') + '</select></label></div>' +
-      '<div class="iap-pe"><span class="iap-mut">' + N.fotos.length + ' de ' + max + ' fotografias</span><button type="button" class="iap-bt" data-iap="analisar-novo"' + (N.fotos.length && !semIA ? '' : ' disabled') + '>' + ic('ia') + 'Analisar com IA</button></div></section>' + avisoCfg());
+    var passos = [['Localização da obra', 'mapa'], ['Fotografias e trabalho', 'camara'], ['Análise da IA', 'ia']];
+    var barraPassos = '<ol class="iap-passos grande">' + passos.map(function(p, i){ var n = i + 1; return '<li class="' + (N.passo === n ? 'on' : N.passo > n ? 'ok' : '') + '"><span>' + (N.passo > n ? ic('certo') : n) + '</span>' + p[0] + '</li>'; }).join('') + '</ol>';
+    var corpo;
+    if (N.passo === 1){
+      var L = N.locEstado || {};
+      corpo = '<section class="iap-card"><h4>' + ic('mapa') + ' 1. Onde fica a obra?</h4><p class="iap-mut">A localização serve para procurar as lojas mais perto que vendem os materiais da análise.</p>' +
+        '<div class="iap-fotobts"><button type="button" class="iap-fotobt iap-fb-cam" data-iap="loc-gps">' + ic('alvo') + '<b>Usar a minha localização</b><small>GPS do telemóvel</small></button>' +
+        '<div class="iap-fotobt iap-fb-gal iap-fb-cidade">' + ic('lupa') + '<b>Escrever a cidade</b><input data-iap-loc="txt" value="' + e(N.locTxt || '') + '" placeholder="Cidade ou código postal" aria-label="Cidade ou código postal"><button type="button" class="iap-bt iap-mini" data-iap="loc-cidade">Confirmar</button></div></div>' +
+        (L.aCarregar ? '<div class="iap-vazio pq"><span class="iap-roda"></span><p>A obter a localização…</p></div>' : '') +
+        (L.semGPS ? ajudaGPS(L.semGPS).replace('https://mkonpay.vercel.app/app/#ia-lojas', 'https://mkonpay.vercel.app/app/#ia-nova') : '') +
+        (L.erro ? erroBox(L.erro) : '') +
+        (N.loc ? '<div class="iap-ok-box">' + ic('certo') + '<div><b>Localização da obra</b><span>' + e(N.loc.nome || 'A sua posição atual') + '</span></div></div>' : '') +
+        '<div class="iap-pe"><button type="button" class="iap-link" data-iap="passo-n" data-p="2">Continuar sem localização</button><button type="button" class="iap-bt" data-iap="passo-n" data-p="2"' + (N.loc ? '' : ' disabled') + '>Continuar' + ic('seta') + '</button></div></section>';
+    } else {
+      corpo = '<section class="iap-card"><h4>' + ic('camara') + ' 2. Fotografias do imóvel</h4>' +
+        '<p class="iap-mut">Tire ou escolha até ' + max + ' fotografias: uma parede, uma divisão, a fachada ou a casa inteira. Inclua uma porta ou janela na foto: ajuda a IA a medir a área.</p>' +
+        '<div class="iap-fotobts"><label class="iap-fotobt iap-fb-cam">' + ic('camara') + '<b>Tirar fotografia</b><small>Abre a câmara</small><input type="file" accept="image/*" capture="environment" data-iap-foto hidden></label>' +
+        '<label class="iap-fotobt iap-fb-gal">' + ic('galeria') + '<b>Escolher da galeria</b><small>Uma ou várias fotos</small><input type="file" accept="image/*" multiple data-iap-foto hidden></label></div>' +
+        (N.fotos.length ? '<div class="iap-fotos">' + N.fotos.map(function(f, i){ return '<figure class="iap-foto"><img src="' + f.url + '" alt="Fotografia ' + (i + 1) + '"><button type="button" class="iap-x" data-iap="foto-x" data-i="' + i + '" aria-label="Retirar fotografia">' + ic('fechar') + '</button>' +
+          '<select data-iap-ft="' + i + '" aria-label="O que mostra a fotografia ' + (i + 1) + '">' + FOTO_T.map(function(t){ return '<option value="' + t[0] + '"' + (f.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></figure>'; }).join('') + '</div>' : '') +
+        '</section>' +
+        '<section class="iap-card"><h4>' + ic('lapis') + ' O que vai ser feito no imóvel</h4>' +
+        '<label class="iap-larga">Descrição breve do trabalho<textarea data-iap-n="desc" rows="4" maxlength="1500" placeholder="Ex.: Pintar a fachada de branco e as janelas de cinzento, reparar as fissuras e tratar a humidade junto ao chão.">' + e(N.desc) + '</textarea></label>' +
+        '<p class="iap-mut s">A IA analisa as fotografias e esta descrição, mede a área aproximada e sugere a quantidade e o tamanho das embalagens.</p>' +
+        '<div class="iap-campos col2"><label>Nome (opcional)<input data-iap-n="nome" value="' + e(N.nome) + '" placeholder="Ex.: Moradia Rua das Flores" maxlength="120"></label>' +
+        '<label>Associar a uma obra (opcional)<select data-iap-n="obra"><option value="">Sem obra</option>' + obrasApp().filter(function(o){ return o.estado !== 'concluida' || o.id === N.obra; }).map(function(o){ return '<option value="' + e(o.id) + '"' + (N.obra === o.id ? ' selected' : '') + '>' + e(o.nome) + (o.cliente ? ' · ' + e(o.cliente) : '') + '</option>'; }).join('') + '</select></label></div>' +
+        (N.loc ? '<p class="iap-mut s">' + ic('mapa') + ' Obra em ' + e(N.loc.nome || 'posição atual') + ' · <button type="button" class="iap-link" data-iap="passo-n" data-p="1">mudar</button></p>' : '') +
+        '<div class="iap-pe"><button type="button" class="iap-bt iap-sec" data-iap="passo-n" data-p="1">Voltar</button><span class="iap-mut">' + N.fotos.length + ' de ' + max + ' fotos</span><button type="button" class="iap-bt" data-iap="analisar-novo"' + (N.fotos.length && !semIA ? '' : ' disabled') + '>' + ic('ia') + 'Analisar com IA</button></div></section>';
+    }
+    pinta('<div class="iap-wizard">' + barraPassos + corpo + avisoCfg() + '</div>');
+  }
+  // localização da obra (passo 1): GPS do aparelho ou cidade escrita; o nome vem do OpenStreetMap
+  async function locGps(){
+    var N = M.novo; N.locEstado = {aCarregar: true}; vNovo();
+    if (!navigator.geolocation){ N.locEstado = {semGPS: 'sem'}; return vNovo(); }
+    try{
+      var pos = await obterPosicao(), lat = pos.coords.latitude, lon = pos.coords.longitude, nome = '';
+      try{ var r = await pedirJSON('https://nominatim.openstreetmap.org/reverse?' + new URLSearchParams({lat: lat, lon: lon, format: 'json', zoom: '14', 'accept-language': 'pt'}), 8000); var a = (r && r.address) || {}; nome = [a.village || a.town || a.city_district || a.suburb, a.city || a.municipality].filter(Boolean).filter(function(v, i, s){ return s.indexOf(v) === i; }).join(', '); }catch(x){}
+      N.loc = {lat: lat, lon: lon, nome: nome || 'Posição atual', modo: 'gps'}; N.locEstado = {};
+    }catch(x){ N.locEstado = {semGPS: x && x.code === 1 ? 'negada' : x && x.code === 2 ? 'desligada' : 'tempo'}; }
+    vNovo();
+  }
+  async function locCidade(){
+    var N = M.novo, t = String(N.locTxt || '').trim();
+    if (!t){ N.locEstado = {erro: 'Escreva a cidade ou o código postal.'}; return vNovo(); }
+    N.locEstado = {aCarregar: true}; vNovo();
+    try{
+      var g = await pedirJSON('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q: t, format: 'json', limit: '1', countrycodes: 'pt,es', 'accept-language': 'pt'}), 10000);
+      if (!g || !g[0]) throw new Error('Não encontrei "' + t + '". Experimente o nome da cidade ou o código postal completo (ex.: 4700-000).');
+      N.loc = {lat: Number(g[0].lat), lon: Number(g[0].lon), nome: String(g[0].display_name || t).split(',').slice(0, 2).join(','), modo: 'cidade'}; N.locEstado = {};
+    }catch(x){
+      // sem acesso direto ao mapa: guarda o texto e o servidor procura depois
+      if (/Não encontrei/.test(x.message)) N.locEstado = {erro: x.message};
+      else { N.loc = {local: t, nome: t, modo: 'cidade'}; N.locEstado = {}; }
+    }
+    vNovo();
   }
 
   // cria a análise, envia as fotografias e pede a análise (cada etapa mostra o seu estado real)
@@ -179,7 +250,7 @@
     try{
       if (!N.pid){
         var nome = (N.nome || N.desc.split(/[.\n]/)[0] || 'Análise de ' + new Date().toLocaleDateString('pt-PT')).trim().slice(0, 120);
-        var p = await q(c.from('ia_projetos').insert({nome: nome, estado: 'em_analise', obra_id: N.obra || null, descricao: N.desc || null, dados: {}}).select().single());
+        var p = await q(c.from('ia_projetos').insert({nome: nome, estado: 'em_analise', obra_id: N.obra || null, descricao: N.desc || null, dados: N.loc ? {local: N.loc} : {}}).select().single());
         N.pid = p.id;
       }
       for (var i = 0; i < N.fotos.length; i++){
@@ -215,7 +286,8 @@
     if (M.cfg){ M.cfg.usados_hoje = d.usados_hoje; M.cfg.limite_dia = d.limite_dia; }
     delete M.cache[pid]; await carregarProjeto(pid, true); await carregarProjetos();
     st.fim = 'ok'; pintaAnalise(st);
-    M.pid = pid; M.vista = 'analise';
+    M.pid = pid; M.vista = 'analise'; M.cat = {};
+    try{ var Pn = M.cache[pid]; if (Pn){ carregarProdutos(Pn); lojasAuto(Pn, true); } }catch(x){ console.warn(x); }
     setTimeout(function(){ abrir(); }, 600);
   }
 
@@ -242,56 +314,72 @@
 
   function sDiag(P){
     var d = P.diags[0]; if (!d) return galeria(P) + semDiag(P);
-    var R = d.resultado || {}, su = R.superficie || {}, T = R.analise_trabalho || {};
-    var probs = (R.problemas_visiveis || []).map(function(x){ return '<li><span class="iap-grav g-' + x.gravidade + '">' + (GRAV[x.gravidade] || x.gravidade) + '</span><div><b>' + e(x.problema) + '</b>' + (x.imagem ? ' <small>(foto ' + x.imagem + ')</small>' : '') + '<p>' + e(x.descricao) + (x.localizacao ? ' <small>· ' + e(x.localizacao) + '</small>' : '') + '</p></div></li>'; }).join('');
-    var hips = (R.hipoteses || []).map(function(h){ return '<li><div class="iap-hip-t"><b>' + e(h.hipotese) + '</b>' + barra(h.confianca) + '</div><p>' + e(h.fundamento) + '</p>' + (h.como_confirmar ? '<p class="iap-mut"><b>Como confirmar:</b> ' + e(h.como_confirmar) + '</p>' : '') + '</li>'; }).join('');
+    var R = d.resultado || {}, su = R.superficie || {}, T = R.analise_trabalho || {}, ad = ADEQ[T.adequacao] || ADEQ.sem_descricao;
+    var probs = R.problemas_visiveis || [], hipo = R.hipoteses || [], avisos = (R.avisos_seguranca || []).length + ((R.inspecao_presencial || {}).recomendada ? 1 : 0);
+    var conf = (R.informacao_a_confirmar || []).length + (R.perguntas || []).length + (R.fotografias_adicionais || []).length;
+    var altas = probs.filter(function(x){ return x.gravidade === 'alta'; }).length;
+    var cats = [['resumo', 'Resumo'], ['trabalho', 'Trabalho a fazer', '', ad[1] === 'nao' ? 'mal' : ad[1] === 'ok' ? 'bom' : 'cond'], ['problemas', 'Problemas', probs.length, altas ? 'mal' : ''], ['causas', 'Causas', hipo.length], ['avisos', 'Avisos', avisos || '', avisos ? 'cond' : ''], ['confirmar', 'A confirmar', conf || ''], ['fotos', 'Fotografias', P.imgs.length]];
+    var c = M.cat.analise || 'resumo';
     var lst = function(t, a){ return a && a.length ? '<h5>' + t + '</h5><ul class="iap-pontos">' + a.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : ''; };
-    var insp = R.inspecao_presencial || {}, ad = ADEQ[T.adequacao] || ADEQ.sem_descricao;
-    return galeria(P) +
-      '<section class="iap-card"><div class="iap-res-cab"><h4>Resumo da análise</h4><span class="iap-mut">' + horaPt(d.created_at) + '</span></div>' +
-      '<div class="iap-sup"><span><small>Superfície</small><b>' + e(su.tipo) + '</b></span><span><small>Material provável</small><b>' + e(su.material_provavel) + '</b></span><span><small>Local</small><b>' + e(su.interior_exterior) + '</b></span><span><small>Estado aparente</small><b>' + e(String(su.estado_geral || '').replace('_', ' ')) + '</b></span><span><small>Confiança</small><b>' + pct(R.confianca_geral) + '</b></span></div>' +
-      '<p class="iap-resumo">' + e(R.resumo) + '</p></section>' +
-      '<section class="iap-card iap-trab"><div class="iap-res-cab"><h4>Trabalho a fazer no imóvel</h4><span class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</span></div>' +
-      (P.p.descricao ? '<p class="iap-desc"><small>O que descreveu</small>' + e(P.p.descricao) + '</p>' : '') +
-      (T.entendimento ? '<p><b>A IA entendeu:</b> ' + e(T.entendimento) + '</p>' : '') + (T.avaliacao ? '<p>' + e(T.avaliacao) + '</p>' : '') +
-      lst('Fazer antes', T.trabalhos_previos) + lst('Pontos de atenção', T.pontos_atencao) + lst('Sugestões', T.sugestoes) + '</section>' +
-      (insp.recomendada ? '<div class="iap-alerta">' + ic('aviso') + '<div><b>Inspeção presencial recomendada</b><p>' + e(insp.motivo) + '</p></div></div>' : '') +
-      ((R.avisos_seguranca || []).length ? '<div class="iap-alerta suave">' + ic('aviso') + '<div><b>Avisos técnicos e de segurança</b><ul>' + R.avisos_seguranca.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul></div></div>' : '') +
-      '<div class="iap-2col"><section class="iap-card"><h4>Problemas visíveis</h4>' + (probs ? '<ul class="iap-probs">' + probs + '</ul>' : '<p class="iap-mut">Nenhum problema visível identificado.</p>') + '</section>' +
-      '<section class="iap-card"><h4>Causas possíveis e confiança</h4>' + (hips ? '<ul class="iap-hips">' + hips + '</ul>' : '<p class="iap-mut">Sem hipóteses.</p>') + '</section></div>' +
-      ((R.informacao_a_confirmar || []).length || (R.perguntas || []).length || (R.fotografias_adicionais || []).length ? '<section class="iap-card"><h4>A confirmar</h4>' + lst('Informação em falta', R.informacao_a_confirmar) + lst('Perguntas da IA', R.perguntas) + lst('Fotografias que ajudariam', R.fotografias_adicionais) + '</section>' : '') +
-      '<section class="iap-card"><h4>Analisar de novo</h4><label class="iap-larga">Respostas ou mais pormenores sobre o trabalho<textarea data-iap-n="reobs" rows="3" maxlength="1500" placeholder="Responda às perguntas ou acrescente informação…"></textarea></label><div class="iap-acoes"><label class="iap-bt iap-sec">' + ic('camara') + 'Juntar fotografias<input type="file" accept="image/*" multiple data-iap-mais hidden></label><button type="button" class="iap-bt" data-iap="reanalisar">' + ic('ia') + 'Analisar de novo</button></div></section>' +
-      '<p class="iap-nota">A IA Projetos é uma ferramenta de apoio técnico: não substitui uma inspeção presencial. Uma fotografia não permite identificar com certeza problemas ocultos nem a origem de humidades.</p>';
+    var corpo = '';
+    if (c === 'resumo') corpo = '<section class="iap-card destaque"><div class="iap-res-cab"><h4>Resumo da análise</h4><span class="iap-mut">' + horaPt(d.created_at) + '</span></div>' +
+      '<div class="iap-sup"><span><small>Superfície</small><b>' + e(su.tipo) + '</b></span><span><small>Material provável</small><b>' + e(su.material_provavel) + '</b></span><span><small>Local</small><b>' + e(su.interior_exterior) + '</b></span><span><small>Estado aparente</small><b>' + e(String(su.estado_geral || '').replace('_', ' ')) + '</b></span><span><small>Área estimada</small><b>' + ((R.area_estimada_m2 || {}).valor ? '≈ ' + n2(R.area_estimada_m2.valor, 1) + ' m²' : '—') + '</b></span><span><small>Confiança</small><b>' + pct(R.confianca_geral) + '</b></span></div>' +
+      '<p class="iap-resumo">' + e(R.resumo) + '</p>' + ((R.area_estimada_m2 || {}).nota ? '<p class="iap-mut s">Área: ' + e(R.area_estimada_m2.nota) + '</p>' : '') +
+      '<div class="iap-atalhos"><button type="button" class="iap-atalho" data-iap="cat" data-k="analise" data-c="problemas">' + ic('aviso') + '<b>' + probs.length + '</b><span>problemas visíveis</span></button><button type="button" class="iap-atalho" data-iap="cat" data-k="analise" data-c="trabalho">' + ic('plano') + '<b class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</b><span>o seu trabalho</span></button><button type="button" class="iap-atalho" data-iap="ir" data-v="materiais">' + ic('balde') + '<b>' + matsAtuais(P).length + '</b><span>materiais sugeridos</span></button></div></section>';
+    else if (c === 'trabalho') corpo = '<section class="iap-card iap-trab"><div class="iap-res-cab"><h4>Trabalho a fazer no imóvel</h4><span class="iap-adeq a-' + ad[1] + '">' + ad[0] + '</span></div>' +
+      (P.p.descricao ? '<p class="iap-desc"><small>O que descreveu</small>' + e(P.p.descricao) + '</p>' : '') + (T.entendimento ? '<p><b>A IA entendeu:</b> ' + e(T.entendimento) + '</p>' : '') + (T.avaliacao ? '<p>' + e(T.avaliacao) + '</p>' : '') +
+      lst('Fazer antes', T.trabalhos_previos) + lst('Pontos de atenção', T.pontos_atencao) + lst('Sugestões', T.sugestoes) + '</section>';
+    else if (c === 'problemas') corpo = '<section class="iap-card"><h4>Problemas visíveis</h4>' + (probs.length ? '<ul class="iap-probs">' + probs.map(function(x){ return '<li><span class="iap-grav g-' + x.gravidade + '">' + (GRAV[x.gravidade] || x.gravidade) + '</span><div><b>' + e(x.problema) + '</b>' + (x.imagem ? ' <small>(foto ' + x.imagem + ')</small>' : '') + '<p>' + e(x.descricao) + (x.localizacao ? ' <small>· ' + e(x.localizacao) + '</small>' : '') + '</p></div></li>'; }).join('') + '</ul>' : '<p class="iap-mut">Nenhum problema visível identificado.</p>') + '</section>';
+    else if (c === 'causas') corpo = '<section class="iap-card"><h4>Causas possíveis e confiança</h4>' + (hipo.length ? '<ul class="iap-hips">' + hipo.map(function(h){ return '<li><div class="iap-hip-t"><b>' + e(h.hipotese) + '</b>' + barra(h.confianca) + '</div><p>' + e(h.fundamento) + '</p>' + (h.como_confirmar ? '<p class="iap-mut"><b>Como confirmar:</b> ' + e(h.como_confirmar) + '</p>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="iap-mut">Sem hipóteses.</p>') + '</section>';
+    else if (c === 'avisos'){ var insp = R.inspecao_presencial || {}; corpo = (insp.recomendada ? '<div class="iap-alerta">' + ic('aviso') + '<div><b>Inspeção presencial recomendada</b><p>' + e(insp.motivo) + '</p></div></div>' : '') + ((R.avisos_seguranca || []).length ? '<div class="iap-alerta suave">' + ic('aviso') + '<div><b>Avisos técnicos e de segurança</b><ul>' + R.avisos_seguranca.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul></div></div>' : '') || '<p class="iap-mut">Sem avisos.</p>'; }
+    else if (c === 'confirmar') corpo = '<section class="iap-card"><h4>A confirmar</h4>' + (lst('Informação em falta', R.informacao_a_confirmar) + lst('Perguntas da IA', R.perguntas) + lst('Fotografias que ajudariam', R.fotografias_adicionais) || '<p class="iap-mut">Nada a confirmar.</p>') +
+      '<label class="iap-larga">Respostas ou mais pormenores<textarea data-iap-n="reobs" rows="3" maxlength="1500" placeholder="Responda às perguntas ou acrescente informação…"></textarea></label><div class="iap-acoes"><label class="iap-bt iap-sec">' + ic('camara') + 'Juntar fotografias<input type="file" accept="image/*" multiple data-iap-mais hidden></label><button type="button" class="iap-bt" data-iap="reanalisar">' + ic('ia') + 'Analisar de novo</button></div></section>';
+    else corpo = galeria(P);
+    return seletor('analise', cats, c) + corpo + '<p class="iap-nota">A IA Projetos é uma ferramenta de apoio técnico: não substitui uma inspeção presencial.</p>';
   }
   function sPlano(P){
     var d = P.diags[0]; if (!d) return semDiag(P);
     var R = d.resultado || {}, pl = R.plano || {}, pr = pl.primario || {}, pi = pl.pintura || {}, T = R.analise_trabalho || {};
-    var passos = function(a){ return a && a.length ? '<ol class="iap-ol">' + a.map(function(x){ return '<li><b>' + e(x.passo) + '</b>' + (x.detalhe ? '<p>' + e(x.detalhe) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="iap-mut">Sem passos indicados.</p>'; };
-    return ((T.trabalhos_previos || []).length ? '<section class="iap-card"><h4>1. Antes de começar</h4><ol class="iap-ol">' + T.trabalhos_previos.map(function(x){ return '<li><b>' + e(x) + '</b></li>'; }).join('') + '</ol></section>' : '') +
-      '<section class="iap-card"><h4>2. Preparação da superfície</h4>' + passos(pl.preparacao) + '</section>' +
-      '<section class="iap-card"><h4>3. Tratamento</h4>' + passos(pl.tratamento) + '</section>' +
-      '<section class="iap-card"><h4>4. Primário</h4><p><b>' + (pr.necessario ? 'Necessário' : 'Não indicado como necessário') + '</b>' + (pr.tipo ? ': ' + e(pr.tipo) : '') + '</p>' + (pr.motivo ? '<p>' + e(pr.motivo) + '</p>' : '') + (pr.condicoes ? '<p class="iap-mut"><b>Condições:</b> ' + e(pr.condicoes) + '</p>' : '') + '</section>' +
-      '<section class="iap-card"><h4>5. Pintura e acabamento</h4><div class="iap-sup"><span><small>Tipo de tinta</small><b>' + e(pi.tipo_tinta) + '</b></span><span><small>Acabamento</small><b>' + e(pi.acabamento) + '</b></span><span><small>Demãos estimadas</small><b>' + (pi.demaos || '—') + '</b></span></div>' +
-      '<p><b>Secagem:</b> ' + e(pi.secagem) + '</p>' + (pi.condicoes ? '<p><b>Condições de aplicação:</b> ' + e(pi.condicoes) + '</p>' : '') + ((pi.ferramentas || []).length ? '<p><b>Ferramentas:</b> ' + pi.ferramentas.map(e).join(', ') + '</p>' : '') + '</section>' +
-      '<section class="iap-card"><h4>6. Resultado esperado</h4><p>' + e(pl.resultado_esperado || '—') + '</p></section>' +
+    var passos = function(a){ return a && a.length ? '<ol class="iap-ol">' + a.map(function(x){ return '<li><b>' + e(x.passo) + '</b>' + (x.detalhe ? '<p>' + e(x.detalhe) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="iap-mut">Sem passos indicados nesta fase.</p>'; };
+    var fases = [];
+    if ((T.trabalhos_previos || []).length) fases.push(['antes', 'Antes de começar', T.trabalhos_previos.length, '<ol class="iap-ol">' + T.trabalhos_previos.map(function(x){ return '<li><b>' + e(x) + '</b></li>'; }).join('') + '</ol>']);
+    fases.push(['prep', 'Preparação', (pl.preparacao || []).length, passos(pl.preparacao)]);
+    fases.push(['trat', 'Tratamento', (pl.tratamento || []).length, passos(pl.tratamento)]);
+    fases.push(['prim', 'Primário', pr.necessario ? 1 : '', '<p><b>' + (pr.necessario ? 'Necessário' : 'Não indicado como necessário') + '</b>' + (pr.tipo ? ': ' + e(pr.tipo) : '') + '</p>' + (pr.motivo ? '<p>' + e(pr.motivo) + '</p>' : '') + (pr.condicoes ? '<p class="iap-mut"><b>Condições:</b> ' + e(pr.condicoes) + '</p>' : '')]);
+    fases.push(['pint', 'Pintura', pi.demaos ? pi.demaos + '×' : '', '<div class="iap-sup"><span><small>Tipo de tinta</small><b>' + e(pi.tipo_tinta) + '</b></span><span><small>Acabamento</small><b>' + e(pi.acabamento) + '</b></span><span><small>Demãos</small><b>' + (pi.demaos || '—') + '</b></span></div><p><b>Secagem:</b> ' + e(pi.secagem) + '</p>' + (pi.condicoes ? '<p><b>Condições de aplicação:</b> ' + e(pi.condicoes) + '</p>' : '') + ((pi.ferramentas || []).length ? '<p><b>Ferramentas:</b> ' + pi.ferramentas.map(e).join(', ') + '</p>' : '')]);
+    fases.push(['res', 'Resultado', '', '<p>' + e(pl.resultado_esperado || '—') + '</p>']);
+    var c = M.cat.plano && fases.some(function(f){ return f[0] === M.cat.plano; }) ? M.cat.plano : fases[0][0], i = fases.findIndex(function(f){ return f[0] === c; }), f = fases[i];
+    return seletor('plano', fases.map(function(x, k){ return [x[0], (k + 1) + '. ' + x[1], x[2]]; }), c) +
+      '<section class="iap-card destaque"><div class="iap-res-cab"><h4>' + (i + 1) + '. ' + f[1] + '</h4><span class="iap-mut">fase ' + (i + 1) + ' de ' + fases.length + '</span></div>' + f[3] +
+      '<div class="iap-pe">' + (i > 0 ? '<button type="button" class="iap-bt iap-sec" data-iap="cat" data-k="plano" data-c="' + fases[i - 1][0] + '">Anterior</button>' : '<span></span>') + (i < fases.length - 1 ? '<button type="button" class="iap-bt" data-iap="cat" data-k="plano" data-c="' + fases[i + 1][0] + '">Seguinte: ' + fases[i + 1][1] + ic('seta') + '</button>' : '<button type="button" class="iap-bt" data-iap="ir" data-v="materiais">' + ic('balde') + 'Ver materiais</button>') + '</div></section>' +
       '<p class="iap-nota">Respeite sempre as fichas técnicas e de segurança dos fabricantes e as condições reais do suporte.</p>';
   }
   var ORDEM_ETAPAS = ['protecao','limpeza','reparacao','tratamento','primario','pintura','ferramentas'];
   var LOJA_DE = {pintura:'tintas', primario:'tintas', tratamento:'tintas', ferramentas:'ferramentas', protecao:'construcao', limpeza:'construcao', reparacao:'construcao'};
+  function sugestaoIA(P, m){
+    var R = (P.diags[0] || {}).resultado || {}, lista = R.materiais || [];
+    var x = lista[m.ordem] && lista[m.ordem].nome === m.nome ? lista[m.ordem] : lista.find(function(y){ return y.nome === m.nome; });
+    return x || {};
+  }
   function sMat(P){
     var mats = matsAtuais(P); if (!P.diags[0] && !mats.length) return semDiag(P);
     var grupos = {};
     mats.forEach(function(m){ (grupos[m.etapa || 'ferramentas'] = grupos[m.etapa || 'ferramentas'] || []).push(m); });
+    var cats = ORDEM_ETAPAS.filter(function(k){ return grupos[k]; });
+    var c = M.cat.mat && grupos[M.cat.mat] ? M.cat.mat : cats[0];
     setTimeout(function(){ carregarProdutos(P); }, 0);
-    return '<p class="iap-mut">Materiais escolhidos pela IA para toda a análise. Em cada um vê produtos reais à venda em Portugal, de várias marcas, e pode procurar onde comprar perto de si. Confirme sempre a compatibilidade com o suporte na ficha técnica.</p>' + avisoProdutos(P) +
-      ORDEM_ETAPAS.filter(function(k){ return grupos[k]; }).map(function(k){ return '<section class="iap-card"><div class="iap-res-cab"><h4>' + ETAPA_N[k] + '</h4><button type="button" class="iap-bt iap-sec iap-mini" data-iap="comprar" data-t="' + LOJA_DE[k] + '">' + ic('mapa') + 'Onde comprar</button></div><div class="iap-mats">' + grupos[k].map(cartaoMat).join('') + '</div></section>'; }).join('') +
-      '<section class="iap-card"><h4>Acrescentar produto</h4><div class="iap-campos col3"><label>Nome<input data-iap-nm="nome" maxlength="200" placeholder="Ex.: fita de pintor 48 mm"></label><label>Etapa<select data-iap-nm="etapa">' + ORDEM_ETAPAS.map(function(k){ return '<option value="' + k + '">' + ETAPA_N[k] + '</option>'; }).join('') + '</select></label><label>Unidade<input data-iap-nm="unidade" value="un" maxlength="20"></label></div><div class="iap-acoes"><button type="button" class="iap-bt iap-sec" data-iap="mat-novo">' + ic('mais') + 'Acrescentar</button></div></section>';
+    var area = ((P.diags[0] || {}).resultado || {}).area_estimada_m2 || {};
+    return '<div class="iap-info-l">' + ic('ia') + '<span>A IA mediu ' + (area.valor ? '<b>≈ ' + n2(area.valor, 1) + ' m²</b>' : 'a área') + ' e sugere a quantidade e a embalagem de cada material. Só precisa de ajustar a quantidade.</span></div>' + avisoProdutos(P) +
+      seletor('mat', cats.map(function(k){ return [k, ETAPA_N[k], grupos[k].length]; }), c) +
+      '<section class="iap-card destaque"><div class="iap-res-cab"><h4>' + ETAPA_N[c] + '</h4><button type="button" class="iap-bt iap-sec iap-mini" data-iap="comprar" data-t="' + LOJA_DE[c] + '">' + ic('mapa') + 'Lojas perto</button></div><div class="iap-mats">' + grupos[c].map(function(m){ return cartaoMat(m, P); }).join('') + '</div></section>';
   }
-  function cartaoMat(m){
-    return '<article class="iap-mat"><div class="iap-mat-t"><b>' + e(m.nome) + '</b><button type="button" class="iap-x s" data-iap="mat-x" data-id="' + m.id + '" aria-label="Retirar ' + e(m.nome) + '">' + ic('lixo') + '</button></div>' +
-      (m.categoria ? '<span class="iap-tag">' + e(m.categoria) + '</span>' : '') + (m.finalidade ? '<p>' + e(m.finalidade) + '</p>' : '') +
-      '<dl>' + (m.superficie ? '<dt>Superfície</dt><dd>' + e(m.superficie) + '</dd>' : '') + (m.rendimento ? '<dt>Rendimento</dt><dd>' + e(m.rendimento) + '</dd>' : '') + (m.alternativas ? '<dt>Alternativas</dt><dd>' + e(m.alternativas) + '</dd>' : '') + (m.observacoes ? '<dt>Notas</dt><dd>' + e(m.observacoes) + '</dd>' : '') + '</dl>' +
-      '<div class="iap-mat-q"><label>Quantidade<input type="number" inputmode="decimal" min="0" step="0.1" data-iap-mq="' + m.id + '" value="' + (m.quantidade == null ? '' : m.quantidade) + '" placeholder="opcional"></label><span>' + e(m.unidade || 'un') + '</span></div>' +
+  function cartaoMat(m, P){
+    var s = sugestaoIA(P || M.cache[M.pid] || {diags: []}, m), passo = /^(l|kg)$/i.test(m.unidade || '') ? 0.5 : 1;
+    return '<article class="iap-mat"><div class="iap-mat-t"><b>' + e(m.nome) + '</b>' + (m.categoria ? '<span class="iap-tag">' + e(m.categoria) + '</span>' : '') + '</div>' +
+      (m.finalidade ? '<p>' + e(m.finalidade) + '</p>' : '') +
+      (s.embalagem_sugerida || s.quantidade_sugerida ? '<div class="iap-sug">' + ic('ia') + '<div><b>Sugestão da IA: ' + e(s.embalagem_sugerida || (n2(s.quantidade_sugerida) + ' ' + (m.unidade || ''))) + '</b>' + (s.base_calculo ? '<small>' + e(s.base_calculo) + '</small>' : '') + '</div></div>' : '') +
+      '<div class="iap-qtd"><span>Quantidade</span><div class="iap-step"><button type="button" data-iap="qtd" data-id="' + m.id + '" data-d="-' + passo + '" aria-label="Menos">−</button><input type="number" inputmode="decimal" min="0" step="' + passo + '" data-iap-mq="' + m.id + '" value="' + (m.quantidade == null ? '' : m.quantidade) + '" placeholder="0" aria-label="Quantidade de ' + e(m.nome) + '"><button type="button" data-iap="qtd" data-id="' + m.id + '" data-d="' + passo + '" aria-label="Mais">+</button></div><em>' + e(m.unidade || 'un') + '</em></div>' +
+      (m.rendimento ? '<p class="iap-mut s">Rendimento típico: ' + e(m.rendimento) + '</p>' : '') +
       blocoProdutos(m) + '</article>';
   }
 
@@ -342,7 +430,9 @@
   /* ---------------- onde comprar: lojas reais perto ---------------- */
   var TIPO_LOJA = [['todas','Todas'],['construcao','Materiais de construção'],['tintas','Tintas'],['ferramentas','Ferramentas']];
   function painelLojas(P){
+    if (P) lojasAuto(P, false);
     var L = M.lojas || {tipo:'todas', raio:10, local:''};
+    var locA = P && (P.p.dados || {}).local;
     var mats = P ? matsAtuais(P) : [];
     var res = '';
     if (L.aCarregar) res = '<div class="iap-vazio"><span class="iap-roda"></span><p>A procurar lojas…</p></div>';
@@ -356,15 +446,30 @@
           return '<li><div><b>' + e(l.nome) + '</b><small>' + e(l.morada || 'Morada não indicada na fonte') + '</small>' + (l.telefone ? '<small>Tel.: ' + e(l.telefone) + '</small>' : '') + '</div><span class="iap-dist">' + n2(l.distancia_km, 1) + ' km</span><div class="iap-lj-a"><a class="iap-bt iap-mini" href="' + rota + '" target="_blank" rel="noopener">' + ic('rota') + 'Como chegar</a><a class="iap-bt iap-sec iap-mini" href="' + mapa + '" target="_blank" rel="noopener">' + ic('mapa') + 'Ver no mapa</a>' + (tel ? '<a class="iap-bt iap-sec iap-mini" href="tel:' + tel + '">Ligar</a>' : '') + (l.site ? '<a class="iap-bt iap-sec iap-mini" href="' + e(/^https?:/.test(l.site) ? l.site : 'https://' + l.site) + '" target="_blank" rel="noopener">' + ic('globo') + 'Site</a>' : '') + '</div></li>'; }).join('') + '</ul>' : '<p class="iap-mut">Não foram encontradas lojas nesta distância. Aumente a distância ou pesquise outra localidade.</p>');
     }
     return (mats.length ? '<section class="iap-card"><h4>' + ic('balde') + ' Lista de compras desta análise</h4><ul class="iap-compras">' + mats.map(function(m){ return '<li><span>' + e(m.nome) + '</span><small>' + (m.quantidade == null ? (ETAPA_N[m.etapa] || '') : n2(m.quantidade) + ' ' + e(m.unidade || '')) + '</small></li>'; }).join('') + '</ul></section>' : '') +
-      '<section class="iap-card"><h4>' + ic('mapa') + ' Lojas perto de si</h4><div class="iap-campos col3"><label>Localidade ou código postal<input data-iap-l="local" value="' + e(L.local || '') + '" placeholder="Ex.: Braga ou 4700-000"></label>' +
-      '<label>Tipo de loja<select data-iap-l="tipo">' + TIPO_LOJA.map(function(t){ return '<option value="' + t[0] + '"' + (L.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>' +
+      '<section class="iap-card"><h4>' + ic('mapa') + ' Lojas perto ' + (locA && L.origemAnalise ? 'da obra' : 'de si') + '</h4>' + (locA ? '<div class="iap-ok-box pq">' + ic('mapa') + '<div><b>Localização da obra</b><span>' + e(locA.nome || 'posição guardada') + '</span></div><button type="button" class="iap-bt iap-sec iap-mini" data-iap="lojas-obra">Procurar aqui</button></div>' : '') + seletor('lojatipo', TIPO_LOJA.map(function(t){ return [t[0], t[1]]; }), L.tipo || 'todas') + '<div class="iap-campos col2"><label>Localidade ou código postal<input data-iap-l="local" value="' + e(L.local || '') + '" placeholder="Ex.: Braga ou 4700-000"></label>' +
       '<label>Distância<select data-iap-l="raio">' + [3, 5, 10, 20, 30].map(function(r){ return '<option value="' + r + '"' + (Number(L.raio) === r ? ' selected' : '') + '>até ' + r + ' km</option>'; }).join('') + '</select></label></div>' +
       '<div class="iap-acoes"><button type="button" class="iap-bt" data-iap="lojas-gps">' + ic('mapa') + 'Usar a minha localização</button><button type="button" class="iap-bt iap-sec" data-iap="lojas-local">' + ic('lupa') + 'Pesquisar localidade</button></div>' +
       '<p class="iap-mut s">A localização só é pedida quando toca em "Usar a minha localização", é usada só para procurar as lojas no OpenStreetMap e não fica guardada.</p></section>' + res;
   }
+  // procura sozinha a partir da localização guardada na análise (uma vez por análise)
+  function lojasAuto(P, forcar){
+    var pid = P.p.id, loc = (P.p.dados || {}).local;
+    if (M.lojas && M.lojas.pid === pid && !forcar) return;
+    M.lojas = {pid: pid, tipo: (M.lojas && M.lojas.tipo) || 'todas', raio: 10, local: loc && loc.local ? loc.local : ''};
+    if (loc) setTimeout(function(){ procurarComLocal(loc); }, 0);
+  }
+  async function procurarComLocal(loc){
+    var L = M.lojas; if (!L) return;
+    var pedido = {tipo: L.tipo, raio_km: L.raio};
+    if (loc.lat != null){ pedido.lat = loc.lat; pedido.lon = loc.lon; } else pedido.local = loc.local || loc.nome;
+    L.aCarregar = true; L.erro = null; L.semGPS = null; L.origemAnalise = true; if (M.vista === 'lojas') vProjeto();
+    try{ L.dados = await lojasNoAparelho(pedido); if (loc.nome) L.dados.origem.nome = loc.nome; }
+    catch(x){ try{ L.dados = await chamar('lojas', pedido); }catch(y){ L.erro = (x && x.utilizador) ? x.message : y.message; L.dados = null; } }
+    L.aCarregar = false; if (M.vista === 'lojas') vProjeto();
+  }
   async function procurarLojas(gps){
-    M.lojas = M.lojas || {tipo:'todas', raio:10, local:''};
-    var L = M.lojas, pedido = {tipo: L.tipo, raio_km: L.raio};
+    M.lojas = M.lojas || {pid: M.pid, tipo:'todas', raio:10, local:''};
+    var L = M.lojas, pedido = {tipo: L.tipo, raio_km: L.raio}; L.origemAnalise = false;
     if (gps){
       L.semGPS = null;
       if (!navigator.geolocation){ L.semGPS = 'sem'; L.erro = null; return vProjeto(); }
@@ -513,7 +618,8 @@
       // 8–10. materiais, quantidades e custos
       var mats = matsAtuais(P);
       tit('Materiais e produtos');
-      mats.forEach(function(m){ pto((ETAPA_N[m.etapa] || '') + ': ' + m.nome + (m.quantidade == null ? '' : ' — ' + n2(m.quantidade) + ' ' + (m.unidade || '')) + (m.finalidade ? '. ' + m.finalidade : '') + (m.rendimento ? ' (rendimento: ' + m.rendimento + ')' : '')); });
+      var areaR = (R.area_estimada_m2 || {}); if (areaR.valor) par('Área estimada pela IA: ≈ ' + n2(areaR.valor, 1) + ' m² (' + pct(areaR.confianca) + ' de confiança). ' + (areaR.nota || ''), {c: CINZA, s: 9});
+      mats.forEach(function(m){ var sg = sugestaoIA(P, m); pto((ETAPA_N[m.etapa] || '') + ': ' + m.nome + (m.quantidade == null ? '' : ' — ' + n2(m.quantidade) + ' ' + (m.unidade || '')) + (sg.embalagem_sugerida ? ' (sugestão: ' + sg.embalagem_sugerida + ')' : '') + (m.finalidade ? '. ' + m.finalidade : '')); });
       // 11. observações e limitações
       tit('Observações e limitações');
       par('Este relatório resulta de uma análise assistida por inteligência artificial a fotografias e não substitui uma inspeção presencial. Uma fotografia não permite identificar com certeza problemas ocultos, a origem de humidades ou infiltrações, nem a natureza estrutural de fissuras. Não pinte sobre humidade, bolor, sais ou infiltrações sem investigar e resolver a causa. Siga as fichas técnicas e de segurança dos fabricantes, use os equipamentos de proteção adequados e não misture produtos químicos de limpeza. As quantidades são estimativas a confirmar no local.', {s: 9, c: CINZA});
@@ -550,6 +656,12 @@
     if (a === 'foto-x'){ var f = M.novo.fotos.splice(Number(b.dataset.i), 1)[0]; if (f && f.url) URL.revokeObjectURL(f.url); return vNovo(); }
     if (a === 'analisar-novo' || a === 'retry-novo') return analisarNovo();
     if (a === 'comprar'){ M.lojas = Object.assign({raio:10, local:''}, M.lojas || {}, {tipo: b.dataset.t || 'todas', dados: null, erro: null}); M.vista = 'lojas'; return vProjeto(); }
+    if (a === 'cat'){ M.cat[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'lojatipo'){ M.lojas = M.lojas || {pid: M.pid, raio: 10, local: ''}; M.lojas.tipo = b.dataset.c; var Pl = M.cache[M.pid], lc = Pl && (Pl.p.dados || {}).local; if (M.lojas.dados || lc){ if (lc && (M.lojas.origemAnalise || !M.lojas.dados)) return procurarComLocal(lc); } } var y0 = window.scrollY; await vProjeto(); var cats = document.querySelector('#iap .iap-cats'); if (cats && y0 > cats.offsetTop) window.scrollTo(0, Math.max(0, cats.getBoundingClientRect().top + window.scrollY - 70)); return; }
+    if (a === 'passo-n'){ M.novo.passo = Number(b.dataset.p); return vNovo(); }
+    if (a === 'loc-gps') return locGps();
+    if (a === 'loc-cidade') return locCidade();
+    if (a === 'lojas-obra'){ var Po = M.cache[M.pid]; if (Po && (Po.p.dados || {}).local) return procurarComLocal(Po.p.dados.local); return; }
+    if (a === 'qtd'){ var Pq = M.cache[M.pid]; if (!Pq) return; var mq = Pq.mats.find(function(x){ return x.id === b.dataset.id; }); if (!mq) return; var nv = Math.max(0, Math.round(((Number(mq.quantidade) || 0) + Number(b.dataset.d)) * 100) / 100); mq.quantidade = nv; var inp = document.querySelector('#iap input[data-iap-mq="' + mq.id + '"]'); if (inp) inp.value = nv; try{ await q(cliente().from('ia_materiais').update({quantidade: nv}).eq('id', mq.id)); }catch(x){ avisar(x.message); } return; }
     if (a === 'reanalisar-pid'){ M.vista = 'analise'; return vProjeto(); }
     if (a === 'lojas-gps') return procurarLojas(true);
     if (a === 'lojas-local') return procurarLojas(false);
@@ -625,13 +737,14 @@
     }
     if (t.matches('[data-iap-ft]')){ M.novo.fotos[Number(t.dataset.iapFt)].tipo = t.value; return; }
     if (t.matches('[data-iap-n]') && M.novo && t.dataset.iapN !== 'reobs'){ M.novo[t.dataset.iapN] = t.value; return; }
-    if (t.matches('[data-iap-sel]')){ M.pid = t.value; return vProjeto(); }
+    if (t.matches('[data-iap-sel]')){ M.pid = t.value; M.cat = {}; return vProjeto(); }
     if (t.matches('[data-iap-l]')){ M.lojas = M.lojas || {tipo:'todas', raio:10, local:''}; M.lojas[t.dataset.iapL] = t.value; return; }
     var Pc = M.pid ? M.cache[M.pid] : null; if (!Pc) return;
     if (t.matches('[data-iap-mq]')){ var m = Pc.mats.find(function(x){ return x.id === t.dataset.iapMq; }); var v = t.value === '' ? null : Math.max(0, num(t.value)); try{ await q(cliente().from('ia_materiais').update({quantidade: v}).eq('id', m.id)); m.quantidade = v; }catch(x){ avisar(x.message); } return; }
   });
   document.addEventListener('input', function(ev){
     var t = ev.target; if (!t.closest || !t.closest('#iap')) return;
+    if (t.matches('[data-iap-loc]') && M.novo){ M.novo.locTxt = t.value; return; }
     if (t.matches('[data-iap-l="local"]')){ M.lojas = M.lojas || {tipo:'todas', raio:10, local:''}; M.lojas.local = t.value; return; }
     if (!M.novo) return;
     if (t.matches('[data-iap-n]') && t.dataset.iapN !== 'reobs') M.novo[t.dataset.iapN] = t.value;

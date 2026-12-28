@@ -219,6 +219,7 @@
   /* ---------------- página da análise (as 5 secções seguintes) ---------------- */
   async function vProjeto(){
     if (!M.pid){ if (!M.proj.length) await carregarProjetos(); if (M.proj.length) M.pid = M.proj[0].id; }
+    if (!M.pid && M.vista === 'lojas'){ pinta('<div class="iap-sub">' + painelLojas(null) + '</div>'); return; }
     if (!M.pid){ pinta('<div class="iap-vazio">' + ic('camara', 'grande') + '<p>Ainda não tem análises. Fotografe o imóvel e descreva o trabalho.</p><button type="button" class="iap-bt" data-iap="ir" data-v="novo">' + ic('camara') + 'Nova análise</button></div>'); return; }
     aCarregar('A abrir a análise…');
     var P = await carregarProjeto(M.pid);
@@ -309,7 +310,7 @@
       '<label>Tipo de loja<select data-iap-l="tipo">' + TIPO_LOJA.map(function(t){ return '<option value="' + t[0] + '"' + (L.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>' +
       '<label>Distância<select data-iap-l="raio">' + [3, 5, 10, 20, 30].map(function(r){ return '<option value="' + r + '"' + (Number(L.raio) === r ? ' selected' : '') + '>até ' + r + ' km</option>'; }).join('') + '</select></label></div>' +
       '<div class="iap-acoes"><button type="button" class="iap-bt" data-iap="lojas-gps">' + ic('mapa') + 'Usar a minha localização</button><button type="button" class="iap-bt iap-sec" data-iap="lojas-local">' + ic('lupa') + 'Pesquisar localidade</button></div>' +
-      '<p class="iap-mut s">A localização só é pedida quando toca em "Usar a minha localização" e não fica guardada.</p></section>' + res;
+      '<p class="iap-mut s">A localização só é pedida quando toca em "Usar a minha localização", é usada só para procurar as lojas no OpenStreetMap e não fica guardada.</p></section>' + res;
   }
   async function procurarLojas(gps){
     M.lojas = M.lojas || {tipo:'todas', raio:10, local:''};
@@ -323,8 +324,58 @@
       if (!String(L.local || '').trim()){ L.erro = 'Escreva uma localidade ou código postal.'; return vProjeto(); }
       pedido.local = L.local; L.aCarregar = true; L.erro = null; vProjeto();
     }
-    try{ L.dados = await chamar('lojas', pedido); }catch(x){ L.erro = x.message; L.dados = null; }
+    // procura primeiro a partir do próprio telemóvel (os serviços de mapas recusam muitas vezes os servidores na nuvem); o servidor fica de reserva
+    try{ L.dados = await lojasNoAparelho(pedido); }
+    catch(x){ console.warn('lojas no aparelho', x); try{ L.dados = await chamar('lojas', pedido); }catch(y){ L.erro = (x && x.utilizador) ? x.message : y.message; L.dados = null; } }
     L.aCarregar = false; vProjeto();
+  }
+
+  /* lojas reais do OpenStreetMap, pedidas diretamente pelo aparelho */
+  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  var FILTRO_OSM = {todas:'doityourself|hardware|paint|trade|building_materials', tintas:'paint|hardware', construcao:'doityourself|trade|building_materials|hardware', ferramentas:'hardware|tool_hire|doityourself'};
+  var FRASES_NOM = {todas:['hardware store','paint shop','DIY store','building materials'], tintas:['paint shop','hardware store'], construcao:['building materials','DIY store','hardware store'], ferramentas:['hardware store','DIY store']};
+  function distKm(a, b, c, d){ var r = Math.PI / 180, x = Math.pow(Math.sin((c - a) * r / 2), 2) + Math.cos(a * r) * Math.cos(c * r) * Math.pow(Math.sin((d - b) * r / 2), 2); return 2 * 6371 * Math.asin(Math.sqrt(x)); }
+  async function pedirJSON(url, ms){
+    var ct = new AbortController(), t = setTimeout(function(){ ct.abort(); }, ms || 12000);
+    try{ var r = await fetch(url, {signal: ct.signal, headers: {Accept: 'application/json'}}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+    finally{ clearTimeout(t); }
+  }
+  async function lojasNoAparelho(pedido){
+    var lat = pedido.lat, lon = pedido.lon, ref = '';
+    if (lat == null){
+      var g = await pedirJSON('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q: pedido.local, format: 'json', limit: '1', countrycodes: 'pt,es', 'accept-language': 'pt'}), 10000);
+      if (!g || !g[0]) throw Object.assign(new Error('Não encontrei "' + pedido.local + '". Experimente o nome da cidade ou o código postal completo (ex.: 4700-000).'), {utilizador: true});
+      lat = Number(g[0].lat); lon = Number(g[0].lon); ref = String(g[0].display_name || pedido.local);
+    }
+    var raio = Math.max(1, Math.min(30, Number(pedido.raio_km) || 10)), tipo = pedido.tipo || 'todas', lojas = [], fonte = 'OpenStreetMap';
+    // 1) Overpass: todas as lojas com a categoria certa dentro do raio
+    var q = '[out:json][timeout:20];nwr[shop~"^(' + (FILTRO_OSM[tipo] || FILTRO_OSM.todas) + ')$"](around:' + Math.round(raio * 1000) + ',' + lat + ',' + lon + ');out center tags 80;';
+    for (var i = 0; i < OVERPASS.length && !lojas.length; i++){
+      try{
+        var d = await pedirJSON(OVERPASS[i] + '?data=' + encodeURIComponent(q), 15000);
+        lojas = (d.elements || []).map(function(e){ var t = e.tags || {}, la = e.lat != null ? e.lat : (e.center || {}).lat, lo = e.lon != null ? e.lon : (e.center || {}).lon;
+          if (!t.name || la == null) return null;
+          var rua = t['addr:street'] ? t['addr:street'] + (t['addr:housenumber'] ? ' ' + t['addr:housenumber'] : '') : '';
+          return {nome: t.name, tipo: t.shop || '', morada: [rua, t['addr:postcode'], t['addr:city']].filter(Boolean).join(', '), lat: la, lon: lo, distancia_km: Math.round(distKm(lat, lon, la, lo) * 10) / 10, site: t.website || t['contact:website'] || '', telefone: t.phone || t['contact:phone'] || ''}; }).filter(Boolean);
+        if (d.elements) break; // respondeu (mesmo que sem lojas): não vale a pena outro servidor
+      }catch(x){ console.warn('overpass', OVERPASS[i], x); }
+    }
+    // 2) Nominatim: pesquisa por categoria dentro da área (se o Overpass não respondeu ou não encontrou)
+    if (!lojas.length){
+      var dLat = raio / 111, dLon = raio / (111 * Math.max(0.2, Math.cos(lat * Math.PI / 180))), caixa = [lon - dLon, lat + dLat, lon + dLon, lat - dLat].map(function(x){ return x.toFixed(5); }).join(','), vistos = {};
+      var frases = FRASES_NOM[tipo] || FRASES_NOM.todas;
+      for (var k = 0; k < frases.length; k++){
+        if (k) await new Promise(function(ok){ setTimeout(ok, 1100); });
+        try{
+          var res = await pedirJSON('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q: frases[k], viewbox: caixa, bounded: '1', format: 'jsonv2', limit: '40', addressdetails: '1', extratags: '1', 'accept-language': 'pt'}), 10000);
+          (res || []).forEach(function(p){ if (p.category !== 'shop' || !p.name || vistos[p.osm_type + p.osm_id]) return; vistos[p.osm_type + p.osm_id] = 1;
+            var a = p.address || {}, x = p.extratags || {}, la = Number(p.lat), lo = Number(p.lon), rua = a.road ? a.road + (a.house_number ? ' ' + a.house_number : '') : '';
+            lojas.push({nome: p.name, tipo: p.type || '', morada: [rua, a.postcode, a.city || a.town || a.village].filter(Boolean).join(', '), lat: la, lon: lo, distancia_km: Math.round(distKm(lat, lon, la, lo) * 10) / 10, site: x.website || x['contact:website'] || '', telefone: x.phone || x['contact:phone'] || ''}); });
+        }catch(x){ console.warn('nominatim', x); }
+      }
+    }
+    lojas = lojas.filter(function(l){ return l.distancia_km <= raio; }).sort(function(a, b){ return a.distancia_km - b.distancia_km; }).slice(0, 40);
+    return {origem: {lat: lat, lon: lon, nome: ref}, fonte: fonte, lojas: lojas};
   }
 
   /* ---------------- relatório ---------------- */
@@ -508,7 +559,9 @@
     if (t.matches('[data-iap-mq]')){ var m = Pc.mats.find(function(x){ return x.id === t.dataset.iapMq; }); var v = t.value === '' ? null : Math.max(0, num(t.value)); try{ await q(cliente().from('ia_materiais').update({quantidade: v}).eq('id', m.id)); m.quantidade = v; }catch(x){ avisar(x.message); } return; }
   });
   document.addEventListener('input', function(ev){
-    var t = ev.target; if (!t.closest || !t.closest('#iap') || !M.novo) return;
+    var t = ev.target; if (!t.closest || !t.closest('#iap')) return;
+    if (t.matches('[data-iap-l="local"]')){ M.lojas = M.lojas || {tipo:'todas', raio:10, local:''}; M.lojas.local = t.value; return; }
+    if (!M.novo) return;
     if (t.matches('[data-iap-n]') && t.dataset.iapN !== 'reobs') M.novo[t.dataset.iapN] = t.value;
   });
 

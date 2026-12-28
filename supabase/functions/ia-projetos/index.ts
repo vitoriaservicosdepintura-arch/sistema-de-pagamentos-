@@ -230,6 +230,37 @@ async function geocodificar(local: string) {
   if (!d[0]) return null;
   return { lat: Number(d[0].lat), lon: Number(d[0].lon), nome: String(d[0].display_name || local) };
 }
+const OVERPASS = ["https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+// Nominatim (OpenStreetMap): pesquisa por categoria dentro de uma caixa à volta do ponto; fiável a partir de servidores na nuvem
+const FRASES_LOJA: Record<string, string[]> = {
+  todas: ["hardware store", "paint shop", "DIY store", "building materials"],
+  tintas: ["paint shop", "hardware store"],
+  construcao: ["building materials", "DIY store", "hardware store"],
+  ferramentas: ["hardware store", "DIY store"],
+};
+const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+async function lojasNominatim(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
+  const dLat = raio / 111, dLon = raio / (111 * Math.max(0.2, Math.cos(lat * Math.PI / 180)));
+  const caixa = [lon - dLon, lat + dLat, lon + dLon, lat - dLat].map((x) => x.toFixed(5)).join(",");
+  const vistos = new Set<string>(), out: Loja[] = [];
+  const frases = FRASES_LOJA[tipo] || FRASES_LOJA.todas;
+  for (let i = 0; i < frases.length; i++) {
+    if (i) await espera(1100); // regra do Nominatim: no máximo 1 pedido por segundo
+    const r = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: frases[i], viewbox: caixa, bounded: "1", format: "jsonv2", limit: "40", addressdetails: "1", extratags: "1", "accept-language": "pt" }), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+    if (!r || !r.ok) continue;
+    // deno-lint-ignore no-explicit-any
+    for (const p of (await r.json().catch(() => [])) as any[]) {
+      if (p.category !== "shop" || !p.name || vistos.has(p.osm_type + p.osm_id)) continue;
+      vistos.add(p.osm_type + p.osm_id);
+      const a = p.address || {}, x = p.extratags || {}, la = Number(p.lat), lo = Number(p.lon);
+      const rua = a.road ? a.road + (a.house_number ? " " + a.house_number : "") : "";
+      const dist = Math.round(km(lat, lon, la, lo) * 10) / 10;
+      if (dist > raio) continue;
+      out.push({ nome: p.name, tipo: p.type || "", morada: [rua, a.postcode, a.city || a.town || a.village].filter(Boolean).join(", "), lat: la, lon: lo, distancia_km: dist, site: x.website || x["contact:website"] || "", telefone: x.phone || x["contact:phone"] || "", fonte: "OpenStreetMap" });
+    }
+  }
+  return out.sort((a, b) => a.distancia_km - b.distancia_km).slice(0, 40);
+}
 async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
   const filtros: Record<string, string[]> = {
     todas: ['shop~"^(doityourself|hardware|paint|trade|building_materials)$"'],
@@ -237,9 +268,17 @@ async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): P
   };
   const f = filtros[tipo] || filtros.todas, R = Math.round(raio * 1000);
   const q = `[out:json][timeout:20];(${f.map((x) => `nwr[${x}](around:${R},${lat},${lon});`).join("")});out center tags 80;`;
-  const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(25000) });
-  if (!r.ok) throw new Error("overpass " + r.status);
-  const d = await r.json();
+  // o servidor principal (overpass-api.de) recusa pedidos vindos de servidores na nuvem (406): usa espelhos públicos primeiro
+  // deno-lint-ignore no-explicit-any
+  let d: any = null, ultimo = "";
+  for (const base of OVERPASS) {
+    try {
+      const r = await fetch(base + "?data=" + encodeURIComponent(q), { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(9000) });
+      if (!r.ok) { ultimo = `${base} ${r.status}`; continue; }
+      d = await r.json(); break;
+    } catch (e) { ultimo = `${base} ${String(e).slice(0, 80)}`; }
+  }
+  if (!d) throw new Error("overpass " + ultimo);
   // deno-lint-ignore no-explicit-any
   return (d.elements || []).map((e: any) => {
     const t = e.tags || {}, la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon;
@@ -296,7 +335,10 @@ Deno.serve(async (req) => {
       const gk = Deno.env.get("GOOGLE_MAPS_API_KEY");
       let lojas: Loja[] = [], fonte = "OpenStreetMap", aviso = "";
       if (gk) { try { lojas = await lojasGoogle(gk, lat, lon, raio, tipo); fonte = "Google Maps"; } catch (e) { aviso = String(e); } }
-      if (!lojas.length) { lojas = await lojasOSM(lat, lon, raio, tipo); fonte = "OpenStreetMap"; }
+      if (!lojas.length) {
+        try { lojas = await lojasNominatim(lat, lon, raio, tipo); fonte = "OpenStreetMap"; if (!lojas.length) lojas = await lojasOSM(lat, lon, raio, tipo).catch(() => []); }
+        catch (e) { console.error("lojas", String(e)); await db.from("ia_uso").insert({ user_id: uid, acao: "lojas", ok: false, erro: String(e).slice(0, 300) }); return json({ error: "lojas_indisponivel", mensagem: "O serviço de mapas não respondeu. Tente de novo dentro de um minuto." }, 503); }
+      }
       await db.from("ia_uso").insert({ user_id: uid, acao: "lojas", fornecedor: fonte, ok: true });
       return json({ origem: { lat, lon, nome: ref }, fonte, lojas, aviso });
     }

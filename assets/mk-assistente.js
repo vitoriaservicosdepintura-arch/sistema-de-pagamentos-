@@ -268,9 +268,9 @@
   function montar(){ document.body.appendChild(pilha); document.body.appendChild(painel); ligar(); iniciarAgenda(); iniciarPessoal(); vigiarAvisos(); }
 
   /* ---------- saudação com o nome do cadastro e a hora do aparelho ---------- */
-  // a assistente passou a ser mulher: apaga os áudios antigos (voz de homem) guardados neste aparelho
-  try{ Object.keys(localStorage).forEach(function(k){ if (/^mka_(frase_v[1-6]_|sauda_v[12]$|curtas_v[12]$)/.test(k)) localStorage.removeItem(k); }); }catch(e){}
-  var SAUDA_K = 'mka_sauda_v3', ultimaSauda = 0, saudando = false;
+  // apaga os áudios antigos guardados neste aparelho (voz de homem; e os que liam as instruções de sotaque em voz alta)
+  try{ Object.keys(localStorage).forEach(function(k){ if (/^mka_(frase_v[1-7]_|sauda_v[1-3]$|curtas_v[1-3]$)/.test(k)) localStorage.removeItem(k); }); }catch(e){}
+  var SAUDA_K = 'mka_sauda_v4', ultimaSauda = 0, saudando = false;
   function nomeUser(){
     try { var n = String((CFG.nome && CFG.nome()) || '').trim().split(/\s+/)[0] || ''; n = n.replace(/[^\p{L}\p{M}'-]/gu, '').slice(0, 30);
       return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; } catch (e) { return ''; }
@@ -409,7 +409,7 @@
     if (c.fecha || !falarCurto(c.txt, depois)) { if (!c.fecha) depois(); else setTimeout(depois, 700); }
   }
   // frases curtas com a voz da assistente, guardadas no aparelho depois da 1.ª vez
-  var CURTAS_K = 'mka_curtas_v3';
+  var CURTAS_K = 'mka_curtas_v4';
   function falarCurto(t, fim){
     proxTexto = t;
     if (!falar && !modoVoz) return false;
@@ -765,7 +765,7 @@
     var lg = emPt() ? 'pt' : String(IDIOMA.code || 'pt').slice(0, 5); nome = nome + (lg === 'pt' ? '' : ':' + lg);
     if (cache[nome]) return cache[nome];
     // frase fixa com a voz da assistente (Leda; gerada uma vez no servidor e guardada também neste navegador)
-    var k = 'mka_frase_v7_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
+    var k = 'mka_frase_v8_' + nome, guard = null; try{ guard = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){}
     cache[nome] = (guard && (guard.audio || guard.mp3) ? Promise.resolve(guard)
       : fetch(URL_VOZ, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({frase: nome.split(':')[0], lang: lg})})
           .then(function(r){ return r.json().then(function(d){ if (!r.ok || !(d.audio || d.mp3)) throw 0; try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} return d; }); }))

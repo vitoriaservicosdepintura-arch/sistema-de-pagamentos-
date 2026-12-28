@@ -358,7 +358,7 @@
     var c = M.cat.plano && fases.some(function(f){ return f[0] === M.cat.plano; }) ? M.cat.plano : fases[0][0], i = fases.findIndex(function(f){ return f[0] === c; }), f = fases[i];
     return seletor('plano', fases.map(function(x, k){ return [x[0], (k + 1) + '. ' + x[1], x[2]]; }), c) +
       '<section class="iap-card destaque"><div class="iap-res-cab"><h4>' + (i + 1) + '. ' + f[1] + '</h4><span class="iap-mut">fase ' + (i + 1) + ' de ' + fases.length + '</span></div>' + f[3] +
-      '<div class="iap-pe">' + (i > 0 ? '<button type="button" class="iap-bt iap-sec" data-iap="cat" data-k="plano" data-c="' + fases[i - 1][0] + '">Anterior</button>' : '<span></span>') + (i < fases.length - 1 ? '<button type="button" class="iap-bt" data-iap="cat" data-k="plano" data-c="' + fases[i + 1][0] + '">Seguinte: ' + fases[i + 1][1] + ic('seta') + '</button>' : '<button type="button" class="iap-bt" data-iap="ir" data-v="materiais">' + ic('balde') + 'Ver materiais</button>') + '</div></section>' +
+      '<div class="iap-pe">' + (i > 0 ? '<button type="button" class="iap-bt iap-sec" data-iap="cat" data-k="plano" data-c="' + fases[i - 1][0] + '">Anterior</button>' : '<span></span>') + (i < fases.length - 1 ? '<button type="button" class="iap-bt" data-iap="cat" data-k="plano" data-c="' + fases[i + 1][0] + '">Seguinte: ' + fases[i + 1][1] + ic('seta') + '</button>' : '<button type="button" class="iap-bt iap-concluir" data-iap="concluir" data-v="materiais">' + ic('certo') + 'Concluir plano</button>') + '</div></section>' +
       '<p class="iap-nota">Respeite sempre as fichas técnicas e de segurança dos fabricantes e as condições reais do suporte.</p>';
   }
   var ORDEM_ETAPAS = ['protecao','limpeza','reparacao','tratamento','primario','pintura','ferramentas'];
@@ -378,7 +378,9 @@
     var area = ((P.diags[0] || {}).resultado || {}).area_estimada_m2 || {};
     return '<div class="iap-info-l">' + ic('ia') + '<span>A IA mediu ' + (area.valor ? '<b>≈ ' + n2(area.valor, 1) + ' m²</b>' : 'a área') + ' e sugere a quantidade e a embalagem de cada material. Só precisa de ajustar a quantidade.</span></div>' + avisoProdutos(P) +
       seletor('mat', cats.map(function(k){ return [k, ETAPA_N[k], grupos[k].length]; }), c) +
-      '<section class="iap-card destaque"><div class="iap-res-cab"><h4>' + ETAPA_N[c] + '</h4><button type="button" class="iap-bt iap-sec iap-mini" data-iap="comprar" data-t="' + LOJA_DE[c] + '">' + ic('mapa') + 'Lojas perto</button></div><div class="iap-mats">' + grupos[c].map(function(m){ return cartaoMat(m, P); }).join('') + '</div></section>';
+      '<section class="iap-card destaque"><div class="iap-res-cab"><h4>' + ETAPA_N[c] + '</h4><button type="button" class="iap-bt iap-sec iap-mini" data-iap="comprar" data-t="' + LOJA_DE[c] + '">' + ic('mapa') + 'Lojas perto</button></div><div class="iap-mats">' + grupos[c].map(function(m){ return cartaoMat(m, P); }).join('') + '</div>' +
+      (function(){ var i = cats.indexOf(c); return '<div class="iap-pe">' + (i > 0 ? '<button type="button" class="iap-bt iap-sec" data-iap="cat" data-k="mat" data-c="' + cats[i - 1] + '">Anterior</button>' : '<span></span>') +
+        (i < cats.length - 1 ? '<button type="button" class="iap-bt" data-iap="cat" data-k="mat" data-c="' + cats[i + 1] + '">Seguinte: ' + ETAPA_N[cats[i + 1]] + ic('seta') + '</button>' : '<button type="button" class="iap-bt iap-concluir" data-iap="concluir" data-v="lojas">' + ic('certo') + 'Concluir lista</button>') + '</div>'; })() + '</section>';
   }
   function cartaoMat(m, P){
     var s = sugestaoIA(P || M.cache[M.pid] || {diags: []}, m), passo = /^(l|kg)$/i.test(m.unidade || '') ? 0.5 : 1;
@@ -754,6 +756,7 @@
     if (a === 'analisar-novo' || a === 'retry-novo') return analisarNovo();
     if (a === 'comprar'){ M.lojas = Object.assign({raio:10, local:''}, M.lojas || {}, {tipo: b.dataset.t || 'todas', dados: null, erro: null}); M.vista = 'lojas'; return vProjeto(); }
     if (a === 'cat'){ M.cat[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'lojatipo'){ M.lojas = M.lojas || {pid: M.pid, raio: 10, local: ''}; M.lojas.tipo = b.dataset.c; var Pl = M.cache[M.pid], lc = Pl && (Pl.p.dados || {}).local; if (M.lojas.dados || lc){ if (lc && (M.lojas.origemAnalise || !M.lojas.dados)) return procurarComLocal(lc); } } var y0 = window.scrollY; await vProjeto(); var cats = document.querySelector('#iap .iap-cats'); if (cats && y0 > cats.offsetTop) window.scrollTo(0, Math.max(0, cats.getBoundingClientRect().top + window.scrollY - 70)); return; }
+    if (a === 'concluir'){ avisar(b.dataset.v === 'lojas' ? 'Lista de materiais concluída. Veja onde comprar perto da obra.' : 'Plano concluído. Confirme agora os materiais.'); M.vista = b.dataset.v; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'video-ir'){ M.vista = 'relat'; M.cat.relat = 'video'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'abrir-p'){ M.pid = b.dataset.id; M.cat = {}; M.vista = 'analise'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'passo-n'){ M.novo.passo = Number(b.dataset.p); return vNovo(); }

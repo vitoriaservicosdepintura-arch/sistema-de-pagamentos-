@@ -169,7 +169,7 @@
     if (!s){ pinta(erroBox('Entre na sua conta MkonPay (na nuvem) para usar a IA Projetos: as fotografias e as análises ficam guardadas de forma privada na sua conta.')); return; }
     if (!M.cfg){ try{ M.cfg = await chamar('estado'); }catch(x){ M.cfg = {erro: x.message}; } }
     try{
-      if (!M.iniciado){ M.iniciado = true; await carregarProjetos(); if (!vista && M.proj.length){ M.pid = M.proj[0].id; M.vista = 'analise'; } }
+      if (!M.iniciado){ M.iniciado = true; await carregarProjetos(); }
       if (M.vista === 'novo') return vNovo();
       return await vProjeto();
     }catch(x){ console.error('IA Projetos', x); pinta(erroBox('Não foi possível carregar: ' + (x.message || x), 'recarregar')); }
@@ -209,7 +209,13 @@
         (N.loc ? '<p class="iap-mut s">' + ic('mapa') + ' Obra em ' + e(N.loc.nome || 'posição atual') + ' · <button type="button" class="iap-link" data-iap="passo-n" data-p="1">mudar</button></p>' : '') +
         '<div class="iap-pe"><button type="button" class="iap-bt iap-sec" data-iap="passo-n" data-p="1">Voltar</button><span class="iap-mut">' + N.fotos.length + ' de ' + max + ' fotos</span><button type="button" class="iap-bt" data-iap="analisar-novo"' + (N.fotos.length && !semIA ? '' : ' disabled') + '>' + ic('ia') + 'Analisar com IA</button></div></section>';
     }
-    pinta('<div class="iap-wizard">' + barraPassos + corpo + avisoCfg() + '</div>');
+    pinta('<div class="iap-wizard">' + barraPassos + corpo + avisoCfg() + '</div>' + listaGuardadas());
+  }
+  // análises já feitas, guardadas por baixo da Nova análise (toca para abrir)
+  function listaGuardadas(){
+    if (!M.proj.length) return '';
+    return '<section class="iap-card iap-guardadas"><div class="iap-res-cab"><h4>' + ic('pasta') + ' Análises guardadas</h4><span class="iap-mut">' + M.proj.length + '</span></div><ul>' +
+      M.proj.map(function(p){ var loc = (p.dados || {}).local; return '<li><button type="button" data-iap="abrir-p" data-id="' + p.id + '"' + (p.id === M.recente ? ' class="nova"' : '') + '><span class="iap-g-ic">' + ic('ia') + '</span><span class="iap-g-t"><b>' + e(p.nome) + '</b><small>' + dataPt(p.created_at) + (loc && loc.nome ? ' · ' + e(String(loc.nome).split(',')[0]) : '') + '</small></span>' + (p.id === M.recente ? '<span class="iap-g-nova">Nova</span>' : '') + ic('seta') + '</button></li>'; }).join('') + '</ul></section>';
   }
   // localização da obra (passo 1): GPS do aparelho ou cidade escrita; o nome vem do OpenStreetMap
   async function locGps(){
@@ -286,16 +292,17 @@
     if (M.cfg){ M.cfg.usados_hoje = d.usados_hoje; M.cfg.limite_dia = d.limite_dia; }
     delete M.cache[pid]; await carregarProjeto(pid, true); await carregarProjetos();
     st.fim = 'ok'; pintaAnalise(st);
-    M.pid = pid; M.vista = 'analise'; M.cat = {};
+    // fica guardada na lista por baixo da Nova análise, pronta para uma nova
+    M.pid = pid; M.recente = pid; M.vista = 'novo'; M.novo = null; M.cat = {};
     try{ var Pn = M.cache[pid]; if (Pn){ carregarProdutos(Pn); lojasAuto(Pn, true); } }catch(x){ console.warn(x); }
-    setTimeout(function(){ abrir(); }, 600);
+    setTimeout(function(){ abrir(); avisar('Análise guardada. Está na lista em baixo: toque para abrir.'); var g = document.querySelector('.iap-guardadas'); if (g) g.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 600);
   }
 
   /* ---------------- página da análise (as 5 secções seguintes) ---------------- */
   async function vProjeto(){
-    if (!M.pid){ if (!M.proj.length) await carregarProjetos(); if (M.proj.length) M.pid = M.proj[0].id; }
+    if (!M.pid && !M.proj.length) await carregarProjetos();
     if (!M.pid && M.vista === 'lojas'){ pinta('<div class="iap-sub">' + painelLojas(null) + '</div>'); return; }
-    if (!M.pid){ pinta('<div class="iap-vazio">' + ic('camara', 'grande') + '<p>Ainda não tem análises. Fotografe o imóvel e descreva o trabalho.</p><button type="button" class="iap-bt" data-iap="ir" data-v="novo">' + ic('camara') + 'Nova análise</button></div>'); return; }
+    if (!M.pid){ pinta('<div class="iap-vazio">' + ic('camara', 'grande') + '<p>' + (M.proj.length ? 'Escolha uma análise guardada ou faça uma nova.' : 'Ainda não tem análises. Comece pela localização da obra.') + '</p><button type="button" class="iap-bt" data-iap="ir" data-v="novo">' + ic('camara') + 'Nova análise</button></div>' + listaGuardadas()); return; }
     aCarregar('A abrir a análise…');
     var P = await carregarProjeto(M.pid);
     var p = P.p, ob = obrasApp().find(function(o){ return o.id === p.obra_id; });
@@ -657,6 +664,7 @@
     if (a === 'analisar-novo' || a === 'retry-novo') return analisarNovo();
     if (a === 'comprar'){ M.lojas = Object.assign({raio:10, local:''}, M.lojas || {}, {tipo: b.dataset.t || 'todas', dados: null, erro: null}); M.vista = 'lojas'; return vProjeto(); }
     if (a === 'cat'){ M.cat[b.dataset.k] = b.dataset.c; if (b.dataset.k === 'lojatipo'){ M.lojas = M.lojas || {pid: M.pid, raio: 10, local: ''}; M.lojas.tipo = b.dataset.c; var Pl = M.cache[M.pid], lc = Pl && (Pl.p.dados || {}).local; if (M.lojas.dados || lc){ if (lc && (M.lojas.origemAnalise || !M.lojas.dados)) return procurarComLocal(lc); } } var y0 = window.scrollY; await vProjeto(); var cats = document.querySelector('#iap .iap-cats'); if (cats && y0 > cats.offsetTop) window.scrollTo(0, Math.max(0, cats.getBoundingClientRect().top + window.scrollY - 70)); return; }
+    if (a === 'abrir-p'){ M.pid = b.dataset.id; M.cat = {}; M.vista = 'analise'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'passo-n'){ M.novo.passo = Number(b.dataset.p); return vNovo(); }
     if (a === 'loc-gps') return locGps();
     if (a === 'loc-cidade') return locCidade();
@@ -712,7 +720,7 @@
       var caminhos = P.imgs.map(function(i){ return i.storage_path; }).concat(P.rels.map(function(r){ return r.storage_path; }));
       if (caminhos.length) await c.storage.from(BUCKET).remove(caminhos);
       await q(c.from('ia_projetos').delete().eq('id', P.p.id));
-      delete M.cache[P.p.id]; M.pid = null; avisar('Análise eliminada.'); await carregarProjetos(); M.vista = M.proj.length ? 'analise' : 'novo'; abrir();
+      delete M.cache[P.p.id]; M.pid = null; avisar('Análise eliminada.'); await carregarProjetos(); M.vista = 'novo'; abrir();
     }catch(x){ avisar('Não foi possível eliminar: ' + x.message); }
   }
 

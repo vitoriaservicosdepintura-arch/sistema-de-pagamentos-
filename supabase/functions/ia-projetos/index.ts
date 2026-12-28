@@ -67,7 +67,10 @@ const ESQUEMA = OBJ({
     finalidade: S("para que serve"), superficie: S("superfície compatível"),
     unidade: S("L, kg, un, m, rolo…"), rendimento_tipico: S("ex.: 10-12 m²/L por demão; ou 'confirmar na ficha técnica'"),
     observacoes: S("notas técnicas"), alternativas: S("alternativas compatíveis"),
-  }, ["etapa", "categoria", "nome", "finalidade", "unidade"])),
+    quantidade_sugerida: N("quantidade estimada a comprar, na unidade indicada, para a área estimada (0 se impossível)"),
+    embalagem_sugerida: S("embalagem comum em Portugal a comprar, ex.: '1 lata de 15 L', '2 latas de 4 L', '1 balde de 5 kg', '3 rolos de fita 48 mm', '1 un'"),
+    base_calculo: S("como chegaste à quantidade: área, demãos, rendimento típico, desperdício"),
+  }, ["etapa", "categoria", "nome", "finalidade", "unidade", "quantidade_sugerida", "embalagem_sugerida", "base_calculo"])),
   area_estimada_m2: OBJ({ valor: N("área visível aproximada, ou 0 se impossível"), confianca: N("0 a 1"), nota: S("como foi estimada") }, ["valor", "confianca", "nota"]),
   analise_trabalho: OBJ({
     entendimento: S("o trabalho pretendido, resumido pelas tuas palavras (vazio se não foi descrito)"),
@@ -90,7 +93,8 @@ Regras obrigatórias:
 - Não recomendes misturar produtos químicos de limpeza. Indica ventilação, EPI e leitura das fichas de segurança quando relevante.
 - Não indiques um produto só pelo aspeto visual: diz que a compatibilidade com o suporte deve ser confirmada.
 - Se faltarem dados importantes (material do suporte, interior/exterior, área), coloca perguntas curtas e diz que fotografias adicionais ajudariam.
-- Não calcules quantidades: a app calcula a partir da área e do rendimento confirmados pelo profissional.
+- Estima a área das superfícies a tratar a partir das fotografias (usa portas, janelas, tomadas, azulejos e pessoas como referência de escala; uma porta interior tem cerca de 0,80 x 2,00 m) e indica a confiança em area_estimada_m2. Se o profissional indicar medidas, usa-as.
+- Para CADA material e ferramenta calcula a quantidade a comprar para essa área (tintas e primários: área x demãos / rendimento típico, mais 10% de desperdício; massas: kg por m2 da zona a reparar; ferramentas: número de unidades para uma equipa) e sugere a embalagem comum à venda em Portugal (tintas: 0,75 L, 2,5 L, 4 L, 5 L, 15 L; massas: 1 kg, 5 kg, 15 kg, 25 kg; fita: rolos). Explica a base do cálculo em base_calculo. São estimativas: diz que devem ser confirmadas no local.
 - Se a imagem não mostrar uma superfície de construção, diz isso no resumo, com confiança baixa, e não inventes problemas.
 - Analisa a imagem de forma real e completa: se for uma casa inteira ou uma fachada, observa todos os elementos visíveis (paredes, pinturas, rebocos, telhado, beirados, caleiras, caixilharia, varandas, muros, soleiras, sinais de humidade e fissuras) e indica em que zona da imagem está cada problema.
 - Se o profissional descrever o trabalho que vai fazer no imóvel, analisa essa descrição em "analise_trabalho": se é adequada ao que se vê, o que tem de ser feito antes, os riscos e as melhorias. O plano de execução e os materiais devem servir esse trabalho, sem deixar de tratar primeiro os problemas encontrados.
@@ -131,7 +135,7 @@ function normalizar(r: Record<string, unknown>) {
       pintura: { tipo_tinta: txt(pin.tipo_tinta, 160), acabamento: txt(pin.acabamento, 80), demaos: Math.max(0, Math.min(6, Math.round(Number(pin.demaos) || 0))), secagem: txt(pin.secagem, 200) || "Respeitar a ficha técnica do fabricante.", ferramentas: strs(pin.ferramentas, 15), condicoes: txt(pin.condicoes, 300) },
       resultado_esperado: txt(plano.resultado_esperado, 400),
     },
-    materiais: lista(r.materiais, (x) => { const n = txt(x.nome || x._, 200); return n ? { etapa: ETAPAS.includes(String(x.etapa)) ? String(x.etapa) : "ferramentas", categoria: txt(x.categoria, 60), nome: n, finalidade: txt(x.finalidade, 200), superficie: txt(x.superficie, 120), unidade: txt(x.unidade, 20) || "un", rendimento_tipico: txt(x.rendimento_tipico, 120), observacoes: txt(x.observacoes, 300), alternativas: txt(x.alternativas, 200) } : null; }, 40),
+    materiais: lista(r.materiais, (x) => { const n = txt(x.nome || x._, 200); return n ? { etapa: ETAPAS.includes(String(x.etapa)) ? String(x.etapa) : "ferramentas", categoria: txt(x.categoria, 60), nome: n, finalidade: txt(x.finalidade, 200), superficie: txt(x.superficie, 120), unidade: txt(x.unidade, 20) || "un", rendimento_tipico: txt(x.rendimento_tipico, 120), observacoes: txt(x.observacoes, 300), alternativas: txt(x.alternativas, 200), quantidade_sugerida: Math.max(0, Math.round((Number(x.quantidade_sugerida) || 0) * 100) / 100), embalagem_sugerida: txt(x.embalagem_sugerida, 120), base_calculo: txt(x.base_calculo, 300) } : null; }, 40),
     area_estimada_m2: { valor: Math.max(0, Number(area.valor) || 0), confianca: num01(area.confianca), nota: txt(area.nota, 200) },
     analise_trabalho: {
       entendimento: txt(at.entendimento, 500),
@@ -427,6 +431,7 @@ Deno.serve(async (req) => {
       if (norm.materiais.length) await db.from("ia_materiais").insert(norm.materiais.map((m, i) => ({
         projeto_id: pid, user_id: uid, diagnostico_id: dg.id, etapa: m.etapa, categoria: m.categoria, nome: m.nome, finalidade: m.finalidade,
         superficie: m.superficie, unidade: m.unidade, rendimento: m.rendimento_tipico, observacoes: m.observacoes, alternativas: m.alternativas, origem_preco: "indisponivel", ordem: i,
+        quantidade: m.quantidade_sugerida > 0 ? m.quantidade_sugerida : null,
       })));
       await db.from("ia_projetos").update({ estado: norm.perguntas.length || norm.inspecao_presencial.recomendada ? "aguardando" : "em_preparacao" }).eq("id", pid);
       await db.from("ia_uso").insert({ user_id: uid, acao: "analisar", fornecedor: forn, modelo: saida.modelo, ok: true, tokens_in: saida.tin || null, tokens_out: saida.tout || null, custo_est: Math.round(custo * 1e6) / 1e6, ms });

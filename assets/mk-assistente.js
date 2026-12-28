@@ -457,7 +457,7 @@
     if (!forcar && (instalado() || localStorage.getItem(INST_K))) return;
     var velho = msgs.querySelector('.mka-inst'); if (velho) velho.remove();
     var d = document.createElement('div'); d.className = 'mka-m mka-inst';
-    d.innerHTML = '<img src="' + new URL('../assistente/icon-192.png?v=2', location.href).href + '" alt="">'
+    d.innerHTML = '<img src="' + new URL('../assistente/icon-192.png?v=3', location.href).href + '" alt="">'
       + '<div><b>Ter a assistente no ecrã inicial</b><small>Um ícone só da assistente no seu telemóvel: toca e fala comigo logo, e eu lembro-o das coisas na hora.</small>'
       + '<div class="bt"><button type="button" class="s">📲 Instalar no ecrã inicial</button><button type="button" class="n">Agora não</button></div></div>';
     d.querySelector('.s').addEventListener('click', instalarAssistente);
@@ -573,20 +573,22 @@
   /* ---------- avatar com olhos e boca animados (sobre a fotografia) ---------- */
   var AV_IMG = new Image(), avPronto = false, AVS = [];
   var OLHOS = [
-    {cx:148.5, cy:108, rx:13.5, ry:4.6, ix:148.5, iy:107.6, r:4.9, mx:3.4, my:.9},
-    {cx:198.2, cy:116.6, rx:10.4, ry:3.6, ix:199.4, iy:116.3, r:3.9, mx:2.8, my:.7}
+    {cx:118, cy:114.6, rx:10.6, ry:3.5, ix:117.6, iy:114.4, r:4.4, mx:3, my:.8},
+    {cx:173, cy:114.2, rx:10.6, ry:3.5, ix:172.4, iy:114, r:4.4, mx:3, my:.8}
   ];
-  var BOCA = {cx:165.5, meia:26, y0:170.6, curva:3.4, y1:207, x0:120, x1:212, max:4.6};
+  // assistente (mulher): sorriso aberto; a boca abre a partir da linha dos dentes de cima
+  var BOCA = {cx:147, meia:27, y0:176.5, curva:8.5, y1:200, x0:112, x1:184, max:4.4};
   // zona da boca trabalhada à parte e fundida com bordas suaves (sem cortes nem 'boca de fantoche')
-  var BZ = {x:122, y:150, w:88, h:62, cy:175, rx:40, ry:22}, bocaCv = document.createElement('canvas'), bocaG = null;
+  var BZ = {x:110, y:152, w:76, h:52, cy:177, rx:36, ry:21}, bocaCv = document.createElement('canvas'), bocaG = null;
   bocaCv.width = BZ.w; bocaCv.height = BZ.h;
   AV_IMG.onload = function(){ avPronto = true; amostrarCores(); };
-  AV_IMG.src = '/assets/assistente-avatar.png?v=1';
+  AV_IMG.src = '/assets/assistente-avatar.png?v=2';
+  var OLHOS_IMG = new Image(), olhosOk = false; OLHOS_IMG.onload = function(){ olhosOk = true; }; OLHOS_IMG.src = '/assets/assistente-olhos.png?v=1';
   function amostrarCores(){
     try{
       var c = document.createElement('canvas'); c.width = AV_IMG.width; c.height = AV_IMG.height; var g = c.getContext('2d'); g.drawImage(AV_IMG, 0, 0);
       var px = function(x, y){ var d = g.getImageData(Math.round(x) - 1, Math.round(y) - 1, 3, 3).data, r = 0, gg = 0, b = 0; for (var k = 0; k < 36; k += 4){ r += d[k]; gg += d[k+1]; b += d[k+2]; } return 'rgb(' + Math.round(r/9) + ',' + Math.round(gg/9) + ',' + Math.round(b/9) + ')'; };
-      OLHOS.forEach(function(o){ o.pele = px(o.cx, o.cy - o.ry - 3); o.escl = px(o.ix + o.r + 2.4, o.iy + .6); });
+      OLHOS.forEach(function(o){ o.pele = px(o.cx + 3, o.cy + o.ry + 5); o.escl = px(o.ix + o.r + 2.4, o.iy + .6); });
     }catch(e){}
   }
   function Avatar(cv, rc){ this.cv = cv; this.g = cv.getContext('2d'); this.rc = rc; cv.width = rc[2]; cv.height = rc[3];
@@ -645,12 +647,13 @@
         g.drawImage(AV_IMG, o.ix - o.r - 1, o.iy - o.r - 1, 2 * o.r + 2, 2 * o.r + 2, o.ix - o.r - 1 + dx, o.iy - o.r - 1 + dy, 2 * o.r + 2, 2 * o.r + 2);
         g.restore();
       }
-      if (pb > 0){
-        g.save(); g.beginPath(); g.ellipse(o.cx, o.cy, o.rx + .8, o.ry + 1, 0, 0, Math.PI * 2); g.clip();
-        var hh = (2 * o.ry + 2) * pb; g.drawImage(AV_IMG, o.cx - o.rx - 1, o.cy - o.ry - 7, 2 * o.rx + 2, 6, o.cx - o.rx - 1, o.cy - o.ry - 1, 2 * o.rx + 2, hh);
-        g.fillStyle = 'rgba(45,25,20,.85)'; g.fillRect(o.cx - o.rx - 1, o.cy - o.ry - 1 + hh - 1, 2 * o.rx + 2, 1); g.restore();
+      if (pb > 0 && !olhosOk){
+        g.save(); g.beginPath(); g.ellipse(o.cx, o.cy, o.rx + .6, o.ry + .9, 0, 0, Math.PI * 2); g.clip();
+        g.fillStyle = o.pele || '#c9a08a'; g.fillRect(o.cx - o.rx - 2, o.cy - o.ry - 2, 2 * o.rx + 4, (2 * o.ry + 3) * pb); g.restore();
       }
     });
+    // piscar: mistura a fotografia real dos olhos fechados (sem bordas desenhadas)
+    if (pb > 0 && olhosOk){ g.globalAlpha = Math.min(1, pb * 1.15); g.drawImage(OLHOS_IMG, 0, 0); g.globalAlpha = 1; }
   };
   /* som: Web Audio com analisador para sincronizar a boca */
   var ac = null, an = null, abuf = null, fbuf = null, fonte = null, avFala = null, sint = 0, ultQ = 0, cache = {};
@@ -750,7 +753,7 @@
   function ligar(){
     bt = document.getElementById('mka-bt');
     robBt = new Avatar(bt.querySelector('.mka-cv'), [0, 0, 288, 322]);
-    robTopo = new Avatar(painel.querySelector('.mka-av .mka-cv'), [62, 22, 172, 172]);
+    robTopo = new Avatar(painel.querySelector('.mka-av .mka-cv'), [56, 24, 180, 180]);
     requestAnimationFrame(quadro);
     fala = document.getElementById('mka-fala'); msgs = document.getElementById('mka-msgs'); form = document.getElementById('mka-form'); txt = document.getElementById('mka-txt');
     ola = document.getElementById('mka-ola'); prev = document.getElementById('mka-prev'); estado = document.getElementById('mka-estado'); somBt = document.getElementById('mka-som');

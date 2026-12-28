@@ -1,0 +1,353 @@
+// IA PROJETOS (MkonPay): análise de fotografias de superfícies, plano de execução, materiais e lojas próximas.
+// Só utilizadores com sessão do MkonPay. As chaves ficam aqui no servidor (variáveis de ambiente), nunca no navegador.
+//
+// Ações (POST JSON, com o token da sessão no cabeçalho Authorization):
+//   { acao: "estado" }                                                     → configuração, fornecedores disponíveis e uso de hoje
+//   { acao: "analisar", projeto_id, imagens[], tipo?, respostas?, observacoes? } → diagnóstico estruturado (validado e gravado)
+//   { acao: "lojas", lat?, lon?, local?, raio_km?, tipo? }                   → lojas reais perto (Google Places ou OpenStreetMap)
+//
+// Fornecedores de IA (adaptadores; a ordem vem de ia_config.fornecedores; só entram os que têm chave):
+//   gemini      GEMINI_API_KEY        (modelo em ia_config.modelos.gemini, com reservas automáticas)
+//   openai      OPENAI_API_KEY        (modelo em ia_config.modelos.openai)
+//   openrouter  OPENROUTER_API_KEY    (modelo em ia_config.modelos.openrouter)
+// Lojas: GOOGLE_MAPS_API_KEY (Places API, opcional); sem ela usa OpenStreetMap (Nominatim + Overpass).
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@^2.100.0";
+// base64 sem dependências externas
+function encodeBase64(b: Uint8Array): string { let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); }
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+const SB_URL = Deno.env.get("SUPABASE_URL")!, SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
+const UA = "MkonPay-IA-Projetos/1.0 (mkonpay.vercel.app)";
+
+/* ---------------- esquema da resposta da IA ---------------- */
+const ETAPAS = ["protecao", "limpeza", "reparacao", "tratamento", "primario", "pintura", "ferramentas"];
+const S = (d: string) => ({ type: "STRING", description: d });
+const N = (d: string) => ({ type: "NUMBER", description: d });
+const ARR = (items: unknown, d = "") => ({ type: "ARRAY", items, description: d });
+const OBJ = (properties: Record<string, unknown>, required: string[]) => ({ type: "OBJECT", properties, required });
+const PASSO = OBJ({ passo: S("ação curta"), detalhe: S("como fazer, com cuidados") }, ["passo", "detalhe"]);
+const ESQUEMA = OBJ({
+  superficie: OBJ({
+    tipo: S("parede, teto, fachada, divisão, pavimento, madeira, metal…"),
+    material_provavel: S("reboco, gesso, pladur, betão, madeira, metal, azulejo ou indeterminado"),
+    interior_exterior: { type: "STRING", enum: ["interior", "exterior", "indeterminado"] },
+    estado_geral: { type: "STRING", enum: ["bom", "razoavel", "degradado", "muito_degradado", "indeterminado"] },
+    confianca: N("0 a 1"),
+  }, ["tipo", "material_provavel", "interior_exterior", "estado_geral", "confianca"]),
+  resumo: S("2 a 4 frases sobre o estado aparente"),
+  problemas_visiveis: ARR(OBJ({
+    problema: S("nome curto: fissura, tinta descascada, bolhas, mancha, sinais de humidade, possível bolor, sujidade…"),
+    descricao: S("o que se vê na fotografia"), localizacao: S("onde na imagem"),
+    gravidade: { type: "STRING", enum: ["baixa", "media", "alta"] }, imagem: N("número da fotografia, a começar em 1"),
+  }, ["problema", "descricao", "gravidade"]), "só o que é efetivamente visível"),
+  hipoteses: ARR(OBJ({
+    hipotese: S("causa possível"), fundamento: S("porque é compatível com o que se vê"),
+    confianca: N("0 a 1"), como_confirmar: S("o que verificar no local"),
+  }, ["hipotese", "fundamento", "confianca", "como_confirmar"])),
+  confianca_geral: N("0 a 1"),
+  informacao_a_confirmar: ARR(S("dado em falta")),
+  perguntas: ARR(S("pergunta curta ao profissional que melhoraria a análise")),
+  fotografias_adicionais: ARR(S("fotografia que ajudaria")),
+  inspecao_presencial: OBJ({ recomendada: { type: "BOOLEAN" }, motivo: S("porquê") }, ["recomendada", "motivo"]),
+  avisos_seguranca: ARR(S("aviso técnico ou de segurança")),
+  plano: OBJ({
+    preparacao: ARR(PASSO), tratamento: ARR(PASSO),
+    primario: OBJ({ necessario: { type: "BOOLEAN" }, tipo: S("tipo genérico de primário"), motivo: S("compatibilidade com o suporte"), condicoes: S("condições de aplicação") }, ["necessario", "tipo", "motivo"]),
+    pintura: OBJ({ tipo_tinta: S("tipo genérico"), acabamento: S("mate, acetinado…"), demaos: N("número estimado"), secagem: S("respeitar a ficha técnica do fabricante"), ferramentas: ARR(S("ferramenta")), condicoes: S("temperatura, humidade, ventilação") }, ["tipo_tinta", "acabamento", "demaos", "secagem", "ferramentas", "condicoes"]),
+    resultado_esperado: S("acabamento pretendido"),
+  }, ["preparacao", "tratamento", "primario", "pintura", "resultado_esperado"]),
+  materiais: ARR(OBJ({
+    etapa: { type: "STRING", enum: ETAPAS }, categoria: S("categoria"), nome: S("nome GENÉRICO, sem marca"),
+    finalidade: S("para que serve"), superficie: S("superfície compatível"),
+    unidade: S("L, kg, un, m, rolo…"), rendimento_tipico: S("ex.: 10-12 m²/L por demão; ou 'confirmar na ficha técnica'"),
+    observacoes: S("notas técnicas"), alternativas: S("alternativas compatíveis"),
+  }, ["etapa", "categoria", "nome", "finalidade", "unidade"])),
+  area_estimada_m2: OBJ({ valor: N("área visível aproximada, ou 0 se impossível"), confianca: N("0 a 1"), nota: S("como foi estimada") }, ["valor", "confianca", "nota"]),
+}, ["superficie", "resumo", "problemas_visiveis", "hipoteses", "confianca_geral", "informacao_a_confirmar", "perguntas", "inspecao_presencial", "avisos_seguranca", "plano", "materiais", "area_estimada_m2"]);
+
+const INSTRUCOES = `És um técnico sénior de pintura, remodelação e manutenção de edifícios em Portugal, a apoiar um profissional.
+Analisa as fotografias e responde APENAS com o JSON pedido, em português de Portugal, com unidades métricas.
+Regras obrigatórias:
+- Separa sempre o que é EFETIVAMENTE VISÍVEL (problemas_visiveis) das HIPÓTESES (com grau de confiança de 0 a 1 e como confirmar no local).
+- Uma fotografia não permite diagnosticar com certeza problemas ocultos: uma mancha pode ser compatível com humidade, mas não indica a origem da infiltração.
+- Nunca recomendes pintar por cima de humidade, bolor, sais ou infiltrações sem primeiro investigar e resolver a causa; nesses casos recomenda inspeção presencial.
+- Fissuras com abertura, em escada, diagonais a partir de vãos ou com desnível podem ser estruturais: avisa e recomenda avaliação por técnico qualificado.
+- Não inventes marcas, produtos comerciais, preços, rendimentos exatos nem especificações: usa nomes genéricos (ex.: "primário acrílico fixador para reboco") e manda confirmar na ficha técnica do fabricante.
+- Não recomendes misturar produtos químicos de limpeza. Indica ventilação, EPI e leitura das fichas de segurança quando relevante.
+- Não indiques um produto só pelo aspeto visual: diz que a compatibilidade com o suporte deve ser confirmada.
+- Se faltarem dados importantes (material do suporte, interior/exterior, área), coloca perguntas curtas e diz que fotografias adicionais ajudariam.
+- Não calcules quantidades: a app calcula a partir da área e do rendimento confirmados pelo profissional.
+- Se a imagem não mostrar uma superfície de construção, diz isso no resumo, com confiança baixa, e não inventes problemas.`;
+
+/* ---------------- validação/normalização da resposta ---------------- */
+const txt = (v: unknown, n = 600) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+const num01 = (v: unknown) => { const x = Number(v); return isFinite(x) ? Math.max(0, Math.min(1, x > 1 ? x / 100 : x)) : 0; };
+const lista = <T>(v: unknown, f: (x: Record<string, unknown>) => T | null, max = 20): T[] =>
+  (Array.isArray(v) ? v : []).slice(0, max).map((x) => (x && typeof x === "object" ? f(x as Record<string, unknown>) : typeof x === "string" ? f({ _: x }) : null)).filter((x): x is T => x !== null);
+const strs = (v: unknown, max = 10) => (Array.isArray(v) ? v : []).map((x) => txt(x, 300)).filter(Boolean).slice(0, max);
+function normalizar(r: Record<string, unknown>) {
+  const sup = (r.superficie || {}) as Record<string, unknown>;
+  const plano = (r.plano || {}) as Record<string, unknown>;
+  const pri = (plano.primario || {}) as Record<string, unknown>, pin = (plano.pintura || {}) as Record<string, unknown>;
+  const passos = (v: unknown) => lista(v, (x) => { const p = txt(x.passo || x._, 160); return p ? { passo: p, detalhe: txt(x.detalhe, 600) } : null; }, 14);
+  const insp = (r.inspecao_presencial || {}) as Record<string, unknown>;
+  const area = (r.area_estimada_m2 || {}) as Record<string, unknown>;
+  const out = {
+    superficie: {
+      tipo: txt(sup.tipo, 60) || "indeterminado", material_provavel: txt(sup.material_provavel, 60) || "indeterminado",
+      interior_exterior: ["interior", "exterior"].includes(String(sup.interior_exterior)) ? String(sup.interior_exterior) : "indeterminado",
+      estado_geral: ["bom", "razoavel", "degradado", "muito_degradado"].includes(String(sup.estado_geral)) ? String(sup.estado_geral) : "indeterminado",
+      confianca: num01(sup.confianca),
+    },
+    resumo: txt(r.resumo, 1200),
+    problemas_visiveis: lista(r.problemas_visiveis, (x) => { const p = txt(x.problema || x._, 80); return p ? { problema: p, descricao: txt(x.descricao, 400), localizacao: txt(x.localizacao, 160), gravidade: ["baixa", "media", "alta"].includes(String(x.gravidade)) ? String(x.gravidade) : "media", imagem: Math.max(0, Math.round(Number(x.imagem) || 0)) } : null; }),
+    hipoteses: lista(r.hipoteses, (x) => { const h = txt(x.hipotese || x._, 200); return h ? { hipotese: h, fundamento: txt(x.fundamento, 400), confianca: num01(x.confianca), como_confirmar: txt(x.como_confirmar, 300) } : null; }, 12),
+    confianca_geral: num01(r.confianca_geral),
+    informacao_a_confirmar: strs(r.informacao_a_confirmar), perguntas: strs(r.perguntas, 6), fotografias_adicionais: strs(r.fotografias_adicionais, 6),
+    inspecao_presencial: { recomendada: insp.recomendada === true || insp.recomendada === "true", motivo: txt(insp.motivo, 400) },
+    avisos_seguranca: strs(r.avisos_seguranca, 10),
+    plano: {
+      preparacao: passos(plano.preparacao), tratamento: passos(plano.tratamento),
+      primario: { necessario: pri.necessario === true || pri.necessario === "true", tipo: txt(pri.tipo, 160), motivo: txt(pri.motivo, 300), condicoes: txt(pri.condicoes, 300) },
+      pintura: { tipo_tinta: txt(pin.tipo_tinta, 160), acabamento: txt(pin.acabamento, 80), demaos: Math.max(0, Math.min(6, Math.round(Number(pin.demaos) || 0))), secagem: txt(pin.secagem, 200) || "Respeitar a ficha técnica do fabricante.", ferramentas: strs(pin.ferramentas, 15), condicoes: txt(pin.condicoes, 300) },
+      resultado_esperado: txt(plano.resultado_esperado, 400),
+    },
+    materiais: lista(r.materiais, (x) => { const n = txt(x.nome || x._, 200); return n ? { etapa: ETAPAS.includes(String(x.etapa)) ? String(x.etapa) : "ferramentas", categoria: txt(x.categoria, 60), nome: n, finalidade: txt(x.finalidade, 200), superficie: txt(x.superficie, 120), unidade: txt(x.unidade, 20) || "un", rendimento_tipico: txt(x.rendimento_tipico, 120), observacoes: txt(x.observacoes, 300), alternativas: txt(x.alternativas, 200) } : null; }, 40),
+    area_estimada_m2: { valor: Math.max(0, Number(area.valor) || 0), confianca: num01(area.confianca), nota: txt(area.nota, 200) },
+  };
+  if (!out.resumo || (!out.problemas_visiveis.length && !out.plano.preparacao.length && !out.materiais.length)) throw new Error("resposta_incompleta");
+  return out;
+}
+function extrairJSON(s: string) {
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("sem_json");
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+/* ---------------- adaptadores de IA ---------------- */
+type Img = { mime: string; b64: string };
+type Saida = { dados: Record<string, unknown>; modelo: string; tin?: number; tout?: number };
+// USD por 1 milhão de tokens [entrada, saída]: só para o painel do administrador estimar custos
+const PRECO_1M: Record<string, [number, number]> = { gemini: [0.3, 2.5], openai: [0.15, 0.6], openrouter: [0.3, 2.5] };
+
+// cada modelo tem um tempo máximo; se estiver sobrecarregado (503/429) passa logo ao seguinte
+const TEMPO_GEMINI: Record<string, number> = { "gemini-3.5-flash": 50000, "gemini-3.1-flash-lite": 35000, "gemini-flash-latest": 40000 };
+async function gemini(key: string, modelos: string[], texto: string, imgs: Img[]): Promise<Saida> {
+  let ultimo = "";
+  for (const m of modelos) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+      method: "POST", signal: AbortSignal.timeout(TEMPO_GEMINI[m] || 45000), headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: INSTRUCOES }] },
+        contents: [{ role: "user", parts: [...imgs.map((i) => ({ inline_data: { mime_type: i.mime, data: i.b64 } })), { text: texto }] }],
+        generationConfig: { responseMimeType: "application/json", responseSchema: ESQUEMA, temperature: 0.2 },
+      }),
+    }).catch((e) => { ultimo = `${m} ${e}`; return null; });
+    if (!r) continue;
+    if (!r.ok) { ultimo = `${m} ${r.status} ${(await r.text()).slice(0, 180)}`; continue; }
+    const d = await r.json();
+    const t = (d?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || "").join("");
+    if (!t) { ultimo = `${m} sem texto (${d?.candidates?.[0]?.finishReason || d?.promptFeedback?.blockReason || "?"})`; continue; }
+    try { return { dados: extrairJSON(t), modelo: m, tin: d?.usageMetadata?.promptTokenCount, tout: d?.usageMetadata?.candidatesTokenCount }; }
+    catch { ultimo = `${m} json_invalido`; }
+  }
+  throw new Error("gemini: " + ultimo);
+}
+async function openaiLike(url: string, key: string, modelo: string, texto: string, imgs: Img[], extra: Record<string, string> = {}): Promise<Saida> {
+  const r = await fetch(url, {
+    method: "POST", signal: AbortSignal.timeout(75000), headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, ...extra },
+    body: JSON.stringify({
+      model: modelo, temperature: 0.2, response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: INSTRUCOES + "\nResponde só com um objeto JSON com esta estrutura (tipos em maiúsculas): " + JSON.stringify(ESQUEMA) },
+        { role: "user", content: [...imgs.map((i) => ({ type: "image_url", image_url: { url: `data:${i.mime};base64,${i.b64}` } })), { type: "text", text: texto }] },
+      ],
+    }),
+  });
+  if (!r.ok) throw new Error(`${modelo} ${r.status} ${(await r.text()).slice(0, 180)}`);
+  const d = await r.json();
+  return { dados: extrairJSON(String(d?.choices?.[0]?.message?.content || "")), modelo, tin: d?.usage?.prompt_tokens, tout: d?.usage?.completion_tokens };
+}
+
+/* ---------------- apoio ---------------- */
+function admin(): SupabaseClient { return createClient(SB_URL, SR, { auth: { persistSession: false } }); }
+async function utilizador(req: Request) {
+  const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!tok) return null;
+  const { data } = await admin().auth.getUser(tok);
+  if (!data?.user) return null;
+  // o dono do sistema é decidido pela própria base de dados (função is_dono), com a sessão do utilizador
+  const doUtilizador = createClient(SB_URL, ANON, { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${tok}` } } });
+  const { data: dono } = await doUtilizador.rpc("is_dono");
+  return { id: data.user.id, dono: dono === true };
+}
+async function planoDe(db: SupabaseClient, uid: string, dono: boolean) {
+  if (dono) return { plano: "dono", ativo: true };
+  const { data: c } = await db.from("contas").select("plano,estado,teste_ate,pago_ate").eq("user_id", uid).maybeSingle();
+  if (!c) return { plano: "bronze", ativo: false };
+  const ativo = (c.estado === "ativo" && (!c.pago_ate || Date.parse(c.pago_ate) + 6 * 864e5 > Date.now())) || (c.estado === "teste" && Date.parse(c.teste_ate) > Date.now());
+  return { plano: c.estado === "teste" ? "teste" : (c.plano || "bronze"), ativo };
+}
+async function config(db: SupabaseClient) {
+  const { data } = await db.from("ia_config").select("*").eq("id", 1).maybeSingle();
+  return data || { ativo: true, fornecedores: ["gemini", "openai", "openrouter"], modelos: {}, limites: { teste: 3, bronze: 5, prata: 15, ouro: 40 }, max_imagens: 6 };
+}
+async function usoHoje(db: SupabaseClient, uid: string) {
+  const ini = new Date(); ini.setUTCHours(0, 0, 0, 0);
+  const { count } = await db.from("ia_uso").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("acao", "analisar").eq("ok", true).gte("created_at", ini.toISOString());
+  return count || 0;
+}
+const disponiveis = (): Record<string, boolean> => ({ gemini: !!Deno.env.get("GEMINI_API_KEY"), openai: !!Deno.env.get("OPENAI_API_KEY"), openrouter: !!Deno.env.get("OPENROUTER_API_KEY"), google_places: !!Deno.env.get("GOOGLE_MAPS_API_KEY") });
+const km = (a: number, b: number, c: number, d: number) => { const R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+
+/* ---------------- lojas ---------------- */
+type Loja = { nome: string; tipo: string; morada: string; lat: number; lon: number; distancia_km: number; site: string; telefone: string; fonte: string };
+async function geocodificar(local: string) {
+  const r = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: local, format: "json", limit: "1", "accept-language": "pt" }), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(10000) });
+  const d = r.ok ? await r.json() : [];
+  if (!d[0]) return null;
+  return { lat: Number(d[0].lat), lon: Number(d[0].lon), nome: String(d[0].display_name || local) };
+}
+async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
+  const filtros: Record<string, string[]> = {
+    todas: ['shop~"^(doityourself|hardware|paint|trade|building_materials)$"'],
+    tintas: ['shop="paint"'], construcao: ['shop~"^(doityourself|trade|building_materials|hardware)$"'], ferramentas: ['shop~"^(hardware|tool_hire|doityourself)$"'],
+  };
+  const f = filtros[tipo] || filtros.todas, R = Math.round(raio * 1000);
+  const q = `[out:json][timeout:20];(${f.map((x) => `nwr[${x}](around:${R},${lat},${lon});`).join("")});out center tags 80;`;
+  const r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error("overpass " + r.status);
+  const d = await r.json();
+  // deno-lint-ignore no-explicit-any
+  return (d.elements || []).map((e: any) => {
+    const t = e.tags || {}, la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon;
+    if (!t.name || la == null) return null;
+    const rua = t["addr:street"] ? t["addr:street"] + (t["addr:housenumber"] ? " " + t["addr:housenumber"] : "") : "";
+    const morada = [rua, t["addr:postcode"], t["addr:city"]].filter(Boolean).join(", ");
+    return { nome: t.name, tipo: t.shop || "", morada, lat: la, lon: lo, distancia_km: Math.round(km(lat, lon, la, lo) * 10) / 10, site: t.website || t["contact:website"] || "", telefone: t.phone || t["contact:phone"] || "", fonte: "OpenStreetMap" };
+  }).filter(Boolean).sort((a: Loja, b: Loja) => a.distancia_km - b.distancia_km).slice(0, 40);
+}
+async function lojasGoogle(key: string, lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
+  const termo = tipo === "tintas" ? "loja de tintas" : tipo === "ferramentas" ? "loja de ferramentas" : "loja de materiais de construção";
+  const r = await fetch("https://places.googleapis.com/v1/places:searchText", {
+    method: "POST", signal: AbortSignal.timeout(15000),
+    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.websiteUri,places.nationalPhoneNumber,places.primaryType" },
+    body: JSON.stringify({ textQuery: termo, languageCode: "pt", locationBias: { circle: { center: { latitude: lat, longitude: lon }, radius: Math.min(50000, raio * 1000) } }, maxResultCount: 20 }),
+  });
+  if (!r.ok) throw new Error("places " + r.status);
+  const d = await r.json();
+  // deno-lint-ignore no-explicit-any
+  return (d.places || []).map((p: any) => ({ nome: p.displayName?.text || "", tipo: p.primaryType || "", morada: p.formattedAddress || "", lat: p.location?.latitude, lon: p.location?.longitude, distancia_km: Math.round(km(lat, lon, p.location?.latitude, p.location?.longitude) * 10) / 10, site: p.websiteUri || "", telefone: p.nationalPhoneNumber || "", fonte: "Google Maps" }))
+    .filter((x: Loja) => x.nome).sort((a: Loja, b: Loja) => a.distancia_km - b.distancia_km);
+}
+
+/* ---------------- servidor ---------------- */
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ error: "metodo" }, 405);
+  const db = admin();
+  let uid = "", acao = "";
+  try {
+    const u = await utilizador(req);
+    if (!u) return json({ error: "sessao", mensagem: "Entre na sua conta MkonPay para usar a IA Projetos." }, 401);
+    uid = u.id;
+    const body = await req.json().catch(() => ({}));
+    acao = String(body.acao || "");
+    const cfg = await config(db);
+    const pl = await planoDe(db, uid, u.dono);
+    const limite = pl.plano === "dono" ? null : Number((cfg.limites || {})[pl.plano] ?? 5);
+
+    if (acao === "estado") {
+      return json({ ativo: cfg.ativo, plano: pl.plano, dono: u.dono, conta_ativa: pl.ativo, limite_dia: limite, usados_hoje: await usoHoje(db, uid), max_imagens: cfg.max_imagens, fornecedores: (cfg.fornecedores || []).filter((f: string) => disponiveis()[f]), integracoes: disponiveis() });
+    }
+
+    if (acao === "lojas") {
+      let lat = Number(body.lat), lon = Number(body.lon), ref = "";
+      if (!isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0) || body.lat == null) {
+        const local = txt(body.local, 120);
+        if (!local) return json({ error: "local", mensagem: "Indique uma localidade ou código postal, ou autorize a localização." }, 400);
+        const g = await geocodificar(local);
+        if (!g) return json({ error: "local_desconhecido", mensagem: "Não encontrei essa localidade." }, 404);
+        lat = g.lat; lon = g.lon; ref = g.nome;
+      }
+      const raio = Math.max(1, Math.min(30, Number(body.raio_km) || 10)), tipo = txt(body.tipo, 20) || "todas";
+      const gk = Deno.env.get("GOOGLE_MAPS_API_KEY");
+      let lojas: Loja[] = [], fonte = "OpenStreetMap", aviso = "";
+      if (gk) { try { lojas = await lojasGoogle(gk, lat, lon, raio, tipo); fonte = "Google Maps"; } catch (e) { aviso = String(e); } }
+      if (!lojas.length) { lojas = await lojasOSM(lat, lon, raio, tipo); fonte = "OpenStreetMap"; }
+      await db.from("ia_uso").insert({ user_id: uid, acao: "lojas", fornecedor: fonte, ok: true });
+      return json({ origem: { lat, lon, nome: ref }, fonte, lojas, aviso });
+    }
+
+    if (acao === "analisar") {
+      if (!cfg.ativo && !u.dono) return json({ error: "desativado", mensagem: "A IA Projetos está desativada pelo administrador." }, 403);
+      if (!pl.ativo) return json({ error: "conta", mensagem: "A sua conta não está ativa." }, 403);
+      const usados = await usoHoje(db, uid);
+      if (limite !== null && usados >= limite) return json({ error: "limite", mensagem: `Chegou ao limite de ${limite} análises por dia do seu plano. Volte amanhã ou fale connosco para aumentar.` }, 429);
+      const pid = txt(body.projeto_id, 40);
+      const { data: proj } = await db.from("ia_projetos").select("id,user_id,nome,tipo,descricao").eq("id", pid).maybeSingle();
+      if (!proj || proj.user_id !== uid) return json({ error: "projeto", mensagem: "Projeto não encontrado." }, 404);
+      const ids = (Array.isArray(body.imagens) ? body.imagens : []).map((x: unknown) => txt(x, 40)).filter(Boolean).slice(0, cfg.max_imagens || 6);
+      if (!ids.length) return json({ error: "imagens", mensagem: "Envie pelo menos uma fotografia." }, 400);
+      const { data: ims } = await db.from("ia_imagens").select("id,storage_path,tipo,descricao").eq("projeto_id", pid).eq("user_id", uid).in("id", ids);
+      if (!ims?.length) return json({ error: "imagens", mensagem: "Envie pelo menos uma fotografia." }, 400);
+      const imgs: Img[] = [];
+      for (const im of ims) {
+        const { data: f, error } = await db.storage.from("ia-projetos").download(im.storage_path);
+        if (error || !f) return json({ error: "imagem", mensagem: "Não consegui ler uma das fotografias. Tente enviá-la de novo." }, 400);
+        const b = new Uint8Array(await f.arrayBuffer());
+        if (b.length > 10 * 1024 * 1024) return json({ error: "imagem_grande", mensagem: "Uma fotografia é demasiado grande." }, 413);
+        imgs.push({ mime: f.type && /^image\//.test(f.type) ? f.type : "image/jpeg", b64: encodeBase64(b) });
+      }
+      const resp = (body.respostas && typeof body.respostas === "object") ? body.respostas as Record<string, unknown> : {};
+      const contexto = [
+        `Projeto: ${txt(proj.nome, 120)}`, `Tipo de intervenção: ${txt(body.tipo || proj.tipo, 60) || "não indicado"}`,
+        ...ims.map((im, i) => `Fotografia ${i + 1}: ${txt(im.tipo, 40) || "superfície"}${im.descricao ? " — " + txt(im.descricao, 200) : ""}`),
+        ...Object.entries(resp).filter(([, v]) => v !== "" && v != null).slice(0, 12).map(([k, v]) => `${txt(k, 40)}: ${txt(String(v), 200)}`),
+        body.observacoes ? `Observações do profissional: ${txt(body.observacoes, 1500)}` : "",
+      ].filter(Boolean).join("\n");
+      const ordem: string[] = (cfg.fornecedores || ["gemini", "openai", "openrouter"]).filter((f: string) => disponiveis()[f]);
+      if (!ordem.length) return json({ error: "sem_fornecedor", mensagem: "Nenhum fornecedor de IA configurado no servidor." }, 503);
+      const mods = (cfg.modelos || {}) as Record<string, string>;
+      const erros: string[] = []; let saida: Saida | null = null, forn = "", norm: ReturnType<typeof normalizar> | null = null;
+      const t0 = Date.now();
+      for (const f of ordem) {
+        try {
+          if (f === "gemini") saida = await gemini(Deno.env.get("GEMINI_API_KEY")!, [...new Set([mods.gemini || "gemini-3.5-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"])], contexto, imgs);
+          else if (f === "openai") saida = await openaiLike("https://api.openai.com/v1/chat/completions", Deno.env.get("OPENAI_API_KEY")!, mods.openai || "gpt-4o-mini", contexto, imgs);
+          else if (f === "openrouter") saida = await openaiLike("https://openrouter.ai/api/v1/chat/completions", Deno.env.get("OPENROUTER_API_KEY")!, mods.openrouter || "google/gemini-2.5-flash", contexto, imgs, { "HTTP-Referer": "https://mkonpay.vercel.app", "X-Title": "MkonPay IA Projetos" });
+          if (saida) { norm = normalizar(saida.dados); forn = f; break; }
+        } catch (e) { erros.push(`${f}: ${String(e).slice(0, 220)}`); saida = null; }
+      }
+      const ms = Date.now() - t0;
+      if (!saida || !norm) {
+        await db.from("ia_uso").insert({ user_id: uid, acao: "analisar", ok: false, erro: erros.join(" | ").slice(0, 1000), ms });
+        return json({ error: "ia_falhou", mensagem: "A análise não foi concluída (os serviços de IA não responderam como esperado). As fotografias ficaram guardadas: pode tentar de novo.", detalhe: erros.map((e) => e.split(":")[0]) }, 502);
+      }
+      const p = PRECO_1M[forn] || [0, 0], custo = ((saida.tin || 0) * p[0] + (saida.tout || 0) * p[1]) / 1e6;
+      const { data: dg, error: e1 } = await db.from("ia_diagnosticos").insert({
+        projeto_id: pid, user_id: uid, resultado: norm, problemas_visiveis: norm.problemas_visiveis, hipoteses: norm.hipoteses,
+        confianca: norm.confianca_geral, observacoes: txt(body.observacoes, 1500), modelo_utilizado: saida.modelo, fornecedor: forn, imagens: ims.map((i) => i.id),
+      }).select("id,created_at").single();
+      if (e1) throw e1;
+      await db.from("ia_planos_execucao").insert({ projeto_id: pid, diagnostico_id: dg.id, user_id: uid, etapas: norm.plano, recomendacoes: { avisos: norm.avisos_seguranca, inspecao: norm.inspecao_presencial } });
+      if (norm.materiais.length) await db.from("ia_materiais").insert(norm.materiais.map((m, i) => ({
+        projeto_id: pid, user_id: uid, diagnostico_id: dg.id, etapa: m.etapa, categoria: m.categoria, nome: m.nome, finalidade: m.finalidade,
+        superficie: m.superficie, unidade: m.unidade, rendimento: m.rendimento_tipico, observacoes: m.observacoes, alternativas: m.alternativas, origem_preco: "indisponivel", ordem: i,
+      })));
+      await db.from("ia_projetos").update({ estado: norm.perguntas.length || norm.inspecao_presencial.recomendada ? "aguardando" : "em_preparacao" }).eq("id", pid);
+      await db.from("ia_uso").insert({ user_id: uid, acao: "analisar", fornecedor: forn, modelo: saida.modelo, ok: true, tokens_in: saida.tin || null, tokens_out: saida.tout || null, custo_est: Math.round(custo * 1e6) / 1e6, ms });
+      return json({ diagnostico_id: dg.id, criado: dg.created_at, fornecedor: forn, modelo: saida.modelo, resultado: norm, ms, usados_hoje: await usoHoje(db, uid), limite_dia: limite });
+    }
+    return json({ error: "acao" }, 400);
+  } catch (e) {
+    console.error("ia-projetos", acao, e);
+    try { if (uid) await db.from("ia_uso").insert({ user_id: uid, acao: acao || "?", ok: false, erro: String(e).slice(0, 500) }); } catch { /* sem registo */ }
+    return json({ error: "erro", mensagem: "Ocorreu um erro no servidor. Tente de novo." }, 500);
+  }
+});

@@ -445,3 +445,17 @@ html.iap-q-aberto main{ z-index: 10000; }
 .iap-ptit{ display: grid; gap: 2px; padding: 2px 4px 10px; }
 .iap-ptit b{ font-size: 16px; color: var(--iap-navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .iap-ptit small{ color: var(--iap-mut); font-size: 13px; }
+/* setor: abrir e fechar */
+#iap .iap-set-tog{ display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; text-align: left; font-family: inherit; cursor: pointer; box-shadow: none; min-height: 52px; }
+#iap .iap-set-tog:focus-visible{ outline: 3px solid var(--iap-ouro); outline-offset: 4px; border-radius: 12px; }
+.iap-set-tog-t{ display: flex; align-items: center; gap: 12px; min-width: 0; }
+.iap-set-tog-t > .iap-ic{ width: 24px; height: 24px; color: var(--iap-navy); flex: none; }
+.iap-set-tog-t > span:last-child{ display: grid; gap: 2px; min-width: 0; }
+.iap-set-tog-t b{ font-size: 16.5px; color: var(--iap-navy); }
+.iap-set-tog-t small{ font-size: 13px; color: var(--iap-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iap-setores-c:not(.aberto) .iap-set-tog-t small{ color: var(--iap-ok, #1f8a4c); font-weight: 700; }
+.iap-set-tog-a{ flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; background: var(--iap-fundo); border: 1px solid var(--iap-linha); color: var(--iap-navy); font-weight: 700; font-size: 13px; }
+.iap-set-tog-a .iap-ic{ width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s; }
+.iap-setores-c.aberto .iap-set-tog-a .iap-ic{ transform: rotate(-90deg); }
+.iap-setores-c.aberto .iap-set-tog{ margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce){ .iap-set-tog-a .iap-ic{ transition: none; } }

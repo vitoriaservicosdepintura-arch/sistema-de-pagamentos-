@@ -198,8 +198,12 @@
     if (N.passo === 1){
       var L = N.locEstado || {};
       var si = setorInfo(N.setor);
-      corpo = '<section class="iap-card iap-setores-c"><h4>' + ic('plano') + ' 1. Que trabalho vai ser feito?</h4><p class="iap-mut">Escolha o setor: a IA analisa as fotografias como especialista desse trabalho.</p>' +
-        '<div class="iap-setores" role="radiogroup" aria-label="Setor do trabalho">' + SETORES.map(function(x){ return '<button type="button" class="iap-setor' + (N.setor === x[0] ? ' on' : '') + '" role="radio" aria-checked="' + (N.setor === x[0]) + '" data-iap="setor" data-s="' + x[0] + '">' + ic3(x[2], x[3], 40) + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>' +
+      // a lista de setores abre e fecha; fecha sozinha depois de escolher, para ocupar menos espaço
+      var aberto = N.setorAberto != null ? N.setorAberto : !si;
+      corpo = '<section class="iap-card iap-setores-c' + (aberto ? ' aberto' : '') + '"><button type="button" class="iap-set-tog" data-iap="setor-tog" aria-expanded="' + aberto + '" aria-controls="iap-setores">' +
+          '<span class="iap-set-tog-t">' + (si ? ic3(si[2], si[3], 36) : ic('plano')) + '<span><b>1. Que trabalho vai ser feito?</b><small>' + (si ? 'Setor: ' + si[1] : 'Toque para escolher o setor') + '</small></span></span>' +
+          '<span class="iap-set-tog-a">' + (aberto ? 'Fechar' : (si ? 'Mudar' : 'Abrir')) + ic('seta') + '</span></button>' +
+        (aberto ? '<p class="iap-mut">Escolha o setor: a IA analisa as fotografias como especialista desse trabalho.</p><div class="iap-setores" id="iap-setores" role="radiogroup" aria-label="Setor do trabalho">' + SETORES.map(function(x){ return '<button type="button" class="iap-setor' + (N.setor === x[0] ? ' on' : '') + '" role="radio" aria-checked="' + (N.setor === x[0]) + '" data-iap="setor" data-s="' + x[0] + '">' + ic3(x[2], x[3], 40) + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>' : '') +
         (si ? '' : '<p class="iap-mut s">' + ic('aviso') + ' Escolha um setor para continuar.</p>') + '</section>' +
         '<section class="iap-card"><h4>' + ic('mapa') + ' Onde fica a obra?</h4><p class="iap-mut">A localização serve para procurar as lojas mais perto que vendem os materiais da análise.</p>' +
         '<div class="iap-fotobts"><button type="button" class="iap-fotobt iap-fb-cam" data-iap="loc-gps">' + ic('alvo') + '<b>Usar a minha localização</b><small>GPS do telemóvel</small></button>' +
@@ -211,7 +215,7 @@
         '<div class="iap-pe"><button type="button" class="iap-link" data-iap="passo-n" data-p="2"' + (si ? '' : ' disabled') + '>Continuar sem localização</button><button type="button" class="iap-bt" data-iap="passo-n" data-p="2"' + (N.loc && si ? '' : ' disabled') + '>Continuar' + ic('seta') + '</button></div></section>';
     } else {
       var si2 = setorInfo(N.setor), limp = eLimpeza(N.setor);
-      corpo = (si2 ? '<div class="iap-setor-esc">' + ic3(si2[2], si2[3], 36) + '<div><small>Setor</small><b>' + si2[1] + '</b></div><button type="button" class="iap-link" data-iap="passo-n" data-p="1">mudar</button></div>' : '') +
+      corpo = (si2 ? '<div class="iap-setor-esc">' + ic3(si2[2], si2[3], 36) + '<div><small>Setor</small><b>' + si2[1] + '</b></div><button type="button" class="iap-link" data-iap="setor-mudar">mudar</button></div>' : '') +
         '<section class="iap-card"><h4>' + ic('camara') + ' 2. Fotografias do imóvel</h4>' +
         '<p class="iap-mut">' + (limp ? 'Tire ou escolha até ' + max + ' fotografias de cada divisão (cozinha, casa de banho, quartos, sala…), com os móveis e objetos à vista: a IA identifica tudo o que lá está, a sujidade e o que arrumar.' : 'Tire ou escolha até ' + max + ' fotografias: uma parede, uma divisão, a fachada ou a casa inteira. Inclua uma porta ou janela na foto: ajuda a IA a medir a área.') + '</p>' +
         '<div class="iap-fotobts"><label class="iap-fotobt iap-fb-cam">' + ic('camara') + '<b>Tirar fotografia</b><small>Abre a câmara</small><input type="file" accept="image/*" capture="environment" data-iap-foto hidden></label>' +
@@ -850,7 +854,9 @@
     if (a === 'abrir-p'){ M.pid = b.dataset.id; M.cat = {}; M.vista = 'analise'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'quadro'){ var Pq = M.cache[M.pid]; if (!Pq) return; return abrirQuadro(TITULO_Q[b.dataset.c] || 'Análise', corpoDiag(Pq, b.dataset.c)); }
     if (a === 'q-fechar') return fecharQuadro();
-    if (a === 'setor'){ M.novo.setor = b.dataset.s; return vNovo(); }
+    if (a === 'setor'){ M.novo.setor = b.dataset.s; M.novo.setorAberto = false; return vNovo(); }
+    if (a === 'setor-mudar'){ M.novo.passo = 1; M.novo.setorAberto = true; return vNovo(); }
+    if (a === 'setor-tog'){ var si0 = !!M.novo.setor; M.novo.setorAberto = !(M.novo.setorAberto != null ? M.novo.setorAberto : !si0); return vNovo(); }
     if (a === 'passo-n'){ if (Number(b.dataset.p) > 1 && !M.novo.setor) return avisar('Escolha primeiro o setor do trabalho.'); M.novo.passo = Number(b.dataset.p); return vNovo(); }
     if (a === 'loc-gps') return locGps();
     if (a === 'loc-cidade') return locCidade();

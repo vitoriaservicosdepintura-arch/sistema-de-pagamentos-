@@ -6,7 +6,7 @@
   var W = 720, H = 1280, FPS = 30, M0 = 48;
   var COR = {navy: '#14213d', navy2: '#1d2f57', navy3: '#27406f', ouro: '#c9a64a', ouroC: '#e8d49a', branco: '#ffffff', mut: '#b8c2d6', mal: '#e0694c', med: '#e0a83c', bom: '#4cbf7f'};
   var FONTE = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-  var ROTULO = {abertura: 'Apresentação', fotografia: 'Fotografias', problemas: 'O que se vê', trabalho: 'O trabalho', preparacao: 'Preparação', tratamento: 'Tratamento', primario: 'Primário', pintura: 'Pintura', materiais: 'Materiais', ferramentas: 'Ferramentas e proteção', seguranca: 'Segurança', final: 'Para terminar'};
+  var ROTULO = {abertura: 'Apresentação', fotografia: 'Fotografias', problemas: 'O que se vê', trabalho: 'O trabalho', preparacao: 'Preparação', tratamento: 'Tratamento', primario: 'Primário', pintura: 'Pintura', execucao: 'Execução', materiais: 'Materiais', ferramentas: 'Ferramentas e proteção', seguranca: 'Segurança', final: 'Para terminar'};
 
   function tiposGravacao(){
     var l = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
@@ -124,7 +124,7 @@
         aviso(g, W / 2, yT + 70, 64);
         pontos(g, c.pontos, yT + 170, p, false, COR.med);
       } else {
-        pontos(g, c.pontos, yT + 10, p, /preparacao|tratamento|primario|pintura/.test(c.tipo));
+        pontos(g, c.pontos, yT + 10, p, /preparacao|tratamento|primario|pintura|execucao/.test(c.tipo));
       }
     }
     // legenda sincronizada com a voz: frases distribuídas pelo tempo da cena

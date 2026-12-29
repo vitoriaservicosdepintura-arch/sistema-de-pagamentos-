@@ -198,8 +198,12 @@
     if (N.passo === 1){
       var L = N.locEstado || {};
       var si = setorInfo(N.setor);
-      corpo = '<section class="iap-card iap-setores-c"><h4>' + ic('plano') + ' 1. Que trabalho vai ser feito?</h4><p class="iap-mut">Escolha o setor: a IA analisa as fotografias como especialista desse trabalho.</p>' +
-        '<div class="iap-setores" role="radiogroup" aria-label="Setor do trabalho">' + SETORES.map(function(x){ return '<button type="button" class="iap-setor' + (N.setor === x[0] ? ' on' : '') + '" role="radio" aria-checked="' + (N.setor === x[0]) + '" data-iap="setor" data-s="' + x[0] + '">' + ic3(x[2], x[3], 40) + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>' +
+      // a lista de setores abre e fecha; fecha sozinha depois de escolher, para ocupar menos espaço
+      var aberto = N.setorAberto != null ? N.setorAberto : !si;
+      corpo = '<section class="iap-card iap-setores-c' + (aberto ? ' aberto' : '') + '"><button type="button" class="iap-set-tog" data-iap="setor-tog" aria-expanded="' + aberto + '" aria-controls="iap-setores">' +
+          '<span class="iap-set-tog-t">' + (si ? ic3(si[2], si[3], 36) : ic('plano')) + '<span><b>1. Que trabalho vai ser feito?</b><small>' + (si ? 'Setor: ' + si[1] : 'Toque para escolher o setor') + '</small></span></span>' +
+          '<span class="iap-set-tog-a">' + (aberto ? 'Fechar' : (si ? 'Mudar' : 'Abrir')) + ic('seta') + '</span></button>' +
+        (aberto ? '<p class="iap-mut">Escolha o setor: a IA analisa as fotografias como especialista desse trabalho.</p><div class="iap-setores" id="iap-setores" role="radiogroup" aria-label="Setor do trabalho">' + SETORES.map(function(x){ return '<button type="button" class="iap-setor' + (N.setor === x[0] ? ' on' : '') + '" role="radio" aria-checked="' + (N.setor === x[0]) + '" data-iap="setor" data-s="' + x[0] + '">' + ic3(x[2], x[3], 40) + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>' : '') +
         (si ? '' : '<p class="iap-mut s">' + ic('aviso') + ' Escolha um setor para continuar.</p>') + '</section>' +
         '<section class="iap-card"><h4>' + ic('mapa') + ' Onde fica a obra?</h4><p class="iap-mut">A localização serve para procurar as lojas mais perto que vendem os materiais da análise.</p>' +
         '<div class="iap-fotobts"><button type="button" class="iap-fotobt iap-fb-cam" data-iap="loc-gps">' + ic('alvo') + '<b>Usar a minha localização</b><small>GPS do telemóvel</small></button>' +
@@ -211,7 +215,7 @@
         '<div class="iap-pe"><button type="button" class="iap-link" data-iap="passo-n" data-p="2"' + (si ? '' : ' disabled') + '>Continuar sem localização</button><button type="button" class="iap-bt" data-iap="passo-n" data-p="2"' + (N.loc && si ? '' : ' disabled') + '>Continuar' + ic('seta') + '</button></div></section>';
     } else {
       var si2 = setorInfo(N.setor), limp = eLimpeza(N.setor);
-      corpo = (si2 ? '<div class="iap-setor-esc">' + ic3(si2[2], si2[3], 36) + '<div><small>Setor</small><b>' + si2[1] + '</b></div><button type="button" class="iap-link" data-iap="passo-n" data-p="1">mudar</button></div>' : '') +
+      corpo = (si2 ? '<div class="iap-setor-esc">' + ic3(si2[2], si2[3], 36) + '<div><small>Setor</small><b>' + si2[1] + '</b></div><button type="button" class="iap-link" data-iap="setor-mudar">mudar</button></div>' : '') +
         '<section class="iap-card"><h4>' + ic('camara') + ' 2. Fotografias do imóvel</h4>' +
         '<p class="iap-mut">' + (limp ? 'Tire ou escolha até ' + max + ' fotografias de cada divisão (cozinha, casa de banho, quartos, sala…), com os móveis e objetos à vista: a IA identifica tudo o que lá está, a sujidade e o que arrumar.' : 'Tire ou escolha até ' + max + ' fotografias: uma parede, uma divisão, a fachada ou a casa inteira. Inclua uma porta ou janela na foto: ajuda a IA a medir a área.') + '</p>' +
         '<div class="iap-fotobts"><label class="iap-fotobt iap-fb-cam">' + ic('camara') + '<b>Tirar fotografia</b><small>Abre a câmara</small><input type="file" accept="image/*" capture="environment" data-iap-foto hidden></label>' +
@@ -233,7 +237,8 @@
   function listaGuardadas(){
     if (!M.proj.length) return '';
     return '<section class="iap-card iap-guardadas"><div class="iap-res-cab"><h4>' + ic('pasta') + ' Análises guardadas</h4><span class="iap-mut">' + M.proj.length + '</span></div><ul>' +
-      M.proj.map(function(p){ var loc = (p.dados || {}).local; return '<li><button type="button" class="iap-g-bt' + (p.id === M.recente ? ' nova' : '') + '" data-iap="abrir-p" data-id="' + p.id + '">' + (setorInfo(p.tipo) ? '<span class="iap-g-ic3">' + ic3(setorInfo(p.tipo)[2], setorInfo(p.tipo)[3], 48) + '</span>' : '<span class="iap-g-ic">' + ic('ia') + '</span>') + '<span class="iap-g-t"><b>' + e(p.nome || ('Análise de ' + dataPt(p.created_at))) + '</b><small>' + (setorInfo(p.tipo) ? setorInfo(p.tipo)[1] + ' · ' : '') + dataPt(p.created_at) + (loc && loc.nome ? ' · ' + e(String(loc.nome).split(',')[0]) : '') + '</small></span>' + (p.id === M.recente ? '<span class="iap-g-nova">Nova</span>' : '') + ic('seta') + '</button></li>'; }).join('') + '</ul></section>';
+      M.proj.map(function(p){ var loc = (p.dados || {}).local; return '<li><button type="button" class="iap-g-bt' + (p.id === M.recente ? ' nova' : '') + '" data-iap="abrir-p" data-id="' + p.id + '">' + (setorInfo(p.tipo) ? '<span class="iap-g-ic3">' + ic3(setorInfo(p.tipo)[2], setorInfo(p.tipo)[3], 48) + '</span>' : '<span class="iap-g-ic">' + ic('ia') + '</span>') + '<span class="iap-g-t"><b>' + e(p.nome || ('Análise de ' + dataPt(p.created_at))) + '</b><small>' + (setorInfo(p.tipo) ? setorInfo(p.tipo)[1] + ' · ' : '') + dataPt(p.created_at) + (loc && loc.nome ? ' · ' + e(String(loc.nome).split(',')[0]) : '') + '</small></span>' + (p.id === M.recente ? '<span class="iap-g-nova">Nova</span>' : '') + ic('seta') + '</button>' +
+        '<div class="iap-g-acoes"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="g-editar" data-id="' + p.id + '">' + ic('lapis') + 'Editar</button><button type="button" class="iap-bt iap-sec iap-mini iap-perigo" data-iap="g-eliminar" data-id="' + p.id + '">' + ic('lixo') + 'Eliminar</button></div></li>'; }).join('') + '</ul></section>';
   }
   // localização da obra (passo 1): GPS do aparelho ou cidade escrita; o nome vem do OpenStreetMap
   async function locGps(){
@@ -324,9 +329,8 @@
     aCarregar('A abrir a análise…');
     var P = await carregarProjeto(M.pid);
     var p = P.p, ob = obrasApp().find(function(o){ return o.id === p.obra_id; });
-    var seletor = '<label class="iap-sel-l">Análise<select class="iap-proj-sel" data-iap-sel>' + (M.proj.length ? M.proj : [p]).map(function(x){ return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + e(x.nome) + ' · ' + dataPt(x.created_at) + '</option>'; }).join('') + '</select></label>';
-    var cab = '<section class="iap-card iap-pcab"><div class="iap-pcab-t">' + seletor + (ob ? '<div class="iap-tags"><span class="iap-tag">Obra: ' + e(ob.nome) + '</span></div>' : '') + '</div>' +
-      '<div class="iap-pcab-a"><button type="button" class="iap-bt iap-sec iap-mini" data-iap="editar">' + ic('lapis') + 'Editar</button><button type="button" class="iap-bt iap-sec iap-mini iap-perigo" data-iap="eliminar">' + ic('lixo') + 'Eliminar</button></div></section>';
+    // editar e eliminar ficam na lista "Análises guardadas"; aqui só o nome da análise
+    var cab = '<div class="iap-ptit"><b>' + e(p.nome) + '</b><small>' + dataPt(p.created_at) + (ob ? ' · Obra: ' + e(ob.nome) : '') + '</small></div>';
     var corpo = M.vista === 'plano' ? sPlano(P) : M.vista === 'materiais' ? sMat(P) : M.vista === 'lojas' ? painelLojas(P) : M.vista === 'relat' ? sRel(P) : sDiag(P);
     pinta(cab + '<div class="iap-sub">' + corpo + '</div>');
   }
@@ -850,7 +854,9 @@
     if (a === 'abrir-p'){ M.pid = b.dataset.id; M.cat = {}; M.vista = 'analise'; window.scrollTo(0, 0); return vProjeto(); }
     if (a === 'quadro'){ var Pq = M.cache[M.pid]; if (!Pq) return; return abrirQuadro(TITULO_Q[b.dataset.c] || 'Análise', corpoDiag(Pq, b.dataset.c)); }
     if (a === 'q-fechar') return fecharQuadro();
-    if (a === 'setor'){ M.novo.setor = b.dataset.s; return vNovo(); }
+    if (a === 'setor'){ M.novo.setor = b.dataset.s; M.novo.setorAberto = false; return vNovo(); }
+    if (a === 'setor-mudar'){ M.novo.passo = 1; M.novo.setorAberto = true; return vNovo(); }
+    if (a === 'setor-tog'){ var si0 = !!M.novo.setor; M.novo.setorAberto = !(M.novo.setorAberto != null ? M.novo.setorAberto : !si0); return vNovo(); }
     if (a === 'passo-n'){ if (Number(b.dataset.p) > 1 && !M.novo.setor) return avisar('Escolha primeiro o setor do trabalho.'); M.novo.passo = Number(b.dataset.p); return vNovo(); }
     if (a === 'loc-gps') return locGps();
     if (a === 'loc-cidade') return locCidade();
@@ -863,6 +869,7 @@
     if (a === 'pdf-partilhar') return abrirPDF(b.dataset.p, true);
     if (a === 'video-ver') return verVideo(b.dataset.p);
     if (a === 'video-partilhar') return partilharVideo(b.dataset.p);
+    if (a === 'g-editar' || a === 'g-eliminar'){ var Pg = await carregarProjeto(b.dataset.id); if (!Pg) return; return a === 'g-editar' ? editarProjeto(Pg) : eliminar(Pg); }
     var P = M.pid ? M.cache[M.pid] : null; if (!P) return;
     if (a === 'reanalisar'){
       var extra = (document.querySelector('[data-iap-n="reobs"]') || {}).value || '';
@@ -899,7 +906,7 @@
       if (ev.target.closest('[data-ed-ok]')){
         var v = {}; box.querySelectorAll('[data-ed]').forEach(function(i){ v[i.dataset.ed] = i.value.trim() || null; });
         if (!v.nome) return avisar('A análise precisa de um nome.');
-        try{ P.p = await q(cliente().from('ia_projetos').update(v).eq('id', p.id).select().single()); box.remove(); await carregarProjetos(); vProjeto(); }catch(x){ avisar('Não foi possível guardar: ' + x.message); }
+        try{ P.p = await q(cliente().from('ia_projetos').update(v).eq('id', p.id).select().single()); box.remove(); await carregarProjetos(); if (M.vista === 'novo' || !M.pid) abrir(); else vProjeto(); }catch(x){ avisar('Não foi possível guardar: ' + x.message); }
       }
     });
   }

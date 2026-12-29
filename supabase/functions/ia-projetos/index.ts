@@ -28,7 +28,30 @@ const SB_URL = Deno.env.get("SUPABASE_URL")!, SR = Deno.env.get("SUPABASE_SERVIC
 const UA = "MkonPay-IA-Projetos/1.0 (mkonpay.vercel.app)";
 
 /* ---------------- esquema da resposta da IA ---------------- */
-const ETAPAS = ["protecao", "limpeza", "reparacao", "tratamento", "primario", "pintura", "ferramentas"];
+const ETAPAS = ["protecao", "limpeza", "reparacao", "tratamento", "primario", "pintura", "execucao", "acabamento", "ferramentas"];
+// setores da construção civil (a mesma lista que a app mostra no início); cada análise é classificada num deles
+const SETORES: Record<string, [string, string]> = {
+  pintura: ["Pintura", "pinturas interiores e exteriores: preparação do suporte, tratamento de fissuras, humidade e bolor, primário, tinta e acabamento"],
+  canalizacao: ["Canalização", "redes de água e esgoto, torneiras, autoclismos, sifões, esquentadores e termoacumuladores, fugas, entupimentos, pressão e materiais de tubagem (multicamada, PPR, PVC); avisa sempre para fechar a água e para o gás exigir técnico credenciado"],
+  alvenaria: ["Pedreiro e alvenaria", "paredes de tijolo e bloco, rebocos, betão, fissuras, demolições parciais, regularização, argamassas e cimento-cola"],
+  eletricidade: ["Eletricidade", "quadros elétricos, disjuntores e diferenciais, tomadas, interruptores, iluminação, cablagem e tubagem; desligar a corrente antes de qualquer trabalho; instalações e alterações ao quadro só por eletricista credenciado e conforme as regras técnicas (RTIEBT)"],
+  carpintaria: ["Carpintaria", "portas, rodapés, roupeiros, cozinhas, soalho de madeira, estruturas de madeira, ferragens, vernizes e óleos; sinais de caruncho e humidade na madeira"],
+  pladur: ["Pladur e tetos falsos", "gesso cartonado: perfis, placas (normal, hidrófuga, corta-fogo), parafusos, fita e massa de juntas, isolamento acústico em lã mineral, tetos falsos e sancas"],
+  azulejos: ["Ladrilhos e azulejos", "cerâmica, porcelanato, cimento-cola, juntas, impermeabilização em zonas húmidas, nivelamento, cortes e remates"],
+  pavimentos: ["Pavimentos", "flutuante, vinílico, madeira, microcimento: regularização do suporte, base acústica, rodapés, transições e humidade do pavimento"],
+  impermeabilizacao: ["Impermeabilização", "terraços, coberturas planas, varandas, caves, casas de banho: membranas, telas, primários, juntas e escoamentos; investigar sempre a origem da água"],
+  telhados: ["Telhados e coberturas", "telhas, caleiras, rufos, beirados, painel sandwich, impermeabilização; trabalho em altura exige linha de vida, arnês e EPI"],
+  capoto: ["Isolamento térmico (capoto)", "sistema ETICS: placas EPS/XPS/lã, cola, buchas, rede, reboco armado, primário e acabamento; pontes térmicas e humidades"],
+  serralharia: ["Serralharia", "grades, portões, corrimãos, estruturas metálicas, ferrugem, soldadura, decapagem, primário anticorrosivo e esmalte"],
+  caixilharia: ["Janelas e caixilharia", "alumínio, PVC e madeira: vidros, vedantes, silicones, estores, infiltrações pelas janelas, condensações e afinações"],
+  avac: ["Climatização (AVAC)", "ar condicionado, bombas de calor, ventilação, exaustão, condensados e manutenção de filtros; gases fluorados só por técnico certificado"],
+  limpeza_obra: ["Limpeza pós-obra", "remoção de pó fino, restos de tinta, cimento, silicone e cola, autocolantes, vidros e caixilhos, pavimentos, sanitários e cozinha; resíduos de obra e entulho"],
+  limpeza_casa: ["Limpeza residencial", "limpeza diária e profunda: cozinha, casas de banho, quartos, sala, pavimentos, vidros, eletrodomésticos, pó, gordura, calcário, bolor, roupa, loiça e arrumação"],
+  jardinagem: ["Jardins e exteriores", "relva, sebes, árvores, rega, pavimentos exteriores, muros, limpeza de terrenos e lavagem a pressão"],
+  demolicao: ["Demolição e remoção", "demolições, desmontagens, remoção de entulho e de materiais, contentores, proteção de zonas vizinhas e possível amianto (só empresa autorizada)"],
+  remodelacao: ["Remodelação geral", "obras com várias especialidades: ordem dos trabalhos, especialidades envolvidas e coordenação"],
+};
+const setorDe = (k: unknown) => SETORES[String(k || "")] ? String(k) : "";
 const S = (d: string) => ({ type: "STRING", description: d });
 const N = (d: string) => ({ type: "NUMBER", description: d });
 const ARR = (items: unknown, d = "") => ({ type: "ARRAY", items, description: d });
@@ -74,6 +97,19 @@ const ESQUEMA = OBJ({
     base_calculo: S("como chegaste à quantidade: área, demãos, rendimento típico, desperdício"),
   }, ["etapa", "categoria", "nome", "finalidade", "unidade", "quantidade_sugerida", "embalagem_sugerida", "base_calculo"])),
   area_estimada_m2: OBJ({ valor: N("área visível aproximada, ou 0 se impossível"), confianca: N("0 a 1"), nota: S("como foi estimada") }, ["valor", "confianca", "nota"]),
+  fotos_analise: ARR(OBJ({
+    imagem: N("número da fotografia, a começar em 1"),
+    descricao: S("descrição DETALHADA do que se vê nesta fotografia: divisão ou zona, materiais, estado, sujidade, objetos e tudo o que é relevante para o trabalho"),
+    elementos: ARR(S("elemento visível relevante, com a sua posição (ex.: 'tomada dupla junto à bancada, à direita')")),
+  }, ["imagem", "descricao", "elementos"]), "uma entrada por cada fotografia"),
+  inventario: ARR(OBJ({
+    item: S("objeto, utensílio, móvel, equipamento ou elemento identificado"),
+    zona: S("onde está (divisão, parede, bancada, chão…)"),
+    estado: S("estado e o que se nota: sujo, gorduroso, com calcário, desarrumado, partido, a funcionar…"),
+    acao: S("o que fazer com ele neste trabalho: limpar com…, arrumar em…, proteger, retirar, reparar, substituir"),
+  }, ["item", "zona", "estado", "acao"]), "inventário dos objetos e elementos identificados nas fotografias (obrigatório e muito detalhado em limpezas: móveis, utensílios, eletrodomésticos, loiça, roupa, objetos fora do lugar, arrumação)"),
+  etapas: ARR(OBJ({ fase: S("nome da fase própria do setor, por ordem"), passos: ARR(PASSO) }, ["fase", "passos"]), "plano de execução por fases próprias do setor escolhido (ex.: limpeza: arrumação, pó de cima para baixo, cozinha, casas de banho, pavimentos)"),
+  estimativa: OBJ({ tempo: S("tempo estimado para o trabalho (ex.: '4 a 6 horas', '2 dias')"), pessoas: N("número de pessoas recomendado"), nota: S("em que se baseia a estimativa") }, ["tempo", "pessoas", "nota"]),
   analise_trabalho: OBJ({
     entendimento: S("o trabalho pretendido, resumido pelas tuas palavras (vazio se não foi descrito)"),
     adequacao: { type: "STRING", enum: ["adequado", "adequado_com_condicoes", "nao_recomendado", "sem_descricao"] },
@@ -82,9 +118,9 @@ const ESQUEMA = OBJ({
     pontos_atencao: ARR(S("risco, limitação ou cuidado específico deste trabalho")),
     sugestoes: ARR(S("melhoria ou alternativa ao trabalho descrito")),
   }, ["entendimento", "adequacao", "avaliacao", "trabalhos_previos", "pontos_atencao", "sugestoes"]),
-}, ["superficie", "resumo", "problemas_visiveis", "hipoteses", "confianca_geral", "informacao_a_confirmar", "perguntas", "inspecao_presencial", "avisos_seguranca", "plano", "materiais", "area_estimada_m2", "analise_trabalho"]);
+}, ["superficie", "resumo", "problemas_visiveis", "hipoteses", "confianca_geral", "informacao_a_confirmar", "perguntas", "inspecao_presencial", "avisos_seguranca", "plano", "materiais", "area_estimada_m2", "fotos_analise", "inventario", "etapas", "estimativa", "analise_trabalho"]);
 
-const INSTRUCOES = `És um técnico sénior de pintura, remodelação e manutenção de edifícios em Portugal, a apoiar um profissional.
+const INSTRUCOES = `És um técnico sénior de construção civil, remodelação, manutenção e limpeza de edifícios em Portugal, a apoiar um profissional do setor indicado.
 Analisa as fotografias e responde APENAS com o JSON pedido, em português de Portugal, com unidades métricas.
 Regras obrigatórias:
 - Separa sempre o que é EFETIVAMENTE VISÍVEL (problemas_visiveis) das HIPÓTESES (com grau de confiança de 0 a 1 e como confirmar no local).
@@ -101,6 +137,13 @@ Regras obrigatórias:
 - Analisa a imagem de forma real e completa: se for uma casa inteira ou uma fachada, observa todos os elementos visíveis (paredes, pinturas, rebocos, telhado, beirados, caleiras, caixilharia, varandas, muros, soleiras, sinais de humidade e fissuras) e indica em que zona da imagem está cada problema.
 - Se o profissional descrever o trabalho que vai fazer no imóvel, analisa essa descrição em "analise_trabalho": se é adequada ao que se vê, o que tem de ser feito antes, os riscos e as melhorias. O plano de execução e os materiais devem servir esse trabalho, sem deixar de tratar primeiro os problemas encontrados.
 - Se não houver descrição, usa "sem_descricao" em analise_trabalho.adequacao e propõe tu o trabalho mais adequado ao que se vê.
+- Descreve CADA fotografia em pormenor em "fotos_analise": 4 a 8 frases sobre a zona, os materiais, o estado e tudo o que lá está, e pelo menos 8 "elementos" com a posição de cada um na imagem (à esquerda, ao centro, no canto…).
+- Lista em "inventario" CADA objeto e elemento que vês, um por linha (não agrupes: "pratos sujos na banca", "frigideira com gordura no fogão", "garrafas no parapeito"…), com a zona, o estado e o que fazer. Em LIMPEZAS o inventário é obrigatório e exaustivo (normalmente 15 a 40 linhas): móveis, utensílios, eletrodomésticos, loiça, têxteis, lixo, objetos fora do lugar, cada superfície e o tipo de sujidade (pó, gordura, calcário, manchas, bolor, restos de obra), e onde arrumar cada coisa. Noutros setores lista os elementos técnicos visíveis (tomadas, tubos, torneiras, juntas, fissuras, caixilhos…).
+- Nas limpezas, as "etapas" devem ter fases e passos concretos por zona (arrumar e separar o lixo, loiça, bancadas, fogão e exaustor, eletrodomésticos, armários, vidros, pavimento, verificação final), com os produtos a usar em cada passo.
+- O plano em "etapas" usa as fases próprias do setor escolhido, por ordem lógica. O campo "plano" (preparação, tratamento, primário, pintura) é para pintura: noutros setores preenche preparação e tratamento com o essencial, primario.necessario=false e em pintura escreve "não aplicável" quando não houver pintura.
+- Em limpezas, os materiais são produtos e equipamentos de limpeza com os nomes usados nos supermercados portugueses (ex.: "desengordurante multiusos", "anticalcário", "lixívia", "limpa-vidros", "detergente para pavimentos", "panos de microfibra", "esfregona", "aspirador"); nunca recomendes misturar lixívia com amoníaco ou ácidos; indica luvas e ventilação.
+- Usa a etapa "execucao" para os materiais do trabalho principal de setores que não são pintura (canalização, eletricidade, pladur, limpeza…) e "acabamento" para os remates finais.
+- Estima o tempo e o número de pessoas em "estimativa".
 - A lista de materiais deve cobrir TODA a análise e todo o plano: proteção, limpeza, reparação de cada problema encontrado, tratamento, primário, pintura e acabamento, e as ferramentas e EPI necessários. Cada nome de material deve ser o termo genérico com que o produto é vendido nas lojas portuguesas (ex.: "massa de reparação para fissuras", "solução anti-bolor", "tinta plástica mate interior", "rolo de pintura antigota 22 cm", "fita de pintor"), para que a app o possa pesquisar no mercado.`;
 
 /* ---------------- validação/normalização da resposta ---------------- */
@@ -117,6 +160,7 @@ function normalizar(r: Record<string, unknown>) {
   const insp = (r.inspecao_presencial || {}) as Record<string, unknown>;
   const area = (r.area_estimada_m2 || {}) as Record<string, unknown>;
   const at = (r.analise_trabalho || {}) as Record<string, unknown>;
+  const est = (r.estimativa || {}) as Record<string, unknown>;
   const out = {
     superficie: {
       tipo: txt(sup.tipo, 60) || "indeterminado", material_provavel: txt(sup.material_provavel, 60) || "indeterminado",
@@ -139,13 +183,17 @@ function normalizar(r: Record<string, unknown>) {
     },
     materiais: lista(r.materiais, (x) => { const n = txt(x.nome || x._, 200); return n ? { etapa: ETAPAS.includes(String(x.etapa)) ? String(x.etapa) : "ferramentas", categoria: txt(x.categoria, 60), nome: n, finalidade: txt(x.finalidade, 200), superficie: txt(x.superficie, 120), unidade: txt(x.unidade, 20) || "un", rendimento_tipico: txt(x.rendimento_tipico, 120), observacoes: txt(x.observacoes, 300), alternativas: txt(x.alternativas, 200), quantidade_sugerida: Math.max(0, Math.round((Number(x.quantidade_sugerida) || 0) * 100) / 100), embalagem_sugerida: txt(x.embalagem_sugerida, 120), base_calculo: txt(x.base_calculo, 300) } : null; }, 40),
     area_estimada_m2: { valor: Math.max(0, Number(area.valor) || 0), confianca: num01(area.confianca), nota: txt(area.nota, 200) },
+    fotos_analise: lista(r.fotos_analise, (x) => { const d = txt(x.descricao || x._, 1500); return d ? { imagem: Math.max(1, Math.round(Number(x.imagem) || 1)), descricao: d, elementos: strs(x.elementos, 20) } : null; }, 8),
+    inventario: lista(r.inventario, (x) => { const it = txt(x.item || x._, 120); return it ? { item: it, zona: txt(x.zona, 80), estado: txt(x.estado, 200), acao: txt(x.acao, 240) } : null; }, 60),
+    etapas: lista(r.etapas, (x) => { const f = txt(x.fase || x._, 80); return f ? { fase: f, passos: passos(x.passos) } : null; }, 10),
+    estimativa: { tempo: txt(est.tempo, 80), pessoas: Math.max(0, Math.min(30, Math.round(Number(est.pessoas) || 0))), nota: txt(est.nota, 300) },
     analise_trabalho: {
       entendimento: txt(at.entendimento, 500),
       adequacao: ["adequado", "adequado_com_condicoes", "nao_recomendado", "sem_descricao"].includes(String(at.adequacao)) ? String(at.adequacao) : "sem_descricao",
       avaliacao: txt(at.avaliacao, 900), trabalhos_previos: strs(at.trabalhos_previos, 10), pontos_atencao: strs(at.pontos_atencao, 10), sugestoes: strs(at.sugestoes, 8),
     },
   };
-  if (!out.resumo || (!out.problemas_visiveis.length && !out.plano.preparacao.length && !out.materiais.length)) throw new Error("resposta_incompleta");
+  if (!out.resumo || (!out.problemas_visiveis.length && !out.plano.preparacao.length && !out.etapas.length && !out.materiais.length)) throw new Error("resposta_incompleta");
   return out;
 }
 function extrairJSON(s: string) {
@@ -241,10 +289,14 @@ async function geocodificar(local: string) {
 const OVERPASS = ["https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 // Nominatim (OpenStreetMap): pesquisa por categoria dentro de uma caixa à volta do ponto; fiável a partir de servidores na nuvem
 const FRASES_LOJA: Record<string, string[]> = {
-  todas: ["hardware store", "paint shop", "DIY store", "building materials"],
+  todas: ["hardware store", "paint shop", "DIY store", "building materials", "supermarket", "variety store", "department store"],
   tintas: ["paint shop", "hardware store"],
   construcao: ["building materials", "DIY store", "hardware store"],
-  ferramentas: ["hardware store", "DIY store"],
+  ferramentas: ["hardware store", "DIY store", "variety store"],
+  // supermercados (têm secção de bricolage e de limpeza) e lojas chinesas / bazares (ferramentas, limpeza, utilidades)
+  supermercados: ["supermarket", "hypermarket", "department store"],
+  bazar: ["variety store", "houseware store", "general store"],
+  limpeza: ["supermarket", "variety store", "chemist", "houseware store"],
 };
 const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 async function lojasNominatim(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
@@ -271,8 +323,9 @@ async function lojasNominatim(lat: number, lon: number, raio: number, tipo: stri
 }
 async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
   const filtros: Record<string, string[]> = {
-    todas: ['shop~"^(doityourself|hardware|paint|trade|building_materials)$"'],
-    tintas: ['shop="paint"'], construcao: ['shop~"^(doityourself|trade|building_materials|hardware)$"'], ferramentas: ['shop~"^(hardware|tool_hire|doityourself)$"'],
+    todas: ['shop~"^(doityourself|hardware|paint|trade|building_materials|supermarket|variety_store|department_store|general|houseware)$"'],
+    tintas: ['shop="paint"'], construcao: ['shop~"^(doityourself|trade|building_materials|hardware)$"'], ferramentas: ['shop~"^(hardware|tool_hire|doityourself|variety_store)$"'],
+    supermercados: ['shop~"^(supermarket|department_store)$"'], bazar: ['shop~"^(variety_store|general|houseware)$"'], limpeza: ['shop~"^(supermarket|variety_store|chemist|houseware|general)$"'],
   };
   const f = filtros[tipo] || filtros.todas, R = Math.round(raio * 1000);
   const q = `[out:json][timeout:20];(${f.map((x) => `nwr[${x}](around:${R},${lat},${lon});`).join("")});out center tags 80;`;
@@ -297,7 +350,7 @@ async function lojasOSM(lat: number, lon: number, raio: number, tipo: string): P
   }).filter(Boolean).sort((a: Loja, b: Loja) => a.distancia_km - b.distancia_km).slice(0, 40);
 }
 async function lojasGoogle(key: string, lat: number, lon: number, raio: number, tipo: string): Promise<Loja[]> {
-  const termo = tipo === "tintas" ? "loja de tintas" : tipo === "ferramentas" ? "loja de ferramentas" : "loja de materiais de construção";
+  const termo = tipo === "tintas" ? "loja de tintas" : tipo === "ferramentas" ? "loja de ferramentas" : tipo === "supermercados" ? "supermercado" : tipo === "bazar" ? "loja chinesa bazar" : tipo === "limpeza" ? "produtos de limpeza supermercado drogaria" : "loja de materiais de construção";
   const r = await fetch("https://places.googleapis.com/v1/places:searchText", {
     method: "POST", signal: AbortSignal.timeout(15000),
     headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.websiteUri,places.nationalPhoneNumber,places.primaryType" },
@@ -324,7 +377,7 @@ async function produtosSerpapi(key: string, q: string): Promise<Produto[]> {
 }
 /* ---------------- vídeo tutorial: guião escrito pela IA e narração ---------------- */
 // O vídeo é montado no aparelho do utilizador (fotografias reais + guião + voz). Aqui só se escreve o guião e se gera a voz.
-const TIPOS_CENA = ["abertura", "fotografia", "problemas", "trabalho", "preparacao", "tratamento", "primario", "pintura", "materiais", "ferramentas", "seguranca", "final"];
+const TIPOS_CENA = ["abertura", "fotografia", "problemas", "trabalho", "preparacao", "tratamento", "primario", "pintura", "execucao", "materiais", "ferramentas", "seguranca", "final"];
 const ESQUEMA_ROTEIRO = OBJ({
   titulo: S("título curto do tutorial"),
   cenas: ARR(OBJ({
@@ -340,7 +393,7 @@ Escreve o guião em JSON, em português de Portugal, com frases curtas e naturai
 Regras:
 - Usa SÓ o que está na análise fornecida e no que se vê nas fotografias: não inventes problemas, quantidades, marcas nem preços.
 - Abertura: apresenta a obra e o objetivo do trabalho. Depois mostra as fotografias reais (indica a fotografia certa em "imagem") e explica o que se vê e onde.
-- Explica o trabalho pedido e se é adequado, depois cada fase do plano de execução (preparação, tratamento, primário, pintura) com os passos principais.
+- Explica o trabalho pedido e se é adequado, depois cada fase do plano de execução com os passos principais: usa as "etapas" do setor (tipo de cena "execucao") e, em pintura, preparação, tratamento, primário e pintura.
 - Materiais: resume o que comprar e para quê, com as quantidades e embalagens indicadas na análise (são estimativas). Ferramentas e equipamento de proteção numa cena própria.
 - Segurança: os avisos importantes. Se a análise recomenda inspeção presencial ou há suspeita de humidade, bolor ou fissuras estruturais, diz isso claramente.
 - Final: lembra que é uma estimativa da IA a partir de fotografias, a confirmar no local e nas fichas técnicas dos fabricantes.
@@ -551,7 +604,7 @@ Deno.serve(async (req) => {
       const limV = pl.plano === "dono" ? null : Number(((cfg.limites || {}).videos || {})[pl.plano] ?? VIDEOS_DIA[pl.plano] ?? 1);
       if (limV !== null && await usoHoje(db, uid, "roteiro") >= limV) return json({ error: "limite", mensagem: `Chegou ao limite de ${limV} vídeo(s) tutorial por dia do seu plano. Volte amanhã.` }, 429);
       const pid = txt(body.projeto_id, 40);
-      const { data: proj } = await db.from("ia_projetos").select("id,user_id,nome,descricao,dados").eq("id", pid).maybeSingle();
+      const { data: proj } = await db.from("ia_projetos").select("id,user_id,nome,tipo,descricao,dados").eq("id", pid).maybeSingle();
       if (!proj || proj.user_id !== uid) return json({ error: "projeto", mensagem: "Projeto não encontrado." }, 404);
       const { data: dg } = await db.from("ia_diagnosticos").select("id,resultado,imagens").eq("projeto_id", pid).eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (!dg?.resultado) return json({ error: "sem_analise", mensagem: "Faça primeiro a análise da IA." }, 400);
@@ -564,11 +617,11 @@ Deno.serve(async (req) => {
       const embal = new Map((res.materiais || []).map((m: any) => [String(m.nome), m.embalagem_sugerida || ""]));
       const listaMats = (mats || []).map((m) => `- ${m.nome} (${m.etapa}): ${m.quantidade ?? "?"} ${m.unidade || ""}${embal.get(m.nome) ? ", embalagem: " + embal.get(m.nome) : ""}${m.finalidade ? ", para " + m.finalidade : ""}`).join("\n");
       const contexto = [
-        `Obra: ${txt(proj.nome, 120)}`, proj.descricao ? `Trabalho descrito pelo profissional: ${txt(proj.descricao, 800)}` : "",
+        `Obra: ${txt(proj.nome, 120)}`, setorDe(proj.tipo) ? `Setor: ${SETORES[setorDe(proj.tipo)][0]}` : "", proj.descricao ? `Trabalho descrito pelo profissional: ${txt(proj.descricao, 800)}` : "",
         // deno-lint-ignore no-explicit-any
         (proj.dados as any)?.local?.nome ? `Local: ${txt(String((proj.dados as any).local.nome).split(",").slice(0, 2).join(","), 120)}` : "",
         ...usadas.map((im, i) => `Fotografia ${i + 1}: ${txt(im.tipo, 40) || "superfície"}${im.descricao ? " — " + txt(im.descricao, 160) : ""}`),
-        "ANÁLISE DA IA (JSON):", JSON.stringify({ superficie: res.superficie, resumo: res.resumo, problemas_visiveis: res.problemas_visiveis, hipoteses: res.hipoteses, analise_trabalho: res.analise_trabalho, plano: res.plano, area_estimada_m2: res.area_estimada_m2, avisos_seguranca: res.avisos_seguranca, inspecao_presencial: res.inspecao_presencial }).slice(0, 14000),
+        "ANÁLISE DA IA (JSON):", JSON.stringify({ superficie: res.superficie, resumo: res.resumo, problemas_visiveis: res.problemas_visiveis, hipoteses: res.hipoteses, analise_trabalho: res.analise_trabalho, plano: res.plano, etapas: res.etapas, fotos_analise: res.fotos_analise, inventario: (res.inventario || []).slice(0, 25), estimativa: res.estimativa, area_estimada_m2: res.area_estimada_m2, avisos_seguranca: res.avisos_seguranca, inspecao_presencial: res.inspecao_presencial }).slice(0, 14000),
         "MATERIAIS E QUANTIDADES ATUAIS (o profissional pode ter ajustado):", listaMats || "(sem materiais)",
       ].filter(Boolean).join("\n");
       const imgs: Img[] = [];
@@ -638,7 +691,8 @@ Deno.serve(async (req) => {
       }
       const resp = (body.respostas && typeof body.respostas === "object") ? body.respostas as Record<string, unknown> : {};
       const contexto = [
-        `Projeto: ${txt(proj.nome, 120)}`, `Tipo de intervenção: ${txt(body.tipo || proj.tipo, 60) || "não indicado"}`,
+        `Projeto: ${txt(proj.nome, 120)}`,
+        setorDe(body.tipo || proj.tipo) ? `SETOR DO TRABALHO: ${SETORES[setorDe(body.tipo || proj.tipo)][0]}. Analisa como especialista deste setor, com foco em: ${SETORES[setorDe(body.tipo || proj.tipo)][1]}.` : `Tipo de intervenção: ${txt(body.tipo || proj.tipo, 60) || "não indicado"}`,
         ...ims.map((im, i) => `Fotografia ${i + 1}: ${txt(im.tipo, 40) || "superfície"}${im.descricao ? " — " + txt(im.descricao, 200) : ""}`),
         ...Object.entries(resp).filter(([, v]) => v !== "" && v != null).slice(0, 12).map(([k, v]) => `${txt(k, 40)}: ${txt(String(v), 200)}`),
         txt(body.descricao_trabalho, 1500) ? `TRABALHO QUE VAI SER FEITO NO IMÓVEL (descrito pelo profissional): ${txt(body.descricao_trabalho, 1500)}` : "Trabalho pretendido: não descrito.",

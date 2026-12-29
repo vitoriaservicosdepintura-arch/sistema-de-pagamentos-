@@ -28,3 +28,8 @@ A IA separa problemas visíveis, hipóteses com confiança, informação a confi
 - O vídeo é montado no aparelho (canvas + MediaRecorder, 720x1280) em `assets/ia-video.js` e guardado em `ia-projetos/<uid>/<projeto>/videos/` com registo em `ia_relatorios`.
 - Limite por dia: `VIDEOS_DIA` (teste 1, bronze 2, prata 5, ouro 10), alterável em `ia_config.limites.videos`.
 - Migração `20261228_ia_projetos_videos.sql`: o bucket aceita `video/mp4` e `video/webm` até 50 MB.
+
+## Setores e análise detalhada (v190)
+- Cada análise é classificada num setor (`ia_projetos.tipo`): pintura, canalizacao, alvenaria, eletricidade, carpintaria, pladur, azulejos, pavimentos, impermeabilizacao, telhados, capoto, serralharia, caixilharia, avac, limpeza_obra, limpeza_casa, jardinagem, demolicao, remodelacao. A lista está em `SETORES` no servidor e na app.
+- A IA recebe o setor e o foco técnico e devolve também `fotos_analise` (descrição detalhada de cada fotografia), `inventario` (cada objeto/elemento com zona, estado e ação), `etapas` (plano por fases do setor) e `estimativa` (tempo e pessoas). Etapas de material novas: `execucao`, `acabamento`.
+- Lojas: além de materiais de construção, tintas e ferramentas, procura supermercados/hipermercados, lojas chinesas/bazares, utilidades e drogarias (filtros `supermercados`, `bazar`, `limpeza`). Em limpezas o filtro por omissão é `limpeza`.
